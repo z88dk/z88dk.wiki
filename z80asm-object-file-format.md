@@ -40,7 +40,7 @@ The format of the object file is as follows:
 |Addr  |Type   |Object|
 |---   |---    |---   |
 |&nbsp;|&nbsp; |**File header**|
-|   0  |8 chars|'Z80RMF17' - file signature and version|
+|   0  |8 chars|'Z80RMF18' - file signature and version|
 |   8  | long  | File pointer to *Module Name*, always the last section |
 |  12  | long  | File pointer to *Expressions*, may be -1               |
 |  16  | long  | File pointer to *Module Names*, may be -1              |
@@ -90,7 +90,7 @@ structures.
 |Addr  |Type   |Object|
 |---   |---    |---   |
 |&nbsp;|&nbsp; |**File header**
-|   0  |8 chars|'Z80LMF17' - file signature and version
+|   0  |8 chars|'Z80LMF18' - file signature and version
 |&nbsp;|&nbsp; |**Object Modules**<br>object files in the library
 |mod+0 | long  |*next*: contains the file pointer of the next object file in the library, or<br>*-1* if this object file is the last in the library
 |&nbsp;| long  |*length*: contains the length of this object file, or<br>*0* if this object files has been marked "deleted" and will not be used
