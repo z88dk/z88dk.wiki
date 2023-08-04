@@ -73,7 +73,7 @@ Some environment variables will have to be defined.  On Windows 8, this can be d
 | ZCCCFG   | {z88dk}\lib\config |
 
 
-Finally, add ";{z88dk}\bin" to Path for 64 bit windows, or ";{z88dk}\bin" for 32 bit windows.
+Finally, add ";{z88dk}\bin" to Path for 64 bit windows, or ";{z88dk}\bin.x86" for 32 bit windows.
 
 In the above "{z88dk}" is the full path to the z88dk directory created.
 
