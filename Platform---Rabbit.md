@@ -6,7 +6,7 @@
 This port is mostly from Erik Brage.
 It has been currently tested only on Linux environments only.
 
-Note that no new information has been entered on the page since 2007.
+@feilipu - Updated in August 2023.
 
 ## Introduction
 
@@ -15,8 +15,7 @@ The boards were manufactured by a California based company called Z-World (www.z
 Notes on the processors themselves were in www.rabbitsemiconductor.com.
 
 Rabbit was swallowed by Digi Embedded Solutions (www.digi.com) around 2010.
-All data should still be available, but may require some digging.
-Google may also fare better than the site search/index.
+All data is still available, at https://www.digi.com/products/browse/rabbit/
 
 
 ## Using Z88DK
@@ -29,8 +28,6 @@ If you have a Unix/Linux system you can compile the utilities in [z88dk/support/
 
 The example programs are in [z88dk/examples/rcmx000](https://raw.githubusercontent.com/z88dk/z88dk/master/examples/rcmx000/).
 A Makefile is provided for the Unix users.
-
-
 
 
 
@@ -71,17 +68,14 @@ The final example program will flash the diodes on the Rabbit 3000 dev boards, l
 
 ## Hardware notes
 
-
 ### Rabbit development boards
 
 There are a number of evaluation and development boards available.
-If you need info, lookup www.rabbitsemiconductor.com
-
+If you need info, [lookup here](https://www.digi.com/products/browse/rabbit).
 
 ### Download cable
 
 The download cable converts between the hosts rs232 line to logic levels suitable for the Rabbit boards.
-
 
 **Build your own stuff**
 
@@ -98,22 +92,23 @@ The download cable is not rocket-science either, it is possible to use some simp
 
 To test the module you can run the example.c program provided in the examples/rcmx000/ directory.   If you want something more visible, it is easy to connect a LED to one of the port pins, using a suitable current limiting resistor of about 330 Ohm
 
+## Implementation features
+
+#### Rabbit specific mnemonic support
+
+Support has been completed in both `sccz80` and `z80asm` and the intrinsic library support (`l_` functions) has been extended wherever possible.
+
+Several differences between the R2000/R3000 and Z80/Z180 opcodes exist. Summarised by Section 19 in [this document](https://github.com/z88dk/techdocs/blob/master/rabbit/r2k-0190069_p.pdf).
+
+#### Native integer and floating point support
+
+The Rabbit has a number of nice features not found in the Z80 series, such as 16-bit signed hardware multiplication.  Fast integer multiplication has been provided using the native `32_16x16` signed multiply instruction, and has been extended to `64_64x64` `long long` support.
+
+The `math32` floating point library has been extended to use native Rabbit instructions wherever possible, and the mantissa multiply process (used for both multiplication and division) is optimised to use the native `32_16x16` signed multiply where possible.
 
 ## Todo's
 
 **Warning:  This section might be partially outdated since the Rabbit platform support is being improved.**
-
-
-
-#### Rabbit specific mnemonic support
-
-Support has been completed in both sccz80 and z80asm.
-
-#### Native multiplication etc. support
-
-The Rabbit has a number of nice features not found in the Z80 series, (at least not in the official version), such as multiplication.  Currently on integer multiplication has been provided using the native `32_16x16` signed multiply instruction.
-
-Several differences between the R2000 and Z80/Z180 opcodes exist. Summarised by Section 19 in [this document](https://github.com/z88dk/techdocs/blob/master/rabbit/r2k-0190069_p.pdf).
 
 #### Persistent storage (flash)
 
