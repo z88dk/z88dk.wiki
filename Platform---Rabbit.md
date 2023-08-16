@@ -104,7 +104,7 @@ Several differences between the R2000/R3000 and Z80/Z180 opcodes exist. Summaris
 
 The Rabbit has a number of nice features not found in the Z80 series, such as 16-bit signed hardware multiplication.  Fast integer multiplication has been provided using the native `32_16x16` signed multiply instruction, and has been extended to `64_64x64` `long long` support.
 
-The `math32` floating point library has been extended to use native Rabbit instructions wherever possible, and the mantissa multiply process (used for both multiplication and division) is optimised to use the native `32_16x16` signed multiply where possible.
+The [`math32` floating point library](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math32) has been extended to use native Rabbit instructions wherever possible, and the mantissa multiply process (used for both multiplication and division) is optimised to use the native `32_16x16` signed multiply where possible.
 
 ## Todo's
 
