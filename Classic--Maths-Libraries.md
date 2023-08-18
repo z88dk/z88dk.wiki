@@ -86,21 +86,21 @@ Support has been added for the (8 byte, 8 bit exponent, 56 bit mantissa) Microso
 
 __mbf64 can only be used with the sccz80 compiler.__
 
-### 32 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80 - `--math32`
+### 32 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/Rabbit - `--math32`
 
 math32 provides a 32 bit floating point format that is mostly compliant with IEEE-754, which is also the native floating point format of zsdcc. The library can be used with both sccz80 and zsdcc.
 
-`math32` supports the z180 (ez80) and ZX Spectrum Next z80n `16_8x8` hardware multiply instructions, providing accelerated performance for both these platforms. The z80 CPU is supported through `24_16x8` and `32_16x16` unrolled mantissa multiply routines which provide good performance.
+`math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through `24_16x8` and `32_16x16` unrolled mantissa multiply routines which provide good performance.
 
 The intrinsic functions are written in assembler. The higher level functions (trigonometric, exp, pow) are implemented by C functions extracted from the Cephes Maths Library and the Hi-Tech C Floating point library.
 
 More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math32).
 
-### 16 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80 - `--math16`
+### 16 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/Rabbit - `--math16`
 
 math16 provides a 16 bit floating point format that is mostly compliant with IEEE-754. The library can be used with both sccz80 and zsdcc.
 
-`math16` supports the z180 (ez80) and ZX Spectrum Next z80n `16_8x8` hardware multiply instructions, providing accelerated performance for both these platforms. The z80 CPU is supported through `32_16x16` unrolled mantissa multiply routines which provide good performance.
+`math16` supports the z180 (ez80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for both these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through `32_16x16` unrolled mantissa multiply routines which provide good performance.
 
 The IEEE 16 bit floating point standard supports a maximum of 3.5 significant digits of accuracy, but it is very fast.
 It is useful for graphics, as per this Cambridge Z88 example comparing the IEEE16 library with the standard maths library.
