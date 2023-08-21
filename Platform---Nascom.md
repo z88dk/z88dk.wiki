@@ -45,8 +45,7 @@ You can also change the program location with the "-zorg=" option.  The default 
 
 # Virtual Nascom
 
-Download and build from http://repo.or.cz/w/virtual-nascom.git
-
+Download and build from http://github.com/tommythorn/virtual-nascom
 To run
 
 ```
