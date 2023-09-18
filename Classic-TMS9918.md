@@ -43,7 +43,7 @@ These addresses and mode names match with the MSX convention
 
 ## V9938 Screen Modes
 
-The library has been extended to support the additional screen modes available on the V9938. At present, only the MSX2 is supported, but should another target that supports the chip becomes known, it can be easily extended.
+The library has been extended to support the additional screen modes available on the V9938. At present, only the MSX2 and Einstein 256 are supported, but should another target that supports the chip becomes known, it can be easily extended.
 
 | z88dk Mode | MSX Screen | Text Resolution | Graphics Resolution | Pattern Name | Colour table | Pattern Generator | Sprite Generator | Sprite Attribute | Sprite Mode |
 |-|-|-|-|-|-|-|-|-|-|
