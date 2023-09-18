@@ -108,7 +108,7 @@ And so on for the V9938 modes as well.
 
 ## Raster interrupt
 
-Calling `add_raster_int()` will add an interrupt connected to the VDP interrupt on all platforms.
+Calling `add_raster_int()` will add an interrupt connected to the VDP interrupt on all platforms except for the Adam running CP/M.
 
 # Firmware implementation
 
