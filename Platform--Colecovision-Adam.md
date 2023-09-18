@@ -60,7 +60,7 @@ Will create a 40 track SSDD disk image that can be inserted as drive b: and your
 
 #### VDP interrupt
 
-On the Adam, the VDP interrupt is raised using NMI. As a result of address $66 falling within the CP/M FCB block, VDP interrupts are disabled on the Adam.
+On the Adam, the VDP interrupt is raised using NMI. As a result of address $66 falling within the CP/M FCB block, VDP interrupts are disabled on the Adam running in CP/M mode.
 
 ## Emulator
 
