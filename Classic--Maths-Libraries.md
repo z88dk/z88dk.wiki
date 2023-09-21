@@ -39,8 +39,7 @@ math48 can be used with both sccz80 and zsdcc compilers, and is marginally faste
 
 ## BBC Maths - (40 bit maths from BBC BASIC for z80) - z80/z180/z80n/ez80_z80
 
-The BBC maths library provides a 32 bit mantissa and 8 bit exponent. It's the same library as the native maths library on the z88. The library makes extensive use of the alternate register set. It can be linked with the alias: `--math-bbc`. It can be used on ix/iy switched platforms with `-fp-mode=z88 -lbbc_math_iy`.
-
+The BBC maths library provides a 32 bit mantissa and 8 bit exponent. It's the same library as the native maths library on the z88. The library makes extensive use of the alternate register set. It can be linked with the alias: `--math-bbc`. 
 __BBC Maths can only be used with the sccz80 compiler.__
 
 
@@ -117,12 +116,15 @@ More details on the library can be found within the [repository](https://github.
 
 ### Machine specific libraries
 
-* `-lz88_math -fp-mode=z88` 6 bytes. 8 bit exponent, 32 bit mantissa. Cambridge z88
-* `-lmzx` 6 bytes. 8 bit exponent, 32 bit mantissa. ZX Spectrum, ZX81 
-* `-lcpc_math` 6 bytes. 8 bit exponent, 32 bit mantissa. Amstrad CPC
-* `--math-mbf32`, as noted above. Various Microsoft BASIC machines.
+The following machines have maths libraries that utilise the ROM routines which can result in a compact binary. Link with `-lmz` to use these libraries:
 
-All of these libraries use the floating point package located in the machine's ROM. This can result in a compact binary
+* Cambridge z88
+* ZX Spectrum
+* ZX 81
+* Amstrad CPC
+
+Additionally, various machines that run Microsoft BASIC can use `--math-mbf32` and the ROM routines will be automatically used.
+
 
 __These libraries can only be used with the sccz80 compiler.__
 
@@ -139,7 +141,7 @@ Aliases are provided to make usage of maths libraries straight forward. Includin
 * __`--math-am9511`__ is alias for<br>`-Cc-fp-mode=ieee -lam9511@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_AM9511 -Ca-D__MATH_AM9511 -D__MATH_AM9511`
 * __`--math-cpc`__ is alias for<br>`-Cc-fp-exponent-bias=128 -Cc-fp-mantissa-size=5 -lcpcz80_math -D__MATH_CPC`
 
-Where `@{ZCC_LIBCPU}` is replaced with the appropriate library for the selected CPU. 
+Where `@{ZCC_LIBCPU}` is replaced with the appropriate library for the selected CPU type. 
 
 ### classic + newlib
 
@@ -147,7 +149,7 @@ The `--math16` and `--math32` aliases are supported across z80, z180, and z80n (
 
 The `math16` library uses 16-bit (integer) memory moves extensively, and therefore optimising code by in-lining memory get and put subroutines has a positive impact on performance, without increasing program size substantially.
 
-* __`--math16`__ is alias for<br>`-lmath16@ --opt-code-speed=inlineints -Cc-D__MATH_MATH16 -Ca-D__MATH_MATH16 -D__MATH_MATH16`
+* __`--math16`__ is alias for<br>`-lmath16@{ZCC_LIBCPU} --opt-code-speed=inlineints -Cc-D__MATH_MATH16 -Ca-D__MATH_MATH16 -D__MATH_MATH16`
 * __`--math32`__ is alias for<br>`-Cc-fp-mode=ieee -lmath32@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_MATH32 -Ca-D__MATH_MATH32 -D__MATH_MATH32`
 * __`--am9511`__ is alias for<br>`-Cc-fp-mode=ieee -lam9511 -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_AM9511 -Ca-D__MATH_AM9511 -D__MATH_AM9511`
 
