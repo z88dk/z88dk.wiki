@@ -11,26 +11,38 @@ This same product was probably always made in Hong Kong and sold locally and aro
 
 
 
- - Lambda 8300  (England, Scandinavia)
-
- - Lambda 3000  (Denmark)
-
- - DEF 3000  (France)
+ - Lambda 8300  (Hong Kong, United Kingdom, Sweden, Norway, Denmark)
 
  - PC 2000   (Scandinavia)
 
- - Marathon 32K  (Scandinavia)
+ - (Your Computer) PC 8300 (China, United States, Canada)
 
  - IQ 8300   (Germany)
 
- - PC 8300   (Canada)
+ - DEF 3000  (France)
 
- - Creon Enterprises Power 3000  (Germany)
+ - Your Computer Basic 2000 / 3000  (Norway, Sweden, Finland,France, Germany)
 
- - Unisonic Futura 8300  (USA)
+ - Marathon 32K  (Norway, Denmark)
 
- - Your Computer Basic 2000 / 3000  (France, Germany, Scandinavia)
+ - Tonel PC (Italy, Germany)
 
+ - Unisonic Futura 8300 (USA)
+
+ - PC-81 Personal Computer (China)
+
+ - Polybrain P118 (New Zealand)
+
+ - Creon Electronics (Enterprises?) Power 3000 (Hong Kong, Germany, Denmark, Canada)
+
+ - (*) CAC-3 (China)
+
+ - (*) NF300 jiaoXueDianNao (China)
+
+
+
+
+(*) = different ROM, use '-subtype=cac3'
 
 
 # Quick start
