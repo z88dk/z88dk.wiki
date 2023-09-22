@@ -80,4 +80,5 @@ Using directly the startup modes is not normally necessary: the -subtype=____ an
 
 [Historien bag Lambda computeren (DK)](http://www.2kb.dk/lambda_historie.html)
 
+[Booting the lambda ROM on a ZX81 clone](http://blog.tynemouthsoftware.co.uk/2019/12/a-minstrel-3-based-clone-of-the-lambda-8300-ZX81-clone.html)
 
