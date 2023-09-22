@@ -50,6 +50,15 @@ The programs will work in SLOW mode by default; to run your program in FAST mode
 ![](images/platform/lambda-example.gif)
 
 
+### Uncommon ROM versions and subtype options
+
+    - '-subtype=fast' as on the ZX81 forces a simplified library working in FAST mode.  The video display won't will visible only when the program stops running and in some specific INPUT condition.
+
+    - '-subtype=mono' (and monofast) this will create a program valid for the older ROM version (the one lacking color commands).  The z88dk programs dealing with color should still work correctly if a color expansion is installed.
+
+    - '-subtype=cac3' (and cac3fast) this will create a program compatible with the CAC-3 and NF300 clones, the resulting program won't work on other models.
+
+
 ### Startup modes
 
 Using directly the startup modes is not normally necessary: the -subtype=____ and -clib=____ do it transparently; for advanced developers it may be useful to know that the same 'zx81_crt0.asm' is used for the LAMBDA, passing startup values > 100.
