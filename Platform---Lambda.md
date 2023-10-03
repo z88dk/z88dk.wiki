@@ -47,13 +47,17 @@ This same product was probably always made in Hong Kong and sold locally and aro
 
 # Quick start
 
-     zcc  +lambda -lzx81_math -create-app program.c
+     zcc  +lambda -lm -create-app program.c
 
 --or--
 
-     zcc +lambda -lm -create-app program.c
+     zcc +lambda -lmlambda -create-app program.c
 
-The latter option will use the ROM for Floating Point, which will produce small but slower and less accurate code.
+
+Add -subtype=cac3 if you have a CAC-3 or NF300, or -subtype=mono if your lambda has an old ROM  (no INK, PAPER and BORDER commands) .
+
+The last option will use the ROM for Floating Point, which will produce small but slower and less accurate code.   As for the subtypes, you will need the proper machine specific math library if you need such optimization (-lmcac3 or -lmlambdav1).
+
 
 # Compiler hints
 
@@ -66,7 +70,7 @@ The programs will work in SLOW mode by default; to run your program in FAST mode
 
 - '-subtype=fast' as on the ZX81 forces a simplified library working in FAST mode.  The video display won't will visible only when the program stops running and in some specific INPUT condition.
 
-- '-subtype=mono' (and monofast) this will create a program valid for the older ROM version (the one lacking color commands).  The z88dk programs dealing with color should still work correctly if a color expansion is installed.
+- '-subtype=mono/monofast' (-lmlambdav1) this will create a program valid for the older ROM version (the one lacking color commands).  The z88dk programs dealing with color should still work correctly if a color expansion is installed.
 
 - '-subtype=cac3' (and cac3fast) this will create a program compatible with the CAC-3 and NF300 clones, the resulting program won't work on other models.
 
