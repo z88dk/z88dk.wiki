@@ -77,7 +77,7 @@ The programs will work in SLOW mode by default; to run your program in FAST mode
 
 ### Startup modes
 
-Using directly the startup modes is not normally necessary: the -subtype=____ and -clib=____ do it transparently; for advanced developers it may be useful to know that the same 'zx81_crt0.asm' is used for the LAMBDA, passing startup values > 100.
+Using directly the startup modes is not normally necessary: the -subtype=____ and -clib=____ do it transparently; for advanced developers it may be useful to know that the same 'zx81_crt0.asm' is used also for the LAMBDA, when values > 100.
 
 
 ### Links
