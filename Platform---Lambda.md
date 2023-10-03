@@ -56,7 +56,7 @@ This same product was probably always made in Hong Kong and sold locally and aro
 
 Add -subtype=cac3 if you have a CAC-3 or NF300, or -subtype=mono if your lambda has an old ROM  (no INK, PAPER and BORDER commands) .
 
-The last option will use the ROM for Floating Point, which will produce small but slower and less accurate code.   As for the subtypes, you will need the proper machine specific math library if you need such optimization (-lmcac3 or -lmlambdav1).
+The second example relies on the ROM for the Floating Point library, it will produce small but slower and less accurate code.   As for the subtypes, you will need the proper machine specific math library if you need such optimization (-lmcac3 or -lmlambdav1).
 
 
 # Compiler hints
