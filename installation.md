@@ -23,6 +23,8 @@ To build z88dk from sources, the following tools are needed. The indicated versi
 | texi2html        | 1.82        | Convert Texinfo files to HTML
 | curl             | 7.68        | command line tool for transferring data with URL syntax
 | cpanminus        | 1.7044      | script to get, unpack, build and install modules from CPAN
+| pkg-config       |             | manage compile and link flags for libraries
+| libxml2-dev      |             | Development files for the GNOME XML library
 
 The build environment and test tools use Perl and the following modules:
 
@@ -124,7 +126,7 @@ This will create a populated z88dk directory in the current working directory. A
 
 You will need the following libraries/packages installed to successfully build z88dk:
 
-    sudo apt install build-essential bison flex libxml2-dev subversion zlib1g-dev m4 ragel re2c dos2unix texinfo texi2html gdb curl perl cpanminus ccache libboost-all-dev libmodern-perl-perl libyaml-perl liblocal-lib-perl libcapture-tiny-perl libpath-tiny-perl libtext-table-perl libdata-hexdump-perl libregexp-common-perl libclone-perl libfile-slurp-perl
+    sudo apt install build-essential bison flex libxml2-dev subversion zlib1g-dev m4 ragel re2c dos2unix texinfo texi2html gdb curl perl cpanminus ccache libboost-all-dev libmodern-perl-perl libyaml-perl liblocal-lib-perl libcapture-tiny-perl libpath-tiny-perl libtext-table-perl libdata-hexdump-perl libregexp-common-perl libclone-perl libfile-slurp-perl pkg-config
 
 You will also need the following Perl modules:
 
