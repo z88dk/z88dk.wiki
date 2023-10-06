@@ -53,7 +53,7 @@ Parameter size (bytes) | Stack size  (bytes) | Return registers |
 | 1 | 2 | `a` |
 | 2 | 2 | `hl` |
 | 4 | 4 | `dehl` |
-| 8 | 8 | `iybcde` |
+| 8 | 8 | `iybcdehl` |
 
 The `__smallc`, `__z88dk_callee`, `__z88dk_fastcall` or any other calling conventions provided by z88dk are not supported.
 
