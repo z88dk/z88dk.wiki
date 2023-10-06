@@ -5,6 +5,9 @@ The Otrona Attachè computers are CP/M compatible, so the [same base library](Pl
 Library extras include the graphics support (320x240).
 
 
+![Untitled](https://github.com/z88dk/z88dk/assets/10224992/37c32e59-7e01-41f6-b105-07efa4686b36)
+
+
 ### Command Line
 
     zcc  +cpm -subtype=attache -create-app program.c
