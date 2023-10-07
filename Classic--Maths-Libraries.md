@@ -1,5 +1,5 @@
 
-## Fixed point maths (z80/z80n/z180/ez80_z80/Rabbit)
+## Fixed point maths (z80/z80n/z180/ez80_z80/kc160/Rabbit)
 
 The classic library provides a Q8.8 fixed point ( 1 sign bit, 7 bits integer, 8 bits fraction) maths library that is defined via `<math/math_fix16.h>`. A full range of mathematical functions are available, however due to the limited size of the data type accuracy may be limited.
 
@@ -31,13 +31,13 @@ Genmath is z88dk's traditional maths library. It uses a 6 byte (48 bit) floating
 
 __Genmath can only be used with the sccz80 compiler.__
 
-### 48 bit maths by Anders Hejlsberg - z80/z180/z80n/ez80_z80 - `-lmath48`
+### 48 bit maths by Anders Hejlsberg - z80/z180/z80n/kc160/ez80_z80/Rabbit - `-lmath48`
 
 math48 is the default newlib floating point library, and it has been imported into classic from the newlib. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It utilises the z80 alternate register set and therefore can't run on all classic targets.
 
 math48 can be used with both sccz80 and zsdcc compilers, and is marginally faster than genmath.
 
-## BBC Maths - (40 bit maths from BBC BASIC for z80) - z80/z180/z80n/ez80_z80
+## BBC Maths - (40 bit maths from BBC BASIC for z80) - z80/z180/z80n/ez80_z80/kc160/Rabbit
 
 The BBC maths library provides a 32 bit mantissa and 8 bit exponent. It's the same library as the native maths library on the z88. The library makes extensive use of the alternate register set. It can be linked with the alias: `--math-bbc`. 
 __BBC Maths can only be used with the sccz80 compiler.__
@@ -50,7 +50,7 @@ The CPC maths library provides a 32 bit mantissa and 8 bit exponent. It's the sa
 __CPC Maths can only be used with the sccz80 compiler.__
 
 
-### MBF32 - (32 bit maths extracted from Microsoft BASIC) - 8080/8085/gbz80/z80/z180/z80n/ez80_z80
+### MBF32 - (32 bit maths extracted from Microsoft BASIC) - 8080/8085/gbz80/z80/z180/z80n/ez80_z80/kc160/Rabbit
 
 Support has been added for the 4 byte (32 bit, 8 bit exponent, 24 bit mantissa) Microsoft single-precision library. 
 
@@ -68,7 +68,7 @@ Some basic optimisation for the 8085 (using undocumented instructions) and z80 h
 
 __MBF32 can only be used with the sccz80 compiler.__
 
-### DAI32 Maths - (32 bit maths extracted from the DAI target ROM) - 8080/z80/z180/z80n/ez80_z80
+### DAI32 Maths - (32 bit maths extracted from the DAI target ROM) - 8080/z80/z180/z80n/ez80_z80/kc160/Rabbit
 
 This maths library was extracted from the DAI computer, it offers, a 4 byte, 7 bit exponent, 24 bit mantissa floating point number. It's of particular interest since the floating point format is compatible with the AM9511.
 
@@ -85,7 +85,7 @@ Support has been added for the (8 byte, 8 bit exponent, 56 bit mantissa) Microso
 
 __mbf64 can only be used with the sccz80 compiler.__
 
-### 32 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/Rabbit - `--math32`
+### 32 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
 
 math32 provides a 32 bit floating point format that is mostly compliant with IEEE-754, which is also the native floating point format of zsdcc. The library can be used with both sccz80 and zsdcc.
 
@@ -95,7 +95,7 @@ The intrinsic functions are written in assembler. The higher level functions (tr
 
 More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math32).
 
-### 16 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/Rabbit - `--math16`
+### 16 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
 
 math16 provides a 16 bit floating point format that is mostly compliant with IEEE-754. The library can be used with both sccz80 and zsdcc.
 
