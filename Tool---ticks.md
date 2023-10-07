@@ -18,7 +18,7 @@ To specify command line options (which are picked up main in the `argc` and `arg
 
 ## CPU Features
 
-Ticks supports emulating the z80 (default), 8080 (`-m8080`), 8085 (`-m8085`), gbz80 (`-gbz80`), z180 (`-mz180`), ZX Next z80 extensions (`-mz80-zxn`), R800 (`-mr800`) and Rabbit processors (`-mr2k`, `-mr4k`), reporting accurate timing information for each target. _Note:_ Not all Rabbit instructions are emulated.
+Ticks supports emulating the z80 (default), 8080 (`-m8080`), 8085 (`-m8085`), gbz80 (`-gbz80`), z180 (`-mz180`), ZX Next z80 extensions (`-mz80-zxn`), R800 (`-mr800`), KC160 (`-mkc160`) and Rabbit processors (`-mr2k`, `-mr4k`), reporting accurate timing information for each target. _Note:_ Not all Rabbit or KC160 instructions are emulated.
 
 When emulating the ZX Next cpu, ZX Next style MMU paging is available.
 
