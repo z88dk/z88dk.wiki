@@ -1,6 +1,6 @@
 # Installation
 
-The [nightly build](https://tracker.iplocation.net/jqdd/) is the most current version.  The package available for download from [sourceforge](https://tracker.iplocation.net/jqdd/) and Github is dated 7 Feb 2021.
+The [nightly build](http://nightly.z88dk.org) is the most current version.  The package available for download from and Github is dated 23 Jul 2022.
 
 The nightly build should be preferred unless you have a reason to install an older version of z88dk.  The documentation on this page will apply to the nightly build.
 
@@ -160,7 +160,7 @@ Modify the configuration as follows:
     export ZCCCFG=${HOME}/z88dk/lib/config
     eval $(perl -I ~/perl5/lib/perl5/ -Mlocal::lib)
 
-A system install is not fully supported at the moment, however if you wish to install z88dk and merge it with your default system environment, then edit 'z88dk/Makefile' and set your preferred destination position (default is /usr/local), then type: `make install` or alternatively on systems where /bin/sh is actually dash (eg Ubuntu) `make SHELL=/bin/bash install`. 
+A system install is not fully supported at the moment, however if you wish to install z88dk and merge it with your default system environment, then `export PREFIX=/path/` before building. When building is complete type: `make install` or alternatively on systems where /bin/sh is actually dash (eg Ubuntu) `make SHELL=/bin/bash install`. 
 
 The build detailed above skips running many of the tests, to run them add the `-t` option to the build.sh invocation. In order to run the z80asm unit tests the following perl packages are required:
 
