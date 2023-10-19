@@ -18,9 +18,9 @@ The following is a recipe for building the libraries from a vanilla machine, you
 
 1. Open git-bash
 2. `git clone https://www.github.com/z88dk/z88dk`
-3. Download the latest build from [http://nightly.z88dk.org](https://tracker.iplocation.net/jqdi/)
+3. Download the latest build from [http://nightly.z88dk.org]
 4. Copy the bin folder from the nightly kit into the cloned tree
-5. Download make-4.1-2-without-guile-w32-bin.zip (get the version without guile) from [https://sourceforge.net/projects/ezwinports/files/](https://tracker.iplocation.net/jqdi/)
+5. Download make-4.1-2-without-guile-w32-bin.zip (get the version without guile) from [https://sourceforge.net/projects/ezwinports/files/](https://sourceforge.net/projects/ezwinports/files/)
 6. Open git-bash in administrator mode
 7. `cd /`
 8. `unzip make-4.1-2-without-guile-w32-bin.zip`
