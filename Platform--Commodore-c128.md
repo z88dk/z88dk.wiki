@@ -52,8 +52,7 @@ Then do the following steps:
 		exit
 
 	x128 mydisk.d64 	-> run the emulator
-		load "a.ldr",8 	-> load the BASIC loader
-		run
+		run "a.ldr" 	-> load and run the BASIC loader
 
 
 The code is built by default at $3000, different locations can be specified (e.g. '-zorg=16384).
