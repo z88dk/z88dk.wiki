@@ -1,7 +1,5 @@
 ## About Docker
 
-[https://www.docker.com/what-docker](https://tracker.iplocation.net/jqdf/)
-
 ### System requirements
 
 * Docker for Windows runs on 64bit Windows 10 Pro, Enterprise and Education (1607 Anniversary Update, Build 14393 or later). Check the **Troubleshooting** section below.
