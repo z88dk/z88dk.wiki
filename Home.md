@@ -3,7 +3,7 @@
 
 # An Introduction to Z88DK
 
-Z88DK is a complete development toolkit for the 8080, 8085, gbz80, z80, z180, z80n and Rabbit processors.
+Z88DK is a complete development toolkit for the 8080, 8085, gbz80, z80, z180, z80n, kc160 and Rabbit processors.
 
 It contains two C compilers, an assembler / linker / librarian, data compression tools and a utility for processing the raw binaries into forms needed by specific targets.
 
