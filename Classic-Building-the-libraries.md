@@ -32,4 +32,4 @@ The following is a recipe for building the libraries from a vanilla machine, you
 14. `make`
 15. `cp *.lib ../lib/clibs/`
 
-
+Despite providing this recipe, it should be noted that it will an order of magnitude quicker to use the libraries from an appropriate nightly build.
