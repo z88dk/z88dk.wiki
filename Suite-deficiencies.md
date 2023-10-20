@@ -2,7 +2,7 @@
 
 ### Designated initialisers
 
-So far, sccz80 does not support designated initialisers.
+sccz80 only supports the use designated initialisers in the same order as they are defined within the struct.
 
 ### File Names
 
