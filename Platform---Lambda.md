@@ -72,7 +72,7 @@ The programs will work in SLOW mode by default; to run your program in FAST mode
 
 - '-subtype=mono/monofast' (-lmlambdav1) this will create a program valid for the older ROM version (the one lacking color commands).  The z88dk programs dealing with color should still work correctly if a color expansion is installed.
 
-- '-subtype=cac3' (and cac3fast) this will create a program compatible with the CAC-3 and NF300 clones, the resulting program won't work on other models.
+- '-subtype=cac3/cac3fast' (-mlambdav3) this will create a program compatible with the CAC-3 and NF300 clones, the resulting program won't work on other models.
 
 
 ### Startup modes
