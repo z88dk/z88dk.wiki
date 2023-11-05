@@ -4,8 +4,7 @@
 This document describes the object and libary formats used by *z80asm*. 
 
 The object and library files are stored in binary form as a set of 
-contiguous sections, i.e. each section follows the previous one without 
-any end-markers. 
+contiguous sections, i.e. each section follows the previous one. 
 
 The files start with a signature that includes a version number and is 
 verified by the assembler before trying to parse the file.
