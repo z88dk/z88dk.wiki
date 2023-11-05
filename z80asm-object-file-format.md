@@ -78,10 +78,10 @@ The format of the object file is as follows:
 |table+0| long  | *count*, number of strings in the table |
 |&nbsp; | long  | *size*, total size of blob of all the strings rounded up to the next aligned address |
 |...|...|...|
-|...|...|...| Table of indices: |
+|...|...| Table of indices: |
 |&nbsp; | long  | *index*, index of first character of this string in the end blob of all strings |
 |...|...|...|
-|...|...|...| Blob of strings: |
+|...|...| Blob of strings: |
 |&nbsp; | char[] | Characters of the string followed by '\0' terminator |
 
 Library file format
