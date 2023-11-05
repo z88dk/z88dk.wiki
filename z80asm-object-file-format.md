@@ -74,7 +74,7 @@ The format of the object file is as follows:
 |&nbsp; | long  | *ALIGN*: defines the address alignment of this section,<br>-1 if not defined<br>The previous section is padded to align the start address of this section |
 |&nbsp; |byte[length]| *code*: contains the binary code |
 |...|...|...|
-|&nbsp; |&nbsp; | **String Table**<br>contains the binary code of each section of the module |
+|&nbsp; |&nbsp; | **String Table**<br>contains the array of strings used in the object file |
 |table+0| long  | *count*, number of strings in the table |
 |&nbsp; | long  | *size*, total size of blob of all the strings rounded up to the next aligned address |
 |...|...|...|
