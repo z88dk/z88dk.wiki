@@ -33,7 +33,7 @@ The format of the object file is as follows:
 |---   |---    |---   |
 |&nbsp;|&nbsp; | **File header**|
 |   0  |8 chars|'Z80RMF18' - file signature and version|
-|   8  | long  | File pointer to *Module Name*, always the last section |
+|   8  | long  | File pointer to *Module Name* |
 |  12  | long  | File pointer to *Expressions*, may be -1               |
 |  16  | long  | File pointer to *Defined Symbols*, may be -1              |
 |  20  | long  | File pointer to *External Symbols*, may be -1            |
