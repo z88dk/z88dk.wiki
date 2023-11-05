@@ -16,21 +16,14 @@ start of each section existing the in the file, or contain *0xFFFFFFFF*
 
 The following object types exist in the file:
 
-* *char* :	one byte containing an ASCII character;
+* *char* :	one signed 8-bit value containing an ASCII character;
 
-* *byte* :	one 8-bit value;
+* *byte* :	one unsigned 8-bit value;
 
-* *word* :	one 16-bit value, stored in low byte - high byte order 
-  (little endian format - Z80/Intel notation);
+* *long* :	one signed 32-bit value, stored in low byte - high byte order;
 
-* *long* :	one 32-bit value, stored in low byte - high byte order;
-
-* *string*:	one *byte* containing the string length followed by the 
-characters of the string;
-
-* *lstring*: one *word* containing the string length followed by the 
-characters of the string.
-
+* *strid* : one signed 32-bit value indicating the string index in the 
+string table; index 0 allways points to an empty string;
 
 Object file format
 ------------------
@@ -39,47 +32,58 @@ The format of the object file is as follows:
 
 |Addr  |Type   |Object|
 |---   |---    |---   |
-|&nbsp;|&nbsp; |**File header**|
+|&nbsp;|&nbsp; | **File header**|
 |   0  |8 chars|'Z80RMF18' - file signature and version|
 |   8  | long  | File pointer to *Module Name*, always the last section |
 |  12  | long  | File pointer to *Expressions*, may be -1               |
-|  16  | long  | File pointer to *Module Names*, may be -1              |
-|  20  | long  | File pointer to *External Names*, may be -1            |
-|  24  | long  | File pointer to *Machine Code*, may be -1              |
-|  28  | long  | CPU id, same number code as used in the assembler      |
-|  32  | long  | 1 if -IXIY was used in the assembly, 0 otherwise       |
-|&nbsp;|&nbsp; |**Expressions**<br>expressions defined in this module
-|expr+0| char  |type:<br>0 : end marker<br>'U' : 8-bit integer (0 to 255)<br>'S' : 8-bit signed integer (-128 to 127)<br>'u' : 8-bit integer (0 to 255) extended to 16 bits (appending a 0)<br>'s' : 8-bit signed integer (-128 to 127) sign-extended to 16 bits (appending a 0xff if negative or 0 otherwise)<br>'C' : 16-bit integer, little-endian (-32768 to 65535)<br>'B' : 16-bit integer, big-endian (-32768 to 65535)<br>'P' : 24-bit signed integer<br>'L' : 32-bit signed integer<br>'J' : 8-bit jump relative offset<br>'H' : byte offset to 0xFF00<br>'=' : computed name at link time
-|&nbsp;|lstring|source file name where expression was defined, to be used in error messages. May be an empty string, signalling that the previous *sourcefile* of the previous expression should be used
-|&nbsp;|long   |line number in source file where expression was defined
-|&nbsp;|lstring|section: source file section name where expression was defined
-|&nbsp;|long   |*ASMPC*: relative module code address of the start of the assembly instruction to be used as *ASMPC* during expression evaluation
-|&nbsp;|long   |*patchptr*: relative module code patch pointer to store the result of evaluating the expression
-|&nbsp;|long   |*opcode_size*: size of the instruction using this expression, needed to compute relative jumps
-|&nbsp;|lstring|*target_name*: name of the symbol that receives the result of evaluating the expression, only used for '=' type expressions, empty string for the other types
-|&nbsp;|lstring|*expression*: expression text as parsed from the source file
+|  16  | long  | File pointer to *Defined Symbols*, may be -1              |
+|  20  | long  | File pointer to *External Symbols*, may be -1            |
+|  24  | long  | File pointer to *Sections*, may be -1              |
+|  28  | long  | File pointer to *String Table*                         |
+|  32  | long  | CPU id: <br> 1 : z80 <br> 2 : z80_strict <br> 3 : z180 <br> 4 : ez80_z80 <br> 5 : ez80 <br> 6 : z80n <br> 7 : r2ka <br> 8 : r3k <br> 9 : gbz80 <br> 10 : 8080 <br> 11 : 8085 <br> 12 : r800 <br> 13 : r4k <br> 14 : r5k <br> 15 : kc160 <br> 16 : kc160_z80 <br> |
+|  36  | long  | -IXIY option used in the assembly: <br> 0 : no -IXIY option used <br> 1 : -IXIY option used <br> 2 : -IXIY-soft option used |
+|&nbsp;|&nbsp; | **Expressions**<br> expressions defined in this module
+|expr+0| long  | Expression type: <br> 0 : end marker <br> 1 : signed 8-bit value, JR-offset <br> 2 : unsigned 8-bit value <br> 3 : signed 8-bit value <br> 4 : 16-bit value <br> 5 : 16-bit value, big-endian <br> 6 : 32-bit value <br> 7 : unsigned 8-bit value, extended to 16 bits (appending a 0) <br> 8 : signed 8-bit value, sign-extended to 16 bits (appending a 0xff if negative or 0 otherwise) <br> 9 : 24-bit value <br> 10 : unsigned 8-bit value, offset to 0xFF00 <br> 11 : DEFC expression copmputed at link time and assigning a symbol <br> 12 : signed 16-bit value, JRE-offset |
+|&nbsp;| strid | Source file name where expression was defined |
+|&nbsp;| long  | Line number in source file where expression was defined |
+|&nbsp;| strid | Section name where expression was defined |
+|&nbsp;| long  | *ASMPC*: relative module code address of the start of the assembly instruction to be used as *ASMPC* during expression evaluation |
+|&nbsp;| long  | *patchptr*: relative module code patch pointer to store the result of evaluating the expression |
+|&nbsp;| long  | *opcode_size*: size of the instruction using this expression, needed to compute relative jumps |
+|&nbsp;| strid | *target_name*: name of the symbol that receives the result of evaluating the expression, only used for type 11 expressions, empty string for the other types |
+|&nbsp;| strid | *expression*: expression text as parsed from the source file |
 |...|...|...|
-|&nbsp; |&nbsp; |**Module Names**<br>symbols defined in this module
-|names+0| char  |*scope* of the name:<br>0  : end marker<br>'L' is local<br>'G' is global
-|&nbsp; | char  |*type*: defines whether it is a:<br>'A' relocatable address<br>'C' a constant<br>'=' a symbol computed at link time, the corresponding expression is in the *Expressions* section
-|&nbsp; |lstring|*section*: source file section name where name was defined
-|&nbsp; | long  |*value*: contains the absolute value for a constant, or the relative address to the start of the code block for a relocatable address
-|&nbsp; |lstring|*name*: contains the name
-|&nbsp; |lstring|*filename*: contains the source file name where the symbol was defined
-|&nbsp; | long  |*line_nr*: contains the source line number where the symbols was defined
+|&nbsp; |&nbsp; | **Defined Symbols**<br>symbols defined in this module |
+|names+0| long  | *scope* of the name: <br> 0 : end marker <br> 1 : is local <br> 2 : is public |
+|&nbsp; | long  | *type*: defines whether it is a: <br> 1 : a constant <br> 2 : a relocatable address <br> 3 : a symbol computed at link time, the corresponding expression is in the *Expressions* section |
+|&nbsp; | strid | Section name where symbol was defined |
+|&nbsp; | long  | *value*: contains the absolute value for a constant, or the relative address to the start of the code block for a relocatable address |
+|&nbsp; | strid | *name*: contains the name |
+|&nbsp; | strid | *filename*: contains the source file name where the symbol was defined |
+|&nbsp; | long  | *line_nr*: contains the source line number where the symbols was defined |
 |...|...|...|
-|&nbsp; |&nbsp; |**External Names**<br>external symbols names referred by this module; section ends at the *Module Name* section
-|names+0|lstring|*name*: symbol contains
+|&nbsp; |&nbsp; | **External Symbols**<br> external symbols names referred by this module |
+|names+0| strid | *name*: external symbol name, empty string to signal last
 |...|...|...|
-|&nbsp; |&nbsp; |**Module Name**<br>module name
-|name+0 |lstring|*name*: module name
-|&nbsp; |&nbsp; |**Macine Code**<br>contains the binary code of the module
-|code+0 | long  |*length*: defines the total code length (-1 to signal the end)
-|&nbsp; |lstring|*section*: source file section name
-|&nbsp; | long  |*ORG Address*: contains the user defined ORG address for the start of this section,<br>-1 for no ORG address was defined, or<br>-2 to split section to a different binary file<br>If multiple sections are given with an ORG address each, the assembler generates one binary file for each section with a defined ORG, followed by all sections without one
-|&nbsp; | long  |*ALIGN*: defines the address alignment of this section,<br>-1 if not defined<br>The previous section is padded to align the start address of this section
-|&nbsp; |byte[length]|*code*: contains the binary code
+|&nbsp; |&nbsp; | **Module Name** <br> module name
+|name+0 | strid | *name*: module name
 |...|...|...|
+|&nbsp; |&nbsp; | **Sections**<br>contains the binary code of each section of the module |
+|code+0 | long  | *length*: defines the total code length, -1 to signal the end |
+|&nbsp; | strid | *section*: source file section name
+|&nbsp; | long  | *ORG Address*: contains the user defined ORG address for the start of this section,<br>-1 for no ORG address was defined, or<br>-2 to split section to a different binary file<br>If multiple sections are given with an ORG address each, the assembler generates one binary file for each section with a defined ORG, followed by all sections without one |
+|&nbsp; | long  | *ALIGN*: defines the address alignment of this section,<br>-1 if not defined<br>The previous section is padded to align the start address of this section |
+|&nbsp; |byte[length]| *code*: contains the binary code |
+|...|...|...|
+|&nbsp; |&nbsp; | **String Table**<br>contains the binary code of each section of the module |
+|table+0| long  | *count*, number of strings in the table |
+|&nbsp; | long  | *size*, total size of blob of all the strings rounded up to the next aligned address |
+|...|...|...|
+|...|...|...| Table of indices: |
+|&nbsp; | long  | *index*, index of first character of this string in the end blob of all strings |
+|...|...|...|
+|...|...|...| Blob of strings: |
+|&nbsp; | char[] | Characters of the string followed by '\0' terminator |
 
 Library file format
 -------------------
@@ -119,5 +123,5 @@ History
 |*15*   |add byte offset to 0xFF00
 |*16*   |convert all *string* to *lstring* in the object file to allow for very large symbol names, needed for C debugging symbols
 |*17*   |add size of opcode so that DJNZ emulation on Intel and ALD DJNZ on Rabbit compute the right offset
-|*18*   |add CPU and -IXIY option to disallow linking of objects built for a different architecture
+|*18*   |add CPU and -IXIY option to disallow linking of objects built for a different architecture; add a string table to remove duplicate strings and speed up linking
 
