@@ -176,6 +176,9 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=x1` ([Sharp X1](Platform---Sharp-X1))
 * `-subtype=bigboard` ([Xerox 820 / Ferguson BigBoard](Platform---Xerox-820), 8" 77trk disk image format)
 * `-subtype=x820` ([Xerox 820 / Ferguson BigBoard](Platform---Xerox-820), 5" 40trk disk image format)
+* `-subtype=hz89` Heath/Zenith Z89, H17 disk unit H77/Z-77 or H87/Z-87 SSSD drives
+* `-subtype=magnolia` Heath/Zenith H89/Z89/Z90 SSDD (Magnolia disk unit)
+* `-subtype=hz100` Heath/Zenith Z100
 * `-subtype=z80pack` Z80pack emulator floppy format
 
 Additionally, the following options support the following S100 video cards which were
