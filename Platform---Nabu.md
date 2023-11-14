@@ -54,7 +54,8 @@ The disc based CP/M has a few issues in the BDOS which can cause odd effects whe
 
 Cloud CP/M fixes the issues found in the floppy based CP/M so the `nabu_int` library isn't used. However it doesn't seem to support mounting floppy disc images. To create a disc image suitable for use with Cloud CP/M, use the `-subtype=naburn` option.
 
-## Ishkur CP/M image (`-subtype=nabu-nshd8`)
+
+## Ishkur CP/M image (`-subtype=nabu-nshd8`)
 
 Using the `-subtype=nabu-nshd8` will create a hard disc image that is compatible with Ishkur CP/M.
 
