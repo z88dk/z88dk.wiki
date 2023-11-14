@@ -166,6 +166,8 @@ An example of a banked application is available in [examples/ticalc/multi_page_f
 
 Furthermore, the TI paging mechanism increases the stack offset by 4 bytes with the result that `__banked` functions cannot be called directly from within their bank.
 
+Care should be taken when using non-const static variables - the available RAM has to be shared between banks and can't be laid out automatically so usage of `-pragma-define:CRT_ORG_BSS` is required.
+
 
 ### External resources
 
