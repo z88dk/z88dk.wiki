@@ -6,26 +6,26 @@
 
 * 6MHZ z80
 * 32kb RAM
-# Display: 96x64 pixels or 16x8 characters
+* Display: 96x64 pixels or 16x8 characters
 
 ## TI83+
 
 * 6MHZ z80
 * 32kb RAM
 * 160kb Flash ROM
-# Display: 96x64 pixels or 16x8 characters
+* Display: 96x64 pixels or 16x8 characters
 
 ## TI85
 
 * 6MHz z80
 * 32kb RAM
-# Display: 128x64 pixels or 21x8 characters
+* Display: 128x64 pixels or 21x8 characters
 
 ## TI86
 
 * 6MHz z80
 * 128kb RAM
-# Display: 128x64 pixels or 21x8 characters
+* Display: 128x64 pixels or 21x8 characters
 
 
 
@@ -67,7 +67,7 @@ Every calculator has specific hardware and software requirement.
 Some calculator is able to run machine code directly, some is not; however we suggest to use always a shell for your calculator.
 It is a sort of "operating system" making your calculator being capable to run machine code programs.
 
-You can download a suitable shell at ["ticalc.org"](http://www.ticalc.org).
+You can download a suitable shell at [ticalc.org](http://www.ticalc.org).
 
 
 
