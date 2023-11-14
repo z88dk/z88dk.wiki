@@ -8,6 +8,7 @@ The VT/ANSI library features the same text resolution for all the platforms, per
 
 # Quick start
 
+```
 zcc +ti82 -lm -o adv_a -create-app adv_a.c
 
 zcc +ti83 -lm -o adv_a -create-app adv_a.c
@@ -17,13 +18,13 @@ zcc +ti83p -lm -o adv_a -create-app adv_a.c
 zcc +ti85 -lm -o adv_a -create-app adv_a.c
 
 zcc +ti86 -lm -o adv_a -create-app adv_a.c
-
+```
 
 or, for special text support...
 
-
+```
 zcc +ti82 -lndos -O3 -create-app -pragma-need=ansiterminal  -pragma-define:ansicolumns=24 -o adv_a adv_a.c
-
+```
 
 ..being 'ansicolums' an optional parameter (normally set to 32) which for the TI82..TI84 models can be 12, 13, 16, 19, 24 or 32.
 
@@ -130,6 +131,11 @@ Valid values are (referred to the table above):
 
 Due to possible differences in the backup tools your TI calculator (or emulator) may require a slightly different file;  if in trouble we suggest to try adding "-Cz--altfmt"  to your zcc command line.
 
+### Banked applications
+
+An example of a banked application is available in [examples/ticalc/multi_page_flash_app](https://github.com/z88dk/z88dk/tree/master/examples/ticalc/multi_page_flash_app). Because of the non-user accessible paging mechanism, each bank needs to be compiled to a binary before inclusion into the multi-page application.
+
+Furthermore, the TI paging mechanism increases the stack offset by 4 bytes with the result that `__banked` functions cannot be called directly from within their bank.
 
 
 ### External resources
