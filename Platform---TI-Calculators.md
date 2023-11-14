@@ -1,12 +1,41 @@
+![](images/platform/ticalc.jpg)
+
+# Hardware summary
+
+## TI82, TI83
+
+* 6MHZ z80
+* 32kb RAM
+# Display: 96x64 pixels or 16x8 characters
+
+## TI83+
+
+* 6MHZ z80
+* 32kb RAM
+* 160kb Flash ROM
+# Display: 96x64 pixels or 16x8 characters
+
+## TI85
+
+* 6MHz z80
+* 32kb RAM
+# Display: 128x64 pixels or 21x8 characters
+
+## TI86
+
+* 6MHz z80
+* 128kb RAM
+# Display: 128x64 pixels or 21x8 characters
+
+
+
+
+# Quick start
 
 The TI calculators port has been thought to get a common compatibility layer.
 The VT/ANSI library features the same text resolution for all the platforms, permitting the applications to be easily ported.
 
 
-{{platform:ticalc.jpg|}}
-
-
-# Quick start
 
 ```
 zcc +ti82 -lm -o adv_a -create-app adv_a.c
