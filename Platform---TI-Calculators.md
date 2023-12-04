@@ -156,15 +156,23 @@ Valid values are (referred to the table above):
 	mirage
 	tse
 	asm
+	app_one_page
+	app_first_page
+	app_sub_page
 
+Due to possible differences in the backup tools your TI calculator (or emulator) may require a slightly different file;  if in trouble we suggest to try adding "-Cz--oldfmt"  to your zcc command line.
 
-Due to possible differences in the backup tools your TI calculator (or emulator) may require a slightly different file;  if in trouble we suggest to try adding "-Cz--altfmt"  to your zcc command line.
+### Flash applications
 
-### Banked applications
+Flash applications, or just apps, are another way to compile your programs for the TI83 plus and TI84 plus. The primary difference between normal RAM programs and flash apps are that rather than being stored as calculator variables, flash apps are cryptographically signed and stored on flash storage. The upside to this is that you can make much larger programs, the downside is that the user only has a relatively small amount of applications that can be installed on their calculator.
 
-An example of a banked application is available in [examples/ticalc/multi_page_flash_app](https://github.com/z88dk/z88dk/tree/master/examples/ticalc/multi_page_flash_app). Because of the non-user accessible paging mechanism, each bank needs to be compiled to a binary before inclusion into the multi-page application.
+There are two types of apps: multi-page, and single-page apps. The calculator, due to the nature of a 16-bit system, can't contain large apps entirely in memory, so it splits your program in 16kb segments, called pages. If your program is larger than 16kb, you must split it up into multiple pages.
 
-Furthermore, the TI paging mechanism increases the stack offset by 4 bytes with the result that `__banked` functions cannot be called directly from within their bank.
+### Multi-page applications
+
+An example of a multi-page app is available in [examples/ticalc/multi_page_flash_app](https://github.com/z88dk/z88dk/tree/master/examples/ticalc/multi_page_flash_app). Because of the non-user accessible paging mechanism, each bank needs to be compiled to a binary before inclusion into the multi-page application.
+
+Furthermore, the TI paging mechanism is quite slow, and although calling a `__banked` function within the same page is functional, it is not recommended. Alternatively, simply using a `__banked` function to call a normal function is a workaround to prevent the need to involve the TI paging mechanism for normal function calls. 
 
 Care should be taken when using non-const static variables - the available RAM has to be shared between banks and can't be laid out automatically so usage of `-pragma-define:CRT_ORG_BSS` is required.
 
