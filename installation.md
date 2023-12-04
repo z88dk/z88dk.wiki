@@ -25,6 +25,7 @@ To build z88dk from sources, the following tools are needed. The indicated versi
 | cpanminus        | 1.7044      | script to get, unpack, build and install modules from CPAN
 | pkg-config       |             | manage compile and link flags for libraries
 | libxml2-dev      |             | Development files for the GNOME XML library
+| libgmp3-dev.     |             | Arbitrary precision library 
 
 The build environment and test tools use Perl and the following modules:
 
