@@ -1,8 +1,7 @@
 # Installation
 
-The [nightly build](http://nightly.z88dk.org) is the most current version.  The package available for download from and Github is dated 23 Jul 2022.
-
-The nightly build should be preferred unless you have a reason to install an older version of z88dk.  The documentation on this page will apply to the nightly build.
+z88dk is constantly evolving and although we do create release snapshots, it's usually preferable to use a [nightly build](http://nightly.z88dk.org). Documentation within this wiki is based on the state of nightly.
+.
 
 **NOTE: Some users have reported problems with usage because they have other unrelated programs installed named "zcc" or "z80asm" earlier in their paths.  If you are having build or compile trouble, try putting z88dk/bin at the front of your path to see if the problems go away.**
 
