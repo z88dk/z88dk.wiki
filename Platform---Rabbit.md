@@ -1,4 +1,4 @@
-#  Rabbit Control Module 2000, 3000, 4000
+#  Rabbit Core Module 2000, 3000, 4000
 
 ![](images/platform/rcm2200.jpg)
 
@@ -10,11 +10,12 @@ It has been currently tested only on Linux environments only.
 
 ## Introduction
 
-The **//Rabbit Control Modules//** are near-Z80 compatible boards still produced.
-The boards were manufactured by a California based company called Z-World (www.zworld.com).
-Notes on the processors themselves were in www.rabbitsemiconductor.com.
+The **//Rabbit Core Modules//** are near-Z80 compatible boards still produced.
+The boards were manufactured by a Davis, California based company called Z-World,
+starting in the early 2000's, using processors they created under the
+Rabbit Semiconductor brand name.
 
-Rabbit was swallowed by Digi Embedded Solutions (www.digi.com) around 2010.
+Rabbit was swallowed by Digi International's Embedded Solutions division around 2010.
 All data is still available, at https://www.digi.com/products/browse/rabbit/
 
 
@@ -88,7 +89,11 @@ The only pins on the breadboard that need connecting for the Core module to star
 Beware!! the voltage required is different for different Core modules.
 Some, like the RCM2000 series requires 5V and others, like the RCM3000 requires 3.3V, if you fry something, don't blame us !!!
 
-The download cable is not rocket-science either, it is possible to use some simple logic converter, like a MAX232, the most troublesome part might be to find a 1mm spaced 10-pin connector.
+The download cable is not rocket-science either, it is possible to use some simple logic converter, like a MAX232, the most troublesome part might be to find a 1.27 or 2mm spaced 10-pin connector.
+
+Digi International sells FTDI-based USB programming cables:
+- 1.27mm pitch, part number [20-101-1183](https://www.digi.com/products/models/20-101-1183)
+- 2mm pitch, part number [20-101-1201](https://www.digi.com/products/models/20-101-1201)
 
 To test the module you can run the example.c program provided in the examples/rcmx000/ directory.   If you want something more visible, it is easy to connect a LED to one of the port pins, using a suitable current limiting resistor of about 330 Ohm
 
