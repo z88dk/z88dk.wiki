@@ -1,4 +1,4 @@
-A full z80 disassembler is provided with z88dk. In addition to supporting the z80, it can also disassemble code for the other supported CPUs (8080, 8085 gbz80, ez80, z180, R800, z80-z80n and Rabbit processors) as well as the related (but unsupported by z88dk) processors: ez80 (ADL mode).
+A full z80 disassembler is provided with z88dk. In addition to supporting the z80, it can also disassemble code for the other supported CPUs (8080, 8085 gbz80, ez80 (z80 mode), z180, R800, z80-z80n and Rabbit processors) as well as the related (but unsupported by the compilers) processors: ez80 (ADL mode).
 
 ## Usage
 
@@ -22,8 +22,8 @@ The following options control which CPU z88dk-dis will interpret the binary as.
 |-|-|-|
 | -mz80 | Z80 | |
 | -mz180 | Z180 | |
-| -mez80 | ez80 | Z80 mode |
-| -mez80a | ez80 | ADL mode |
+| -mez80_z80 | ez80 | Z80 mode |
+| -mez80 | ez80 | ADL mode |
 | -mz80n | ZX-Next | Supports the extended opcodes in the ZX Next CPU |
 | -mr2ka | Rabbit 2000 | |
 | -mr3k | Rabbit 3000 | |
