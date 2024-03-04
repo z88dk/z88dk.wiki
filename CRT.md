@@ -59,8 +59,8 @@ As will be seen in the next section, the memory maps supplied by z88dk organize 
 The crt options are explained below:
 
   * **CRT_ORG_CODE** The address of the CODE section.
-  * **CRT_ORG_DATA** The address of the DATA section.  If 0 or -1, the DATA section immediately follows the CODE section.
-  * **CRT_ORG_BSS** The address of the BSS section.  If 0 or -1, the BSS section immediately follows the DATA section.
+  * **CRT_ORG_BSS** The address of the BSS section.  If 0 or -1, the BSS section immediately follows the CODE section.
+  * **CRT_ORG_DATA** The address of the DATA section.  If 0 or -1, the DATA section immediately follows the BSS section.
 
 The final executable will consist of one binary for each section with its own ORG address.  There will always be a CODE binary, a DATA binary will exist separately from CODE if its org is non-zero and a BSS binary will exist separately from DATA if its org is non-zero.
 
