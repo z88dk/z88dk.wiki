@@ -1,3 +1,6 @@
+> [!NOTE]  
+> This page refers to the newlib crt files.
+
 The crt is the startup code that runs before calling `main()`.  It is responsible for setting the memory map, instantiating device drivers on stdin/stdout/stderr, initializing the bss and data sections and calling any initialization code prior to calling main().  On return from `main()` it is responsible for closing open files, resetting the stack and preparing to return to the host.
 
 In combination with the crt, the memory map and crt configuration completely determine the program's execution environment at compile time.  The memory map defines what goes where and the crt configuration sets defaults such as code origin and heap size.
@@ -59,8 +62,8 @@ As will be seen in the next section, the memory maps supplied by z88dk organize 
 The crt options are explained below:
 
   * **CRT_ORG_CODE** The address of the CODE section.
-  * **CRT_ORG_BSS** The address of the BSS section.  If 0 or -1, the BSS section immediately follows the CODE section.
-  * **CRT_ORG_DATA** The address of the DATA section.  If 0 or -1, the DATA section immediately follows the BSS section.
+  * **CRT_ORG_DATA** The address of the DATA section.  If 0 or -1, the DATA section immediately follows the CODE section.
+  * **CRT_ORG_BSS** The address of the BSS section.  If 0 or -1, the BSS section immediately follows the DATA section.
 
 The final executable will consist of one binary for each section with its own ORG address.  There will always be a CODE binary, a DATA binary will exist separately from CODE if its org is non-zero and a BSS binary will exist separately from DATA if its org is non-zero.
 
