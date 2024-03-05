@@ -88,6 +88,13 @@ z88dk supports generating .TAP files containing banked data in addition to +3 di
 
 Due to technical reasons, the loader is always present within the crt0 (even when it is inert), to remove this code if you are tight for space add the option: `-pragma-define:CRT_DISABLELOADER=1`
 
+## Using contended memory
+
+By default, z88dk compiles programs to address 32768, a different address can be used with `-pragma-define:CRT_ORG_CODE=nnnn`. Should `nnnn` be below 32768 then a section named `CONTENDED` is made available.
+
+You can place data (for example level data) into these banks by using [pragmas](Classic--Pragmas#controlling-the-output-section-names) to adjust the sections that are populated by the compiler.
+
+
 # Library support
 
 ## Console driver modes
