@@ -20,8 +20,8 @@ The pragmas below are in the format specified on the command line, to place them
 | `-pragma-define:CRT_ORG_CODE=xxx` | Change the origin of the code. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
 | `-pragma-define:CRT_ORG_BSS=xxx` | Change the location of the start of application RAM. This option only makes sense for ROM compiles. |
 | `-pragma-define:REGISTER_SP=xxx` | Change the location of the stack pointer. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
-| `-pragma-define:CRT_HEAP_ADDRESS=xxx` | Allows the start of the heap to be overridden. Normally it follows on from the `bss` sections. Note that a `-DAMALLOC` should still be supplied. |
-| `-pragma-define:CRT_MAX_HEAP_ADDRESS=xxx` | Explicitly configures the highest heap address. Specifying this option bypasses the 25/50/75% automatic calculation of heap size. The classic library should be setup with sensible defaults however. Note that a `-DAMALLOC` should still be supplied. |
+| `-pragma-define:CRT_HEAP_ADDRESS=xxx` | Allows the start of the heap to be overridden. Normally it follows on from the `bss` sections. Note that a `-DAMALLOC` option should still be supplied. |
+| `-pragma-define:CRT_MAX_HEAP_ADDRESS=xxx` | Explicitly configures the highest heap address. Specifying this option bypasses the 25/50/75% automatic calculation of heap size. The classic library should be setup with sensible defaults however. Note that a `-DAMALLOC` option should still be supplied. |
 | `-pragma-define:CLIB_BALLOC_TABLE_SIZE=xx` | Configures the size of the block allocator queue. |
 | `-pragma-define:CRT_MODEL=1` | Applicable for ROM compiles only. The data section is copied from ROM into RAM on program start. |
 | `-pragma-define:CRT_MODEL=2` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM on program start. The compression used is zx7. |
