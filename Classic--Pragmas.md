@@ -27,9 +27,9 @@ The pragmas below are in the format specified on the command line, to place them
 | `-pragma-define:CRT_HEAP_ADDRESS=xxx` | Allows the start of the heap to be overridden. Normally it follows on from the `bss` sections. Note that a `-DAMALLOC` option should still be supplied. |
 | `-pragma-define:CRT_MAX_HEAP_ADDRESS=xxx` | Explicitly configures the highest heap address. Specifying this option bypasses the 25/50/75% automatic calculation of heap size. The classic library should be setup with sensible defaults however. Note that a `-DAMALLOC` option should still be supplied. |
 | `-pragma-define:CLIB_BALLOC_TABLE_SIZE=xx` | Configures the size of the block allocator queue. |
-| `-pragma-define:CRT_MODEL=1` | Applicable for ROM compiles only. The data section is copied from ROM into RAM on program start. |
-| `-pragma-define:CRT_MODEL=2` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM on program start. The compression used is zx7. |
-| `-pragma-define:CRT_MODEL=3` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM on program start. The compression used is zx0. zx0 yields better compression results than zx7. |
+| `-pragma-define:CRT_MODEL=1` | Applicable for ROM compiles only. The data section is copied from ROM into RAM after the BSS section on program start. |
+| `-pragma-define:CRT_MODEL=2` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM after the BSS section on program start. The compression used is zx7. |
+| `-pragma-define:CRT_MODEL=3` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM after the BSS section on program start. The compression used is zx0. zx0 yields better compression results than zx7. |
 | `-pragma-define:CRT_ORG_BANK_x = nn` | Set the org for a particular bank on targets that support banked memory. The default value allows full use of the bank |
 
 
