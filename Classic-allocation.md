@@ -27,11 +27,11 @@ In the tiny memory space of the z80, exactly what parts of memory are available 
 
 Most of the classic targets support automatically configuring the heapsize and allow programs to allocate memory without requiring manual configuration. Typically the space between the last byte of the program and program's stack address can be used for the heap. The `AMALLOC` macros are available to configure the heap to be proportion of this space.
 
-`-DAMALLOC` configures 3/4 of the space to be used as heap
+`-DAMALLOC` or `-pragma-define:USING_amalloc=1` configures 3/4 of the space to be used as heap
 
-`-DAMALLOC2` configures 1/2 of the space to be used as heap
+`-DAMALLOC2` or `-pragma-define:USING_amalloc=3` configures 1/2 of the space to be used as heap
 
-`-DAMALLOC1` configures 1/4 of the space to be used as heap
+`-DAMALLOC1` or `-pragma-define:USING_amalloc=7` configures 1/4 of the space to be used as heap
 
 ### Manual heap configuration
 
