@@ -17,7 +17,7 @@ Taking the classic `adv_a.c` example (over 3000 lines) and compiling using the c
 | MacOS 10.14 | i7-3557U | zsdcc | 7.5s | `zcc +zxn -clib=classic adv_a.c --generic-console -create-app -compiler=sdcc -lndos` |
 | Windows 10 (Virtualised) | i5-6260U | zsdcc | 7.5s | `zcc +zxn adv_a.c -clib=classic -create-app -lndos -compiler=sdcc` |
 | | | | | |
-| MacOS 10.14 | i7-3557U | zsdcc | 7s | `zcc +primo adv_a.c -create-app -lndos -compiler=sccz80 --generic-console -compiler=sdcc` |
+| MacOS 10.14 | i7-3557U | zsdcc | 7s | `zcc +primo adv_a.c -create-app -lndos --generic-console -compiler=sdcc` |
 | | | | | |
 | MacOS 10.14 | i7-3557U | zsdcc | 43s | `zcc +zxn -clib=classic adv_a.c --generic-console -create-app -compiler=sdcc -lndos --max-allocs-per-node200000` |
 | Windows 10 (Virtualised) | i5-6260U | zsdcc | 36s | `zcc +zxn adv_a.c -clib=classic -create-app -lndos -compiler=sdcc --max-allocs-per-node200000` |
