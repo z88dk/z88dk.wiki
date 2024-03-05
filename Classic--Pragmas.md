@@ -1,3 +1,6 @@
+> [!NOTE]  
+> The information here relates to the classic. Equivalent information for newlib is on the [newlib embedded target](NewLib--Platform--Embedded#crt-configuration) page
+
 The classic library supports the use of pragmas to change the behaviour of the program at link time.
 
 Pragmas may be generated automatically by the compiler, inferred from header files, or specified by the user.
