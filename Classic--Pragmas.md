@@ -1,5 +1,5 @@
 > [!NOTE]  
-> The information here relates to the classic. Equivalent information for newlib is on the [newlib embedded target](NewLib--Platform--Embedded#crt-configuration) page
+> The information here relates to the classic library. Equivalent information for newlib is on the [newlib embedded target](NewLib--Platform--Embedded#crt-configuration) page
 
 The classic library supports the use of pragmas to change the behaviour of the program at link time.
 
