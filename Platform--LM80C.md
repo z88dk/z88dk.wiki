@@ -60,6 +60,14 @@ The VDP used by the LM-80C is the same as the one in the MSX, as such many MSX e
 
 The WYZ and VT2 PSG engines are supported by this target.
 
+# Firmware supports
+
+The LM80C firmware changes frequently. Different firmware versions are supported by the `-clib` option. For more details see the lm80c.def file. At the time of writing the following versions are supported:
+
+* LM80C v314 (32k version) `-clib=firmware314`
+* LM80C v319 (32k version) `-clib=firmware319`
+* LM80C 64k v105 `-clib=firmware64k105`
+* LM80C 64k v119 `-clib=firmware64k119`
 
 # Keyboard
 
