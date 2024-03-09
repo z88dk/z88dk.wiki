@@ -90,7 +90,7 @@ The "Monitor/OS" for this machine exposes a couple of functions that permit read
 
 ### Printing to the console
 
-The classic library supports switching between multiple implementions of the console driver, behind the scenes the library intercepts the calls to `putchar()`, `fputc(c, stdout)` into a call to the function named `fputc_cons_native()`. We know the address of the monitor routine that prints a character to the console, so let's connect the library up to it.
+The classic library supports switching between multiple implementions of the console driver. By default, the calls to `putchar()`, `fputc(c, stdout)` end up in a function call named `fputc_cons_native()`. We know the address of the monitor routine that prints a character to the console, so let's connect the library up to it.
 
 Create a new file, call it `monitor.c` with the following contents:
 
@@ -106,7 +106,6 @@ __asm
     push    bc
     ld      a,l
     call    $1000
-    ret
 __endasm;
 } 
 ```
@@ -149,14 +148,13 @@ __asm
     call    $1003
     ld      l,a     ;Return the result in hl
     ld      h,0
-    ret
 __endasm;
 }
 ```
 
 If you now compile and run the target as well as seeing the `Hello from z88dk!` banner you'll also get the character and ascii value of each key pressed printed to the screen.
 
-If everything works correctly, congratulations you've succesfully got your homebrew computer working with z88dk.
+If everything works correctly, then congratulations you've successfully got your homebrew computer working with z88dk.
 
 ## z80 Machine, no monitor
 
