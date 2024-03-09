@@ -11,7 +11,11 @@ Pragmas are written to a file (temporary) "zcc_opt.def" as assembler define dire
 
 This file is started afresh for each invocation of zcc, so if you are using a single line compilation then you can write pragmas within source files. However, when using a makefile the project is normally split into many source files that are individually compiled to object files, as a result it's recommended that all `#pragma` statements should be located into a single file, say `zpragma.inc` and an linker option added: `-pragma-include:zpragma.inc`.
 
-The pragmas below are in the format specified on the command line, to place them in a source file, apply the following syntax:
+The pragmas can be defined on a command line:
+
+* `-pragma-define:NAME=value`
+
+or from within a source file:
 
 * `#pragma define NAME = value`
 * `#pragma redirect NAME = value`
@@ -20,17 +24,17 @@ The pragmas below are in the format specified on the command line, to place them
 
 | Option | Description |
 |-|-|
-| `-pragma-define:CRT_ORG_CODE=xxx` | Change the origin of the code. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
-| `-pragma-define:CRT_ORG_BSS=xxx` | Change the location of the start of application RAM. This option only makes sense for ROM compiles. |
-| `-pragma-define:REGISTER_SP=xxx` | Change the location of the stack pointer. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
-| `-pragma-define:CRT_HEAP_ENABLE=nn` | Enable the configuration of the heap by the CRT. This pragma is the equivalent of the traditional `-DAMALLOC` preprocessor directives. Value of `nn` should be `nn=1`: Enable auto-heap size. Use 75% of memory for heap. `nn=3`: Enable auto-heap size. Use 75% of memory for heap. `nn=7`: Enable auto-heap size. Use 25% of memory for heap.|
-| `-pragma-define:CRT_HEAP_ADDRESS=xxx` | Allows the start of the heap to be overridden. Normally it follows on from the `bss` sections. Note that a `-DAMALLOC` option should still be supplied. |
-| `-pragma-define:CRT_MAX_HEAP_ADDRESS=xxx` | Explicitly configures the highest heap address. Specifying this option bypasses the 25/50/75% automatic calculation of heap size. The classic library should be setup with sensible defaults however. Note that a `-DAMALLOC` option should still be supplied. |
-| `-pragma-define:CLIB_BALLOC_TABLE_SIZE=xx` | Configures the size of the block allocator queue. |
-| `-pragma-define:CRT_MODEL=1` | Applicable for ROM compiles only. The data section is copied from ROM into RAM after the BSS section on program start. |
-| `-pragma-define:CRT_MODEL=2` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM after the BSS section on program start. The compression used is zx7. |
-| `-pragma-define:CRT_MODEL=3` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM after the BSS section on program start. The compression used is zx0. zx0 yields better compression results than zx7. |
-| `-pragma-define:CRT_ORG_BANK_x = nn` | Set the org for a particular bank on targets that support banked memory. The default value allows full use of the bank |
+| `CRT_ORG_CODE=xxx` | Change the origin of the code. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
+| `CRT_ORG_BSS=xxx` | Change the location of the start of application RAM. This option only makes sense for ROM compiles. |
+| `REGISTER_SP=xxx` | Change the location of the stack pointer. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
+| `CRT_HEAP_ENABLE=nn` | Enable the configuration of the heap by the CRT. This pragma is the equivalent of the traditional `-DAMALLOC` preprocessor directives. Value of `nn` should be `nn=1`: Enable auto-heap size. Use 75% of memory for heap. `nn=3`: Enable auto-heap size. Use 75% of memory for heap. `nn=7`: Enable auto-heap size. Use 25% of memory for heap.|
+| `CRT_HEAP_ADDRESS=xxx` | Allows the start of the heap to be overridden. Normally it follows on from the `bss` sections. Note that a `-DAMALLOC` option should still be supplied. |
+| `CRT_MAX_HEAP_ADDRESS=xxx` | Explicitly configures the highest heap address. Specifying this option bypasses the 25/50/75% automatic calculation of heap size. The classic library should be setup with sensible defaults however. Note that a `-DAMALLOC` option should still be supplied. |
+| `CLIB_BALLOC_TABLE_SIZE=xx` | Configures the size of the block allocator queue. |
+| `CRT_MODEL=1` | Applicable for ROM compiles only. The data section is copied from ROM into RAM after the BSS section on program start. |
+| `CRT_MODEL=2` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM after the BSS section on program start. The compression used is zx7. |
+| `CRT_MODEL=3` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM after the BSS section on program start. The compression used is zx0. zx0 yields better compression results than zx7. |
+| `CRT_ORG_BANK_x = nn` | Set the org for a particular bank on targets that support banked memory. The default value allows full use of the bank |
 
 
 ## Controlling the output section names
@@ -50,25 +54,27 @@ The following are only available in sccz80 (see [Issue #156](https://github.com/
 
 | Option | Description |
 |-|-|
-| `-pragma-define:CRT_INITIALIZE_BSS=0` | Disable zero initialisation of the BSS memory. This can save a small amount of memory with the downside of global variables having unknown values on startup. |
-| `-pragma-define:CLIB_EXIT_STACK_SIZE=xxx` | The classic library keeps a stack of function pointers registered with `atexit()`, depending on the target this may consume up-to 64 bytes of stack memory. If you don't use atexit() then it's quite safe to add the option `-pragma-define:CLIB_EXIT_STACK_SIZE=0` to disable it. |
-| `-pragma-define:CRT_ENABLE_STDIO=0` | stdio is enabled by default for all targets. Enabling stdio reserves some memory for the file descriptors (stdout, stdin etc) and also utilises some memory to close all open files when the program exits. If you don't use stdio then this is a waste of memory. If you don't need any conio screen output (for example if you're using the SP1 print routines) then `-pragma-define:fputc_cons=0` will be useful to prevent a screen printer being included. NB. If the only part of stdio that you use is printf(), then you can utilise printk() which will avoid the stdio memory overhead. There are similar functions that bypass stdin for reading keypresses |
-| `-pragma-define:CLIB_FOPEN_MAX=xx` | Changes the number of FILE structures that are allocated. The default value is 10, for systems without a storage driver this can be reduced to 3 with no ill effects. |
-| `-pragma-define:CLIB_OPEN_MAX=xx`. | When generating CP/M and MSXDOS1 applications configures the number of FCBs allocated by the program. This defaults to 3. If set to 0, then it's recommended that `-lndos` is added to the command line. |
-| `-pragma-define:CRT_ENABLE_COMMANDLINE=0` | Disables gathering argc and argv for main on that targets that support command line arguments. When this pragma is supplied, argc=0 and argv=NULL are supplied to the main function. |
-| `-pragma-define:CRT_COMMANDLINE_REDIRECTION=0` | Disables the file redirection ('<', '>') behaviour when parsing command line arguments.  |
-| `-pragma-define:CRT_ENABLE_EIDI=n` | (+z80) Sets whether ei/di willl be set on startup and exit. Bit flags 0x01 = insert di on start, 0x02 = insert ei on start, 0x10 = insert di on exit, 0x20 = insert ei on exit |
-| `-pragma-define:CRT_ENABLE_RESTART=n` | (+z80) Non-zero has the crt restart the program on exit; otherwise CRT_ON_EXIT determines exit behaviour.  (on restart any command line will be empty) |
-| `-pragma-define:CRT_ON_EXIT=n` | (+z80) Default is 0x10001. Determines behaviour on program exit:  < 0x10000 (jump to this address), 0x10001 = Halt, 0x10002 = Return to caller, 0x10004 = Jump to caller, 0x10008 = Restart program. CRT_ENABLE_RESTART overrides  |
-| `-pragma-define:CRT_DISABLE_FIRMWARE_ISR=n` | (+cpc, +vg5k) Default is 0. If non-zero disables calling the firmware isr. |
-| `-pragma-define:CRT_DISABLELOADER=1` | Disable the bank loader for those targets that support banked memory. |
+| `CRT_INITIALIZE_BSS=0` | Disable zero initialisation of the BSS memory. This can save a small amount of memory with the downside of global variables having unknown values on startup. |
+| `CLIB_EXIT_STACK_SIZE=xxx` | The classic library keeps a stack of function pointers registered with `atexit()`, depending on the target this may consume up-to 64 bytes of stack memory. If you don't use atexit() then it's quite safe to add the option `-pragma-define:CLIB_EXIT_STACK_SIZE=0` to disable it. |
+| `CRT_ENABLE_STDIO=0` | stdio is enabled by default for all targets. Enabling stdio reserves some memory for the file descriptors (stdout, stdin etc) and also utilises some memory to close all open files when the program exits. If you don't use stdio then this is a waste of memory. If you don't need any conio screen output (for example if you're using the SP1 print routines) then `-pragma-define:fputc_cons=0` will be useful to prevent a screen printer being included. NB. If the only part of stdio that you use is printf(), then you can utilise printk() which will avoid the stdio memory overhead. There are similar functions that bypass stdin for reading keypresses |
+| `CLIB_FOPEN_MAX=xx` | Changes the number of FILE structures that are allocated. The default value is 10, for systems without a storage driver this can be reduced to 3 with no ill effects. |
+| `CLIB_OPEN_MAX=xx`. | When generating CP/M and MSXDOS1 applications configures the number of FCBs allocated by the program. This defaults to 3. If set to 0, then it's recommended that `-lndos` is added to the command line. |
+| `CRT_ENABLE_COMMANDLINE=0` | Disables gathering argc and argv for main on that targets that support command line arguments. When this pragma is supplied, argc=0 and argv=NULL are supplied to the main function. |
+| `CRT_COMMANDLINE_REDIRECTION=0` | Disables the file redirection ('<', '>') behaviour when parsing command line arguments.  |
+| `CRT_ENABLE_EIDI=n` | Sets whether ei/di will be set on startup and exit. Bit flags 0x01 = insert di on start, 0x02 = insert ei on start, 0x10 = insert di on exit, 0x20 = insert ei on exit |
+| `CRT_INTERRUPT_MODE=n` | For 0, 1, 2 the crt will set the corresponding interrupt mode. |
+| `CRT_INTERRUPT_MODE_EXIT=n` | For 0, 1, 2 the crt will set the corresponding interrupt mode before performing the exit action. |
+| `CRT_ENABLE_RESTART=n` | Non-zero has the crt restart the program on exit; otherwise CRT_ON_EXIT determines exit behaviour.  (on restart any command line will be empty) |
+| `CRT_ON_EXIT=n` | Default is 0x10001. Determines behaviour on program exit:  < 0x10000 (jump to this address), 0x10001 = Halt, 0x10002 = Return to caller, 0x10004 = Jump to caller, 0x10008 = Restart program. CRT_ENABLE_RESTART overrides  |
+| `CRT_DISABLE_FIRMWARE_ISR=n` | (+cpc, +vg5k) Default is 0. If non-zero disables calling the firmware isr. |
+| `CRT_DISABLELOADER=1` | Disable the bank loader for those targets that support banked memory. |
 
 ## Screen driver
 
 | Option | Description |
 | - | - | 
-| `-pragma-define:CLIB_DEFAULT_SCREEN_MODE=n` | Sets the startup screen mode, not available for all targets |
-| `-pragma-define:CLIB_DISABLE_MODEx=1` | Disables code for screen mode x - may reduce the size of binary. Not available for all targets. |
+| `CLIB_DEFAULT_SCREEN_MODE=n` | Sets the startup screen mode, not available for all targets |
+| `CLIB_DISABLE_MODEx=1` | Disables code for screen mode x - may reduce the size of binary. Not available for all targets. |
 
 
 ## Generic console (VT52) behaviour
