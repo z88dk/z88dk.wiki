@@ -1,7 +1,7 @@
 # Homebrew hardware quickstart
 
 > [!NOTE]  
-> This page refers to the classic newlib target. Equivalent document for newlib can be found under the [newlib embedded target](NewLib--Platform--Embedded)
+> This page refers to the classic target. Equivalent document for newlib can be found under the [newlib embedded target](NewLib--Platform--Embedded)
 
 Building a toolchain for your homebrew hardware using z88dk allows you to take advantage
 of the z88dk's highly optimised standard library and hardware support.
