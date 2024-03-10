@@ -1,5 +1,5 @@
 > [!NOTE]  
-> This page refers to the newlib crt files.
+> This page refers to the newlib crt files. Pragmas for classic have their own [page](Classic--Pragmas)
 
 The crt is the startup code that runs before calling `main()`.  It is responsible for setting the memory map, instantiating device drivers on stdin/stdout/stderr, initializing the bss and data sections and calling any initialization code prior to calling main().  On return from `main()` it is responsible for closing open files, resetting the stack and preparing to return to the host.
 
