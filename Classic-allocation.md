@@ -23,7 +23,7 @@ The standard C malloc library manages a list of free memory blocks, called "heap
 
 In the tiny memory space of the z80, exactly what parts of memory are available for the heap is a problem that varies from machine to machine and application to application.  The solution chosen by z88dk's implementation is to have the user program initialize the heap by first declaring it empty and then by declaring what memory is available by adding one or more available memory blocks to the heap.  This way free memory fragments from around the memory map can be made available through malloc().
 
-### Automatic heap configuration
+### Automatic heap configuration - adaptive sizing
 
 Most of the classic targets support automatically configuring the heapsize and allow programs to allocate memory without requiring manual configuration. Typically the space between the last byte of the program and program's stack address can be used for the heap. The `AMALLOC` macros are available to configure the heap to be proportion of this space.
 
@@ -32,6 +32,12 @@ Most of the classic targets support automatically configuring the heapsize and a
 `-DAMALLOC2` or `-pragma-define:USING_amalloc=3` configures 1/2 of the space to be used as heap
 
 `-DAMALLOC1` or `-pragma-define:USING_amalloc=7` configures 1/4 of the space to be used as heap
+
+The highest address of the heap can be defined with `-pragma-define:CRT_MAX_HEAP_ADDRESS=nnn` 
+
+### Automatic heap configuration - fixed size
+
+The pragma `-pragma-define:CLIB_MALLOC_HEAP_SIZE=xxx` can be used to initialise a heap of the specified size.
 
 ### Manual heap configuration
 
