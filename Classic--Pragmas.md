@@ -1,5 +1,5 @@
 > [!NOTE]  
-> The information here relates to the classic library. Equivalent information for newlib is on the [newlib embedded target](NewLib--Platform--Embedded#crt-configuration) page
+> The information here relates to the classic library. Equivalent information for newlib is over [here](CRT)
 
 The classic library supports the use of pragmas to change the behaviour of the program at link time.
 
@@ -37,6 +37,24 @@ or from within a source file:
 | `CRT_MODEL=3` | Applicable for ROM compiles only. The data section is stored compressed in ROM and decompressed into RAM after the BSS section on program start. The compression used is zx0. zx0 yields better compression results than zx7. |
 | `CRT_ORG_BANK_x = nn` | Set the org for a particular bank on targets that support banked memory. The default value allows full use of the bank |
 
+For RAM compilations, the section order is:
+
+* **CODE** (starting at `CRT_ORG_CODE`)
+* **RODATA**
+* **DATA**
+* **BSS**
+
+From RAM compilations, the section order is:
+
+In ROM:
+
+* **CODE** (starting at `CRT_ORG_CODE`)
+* **RODATA**
+
+In RAM:
+
+* **BSS** (starting at `CRT_ORG_BSS`)
+* **DATA**
 
 ## Controlling the output section names
 
