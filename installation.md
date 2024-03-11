@@ -171,9 +171,9 @@ App::Prove Modern::Perl Capture::Tiny Path::Tiny File::Path Template Template::P
 More details can found in `.travis.yml` which defines the required packages for the Travis CI build.
 
 
-## MacOS X
+## MacOS
 
-The MacOS X build contains prebuilt binaries to simplify installation. Download the latest package and unzip to a directory:
+The MacOS build contains prebuilt binaries to simplify installation. Download the latest package and unzip to a directory:
 
     curl -O http://nightly.z88dk.org/z88dk-osx-latest.zip
     unzip z88dk-osx-latest.zip
@@ -193,6 +193,21 @@ Modify the configuration as follows:
     export ZCCCFG=${HOME}/z88dk/lib/config
 
 To update the install simply delete the old one, download a new nightly build and unzip in the same location.
+
+### Building on MacOS
+
+It's recommended that Homebrew is used to install pre-requisites:
+
+```
+brew install gmp libxml2 pkg-config
+```
+
+On Apple silicon, the packages installed by Homebrew aren't automatically placed into the compilation path. The easiest solution is to add the following into your .zprofile following the call to `brew shellenv`.
+
+```
+export CPATH="$HOMEBREW_PREFIX/include:$CPATH"
+export LIBRARY_PATH="$HOMEBREW_PREFIX/lib:$LIBRARY_PATH"
+```
 
 
 ## Verify the Install
