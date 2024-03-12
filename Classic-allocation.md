@@ -23,23 +23,29 @@ The standard C malloc library manages a list of free memory blocks, called "heap
 
 In the tiny memory space of the z80, exactly what parts of memory are available for the heap is a problem that varies from machine to machine and application to application.  The solution chosen by z88dk's implementation is to have the user program initialize the heap by first declaring it empty and then by declaring what memory is available by adding one or more available memory blocks to the heap.  This way free memory fragments from around the memory map can be made available through malloc().
 
-### Automatic heap configuration - adaptive sizing
-
-Most of the classic targets support automatically configuring the heapsize and allow programs to allocate memory without requiring manual configuration. Typically the space between the last byte of the program and program's stack address can be used for the heap. The `AMALLOC` macros are available to configure the heap to be proportion of this space.
-
-`-DAMALLOC` or `-pragma-define:USING_amalloc=1` configures 3/4 of the space to be used as heap
-
-`-DAMALLOC2` or `-pragma-define:USING_amalloc=3` configures 1/2 of the space to be used as heap
-
-`-DAMALLOC1` or `-pragma-define:USING_amalloc=7` configures 1/4 of the space to be used as heap
-
-The highest address of the heap can be defined with `-pragma-define:CRT_MAX_HEAP_ADDRESS=nnn` 
-
 ### Automatic heap configuration - fixed size
 
 The pragma `-pragma-define:CLIB_MALLOC_HEAP_SIZE=xxx` can be used to initialise a heap of the specified size.
 
+### Automatic heap configuration - adaptive sizing
+
+Most of the classic targets support automatically configuring the heapsize and allow programs to allocate memory without requiring manual configuration. Typically the space between the last byte of the program and program's stack address can be used for the heap. The `AMALLOC` macros are available to configure the heap to be proportion of this space.
+
+`-DAMALLOC` or `-pragma-define:CRT_HEAP_AMALLOC=1` configures 3/4 of the space to be used as heap
+
+`-DAMALLOC2` or `-pragma-define: CRT_HEAP_AMALLOC=3` configures 1/2 of the space to be used as heap
+
+`-DAMALLOC1` or `-pragma-define: CRT_HEAP_AMALLOC=7` configures 1/4 of the space to be used as heap
+
+The highest address of the heap can be defined with `-pragma-define:CRT_MAX_HEAP_ADDRESS=nnn` 
+
+### Automatic heap configuration - limiting the stack size
+
+The `-DAMALLOC` feature works well for programs where there's not a huge amount of free memory, however for targets such as CP/M where the TPA may be as high as 60k, reserving 15k of memory for the stack is somewhat excessive since usually stack usage will not exceed 1k. To make better use of memory then using `-pragma-define:CRT_STACK_SIZE=xx` splits the memory, giving `xx` bytes to the stack and the remainder of the memory between the program end and `sp-xx`.
+
 ### Manual heap configuration
+
+Alternatively, the heap can be configured programatically.
 
 The program must globally declare the standard heap's heap pointer in the main.c file using one of two methods:
 
@@ -53,7 +59,6 @@ The second method above uses the special extern syntax to place the four-byte he
 
 With the heap pointer declared, a call to `mallinit()` should be made to initialize the heap pointer to empty.  One or more calls to `sbrk()` should follow to specify available memory blocks to be made available through malloc.  With these chores performed, dynamic memory can be allocated and deallocated using the usual ansi-C functions malloc, calloc, realloc and free.
 
-***NOTE:**  An older version of this library made use of the macro `HEAPSIZE(bp)` and the function heapinit(a) to initialize the malloc library.  Macros have been included in the header file to allow programs using the old api to continue to work.*
 
 ### Malloc API
 
