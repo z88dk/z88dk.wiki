@@ -14,6 +14,7 @@
   * [Graphics support](Classic-Monochrome-Graphics)
   * [Audio support](Classic-Audio)
   * [Memory Allocation](Classic-allocation)
+  * [Data Structures](Classic-DataStructures)
   * [Maths Libraries](Classic--Maths-Libraries)
 * [Platform List](Platform)
 * [Unsupported Platforms](Platform---Unsupported)
