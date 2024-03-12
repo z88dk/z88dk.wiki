@@ -1,4 +1,4 @@
-# MEMORY ALLOCATION (balloc.h, malloc.h)
+# MEMORY ALLOCATION (<alloc/balloc.h>, malloc.h, <alloc/obstack.h>)
 
 This page discusses automatic, static and dynamic memory allocation under z88dk.  Automatic memory allocation occurs when a function is called in order to allocate memory for local variables.  Static memory allocation is performed by the compiler to allocate permanent memory space for global and static variables.  Dynamic memory allocation is performed by the program to gain a pointer to a free memory block at runtime.  Some z88dk libraries perform dynamic memory allocation implicitly -- this is also described here.
 
@@ -453,6 +453,16 @@ In this scenario we have library functions that allocate three block sizes: 4-by
 	
 	...
 
+
+# Obstack
+
+### obstack
+
+[GNU's Obstack](http://en.wikipedia.org/wiki/Obstack).  An obstack is a single contigous block of memory from which objects are sequentially allocated.  A fence pointer is maintained, below which already allocated objects lie and above which lies the available memory.  A newly allocated object is given memory beginning at the fence's address and the fence is advanced past the end of the object, pointing at the next memory address available for the next object.  There is also a collection of functions that aid in growing an object at the top of the obstack, among them obstack_printf().
+
+Free-ing amounts to rewinding the fence pointer.  This means it is not possible to individually free objects, except for the last one allocated.  Instead the state of the obstack is rewound to some earlier point in the program.  This is particularly useful in embedded systems where the program may allocate some memory from the obstack for the next task and when the task is completed a single obstack_free() is executed to rewind the state of the obstack to what it was before the task ran.  Memory performance is then a known in such a system with no possibility of leaks.
+
+There can be any number of individual obstacks created in a program.  Because of its simple nature, the obstack is very fast and has medium size code footprint.
 
 
 # Questions & Answers
