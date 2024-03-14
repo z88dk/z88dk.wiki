@@ -61,7 +61,7 @@ The classic library supports both a 1 bit [`<sound.h>`](Classic-1-bit-sound) and
 
 The 1 bit library defines a collection of sound effects in addition to a tone generator.
 
-Certain targets with an AY chip additionally support [WYZ Player](Classic-WYZ-Player) and VortexTracker II for playing music and sound effects.
+Certain targets with an AY chip additionally support [WYZ Player](Classic-WYZ-Player), VortexTracker II and Arkos for playing music and sound effects.
 
 Targets with a sn76489 have access to PSGLib.
 
