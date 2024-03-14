@@ -9,9 +9,9 @@ An example of a compiler-generated pragma with the classic C library is sccz80's
 
 Pragmas are written to a file (temporary) "zcc_opt.def" as assembler define directives during compilation.  When an executable is generated, the crt is assembled as part of the last step of the compile and after "zcc_opt.def" is complete.  The crt includes the "zcc_opt.def" file and uses the options specified to perform whatever initialization is necessary to implement the options. 
 
-This file is started afresh for each invocation of zcc, so if you are using a single line compilation then you can write pragmas within source files. However, when using a makefile the project is normally split into many source files that are individually compiled to object files, as a result it's recommended that all `#pragma` statements should be located into a single file, say `zpragma.inc` and an linker option added: `-pragma-include:zpragma.inc`.
+This file is started afresh for each invocation of zcc, so if you are using a single line compilation then you can write pragmas within source files. However, when using a makefile the project is normally split into many source files that are individually compiled to object files, as a result it's recommended that all `#pragma` statements should be located into a single file, say `zpragma.inc` and a linker option added: `-pragma-include:zpragma.inc`.
 
-The pragmas can be defined on a command line:
+The pragmas can also be supplied on the command line:
 
 * `-pragma-define:NAME=value`
 
@@ -26,7 +26,7 @@ or from within a source file:
 |-|-|
 | `CRT_ORG_CODE=xxx` | Change the origin of the code. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
 | `CRT_ORG_BSS=xxx` | Change the location of the start of application RAM. This option only makes sense for ROM compiles. |
-| `REGISTER_SP=xxx` | Change the location of the stack pointer. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
+| `REGISTER_SP=xxx` | Change the location of the stack pointer. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. Should nnn be positive then sp will be set to that value. If negative then sp will be loaded from abs(xxx) |
 | `CRT_HEAP_AMALLOC=nn` | Enable the configuration of the heap by the CRT. This pragma is the equivalent of the traditional `-DAMALLOC` preprocessor directives. Value of `nn` should be `nn=1`: Enable auto-heap size. Use 75% of memory for heap. `nn=3`: Enable auto-heap size. Use 75% of memory for heap. `nn=7`: Enable auto-heap size. Use 25% of memory for heap.|
 | `CRT_HEAP_ADDRESS=xxx` | Allows the start of the heap to be overridden. Normally it follows on from the `bss` sections. Note that a `-DAMALLOC` option should still be supplied. |
 | `CRT_MAX_HEAP_ADDRESS=xxx` | Explicitly configures the highest heap address. Specifying this option bypasses the 25/50/75% automatic calculation of heap size. The classic library should be setup with sensible defaults however. Note that a `-DAMALLOC` option should still be supplied. |
