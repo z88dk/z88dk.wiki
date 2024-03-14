@@ -26,7 +26,7 @@ or from within a source file:
 |-|-|
 | `CRT_ORG_CODE=xxx` | Change the origin of the code. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. |
 | `CRT_ORG_BSS=xxx` | Change the location of the start of application RAM. This option only makes sense for ROM compiles. |
-| `REGISTER_SP=xxx` | Change the location of the stack pointer. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. Should nnn be positive then sp will be set to that value. If negative then sp will be loaded from abs(xxx) |
+| `REGISTER_SP=xxx` | Change the location of the stack pointer. By default the classic library will use an appropriate location, but if targeting a non-standard machine configuration you may wish to change it. Should xxx be positive then sp will be set to that value. If negative then sp will be loaded from abs(xxx) |
 | `CRT_HEAP_AMALLOC=nn` | Enable the configuration of the heap by the CRT. This pragma is the equivalent of the traditional `-DAMALLOC` preprocessor directives. Value of `nn` should be `nn=1`: Enable auto-heap size. Use 75% of memory for heap. `nn=3`: Enable auto-heap size. Use 75% of memory for heap. `nn=7`: Enable auto-heap size. Use 25% of memory for heap.|
 | `CRT_HEAP_ADDRESS=xxx` | Allows the start of the heap to be overridden. Normally it follows on from the `bss` sections. Note that a `-DAMALLOC` option should still be supplied. |
 | `CRT_MAX_HEAP_ADDRESS=xxx` | Explicitly configures the highest heap address. Specifying this option bypasses the 25/50/75% automatic calculation of heap size. The classic library should be setup with sensible defaults however. Note that a `-DAMALLOC` option should still be supplied. |
@@ -108,7 +108,7 @@ The following are only available in sccz80 (see [Issue #156](https://github.com/
 
 ## Console input
 
-On most targets the classic library will call the firmware routines for reading the keyboard. Sometimes however, this may cause undesirable side effects or simply be too unresponsive. An increasing number of targets support `<input.h>` and the `inkey` methods for reading the keyboard
+On most targets the classic library will either call the firmware routines, or use appropriate memory locations for reading the keyboard. Sometimes however, this may cause undesirable side effects or simply be too unresponsive. An increasing number of targets support `<input.h>` and the `inkey` methods for reading the keyboard. On targets that support both methods, it's possible to switch between keyboard reading methods.
 
 | Option | Description |
 |-|-|
