@@ -11,7 +11,7 @@ Pragmas are written to a file (temporary) "zcc_opt.def" as assembler define dire
 
 This file is started afresh for each invocation of zcc, so if you are using a single line compilation then you can write pragmas within source files. However, when using a makefile the project is normally split into many source files that are individually compiled to object files, as a result it's recommended that all `#pragma` statements should be located into a single file, say `zpragma.inc` and a linker option added: `-pragma-include:zpragma.inc`.
 
-The pragmas can also be supplied on the command line:
+The pragmas can be supplied on the command line:
 
 * `-pragma-define:NAME=value`
 
