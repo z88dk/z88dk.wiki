@@ -21,7 +21,7 @@ There are currently two dynamic memory allocators in z88dk that can operate indi
 
 The standard C malloc library manages a list of free memory blocks, called "heap", from which it can allocate variably-sized blocks on demand.  The implementation is a simple first-fit algorithm.
 
-In the tiny memory space of the z80, exactly what parts of memory are available for the heap is a problem that varies from machine to machine and application to application.  The solution chosen by z88dk's implementation is to have the user program initialize the heap by first declaring it empty and then by declaring what memory is available by adding one or more available memory blocks to the heap.  This way free memory fragments from around the memory map can be made available through malloc().
+In the tiny memory space of the z80, exactly what parts of memory are available for the heap is a problem that varies from machine to machine and application to application.  The solution chosen by z88dk's implementation is to have the user program initialise the heap by first declaring it empty and then by declaring what memory is available by adding one or more available memory blocks to the heap.  This way free memory fragments from around the memory map can be made available through malloc(). In addition to this manual initialisation, z88dk supports the following automatic ways to initialise the heap. Select whichever method is most appropriate for your application.
 
 ### Automatic heap configuration - fixed size
 
