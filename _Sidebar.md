@@ -4,7 +4,6 @@
 * [Installation](installation)
 * [Docker Usage](Docker-Usage)
 * [Snap usage](Snap-usage)
-* [CMake usage](CMake)
 * [Licence](license)
 
 ## Classic Library
@@ -61,6 +60,8 @@
   * [Linking Basic, Fortran, Pascal Programs with z88dk](programs)
 * [Writing optimal code](WritingOptimalCode)
 * [Speeding up Compilation](CompilationSpeed)
+* [CMake usage](CMake)
+
 
 ## Mixing C and Z80 Assembler
 
