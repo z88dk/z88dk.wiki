@@ -40,7 +40,7 @@ PROGRAM = program.bin
 all: $(PROGRAM)
 
 
-program.bin: $(OFILES)
+program.bin: $(OFILES) zpragma.inc
         zcc +zx -o $@ $(OFILES) -create-app -pragma-include:zpragma.inc
 
 %.o: %.c
