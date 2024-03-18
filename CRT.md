@@ -20,7 +20,7 @@ Let's choose startup=0.  This selects the "ram model" for the z80 target; the re
 This sets up the following:
 
   * **`__CRTDEF = 0`** selects crt configuration number zero.
-  * **`__MMAP = 0`* selects memory map number zero.
+  * **`__MMAP = 0`** selects memory map number zero.
   * [startup/z80_crt_0.asm](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/startup/z80_crt_0.asm.m4) is the start-up code.
 
 The actual start-up code contains static data structure definitions to satisfy stdio which is both difficult to read and difficult to understand so the original macro file it was generated from is preferable to refer to: [startup/z80_crt_0.asm.m4](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/startup/z80_crt_0.asm.m4).
