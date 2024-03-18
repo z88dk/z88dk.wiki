@@ -14,7 +14,7 @@ Other References:
 
 ## MACROS
 
- | NULL            | %%((void*)(0))%%  | pointer to nothing  |                         
+ | NULL            | `(void*)(0))`  | pointer to nothing  |                         
  | -----------------------------------------------------------                         
  |                                                                                      |  |  | 
  | SEEK_SET        | 0                 | offset is an absolute file position  |        

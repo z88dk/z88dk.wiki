@@ -57,7 +57,7 @@ When this occurs, the error can be circumvented by inserting a dummy function ca
 
 ### sdcc critical language extension bugged for nmos z80s
 
-sdcc implements a %%__critical { ... }%% block that will disable interrupts while the enclosed code runs.  The interrupts are not simply disabled; instead the current interrupt state is read and then after the critical block, interrupts are only re-enabled if they were previously enabled.  In order to learn the current interrupt state, the instruction "ld a,i" is executed.  On cmos z80s this is a reliable way to find out if interrupts are enabled but on nmos z80s it isn't.  So these critical sections are in fact unreliable on nmos z80s.
+sdcc implements a `__critical { ... }`  block that will disable interrupts while the enclosed code runs.  The interrupts are not simply disabled; instead the current interrupt state is read and then after the critical block, interrupts are only re-enabled if they were previously enabled.  In order to learn the current interrupt state, the instruction "ld a,i" is executed.  On cmos z80s this is a reliable way to find out if interrupts are enabled but on nmos z80s it isn't.  So these critical sections are in fact unreliable on nmos z80s.
 
 This issue has been fixed at the -SO2 optimization level.  sdcc's inlined code to implement critical sections are replaced with library calls.  Since the library knows whether the target is a cmos or nmos z80, it can provide the correct code to implement the desired behaviour.
 

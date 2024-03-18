@@ -249,10 +249,10 @@ The memory map is defined here by communicating to the linker where the various 
 
 Applicable CRT options consumed by the memory model:
 
-| %%__crt_org_code%%  | sets the address of the CODE section  |
-| %%__crt_org_data%%  | sets the address of the DATA section  |
-| %%__crt_org_bss%%   | sets the address of the BSS section  |
-| %%__crt_model%%     | chooses between ram model, rom model or compressed rom model  |
+| `__crt_org_code`  | sets the address of the CODE section  |
+| `__crt_org_data`  | sets the address of the DATA section  |
+| `__crt_org_bss`   | sets the address of the BSS section  |
+| `__crt_model`     | chooses between ram model, rom model or compressed rom model  |
 
 If you make your own memory maps it will be up to you to apply these options there.
 
@@ -315,7 +315,7 @@ Applicable CRT options:
 
 | | |
 |---|---|
-| %%__register_sp%%  | if -1 the user is asking not to change SP else the user is supplying an initial stack pointer value.  |
+| `__register_sp`  | if -1 the user is asking not to change SP else the user is supplying an initial stack pointer value.  |
 
 Some hosts will set the stack pointer before starting a machine code program so it can make sense not to alter the stack pointer value.
 
@@ -329,7 +329,7 @@ Applicable CRT options:
 
 | | |
 |---|---|
-| %%__crt_enable_commandline%%  | if non-zero the user is requesting the command line to be parsed and argc + argv to be generated.  |
+| `__crt_enable_commandline`  | if non-zero the user is requesting the command line to be parsed and argc + argv to be generated.  |
 
 If the target does not have a means to communicate a command line, a course of action you can take is to generate an empty command line.  See [lines 118-142 of this CRT](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/zx/zx_crt.asm.m4) for an example.
 
@@ -418,11 +418,11 @@ At this point you must decided what to do about a program exit.  In this example
 
 Applicable CRT options:
 
-| %%__crt_enable_restart%%  | if non-zero the user is indicating the program should restart on exit.  |
+| `__crt_enable_restart`  | if non-zero the user is indicating the program should restart on exit.  |
 
-If the program exits to the host, the original stack pointer must be recovered so that the return address is available.  At "%%__Start%%" the host's original stack pointer can be saved and then at program exit, this value can be recovered and then "ret" executed to return.  A good place to save the stack pointer value is in section BSS_UNINITIALIZED which is described below.
+If the program exits to the host, the original stack pointer must be recovered so that the return address is available.  At "`__Start`" the host's original stack pointer can be saved and then at program exit, this value can be recovered and then "ret" executed to return.  A good place to save the stack pointer value is in section BSS_UNINITIALIZED which is described below.
 
-If the program is to be restarted, keep in mind that the ram model does not initialize the BSS or DATA sections.  This means ram model programs can only execute once with correct initial state.  The CRT will always initialize BSS and DATA for rom model programs so there is no issue with restarting those.  This is discussed in more detail [[#crt_configuration|here]].  Other issues to keep in mind include what to do about command line parsing on second runs (the command line can be modified by the program; one suggestion is to generate an empty command line for second runs) and resetting the stack (the stack can be unbalanced at program exit so the stack pointer should be reset to an appropriate address before restart).  You may need to add a "%%__Restart%%" label to define a point to restart the program and you may have to restructure the example CRT somewhat.
+If the program is to be restarted, keep in mind that the ram model does not initialize the BSS or DATA sections.  This means ram model programs can only execute once with correct initial state.  The CRT will always initialize BSS and DATA for rom model programs so there is no issue with restarting those.  This is discussed in more detail [[#crt_configuration|here]].  Other issues to keep in mind include what to do about command line parsing on second runs (the command line can be modified by the program; one suggestion is to generate an empty command line for second runs) and resetting the stack (the stack can be unbalanced at program exit so the stack pointer should be reset to an appropriate address before restart).  You may need to add a "`__Restart`" label to define a point to restart the program and you may have to restructure the example CRT somewhat.
 
 On program exit, consider what should happen to interrupts.
 
@@ -467,8 +467,8 @@ Applicable CRT options:
 
 | | |
 |---|---|
-| %%__crt_enable_rst%%  | the lower eight bits indicate which rst locations are to be implemented by user code.  |
-| %%__crt_enable_nmi%%  | non-zero indicates the nmi will be implemented by user code.  |
+| `__crt_enable_rst`  | the lower eight bits indicate which rst locations are to be implemented by user code.  |
+| `__crt_enable_nmi`  | non-zero indicates the nmi will be implemented by user code.  |
 
 Further discussion of these CRT options can be found [[#crt_configuration|here]].
 
@@ -484,9 +484,9 @@ m4 temp_crt_0.m4 > temp_crt_0.asm
 
 The CRT options overridden by the target during compilation are defined in **z88dk/libsrc/_DEVELOPMENT/target/temp/crt_target_defaults.inc**.  Although only CRT options that the target actually overrides need to be listed here, in reality all the CRT options are listed here in order to document them for each compile.
 
-As for CRTs, there can be any number of different CRT options settings in this file and they are distinguished by the constant "%%__CRTDEF%%".  This file is a simple switch based on the value of %%__CRTDEF%%.
+As for CRTs, there can be any number of different CRT options settings in this file and they are distinguished by the constant "`__CRTDEF`".  This file is a simple switch based on the value of `__CRTDEF`.
 
-The example creates a single CRT option selection for "%%__CRTDEF = 0%%" that will be used with the CRT created in the last section.  You can make changes to these options as required for your target.  The options are more completely described in the [[#crt_configuration|crt configuration]] topic.
+The example creates a single CRT option selection for "`__CRTDEF = 0`" that will be used with the CRT created in the last section.  You can make changes to these options as required for your target.  The options are more completely described in the [[#crt_configuration|crt configuration]] topic.
 
 ```
 IF __CRTDEF = 0
@@ -529,11 +529,11 @@ IF __CRTDEF = 0
 ENDIF
 ```
 
-For a minimum binary size you will also want to set **%%TAR__clib_exit_stack_size = 0%%** (no functions can be registered with atexit()), **%%TAR__clib_malloc_heap_size = 0%%** (the heap will not be created) and **%%TAR__clib_stdio_heap_size = 0%%** (no files can be opened; for a target without drivers this affects whether [memstreams](http://www.gnu.org/software/libc/manual/html_node/String-Streams.html) can be created).
+For a minimum binary size you will also want to set **`TAR__clib_exit_stack_size = 0`** (no functions can be registered with atexit()), **`TAR__clib_malloc_heap_size = 0`** (the heap will not be created) and **`TAR__clib_stdio_heap_size = 0`** (no files can be opened; for a target without drivers this affects whether [memstreams](http://www.gnu.org/software/libc/manual/html_node/String-Streams.html) can be created).
 
-The 0 values for DATA and BSS origin mean they will append to the CODE section.  The ram model is in effect (**%%TAR__crt_model = 0%%**) so these settings mean the output will be a single binary "name_CODE.bin" containing the CODE,DATA,BSS sections concatenated together and the DATA,BSS sections will not be initialized by the CRT (they will hold their initial values in the binary image).  If your output is destined for ROM, you will have to change to the compressed ROM model and set the DATA section's ORG to the first RAM address.  The CRT will have to ensure that the stack pointer points into RAM as well.
+The 0 values for DATA and BSS origin mean they will append to the CODE section.  The ram model is in effect (**`TAR__crt_model = 0`**) so these settings mean the output will be a single binary "name_CODE.bin" containing the CODE,DATA,BSS sections concatenated together and the DATA,BSS sections will not be initialized by the CRT (they will hold their initial values in the binary image).  If your output is destined for ROM, you will have to change to the compressed ROM model and set the DATA section's ORG to the first RAM address.  The CRT will have to ensure that the stack pointer points into RAM as well.
 
-If **%%TAR__clib_malloc_heap_size = -1%%** then the heap will be automatically located and sized such that it occupies the space between the end of the BSS section and the bottom of the stack.  The value of **%%TAR__crt_stack_size%%** is used to indicate the maximum size of the stack when the heap size is calculated at runtime.  Should a negative size be computed for the heap (size = SP - stack_size - BSS_END - 14), the program will simply exit just after starting up without any indication.  The other way to automatically create a heap is to specify a size > 14 bytes.  Such a heap will be allocated in the BSS section and it will be automatically initialized by the CRT. 
+If **`TAR__clib_malloc_heap_size = -1`** then the heap will be automatically located and sized such that it occupies the space between the end of the BSS section and the bottom of the stack.  The value of **`TAR__crt_stack_size`** is used to indicate the maximum size of the stack when the heap size is calculated at runtime.  Should a negative size be computed for the heap (size = SP - stack_size - BSS_END - 14), the program will simply exit just after starting up without any indication.  The other way to automatically create a heap is to specify a size > 14 bytes.  Such a heap will be allocated in the BSS section and it will be automatically initialized by the CRT. 
 
 These options can, of course, be overridden by pragmas inserted by the user into C source.
 
@@ -545,7 +545,7 @@ The memory map instructs the linker where to place code and data in memory.  z80
 
 The C library defines sections for each module in the library.  For example strings, stdlib and stdio all have their own sections.  This was done to assist users in assigning library code to different regions in memory at a fine grain level.  But perhaps a more interesting application is that by including "-Cl--split-bin" on the compile line, every section is output in its own binary file.  This allows users to find out at-a-glance what is occupying the memory in output binaries.
 
-Small talk aside, as with CRTs and CRT options, many memory maps can be defined and these are identified by the label "%%__MMAP%%".  A default memory map is defined by the C library and this memory map is what is used by this example target:
+Small talk aside, as with CRTs and CRT options, many memory maps can be defined and these are identified by the label "`__MMAP`".  A default memory map is defined by the C library and this memory map is what is used by this example target:
 
 **z88dk/libsrc/_DEVELOPMENT/target/temp/memory_model.inc**
 ```
@@ -570,7 +570,7 @@ Three major sections are defined (CODE, DATA, BSS) with optional ORG addresses a
 
 This memory map is suitable for most targets and will work for programs destined for RAM or ROM.  You may need a different one if you do something non-trivial with bankswitched memory or if you have a target that defines non-traditional memory regions.
 
-It's unlikely you will have to create your own memory map but you can by adding another %%__MMAP%% case.
+It's unlikely you will have to create your own memory map but you can by adding another `__MMAP` case.
 
 Keep the **crt_memory_model.bak** file consistent as it serves as backup if the user makes his own customizations later.
 

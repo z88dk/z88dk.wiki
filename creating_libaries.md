@@ -70,7 +70,7 @@ A header file would look something like:
 
 
 
-The %%__LIB__%% qaulifier will cause the C compiler to translate these header functions into sequences of "LIB myfunc", "LIB init", etc so that the linker will know those references are for library functions.  The C compiler will generate code like "call myfunc" and "call init" to call these functions.
+The `__LIB__` qualifier will cause the C compiler to translate these header functions into sequences of "LIB myfunc", "LIB init", etc so that the linker will know those references are for library functions.  The C compiler will generate code like "call myfunc" and "call init" to call these functions.
 
 ### Linkage types
 
@@ -78,28 +78,28 @@ There are 3 linkage types:
 
 *  **The standard C linkage** - This is where the C compiler collects parameters for the function call, pushes them on the stack, makes the call and then pops the parameters to restore the stack.  Inside the called function your library code is popping the parameter values and pushing them back so that the caller can pop them off again to restore the stack. Or The called function could read the parameters from the stack without popping the off.
 
-*  **The %%__FASTCALL__%% linkage** - %%__FASTCALL__%% only works for functions accepting a single parameter.  Rather than pushing it on the stack, the parameter is passed in HL.
+*  **The `__z88dk_fastcall` linkage** - `__z88dk_fastcall` only works for functions accepting a single parameter.  Rather than pushing it on the stack, the parameter is passed in HL.
 
-*  **The %%__CALLEE__%% linkage** - %%__CALLEE__%% tells the compiler that your library function will fix the stack.  This means, to call your lib functions, the C compiler will push parameters on the stack and make the call.  Your lib function will pop the parameters off the stack and push back only the return address. Insodoing fix the stack so that the caller doesn't have to.  Amazingly this simple change can save several 100 bytes in a medium sized program!
+*  **The `__z88dk_callee` linkage** - `__z88dk_callee` tells the compiler that your library function will fix the stack.  This means, to call your lib functions, the C compiler will push parameters on the stack and make the call.  Your lib function will pop the parameters off the stack and push back only the return address. Insodoing fix the stack so that the caller doesn't have to.  Amazingly this simple change can save several 100 bytes in a medium sized program!
 
-To use these specific linkage types, in the header file you need to add  %%__FASTCALL__%% or %%__CALLEE__%% (or nothing for the standard linkage) next to the %%__LIB__%% in the function prototypes.
+To use these specific linkage types, in the header file you need to add  `__z88dk_fastcall` or `__z88dk_callee` (or nothing for the standard linkage) next to the `__LIB__` in the function prototypes.
 
 eg:
-`extern void __LIB__ __CALLEE__ myfunc(int a, int b);`{c}
+`extern void __LIB__  myfunc(int a, int b) __z88dk_callee;`{c}
 
 ### Combineing different linkage types
 
-One more complication regarding %%__CALLEE__%% functions: the C compiler can only call functions through function pointers using standard C linkage. There is a nice way to allow the function to be called both normally (with %%__CALLEE__%%), and as a function pointer (standard). In [this](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/spectrum-sp1.h?revision=1.1&view=markup) header file you will spot this:
+One more complication regarding `__z88dk_callee` functions: the C compiler can only call functions through function pointers using standard C linkage. There is a nice way to allow the function to be called both normally (with `__z88dk_callee`and as a function pointer (standard). In [this](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/spectrum-sp1.h?revision=1.1&view=markup) header file you will spot this:
 
 	:::c
 	  218 extern void               __LIB__   sp1_IterateSprChar(struct sp1_ss *s, void *hook1);
 	  ...
-	  242 extern void          __CALLEE__ __LIB__  sp1_IterateSprChar_callee(struct sp1_ss *s, void *hook1);
+	  242 extern void               __LIB__  sp1_IterateSprChar_callee(struct sp1_ss *s, void *hook1) __z88dk_callee;
 	  ...
 	  257 #define sp1_IterateSprChar(a,b)        sp1_IterateSprChar_callee(a,b)
 
 
-The C program will call the library function using this much nicer name as in "sp1_IterateSprChar(s,f);"  The pre-processor will change this to a call to "sp1_IterateSprChar_callee(s,f);" so that the %%__CALLEE__%% linkage function gets called by default. However, if the program tries to call the function using a function pointer:
+The C program will call the library function using this much nicer name as in "sp1_IterateSprChar(s,f);"  The pre-processor will change this to a call to "sp1_IterateSprChar_callee(s,f);" so that the `__z88dk_callee` linkage function gets called by default. However, if the program tries to call the function using a function pointer:
 
 	:::c
 	function_pointer = sp1_IterateSprChar;
@@ -120,13 +120,15 @@ A lst file listing all the asm files to include in the library when "make sp1-sp
 
 [/z88dk/libsrc/sprites/software/sp1/spectrum.lst](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum.lst?view=markup)
 
-The corresponding header file for inclusion in C programs showing use of %%__FASTCALL__%% and %%__CALLEE__%%:
+The corresponding header file for inclusion in C programs showing use of `__z88dk_fastcall` and `__z88dk_callee`
 
 [/z88dk/libsrc/sprites/software/sp1/spectrum/spectrum-sp1.h](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/spectrum-sp1.h?view=markup)
 
 One of the asm implementations "sp1_IterateSprChar_callee" whose function prototype can be found in the header above:
 
-%%extern void __CALLEE__ __LIB__  sp1_IterateSprChar_callee(struct sp1_ss *s, void *hook1);%%
+```
+extern void  __LIB__  sp1_IterateSprChar_callee(struct sp1_ss *s, void *hook1) __z88dk_callee;
+```
 
 [/z88dk/libsrc/sprites/software/sp1/spectrum/sprites/sp1_IterateSprChar_callee.asm](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/sprites/sp1_IterateSprChar_callee.asm?view=markup)
 

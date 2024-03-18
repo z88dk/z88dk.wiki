@@ -13,14 +13,14 @@ The startups and crts are target-specific of course so details should be gathere
 
 The specific crt used in the compile is found from the target's `target_crt.asm` file.  For the z80 target this is [`z80_crt.asm.m4`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/z80_crt.asm.m4).  The file is just a switch on the startup value specified on the compile line, eg "zcc +z80 -vn -startup=0 ....".  At the top of the file, if startup was not defined on the compile line, a default is selected for you (2 in this case).  An important value is -1 which allows the user to supply his own crt file.
 
-For each startup value, a memory model is selected by number %%(__MMAP=n)%%, a crt configuation is chosen %%(__CRTDEF=n)%% and a real crt.asm file is included from the target's startup directory.
+For each startup value, a memory model is selected by number (`__MMAP=n`), a crt configuation is chosen (`__CRTDEF=n`) and a real crt.asm file is included from the target's startup directory.
 
 Let's choose startup=0.  This selects the "ram model" for the z80 target; the reason for the name will become evident shortly.
 
 This sets up the following:
 
-  * **%%__CRTDEF = 0%%** selects crt configuration number zero.
-  * **%%__MMAP = 0%%** selects memory map number zero.
+  * **`__CRTDEF = 0`** selects crt configuration number zero.
+  * **`__MMAP = 0`* selects memory map number zero.
   * [startup/z80_crt_0.asm](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/startup/z80_crt_0.asm.m4) is the start-up code.
 
 The actual start-up code contains static data structure definitions to satisfy stdio which is both difficult to read and difficult to understand so the original macro file it was generated from is preferable to refer to: [startup/z80_crt_0.asm.m4](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/startup/z80_crt_0.asm.m4).
@@ -31,9 +31,9 @@ Lines 45 and up contains the first start-up assembly code.  The z80 start-up cod
 
 ## crt configuration
 
-The crt configuration defines properties of the execution environment.  The value of the **%%__CRTDEF%%** variable selects a configuration from a number of options in the target's "crt_target_defaults.inc".  For the z80 target this is [`target/z80/crt_target_defaults.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/config_z80_public.inc).
+The crt configuration defines properties of the execution environment.  The value of the **`__CRTDEF`** variable selects a configuration from a number of options in the target's "crt_target_defaults.inc".  For the z80 target this is [`target/z80/crt_target_defaults.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/config_z80_public.inc).
 
-For **%%__CRTDEF = 0%%** the following defaults are set:
+For **`__CRTDEF = 0`** the following defaults are set:
 
 | CRT OPTION                 | crt_target_defaults.inc | meaning |
 |---|---|---|
@@ -113,7 +113,7 @@ If you find that you are overriding many defaults you may want to edit the targe
 
 ## memory map
 
-The memory map is defined in the target's "memory_model.inc".  For the z80 target this is [`target/z80/crt_memory_map.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/crt_memory_map.inc) which includes [`target/crt_memory_model.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/crt_memory_model_z80.inc).  If you recall, the selection of "startup=0" on the compile line as discussed above set the variable **%%__MMAP = 0%%**.  This selects the one and only memory map defined in the memory model file.  This memory map is almost universally used and would only need to be different for bankswitched targets.  The model sets up the standard CODE/DATA/BSS sections.
+The memory map is defined in the target's "memory_model.inc".  For the z80 target this is [`target/z80/crt_memory_map.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/z80/crt_memory_map.inc) which includes [`target/crt_memory_model.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/crt_memory_model_z80.inc).  If you recall, the selection of "startup=0" on the compile line as discussed above set the variable **`__MMAP = 0`**.  This selects the one and only memory map defined in the memory model file.  This memory map is almost universally used and would only need to be different for bankswitched targets.  The model sets up the standard CODE/DATA/BSS sections.
 
 ## user initialization and exit code
 
