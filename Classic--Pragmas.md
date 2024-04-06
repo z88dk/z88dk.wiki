@@ -45,7 +45,7 @@ For RAM compilations, the section order is:
 * **DATA**
 * **BSS**
 
-From RAM compilations, the section order is:
+For ROM compilations, the section order is:
 
 In ROM:
 
