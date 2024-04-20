@@ -69,7 +69,7 @@ To load from disc:
 If you produce code under $1200 and needs to get loaded then run from BASIC, the "memory" command is required; in example, to compile and run a program located at $400:
 
 ```
-zcc +cpc -lcpcfs -lmz -zorg=1024 -create-app -o program adv_a.c
+zcc +cpc -lcpcfs -lmz -pragma-define:CRT_ORG_CODE=1024 -create-app -o program adv_a.c
 ```
 
 ```
