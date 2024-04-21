@@ -46,102 +46,65 @@ A far pointer can be declared using the left-associative `__far` decorator, for 
     char *__far string;
     void (*__far function_pointer)(int param);
 
+## Library support
+
+A small collection of common str* and mem* functions are available. The functions are suffixed `f` to indicate that they use/return `__far` pointers.
+
 ## Implementing Far memory
+
+_Far memory support is currently being rewritten, so this section of the doc is a work in progress_
 
 Implementing of support for far memory is of course machine specific and depends on the target machines memory model. Z88dk makes certain assumptions that routines are available, in order to have a functioning far memory system for your target the functions detailed in this file will need to be implemented.
 
-### stdlib functionality
 
-	 void *__far malloc_far(long num_bytes)
+```
+; Get the initial banking setting
+; Exit: a = current bank (or entry value for __far_end)
+; Uses; none
+__far_start:
 
+; Get the initial banking setting
+; Entry: a = bank to page in
+; Uses: none
+__far_end:
 
-This function should reserve ''num_bytes'' space in the system, and return a value in ehl which provides a handle to the allocated memory.
+; Page in the physical memory associated with the ebc pointer. Set hl to point to address
+; Entry: ebc = logical address
+;         a' = local memory page
+; Exit:   hl = physical address to access (bank paged in)
+;        ebc = logical address
+; Corrupts: d,a
+; Preserves: a'
+__far_page:
+```
 
-Correspondingly the following functions are also required:
+The following function can be copied verbatim, but still needs to be supplied:
 
-	 void *__far calloc_far(int count, int size);
-	void free_far(void *__far ptr);
+```
+; Increment a logical and physical pointer
+; Entry: hl = physical address
+;       ebc = logical address
+__far_incptr:
+    inc     hl
+    inc     c
+    ret     nz
+    inc     b
+    jr      nz,skiphigh
+    inc     e
+skiphigh:
+    ; We end up repaging every 256 bytes which isn't optimal
+    push    af
+    call    __far_page
+    pop    af
+    ret
+```
 
-The following function might be useful to deallocate all allocated memory by an application, this would normally be called by the [[porting::startupcode|startup] code just before exiting.
-
-	void freeall_far()
-
-
-*The _far suffix is used to distinguish between near and far allocation methods.*
-
-### "crt" functions
-
-sccz80 will generate various calls to functions whenever data is required to be accessed from a far location, these are used to pick up the various primitive datatypes from far memory (it has no knowledge of the actual implementation of far memory).
-
-#### Reading routines
-
-These have entry ehl = far address address:
-
-	lp_gchar   - read char
-	Exit:   a=l = byte at that location
-	        h=0
-	
-	lp_gint    - read 2 byte integer
-	Exit:   hl = word at that location (stored little endian)
-	
-	lp_gptr
-	Exit:  ehl = far pointer at that location
-	
-	lp_glong        - read 4 byte integer
-	Exit: dehl = long at that location (l=LSB)
-	
-	lp_gdoub        - read 6 byte double
-	
-	Exit: Load FA -> FA+5 with the double stored at that location
-
-
-For ''lp_gchar'', the function should not worry about signedness, the compiler will resolve that.
-
-FA -> FA+5 are 6 bytes presently located in the crt0 file.
-
-#### Writing routines
-
-These have entry e'h'l' = far address and the following additional entry parameters:
-
-	lp_pchar        - write char
-	Entry:     l = byte to write
-	
-	lp_pint         - write 2 byte integer
-	Entry:    hl = word to write
-	
-	lp_pptr         - write far pointer
-	Entry:   ehl = far pointer to write
-	
-	lp_plong        - write 4 byte integer
-	Entry:  dehl = long to write
-	
-	lp_pdoub        - write double
-	Entry:  none
-
-
-''lp_pdoub'' should write the bytes stored in FA -> FA+5 to the far memory address.
+Implementations of these functions are available for +z88, +msx and +test so can be used for reference when porting to new targets. Both +z88 and +msx utilise
+mapping to turn the linear far address space into possibly disjunct physical pages.
 
 #### Far pointer calling
 
 In order to support calling routines located in banked memory, you will need to implement the `l_farcall`support function. This takes ehl as the far address to call. 
-
-### String Routines
-
-You should also implement the following string.h functions which will make the usage of far memory a lot more convenient:
-
-	
-	extern int strlen_far(far char *);
-	extern far char *strcat_far(far char *, far char *);
-	extern far char *strcpy_far(far char *, far char *);
-	extern far char *strncat_far(far char *, far char *, int);
-	extern far char *strncpy_far(far char *, far char *, int);
-	extern far char *strlwr_far(far char *);
-	extern far char *strupr_far(far char *);
-	extern far char *strchr_far(far unsigned char *, unsigned char);
-	extern far char *strrchr_far(far unsigned char *, unsigned char);
-	extern far char *strdup_far(far char *);
-
-
 
 # Trampoline function calls (sccz80 and zsdcc)
 
