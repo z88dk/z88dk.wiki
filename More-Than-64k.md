@@ -63,7 +63,7 @@ Implementing of support for far memory is of course machine specific and depends
 ; Uses; none
 __far_start:
 
-; Get the initial banking setting
+; Restore the initial banking setting
 ; Entry: a = bank to page in
 ; Uses: none
 __far_end:
