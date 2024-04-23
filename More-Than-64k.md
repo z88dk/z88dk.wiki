@@ -78,26 +78,6 @@ __far_end:
 __far_page:
 ```
 
-The following function can be copied verbatim, but still needs to be supplied:
-
-```
-; Increment a logical and physical pointer
-; Entry: hl = physical address
-;       ebc = logical address
-__far_incptr:
-    inc     hl
-    inc     c
-    ret     nz
-    inc     b
-    jr      nz,skiphigh
-    inc     e
-skiphigh:
-    ; We end up repaging every 256 bytes which isn't optimal
-    push    af
-    call    __far_page
-    pop    af
-    ret
-```
 
 Implementations of these functions are available for +z88, +msx and +test so can be used for reference when porting to new targets. Both +z88 and +msx utilise
 mapping to turn the linear far address space into possibly disjunct physical pages.
