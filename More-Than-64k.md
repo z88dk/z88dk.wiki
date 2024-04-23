@@ -39,7 +39,7 @@ The far pointers used by z88dk are 24 bits long i.e. 3 bytes, this enables the t
 
 ## Compiler support
 
-Out of the two compilers with z88dk, only sccz80 supports far pointers, at present there is just a single implementation of far support - for the z88.
+Out of the two compilers with z88dk, only sccz80 supports far pointers, at present there are implementations for +msx, +z88, +zx as well as the +test target.
 
 A far pointer can be declared using the left-associative `__far` decorator, for example:
 
@@ -48,11 +48,9 @@ A far pointer can be declared using the left-associative `__far` decorator, for 
 
 ## Library support
 
-A small collection of common str* and mem* functions are available. The functions are suffixed `f` to indicate that they use/return `__far` pointers.
+A collection of common str* and mem* functions are available. The functions are suffixed `f` to indicate that they use/return `__far` pointers.
 
 ## Implementing Far memory
-
-_Far memory support is currently being rewritten, so this section of the doc is a work in progress_
 
 Implementing of support for far memory is of course machine specific and depends on the target machines memory model. Z88dk makes certain assumptions that routines are available, in order to have a functioning far memory system for your target the functions detailed in this file will need to be implemented.
 
@@ -79,8 +77,7 @@ __far_page:
 ```
 
 
-Implementations of these functions are available for +z88, +msx and +test so can be used for reference when porting to new targets. Both +z88 and +msx utilise
-mapping to turn the linear far address space into possibly disjunct physical pages.
+Implementations of these functions are available for +z88, +msx and +test so can be used for reference when porting to new targets.
 
 #### Far pointer calling
 
