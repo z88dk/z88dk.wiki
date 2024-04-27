@@ -3,7 +3,20 @@
 z88dk is constantly evolving and although we do create release snapshots, it's usually preferable to use a [nightly build](http://nightly.z88dk.org). Documentation within this wiki is based on the state of nightly.
 .
 
-**NOTE: Some users have reported problems with usage because they have other unrelated programs installed named "zcc" or "z80asm" earlier in their paths.  If you are having build or compile trouble, try putting z88dk/bin at the front of your path to see if the problems go away.**
+
+## Docker usage
+
+See [Docker Usage](Docker-Usage) for details.
+
+## Dev container
+
+Based on the docker image, there's an example devcontainer project: https://github.com/z88dk/z88dk-devcontainer-example 
+
+## Snapcraft usage
+
+A snap file is available for certain Linux distributions. For more details see [Snap usage](Snap-usage).
+
+
 
 ## Building from sources
 
@@ -54,14 +67,6 @@ cpanm App::Prove File::Path CPU::Z80::Assembler Object::Tiny::RW List::Uniq
 ```
 
 The tools required for the CI environment are listed in https://github.com/z88dk/z88dk/blob/master/.github/workflows/build-on-ubuntu.yml
-
-## Docker usage
-
-See [Docker Usage](Docker-Usage) for details - due to changes at dockerhub nightly builds are not available.
-
-## Snapcraft usage
-
-A snap file is available for certain Linux distributions. For more details see [Snap usage](Snap-usage).
 
 ## Windows
 
