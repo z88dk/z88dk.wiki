@@ -68,7 +68,7 @@ zx/zpragma.inc
 multi8/extra.c
 ```
 
-That is common code in a root directory, with subdirectories and specific code for each target then we can see that we could create some generalised rules that could compile our application for any target. A usable makefile is located within `{z88dk}/support/multitarget_build`. This makefile has only 3 values that need to be modified:
+That is common code in a root directory, with subdirectories and specific code for each target then we can see that we could create some generalised rules that could compile our application for any target. A suitable makefile is located within `{z88dk}/support/multitarget_build`. This can be included and we gain a really simple makefile in our project:
 
 ```makefile
 # Targets that you want to compile for
@@ -79,9 +79,9 @@ APPNAME := program.bin
 
 # Source files shared between all z88dk targets
 COMMON_SRCS := $(wildcard *.c) $(wildcard *.asm)
-```
 
-Typically, you probably only need to change `TARGETS` and `APPNAME` if desired.
+include /opt/z88dk/support/multitarget_build/Makefile
+```
 
 To build for all of your selected targets just type `make`. To print out the commands as they are running  then enter `make Q=`. If you wish to just build for a particular target then enter`make zx` or `make multi8` for example.
 
