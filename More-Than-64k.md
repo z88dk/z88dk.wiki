@@ -50,6 +50,8 @@ A far pointer can be declared using the left-associative `__far` decorator, for 
 
 A collection of common str* and mem* functions are available. The functions are suffixed `f` to indicate that they use/return `__far` pointers.
 
+Additionally, the `printf` family support the `%S` format specifier to print strings located in far memory. To just print the pointer value use `%lp`.
+
 ## Implementing Far memory
 
 Implementing of support for far memory is of course machine specific and depends on the target machines memory model. Z88dk makes certain assumptions that routines are available, in order to have a functioning far memory system for your target the functions detailed in this file will need to be implemented.
