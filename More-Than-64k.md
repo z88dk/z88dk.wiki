@@ -85,7 +85,7 @@ Implementations of these functions are available for +z88, +msx and +test so can
 
 In order to support calling routines located in banked memory, you will need to implement the `l_farcall`support function. This takes ehl as the far address to call. 
 
-Note that for most targets, the heap and `#pragma bank` data occupy a different address spaces, so pointers are not convertible. 
+Note that for some targets (eg +zx), the heap and `#pragma bank` data occupy a different address spaces, so pointers are not convertible. 
 
 # Trampoline function calls (sccz80 and zsdcc)
 
