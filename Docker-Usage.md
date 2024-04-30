@@ -15,14 +15,14 @@ docker run --platform linux/amd64 -v .:/src/ -it z88dk/z88dk <command>
 
 where `<command>` is the command line to be executed in the Docker container.
 
-As it can be deduced, current directory (and its subfolders) contents are binded with read-write access to the Docker container `/src/` directory.
+As it can be deduced, current directory (and its subfolders) contents are bound with read-write access to the Docker container `/src/` directory.
 
 Note: `<command>` is not tied to run z88dk executables only: it can run scripts or execute makefiles as long as they are supported by the Docker container. 
 
 ## Available tags
 
 * Recent releases are available as tagged images
-* Weekly builds will soon be published
+* Weekly builds are tagged with the build date
 
 See https://hub.docker.com/r/z88dk/z88dk for more details.
 
