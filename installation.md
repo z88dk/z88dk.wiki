@@ -175,6 +175,9 @@ App::Prove Modern::Perl Capture::Tiny Path::Tiny File::Path Template Template::P
 
 More details can found in `.travis.yml` which defines the required packages for the Travis CI build.
 
+### Special note on 2.2
+
+With recent GNU compilers, Z88DK v2.2 may fail to compile due to an incorrect initialization in some Next-related Appmake code. If that's the case, please do `export CFLAGS=-Wno-int-conversion` and then retry the build.
 
 ## MacOS
 
