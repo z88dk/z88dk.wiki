@@ -50,7 +50,7 @@ A far pointer can be declared using the left-associative `__far` decorator, for 
 
 A collection of common str* and mem* functions are available. The functions are suffixed `f` to indicate that they use/return `__far` pointers.
 
-Additionally, the `printf` family support the `%S` format specifier to print strings located in far memory. To just print the pointer value use `%lp`.
+Additionally, the `printf` family support the `%S` format specifier to print strings located in far memory. To just print the pointer value use `%lp`. The functions `snprintff` and `snprintff` (note the double f!) will do a formatted print to a `__far` pointer.
 
 ## Implementing Far memory
 
