@@ -52,6 +52,8 @@ A collection of common str* and mem* functions are available. The functions are 
 
 Additionally, the `printf` family support the `%S` format specifier to print strings located in far memory. To just print the pointer value use `%lp`. The functions `snprintff` and `snprintff` (note the double f!) will do a formatted print to a `__far` pointer.
 
+Memory can be allocated with `malloc_far`, `calloc_far`, `realloc_far` and freed with `free_far`.
+
 ## Implementing Far memory
 
 Implementing of support for far memory is of course machine specific and depends on the target machines memory model. Z88dk makes certain assumptions that routines are available, in order to have a functioning far memory system for your target the functions detailed in this file will need to be implemented.
