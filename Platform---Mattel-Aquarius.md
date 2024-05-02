@@ -148,7 +148,7 @@ The extra memory of the Aquarius+ can be accessed in a number of ways:
 * [Banked executable](https://github.com/z88dk/z88dk/wiki/More-Than-64k#__banked-function-calls-classic-sccz80-and-zsdcc)
 * [Far memory](https://github.com/z88dk/z88dk/wiki/More-Than-64k#far-memory-classic---sccz80)
 
-By default, far memory will start using banks from bank 34, this can be configured with `-pragma-define:CLIB_FARHEAP_FIRST=nn`. The size of the heap can be configured with `-pragam-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of 16k banks to use.
+By default, far memory will start using banks from bank 35, this can be configured with `-pragma-define:CLIB_FARHEAP_FIRST=nn`. The size of the heap can be configured with `-pragam-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of 16k banks to use.
 
 ## Emulators
 
