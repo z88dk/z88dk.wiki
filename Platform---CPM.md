@@ -21,6 +21,7 @@
 * [ ] Inkey driver
 * [ ] Hardware joystick
 * [x] File I/O
+* [x] Far heap (Amstrad PCW only)
 * [ ] Interrupts
 * [ ] RS232
 

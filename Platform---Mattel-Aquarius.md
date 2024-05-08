@@ -49,6 +49,7 @@
 * [x] Inkey driver
 * [ ] Hardware joystick
 * [ ] File I/O
+* [ ] Far heap
 * [ ] Interrupts
 * [ ] RS232
 
@@ -77,6 +78,7 @@
 * [x] Inkey driver
 * [ ] Hardware joystick
 * [x] File I/O
+* [x] Far heap
 * [ ] Interrupts
 * [ ] RS232
 

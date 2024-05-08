@@ -2,6 +2,36 @@
 
 ![](images/platform/z88.jpg)
 
+## Classic library support (`+z88`)
+
+* [x] Native console output
+* [x] Native console input
+* [x] ANSI vt100 engine
+* [ ] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [ ] Lores graphics
+* [x] Hires graphics
+* [ ] PSG sound
+    * [ ] ETracker (SAA tracker)
+    * [ ] PSG Lib (SN76489)
+    * [ ] Arkos2 Player (AY)
+    * [ ] WYZ Player (AY)
+    * [ ] Vortex tracker (AY)
+* [X] One bit sound  (on the keyboard speaker)
+* [x]] Inkey driver
+* [ ] Hardware joystick
+* [x] File I/O (MSXDOS + MSXDOS2)
+* [x] Far heap
+* [ ] Interrupts
+* [x] RS232
+
+
 
 ## Introduction
 
@@ -11,8 +41,7 @@ For details of the functionality OZ exposes, it's advisable to read the [Z88 Dev
 
 ## Maths Library
 
-The z88's floating point routines are supported, to use them, add `-lmz` to the command line. **Note:** if you are using zsdcc to compile an application then
-only `-lmath48` is available.
+The z88's floating point routines are supported, to use them, add `-lmz` to the command line when compiling with sccz80.
 
 ## BBC Basic Target
 
@@ -22,10 +51,10 @@ By default, z88dk generates binaries that can be LOADed into the BBC Basic appli
 
 	
 	zcc +z88 .....
-e
+
 ## Z88 Application Target
 
-Z88dk can be used to create a z88 [Applications](z88_applications) that can be run from the Main Menu. Both good, bad and ugly applications can be constructed.
+Z88dk can be used to create a z88 [Applications](z88_applications) that can be run from the Main Menu. Both good, bad and ugly applications can be constructed. When creating applications, the farheap is available.
 
 ### Command Line
 

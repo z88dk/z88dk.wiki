@@ -52,7 +52,10 @@ A collection of common str* and mem* functions are available. The functions are 
 
 Additionally, the `printf` family support the `%S` format specifier to print strings located in far memory. To just print the pointer value use `%lp`. The functions `snprintff` and `snprintff` (note the double f!) will do a formatted print to a `__far` pointer.
 
-Memory can be allocated with `malloc_far`, `calloc_far`, `realloc_far` and freed with `free_far`.
+Memory can be allocated with `malloc_far`, `calloc_far`, `realloc_far` and freed with `free_far`. The maximum allocatable block is 65534 bytes.
+
+To enable the farheap, supply the option `-pragma-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of pages to allocate to the heap. For most targets this is measured in 16k pages. The following pragmas are available to configure the behaviour of the heap:
+
 
 ## Implementing Far memory
 
@@ -80,8 +83,7 @@ __far_end:
 __far_page:
 ```
 
-
-Implementations of these functions are available for +z88, +msx and +test so can be used for reference when porting to new targets.
+Implementations of these functions are available for several targets so can be used for reference when porting to new targets.
 
 #### Far pointer calling
 

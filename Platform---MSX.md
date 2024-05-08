@@ -26,6 +26,7 @@
 * [ ] Inkey driver
 * [ ] Hardware joystick
 * [x] File I/O (MSXDOS + MSXDOS2)
+* [x] Far heap
 * [x] Interrupts
 * [ ] RS232
 
