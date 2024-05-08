@@ -4,7 +4,28 @@
 The Sinclair ZX80 is one of the smallest (in terms of power) platforms supported by the Z88DK.
 It is suggested to have at least 8K of RAM to get some interesting program working, the minimum memory size allowed is 4K.
 
-z88dk v.1.10 still does not support it, please use the version under developement.
+## Classic library support (`+zx80`)
+
+* [x] Native console output
+* [x] Native console input
+* [x] ANSI vt100 engine
+* [x] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [x] Lores graphics
+* [ ] Hires graphics (partial support)
+* [ ] PSG sound
+* [x] One bit sound
+* [ ] Inkey driver
+* [ ] Hardware joystick
+* [ ]] File I/O
+* [ ] Interrupts
+* [ ] RS232
 
 
 # Quick start

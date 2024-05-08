@@ -33,6 +33,9 @@
 * [ ] Interrupts
 * [ ] RS232
 
+**Note**: *The Agon light target runs in z80 mode*
+
+
 ### Quick start
 
     zcc +agon adv_a.c

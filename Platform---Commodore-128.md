@@ -1,5 +1,30 @@
 ![](images/platform/c128b.jpg)
 
+
+## Classic library support (`+c128`)
+
+* [x] Native console output
+* [x] Native console input
+* [x] ANSI vt100 engine
+* [x] Generic console
+    * [x] Redefinable font 
+    * [x] UDG support
+    * [x] Paper colour
+    * [x] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [ ] Lores graphics
+* [x] Hires graphics
+* [ ] PSG sound
+* [x] One bit sound (emulated via SID)
+* [ ] Inkey driver
+* [x] Hardware joystick
+* [ ] File I/O
+* [ ] Interrupts
+* [ ] RS232
+
+
 z88dk is able to generate code for the Commodore 128's Z80 CPU.
 Two versions of the library are provided for both "native" mode and CP/M.
 

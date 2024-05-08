@@ -6,8 +6,6 @@
 * RAM: 16k...64k?
 * ROM: 16k
 
-![](images/platform/mc1000-adva.jpg) ![](images/platform/mc1000_rabbits.jpg)
-
 
 ## Classic library support (`+mc1000`)
 
@@ -91,6 +89,10 @@ or text mode in red/white:
 
     int mode = 32;
     console_ioctl(IOCTL_GENCON_SET_MODE, &mode);
+
+# Screenshots
+
+![](images/platform/mc1000-adva.jpg) ![](images/platform/mc1000_rabbits.jpg)
 
 
 # External Links

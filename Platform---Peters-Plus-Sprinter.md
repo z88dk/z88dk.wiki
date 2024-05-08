@@ -1,3 +1,32 @@
+# Peters Plus Sprinter
+
+## Hardware summary
+
+
+## Classic library support (`+pps`)
+
+* [x] Native console output
+* [x] Native console input
+* [ ] ANSI vt100 engine
+* [x] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [x] Paper colour
+    * [x] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [ ] Lores graphics
+* [ ] Hires graphics (partial support)
+* [ ] PSG sound
+* [ ] One bit sound
+* [ ] Inkey driver
+* [ ] Hardware joystick
+* [x] File I/O
+* [ ] Interrupts
+* [ ] RS232
+
+
 # Quick start
 
     zcc +pps -o adventure.exe adv_a.c

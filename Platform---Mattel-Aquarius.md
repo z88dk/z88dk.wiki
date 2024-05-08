@@ -24,8 +24,6 @@
 
 # Classic library support (`+aquarius`)
 
-# Aquarius 
-
 * [x] Native console output
 * [x] Native console input
 * [x] ANSI vt100 engine
@@ -53,7 +51,7 @@
 * [ ] Interrupts
 * [ ] RS232
 
-# Classic library support (`+aquarius -clib=aqplus`)
+# Classic library support - Aquarius+ (`+aquarius -clib=aqplus`) 
 
 * [x] Native console output
 * [x] Native console input

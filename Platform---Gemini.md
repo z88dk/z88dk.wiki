@@ -3,10 +3,6 @@
 Gemini is a company derived from Nascom. The Galaxy models were as flexible as the S100 computers but had a proprietary BUS. 
 They were usually CP/M compatible, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.
 
-Library extras include the graphics support (160x75).
-
-
-![gemini_adva_lr1](https://user-images.githubusercontent.com/10224992/202873172-3b69622b-894a-4d8b-8a3f-cc70d5ec2788.png)
 
 ## Classic library support (`+gemini`)
 
@@ -36,6 +32,14 @@ Library extras include the graphics support (160x75).
     zcc  +cpm -subtype=gemini -create-app program.c
 
 A disc image will be created in IMD format to be easily run on the xbeaver emulator.
+
+
+### Graphics support
+
+Graphics are available at a resolution of 160x75
+
+
+![gemini_adva_lr1](https://user-images.githubusercontent.com/10224992/202873172-3b69622b-894a-4d8b-8a3f-cc70d5ec2788.png)
 
 
 ### Emulator hints
