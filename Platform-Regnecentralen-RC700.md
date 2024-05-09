@@ -31,7 +31,7 @@
 
 # Compilation
 
-    zcc +cpm -subtype=rc700 program.c
+    zcc +cpm -subtype=rc700 program.c -create-app
 
 Will create a raw disc image suitable for use by CP/M
 

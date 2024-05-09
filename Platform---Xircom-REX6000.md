@@ -64,4 +64,4 @@ Mame has some support, but the hacked DS2 emulator may be better bet: https://we
 * [REX 6000 related page](http://www.ipd.bth.se/ska/sim_home/rex.html) (dead)
 * [connected to the above link.. extra tools page](http://www.bth.se/people/ska/sim_home/rex_utils.html) (dead)
 * [REX 6000 historical page](http://www.oocities.org/wh_hsn/rex6k/rex_6000_intro.htm)
-* [Mirror of the lost rex6000.org websitte](https://darkshade.homeip.net/mirror/rex6000.org/www.rex6000.org/)
+* [Mirror of the lost rex6000.org website](https://darkshade.homeip.net/mirror/rex6000.org/www.rex6000.org/)

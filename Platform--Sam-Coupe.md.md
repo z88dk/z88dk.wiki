@@ -57,6 +57,16 @@ it with an alternate DOS file such as MasterDOS/B-DOS the `-Cz--dosfile` option 
 * `-subtype=highram` Loads the program to C+D, screen into A+B
 * `-subtype=basic` Uses MODE 1 from a BASIC environment (this subtype has much reduced functionality and use isn't recommended).
 
+## Far heap support
+
+The `-subtype=allram` can optionally provide a farheap that makes use of both the up-to-512k internal memory and the up-to-4MB external memory interfaces.
+
+| Option  | Detail
+|-|-|
+| `CLIB_FARHEAP_BANKS=-1` | Enable the far heap |
+|  `CLIB_FARHEAP_USE_INTERNAL=0/1` | Uses internal memory for the farheap. This will provide ~390k of heap on a 512k model.|
+|  `CLIB_FARHEAP_USE_EXTERNAL=0/1` | Uses external memory for the farheap. If fully expanded, this will provide an additional 4MB of farheap. |
+
 # Screen modes
 
 The SAM Coupé hardware under z88dk provides the following screen modes:
