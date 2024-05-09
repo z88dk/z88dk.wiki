@@ -1,5 +1,30 @@
 # Epson PX4 (HC-40)
 
+## Classic library support (`+cpm -subtype=px4`, `+cpm -subtype=px4ansi`)
+
+* [x] Native console output
+* [x] Native console input
+* [x] ANSI vt100 engine
+* [x] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [ ] Lores graphics
+* [x] Hires graphics
+* [ ] PSG sound
+* [ ] One bit sound
+* [ ] Inkey driver
+* [ ] Hardware joystick
+* [x] File I/O
+* [x] Far heap
+* [ ] Interrupts
+* [ ] RS232
+
+
 Supported file formats include the normal CP/M ".COM" file (see the CP/M) section or the EPROM image.
 The monochrome library is supported, as well as the optional VT-ANSI emulation at a 60x8 characters resolution.
 The CP/M implementation of the time() function includes the automatic detection and support of the special Epson BIOS.

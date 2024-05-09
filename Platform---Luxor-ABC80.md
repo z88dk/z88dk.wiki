@@ -1,6 +1,38 @@
 
 ![](images/platform/abc80.jpg)
 
+## Hardware summary
+
+* z80 @ 3Mhz
+* 16-32k RAM
+* 16k ROM
+* SN76477 sound chip (unsupported)
+* 40x24 character mapped display
+
+## Classic library support (`+abc80`)
+
+* [x] Native console output
+* [x] Native console input
+* [ ] ANSI vt100 engine
+* [x] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [x] Lores graphics
+* [ ] Hires graphics
+* [ ] PSG sound
+* [ ] One bit sound
+* [ ] Inkey driver
+* [ ] Hardware joystick
+* [ ] File I/O
+* [ ] Far heap
+* [ ] Interrupts
+* [ ] RS232
+
 # Quick start
 
     zcc +abc80 -lm -o adventure -create-app adv_a.c

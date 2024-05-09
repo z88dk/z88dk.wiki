@@ -1,6 +1,34 @@
-# Quick start
+## Hardware Summary
 
-    zcc +cpm -clib=8080 -subtype corvette -lm -o adventure -create-app adv_a.c
+* 8080
+
+## Classic library support (`+cpm -subtype=corvette`)
+
+* [x] Native console output
+* [x] Native console input
+* [ ] ANSI vt100 engine
+* [x] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [ ] Lores graphics
+* [ ] Hires graphics
+* [ ] PSG sound
+* [ ] One bit sound
+* [ ] Inkey driver
+* [ ] Hardware joystick
+* [x] File I/O
+* [ ] Far heap
+* [ ] Interrupts
+* [ ] RS232
+
+## Quick start
+
+    zcc +cpm -clib=8080 -subtype-corvette -lm -o adventure -create-app adv_a.c
 
 This command will build two files: "adventure.com" and "adventure.kdi", the first is a CPM-executable - you can put it on a disk or disk image, the second is a ready disk image that contains "adventure.com" on it - you can directly use it with your emulator.  This disk image is not bootable.
 

@@ -1,9 +1,38 @@
-# Hardware summary
+## Hardware summary
 
 * Z80 @ 3.579Mhz
 * 3k RAM, 0k ROM
 * VDP: D65010G031
 * Audio: On ports 0xf8, 0xf9, 0xfa - D65010G031 (not supported)
+
+## Classic library support (`+pv1000`)
+
+* [ ] Native console output
+* [ ] Native console input
+* [ ] ANSI vt100 engine
+* [x] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [x] Lores graphics
+* [ ] Hires graphics
+* [ ] PSG sound
+    * [ ] ETracker (SAA tracker)
+    * [ ] PSG Lib (SN76489)
+    * [ ] Arkos2 Player (AY)
+    * [ ] WYZ Player (AY)
+    * [ ] Vortex tracker (AY)
+    * [ ] PSGLib
+* [ ] One bit sound
+* [ ] Inkey driver
+* [x] Hardware joystick
+* [ ] File I/O
+* [x] Interrupts
+* [ ] RS232
 * Joysticks: 2x on 0xfd
 
 ## Compilation
