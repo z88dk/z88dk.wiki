@@ -42,11 +42,6 @@
 
 This will generate the file `a.bin` which can be copied to the devices SD card.
 
-## CPU support
-
-At present, z88dk generates programs that run in 64k ADL=0 mode
-
-
 ## MOS Commands
 
 Applications created by z88dk can be run as MOS executables (that is accept command line arguments), simply move the binary to the MOS directory on the SD card.
