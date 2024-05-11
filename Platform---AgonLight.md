@@ -33,7 +33,7 @@
 * [ ] Interrupts
 * [ ] RS232
 
-**Note**: *The Agon light target runs in z80 `ADL=0` mode* 
+**Note**: *The Agon light target runs in z80 `ADL=0` mode. However, the assembler/linker z80asm supports `ADL=1` mode.* 
 
 
 ### Quick start
