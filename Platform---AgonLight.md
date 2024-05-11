@@ -33,7 +33,7 @@
 * [ ] Interrupts
 * [ ] RS232
 
-**Note**: *The Agon light target runs in z80 `ADL=0` modme* 
+**Note**: *The Agon light target runs in z80 `ADL=0` mode* 
 
 
 ### Quick start
