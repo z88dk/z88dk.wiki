@@ -13,7 +13,7 @@
 
 The following are supported by this target:
 
-- Kyosei Kyotronic 85 85 (`-clib=kc85`)
+- Kyosei Kyotronic 85 (`-clib=kc85`)
 - Olivetti M10 (`-clib=m10`)
 - American TRS-80 Model 100 and Model 102
 
