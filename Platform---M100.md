@@ -13,8 +13,8 @@
 
 The following are supported by this target:
 
-- Kyotronic 85
-- Olivettie M10
+- Kyotronic 85 (`-clib=kc85`)
+- Olivettie M10 (`-clib=m10`)
 - American TRS-80 Model 100 and Model 102
 
 The Model 102 is simply a slightly slimmed down, modernized, functionally compatible redesign of Model 100.
