@@ -15,13 +15,13 @@ The following are supported by this target:
 
 - Kyosei Kyotronic 85 (`-clib=kc85`)
 - Olivetti M10 (`-clib=m10`)
+- NEC PC-8201 (`-clib=pc8201`)
 - American TRS-80 Model 100 and Model 102
 
 The Model 102 is simply a slightly slimmed down, modernized, functionally compatible redesign of Model 100.
 
 The following unsupported machines are very similar in hardware and software to M100 were produced:
 
-- NEC PC-8201
 - European version of Model 100 with different PCB revision
 
 
@@ -75,6 +75,8 @@ now the program can be loaded, either via the BASIC command `RUNM "A.CO` or by p
     zcc +m100 -subtype=optrom program.c -create-app
 
 This generates `a.rom` binary ROM image to be used as M100 optional ROM.
+
+**Note** Generating an option ROM isn't supported for the PC-8201 due to not a missing trampoline function.
 
 
 ROM image can be loaded into VirtualT emulator through "Emulation > Option ROM" menu.
