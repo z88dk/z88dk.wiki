@@ -10,16 +10,20 @@
 * 32k optional ROM for user software
 
 ## Compatibility note
-A few machines very similar in hardware and software to M100 were produced:
+
+The following are supported by this target:
+
 - Kyotronic 85
-- Olivetti M10
+- Olivettie M10
+- American TRS-80 Model 100 and Model 102
+
+The Model 102 is simply a slightly slimmed down, modernized, functionally compatible redesign of Model 100.
+
+The following unsupported machines are very similar in hardware and software to M100 were produced:
+
 - NEC PC-8201
 - European version of Model 100 with different PCB revision
 
-Only **American TRS-80 Model 100 and Model 102** are supported at the moment.
-Model 102 is simply a slightly slimmed down, modernized, functionally compatible redesign of Model 100.
-
-Other types of machines (including European Model 100), have differently laid out RAM areas and system ROMs, which is currently unsupported.
 
 ## Classic library support (`+m100`)
 
