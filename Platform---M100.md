@@ -70,6 +70,13 @@ Once the program is in memory, enter BASIC and give the following command:
 
 now the program can be loaded, either via the BASIC command `RUNM "A.CO` or by pressing F8 to get back to the menu and choosing it with the cursors.
 
+On the PC-8201, once the program is in memory enter BASIC and give the following commands:
+
+    CLEAR 0,49999
+    MENU
+
+You'll return the menu, and you can then select the program with the cursors and it will start.
+
 ### Option ROM
 
     zcc +m100 -subtype=optrom program.c -create-app
