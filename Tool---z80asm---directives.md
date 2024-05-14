@@ -11,9 +11,10 @@ of the constant *expression*.
 
 A subsequent `ALIGN` statement is translated into `DEFS`.
 
-### ASSERT expression
+### ASSERT expression, ["message"]
 
-Evaluate the constant expression and abort assembly with an assertion failure error if the expression is false. 
+Evaluate the constant expression and abort assembly with an assertion failure error if the expression is false. The optional message is shown 
+if the assertion fails.
 
 ### .ASSUME ADL=0/1
 
