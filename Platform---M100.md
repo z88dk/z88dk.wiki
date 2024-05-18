@@ -16,6 +16,7 @@ The following are supported by this target:
 - Kyosei Kyotronic 85 (`-clib=kc85`)
 - Olivetti M10 (`-clib=m10`)
 - NEC PC-8201 (`-clib=pc8201`)
+- TRS-80 Model T200 (`-clib=t200`)
 - American TRS-80 Model 100 and Model 102
 
 The Model 102 is simply a slightly slimmed down, modernized, functionally compatible redesign of Model 100.
@@ -39,7 +40,7 @@ The following unsupported machines are very similar in hardware and software to 
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Lores graphics
-* [x] Hires graphics
+* [x] Hires graphics (no point/xor)
 * [ ] PSG sound
 * [ ] One bit sound
 * [ ] Inkey driver
@@ -83,8 +84,7 @@ You'll return the menu, and you can then select the program with the cursors and
 
 This generates `a.rom` binary ROM image to be used as M100 optional ROM.
 
-**Note** Generating an option ROM isn't supported for the PC-8201 due to not a missing trampoline function.
-
+**Note** Generating an option ROM is only currently supported for the M100 and KC85.
 
 ROM image can be loaded into VirtualT emulator through "Emulation > Option ROM" menu.
 
