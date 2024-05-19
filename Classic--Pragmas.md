@@ -103,6 +103,7 @@ The following are only available in sccz80 (see [Issue #156](https://github.com/
 | Option | Description |
 | - | - | 
 | `CLIB_DEFAULT_SCREEN_MODE=n` | Sets the startup screen mode, not available for all targets |
+| `CLIB_EXIT_SCREEN_MODE=n` | Sets the exit screen mode, not available for all targets |
 | `CLIB_DISABLE_MODEx=1` | Disables code for screen mode x - may reduce the size of binary. Not available for all targets. |
 
 
