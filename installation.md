@@ -49,7 +49,7 @@ You can run z88dk keeping it in the current position, all you need to do is to s
 | -------- | -----              |
 | ZCCCFG   | {z88dk}/lib/config |
 
-The default shell for MacOS is [**zsh**](https://support.apple.com/en-au/guide/terminal/trml113/mac). You will want to change this to **bash** and if you want to keep z88dk in your local user environment (AKA 'home directory'), you can configure it permanently in this way:
+The default shell for MacOS is [**zsh**](https://support.apple.com/en-au/102360). You will want to change this to **bash** and if you want to keep z88dk in your local user environment (AKA 'home directory'), you can configure it permanently in this way:
 
 ```zsh
 vi ~/.bash_profile
