@@ -38,8 +38,10 @@ Any command prompt that is opened will be ready to compile using z88dk.
 
 The MacOS build contains prebuilt binaries to simplify installation. Download the latest package and unzip to a directory:
 
-    curl -O http://nightly.z88dk.org/z88dk-osx-latest.zip
-    unzip z88dk-osx-latest.zip
+```zsh
+curl -O http://nightly.z88dk.org/z88dk-osx-latest.zip
+unzip z88dk-osx-latest.zip
+```
 
 You can run z88dk keeping it in the current position, all you need to do is to set the following environment variable:
 
@@ -47,13 +49,22 @@ You can run z88dk keeping it in the current position, all you need to do is to s
 | -------- | -----              |
 | ZCCCFG   | {z88dk}/lib/config |
 
-Supposing you have **bash** (most probably it is your system default shell) and you want to keep z88dk in your local user environment (AKA 'home directory'), you can configure it permanently in this way:
-    vi ~/.bash_profile
+The default shell for MacOS is [**zsh**](https://support.apple.com/en-au/guide/terminal/trml113/mac). You will want to change this to **bash** and if you want to keep z88dk in your local user environment (AKA 'home directory'), you can configure it permanently in this way:
+
+```zsh
+vi ~/.bash_profile
+```
 
 Modify the configuration as follows:
 
-    export PATH=${PATH}:${HOME}/z88dk/bin
-    export ZCCCFG=${HOME}/z88dk/lib/config
+```zsh
+# Suppress message about using zsh
+export BASH_SILENCE_DEPRECATION_WARNING=1
+
+# Export z88dk path and environment
+export PATH=${PATH}:${HOME}/z88dk/bin
+export ZCCCFG=${HOME}/z88dk/lib/config
+```
 
 To update the install simply delete the old one, download a new nightly build and unzip in the same location.
 
