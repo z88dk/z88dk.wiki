@@ -81,15 +81,50 @@ __far_end:
 ; Corrupts: d,a
 ; Preserves: a'
 __far_page:
+
+; Map between a __banked address and a __far address
+; Entry: ehl = banked address
+; Exit:  ehl = far address
+l_far_mapaddr:
+
 ```
 
 Implementations of these functions are available for several targets so can be used for reference when porting to new targets.
 
+## `__banked` data and `__far` pointers
+
+`__far` pointers occupy a continuous address space which may not correspond to the actual physical memory of the machine. For example for +zx the following far pointer to physical addresses apply:
+
+| Far pointer values | ZX Bank | ZX Address |
+|-|-|-|
+| 0x010000 -> 0x013fff | 1 | 0xc000 - 0xffff |
+| 0x014000 -> 0x017fff | 3 | 0xc000 - 0xffff |
+| 0x018000 -> 0x01bfff | 4 | 0xc000 - 0xffff |
+| 0x01c000 -> 0x01ffff | 6 | 0xc000 - 0xffff |
+
+This would make dealing with static data within banks challenging, however, if you mark a variable as `__banked`, then sccz80 will automatically convert between the physical address and a far address seamlessly. for example the following snippets demonstrate how it's possible to access banked memory naturally:
+
+```
+extern __banked char arr[];
+extern __banked int i;
+extern __banked char *cptr;
+
+
+int x = i + 2;
+
+char *__far ptr = &arr[2];
+
+char c = *cptr;
+```
+
+
+
+
 #### Far pointer calling
 
-In order to support calling routines located in banked memory, you will need to implement the `l_farcall`support function. This takes ehl as the far address to call. 
+In order to support calling routines located in banked memory, you will need to implement the `l_farcall`support function. This takes ehl as the `__far` address to call. 
 
-Note that for some targets (eg +zx), the heap and `#pragma bank` data occupy a different address spaces, so pointers are not convertible. 
+To convert to a `__bank` and address you'll need to convert the pointer using `l_far_page` or a close variant.
 
 # Trampoline function calls (sccz80 and zsdcc)
 
