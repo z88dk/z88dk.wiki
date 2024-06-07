@@ -79,7 +79,7 @@ A good option to transfer a CP/M program is the "[ctools04.zip](http://zimmers.n
 
 ### Graphics
 
-Graphics support libraries are available for three different resolution modes:  lorez (gfx128, gfx128udg -zorg=16384), hirez (gfx128hr) and ultra-hirez (gfx128hr480)
+Graphics support libraries are available for fourdifferent resolution modes:  lorez (gfx128), mid-rez (gfx128udg -zorg=16384), hirez (gfx128hr) and ultra-hirez (gfx128hr480)
 
 ![](images/platform/c128chess.jpg) ![](images/platform/c128rabbit.png)
 
