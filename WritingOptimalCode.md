@@ -124,7 +124,7 @@ sccz80 can optimise access to variables near the top of the stack.
 
 ## Use (in)equality operators by preference (sccz80)
 
-The z80 can do equality and inequality operations much faster than other comparative operations, so use `x == 0` or `x != y` in preference to `x < y` or `x <= y` for `for()` and `while()` loops.
+The z80 can do equality and inequality operations much faster than other comparative operations, so use `x == 0` or `x != y` in preference to `x < y` or `x <= y` for `if()` expressions and `for()` and `while()` loops.
 
 ## Avoid inserting debugging code (sccz80)
 
