@@ -92,7 +92,7 @@ A slightly higher resolution (160x75) is also available. This library will precl
 
     *-lgfxbee
 
-On the Premium models, full graphics expansion for 16 PCG pages, 640x275:
+On the Premium models, full graphics expansion for 16 PCG pages (model >= p256k), 640x275:
 
     *-lgfxbee640
 
@@ -119,6 +119,7 @@ The audio format can be slightly adjusted:
 # Emulator hints
 
 A good emulator is UBEE512, available in the [Microbee Software Preservation Project](http://http://www.microbee-mspp.org.au/repository)
+The emulator must be configured for models >= p256k to run properly the 640px graphics library (mb.bat by default is set to p128k).
 
 To run the ".BEE" native files:
     RUNM "program.bee"
