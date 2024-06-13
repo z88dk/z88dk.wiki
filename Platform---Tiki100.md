@@ -34,6 +34,6 @@ Plotting automatically detects which screen mode and plots a pixel accordingly. 
 ### Emulator hints
 
 Currently the best TIKI-100 emulator we know is [MAME](http://www.mamedev.org/).
-Another good option is the [Djupdal's Tiki-100 emulator](http://www.djupdal.org/tiki/emulator/), even if it is currently less accurate (i.e. it lacks the sound support).
+Another good option is the [Djupdal's Tiki-100 emulator](http://www.djupdal.org/tiki/emulator/), even if it is currently less accurate (i.e. it lacks the sound support) and requires a different disk image format (-Cz--container=raw -Cz--extension=.dsk).
 
 Using the options `-create-app -subtype=tiki100` (or `-create-app -subtype=tiki100_400k`) a TIKI-100 compatible disk is generated as part of the compilation. 
