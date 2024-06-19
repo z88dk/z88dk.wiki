@@ -59,7 +59,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [MicroBee](Platform---Microbee)| Yes |  40x25,64x16,80x24 | 80x50,128x32,160x48 and optional 640x275, 512x256, 320x275, 160x75 | CP/M | 1 bit| Native console: 64x16 when in RUNM mode, 80x24 when used as an extension library to the CP/M base | 
 [Mikro 80](Platform--Mikro80) | 64x32 |  64x32 | 128x64 | No | No |
 [Mitsubishi Multi8](Platform---Mitsubishi-Multi8)| Yes |  40x25, 80x25 | 640x200 | No | PSG |
-[MSX](Platform---MSX)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour) |  256x192| No | 1 bit +PSG | GFXLIB by Rafael de Oliveira Jannone| 
+[MSX](Platform---MSX)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour) |  256x192| No | 1 bit, 4 bit, PSG | GFXLIB by Rafael de Oliveira Jannone| 
 [Nabu PC](Platform---Nabu)| 32x24 | 32x24 | 256x192 | No | PSG |
 [Nascom](Platform---Nascom)| 48x16 | 48x16 - default| 96x48 | (CP/M) | No | | 
 [Grundy Newbrain](Platform---Grundy-Newbrain)| Yes | No | No* | (CP/M) | No | * could work on expanded systems in non-standard mode, via [stream functions](Platform---Grundy-Newbrain#newbrain-specific-functions) | 
@@ -100,7 +100,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [SORD M5](Platform---Sord-M5)| 32x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour)| 256x192 | No | PSG (+ 1 bit) | Most of GFXLIB by Rafael de Oliveira Jannone | 
 [S-OS (The Sentinel)](Platform---SOS)| OS calls | No  | No |  Yes | No | Multi platform OS published in a Japanese PC magazine | 
 [Специалист/Specialist](Platform--Special)| 48x32  | 48x32 | 384x256 | No | No |  |
-[Spectravideo SVI](Platform---Spectravideo)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour),  80x24 (SV-806)| 256x192 | No | 1 bit +PSG | GFXLIB by Rafael de Oliveira Jannone| 
+[Spectravideo SVI](Platform---Spectravideo)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour),  80x24 (SV-806)| 256x192 | No | 1 bit, 4 bit, PSG | GFXLIB by Rafael de Oliveira Jannone| 
 [Sprinter](Platform---Peters-Plus-Sprinter)| 80x35 | 80x35 (Colour)| 80x35 -default | Yes | No | Experimental port. Developed under the SPRINT emulator| 
 [Tatung Einstein](Platform---Tatung-Einstein)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour), 80x25 (TK-02)  | 256x192 | Yes | No | Extension library to CP/M.Most of GFXLIB by Rafael de Oliveira Jannone|
 [Tesla Ondra](Platform--Ondra-Vili) | 40x32 | 40x32 | 320x256 | No | No | |[TI82](Platform---TI-Calculators)| 16x8 | 32x8 (B&W) | No | 
@@ -110,7 +110,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [TI85](Platform---TI-Calculators)| 21x8 | 32x8 (B&W)  | 128x64| No | 1 bit| Sound output via infrared port| 
 [TI86](Platform---TI-Calculators)| 21x8 | 32x8 (B&W)  | 128x64| No | 1 bit| Sound output via infrared port| 
 [TIM-011](Platform---TIM011) | 80x24| 64x32 | 512x256 | CP/M | No  | CP/M base libraries| 
-[TIKI-100](Platform---Tiki100) | Yes | 128x32,64x32,32x32 | 1024x256 | CP/M | PSG only | Extension library to the CP/M base| 
+[TIKI-100](Platform---Tiki100) | Yes | 128x32,64x32,32x32 | 1024x256 | CP/M | 4 bit, PSG | Extension library to the CP/M base| 
 [Toshiba Pasopia 7](Platform---Toshiba-Pasopia7) | No | 40x25 | 80x25 | No | No | |
 [TRS-80](Platform---TRS80) | 64x16 (80x72) | 64x16 - default| 128x48 384x192 512x192 640x240 | No | 1 bit| Sound output via cassette port, 80x72 on Model II |
 [TRS80 M100, & Kyotronic compatibles](Platform---M100) | 40x8  | No |  240X64 | No | No | | 
