@@ -37,7 +37,7 @@ The z88dk compiled programs are automatically converted into Intel HEX files, wh
 
     g800 -machine=e200 a.ihx
 
-At the emulated calculator's prompt, enter  'g100'  to run the program.
+At the emulated calculator's prompt, enter  'mon'  to switch from run mode to the machine language monitor, and then  'g100'  to run the program.
 
 
 ### Web links
