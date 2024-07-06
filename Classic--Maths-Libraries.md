@@ -35,11 +35,12 @@ __Genmath can only be used with the sccz80 compiler.__
 
 math48 is the default newlib floating point library, and it has been imported into classic from the newlib. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It utilises the z80 alternate register set and therefore can't run on all classic targets.
 
-math48 can be used with both sccz80 and zsdcc compilers, and is marginally faster than genmath.
+math48 can be used with both sccz80 and (with precision loss) zsdcc compilers, and it is marginally faster than genmath.
 
 ## BBC Maths - (40 bit maths from BBC BASIC for z80) - z80/z180/z80n/ez80_z80/kc160/Rabbit
 
-The BBC maths library provides a 32 bit mantissa and 8 bit exponent. It's the same library as the native maths library on the z88. The library makes extensive use of the alternate register set. It can be linked with the alias: `--math-bbc`. 
+The BBC maths library provides a 32 bit mantissa and 8 bit exponent. It's the same library as the native maths library on the z88. The library makes extensive use of the alternate register set. It can be linked with the alias: `--math-bbc`.
+
 __BBC Maths can only be used with the sccz80 compiler.__
 
 
