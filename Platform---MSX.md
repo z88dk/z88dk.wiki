@@ -94,6 +94,12 @@ The file can be loaded from MSX-BASIC with the command:
 
 	bload "a.msx",r
 
+The compilation line given above doesn't provide any file io for applications. To enable file io, use one of the following lines:
+
+        zcc +msx -create-app -subtype=diskio --msxdos1 adv_a.c
+        zcc +msx -create-app -subtype=diskio --msxdos2 adv_a.c
+
+
 ### MSXDOS subtype
 
 z88dk provides MSXDOS1 (using CP/M bdos calls) and MSXDOS2 (using MSXDOS2 API calls) libraries for accessing files on disc.
