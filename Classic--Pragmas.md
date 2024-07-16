@@ -61,7 +61,7 @@ In RAM:
 
 | Option | Default | Target | Detail
 |-|-|-|-|
-| `CLIB_FARHEAP_BANKS=x` | 0 | +msx, +aquarius, +zx | Configure the number of banks the heap is configured to use. Specify -1 to use all avaialble memory. |
+| `CLIB_FARHEAP_BANKS=x` | 0 | +msx, +aquarius, +zx | Configure the number of banks the heap is configured to use. Specify -1 to use all available memory. |
 | `CLIB_FARHEAP_FIRST=x` | 0x70 | +msx | Configures the first bank_mapping (out of 256) to assign to the farheap. This allows programs to be built using both `__banked` and farheap features. |
 |  `CLIB_FARHEAP_USE_INTERNAL=0/1` | 1 | +sam | Uses internal memory for the farheap. This will provide ~390k of heap on a 512k model.|
 |  `CLIB_FARHEAP_USE_EXTERNAL=0/1` | 0 | +sam | Uses external memory for the farheap. If fully expanded, this will provide an additional 4MB of farheap. |
