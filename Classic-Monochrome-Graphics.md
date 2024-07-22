@@ -266,6 +266,6 @@ z88dk provides a monochrome sprite editor in source code format, in the {z88dk}/
 
 External alternatives are:
 
-[SpEdito - Marcello Zaniboni's Sprite Editor](http://www.marcellozaniboni.net/spedito/index.html)
+[SpEdito - Marcello Zaniboni's Sprite Editor](https://www.marcellozaniboni.net/retro.php)
 
 [SevenuP - Jaime Tejedor Gómez's Sprite Editor](http://metalbrain.speccy.org/)
