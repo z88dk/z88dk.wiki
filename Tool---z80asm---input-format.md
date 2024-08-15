@@ -70,6 +70,26 @@ A label is defined at the start of a line by prefixing a symbol with
 a dot (```.```) or suffixing it with a colon (```:```), i.e. either ```.label``` 
 or ```label:```. The symbol may be used to refer to address in the object code.
 
+### Local Labels
+
+A label started with a '@' is a local label, whose full name is the name
+of the previous non-local label, the '@' sign and the local name. Local 
+labels can be repeated in the same source file, and are resolved to the
+nearest definition. They can also be referenced by the full name.
+
+```
+    subroutine:                 ; previous non-local label
+    @here:                      ; defines label subroutine@here
+        jr @here                ; jumps to subroutine@here
+    
+    sub2:                       ; another non-local label
+    @here:                      ; defines label sub2@here
+        jr @here                ; jumps to sub2@here
+
+    main:
+        call subroutine@here    ; refer to a local label full name
+```
+
 ### Numbers
 
 The assembler accepts numbers in decimal, hexadecimal, octal and binary. 
