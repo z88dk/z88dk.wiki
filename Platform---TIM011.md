@@ -38,6 +38,13 @@ The TIM-011 subtype provides support for high resolution graphics and generic co
 
 An .img disc image (including a .COM file) will be created as a result.
 
+The -lm standard math library cannot be used with this target, use one of these parameters instead:
+
+`--math32`
+`--math-dai32`
+`--math-bbc`
+`-lmath48_z180`
+
 ### Graphics support
 
 The resolution of the display is 512x256. Under cP/M itself a 6x10 font is used to provide a
