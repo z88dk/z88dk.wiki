@@ -72,8 +72,8 @@ or ```label:```. The symbol may be used to refer to address in the object code.
 
 ### Local Labels
 
-A label started with a '@' is a local label, whose full name is the name
-of the previous non-local label, the '@' sign and the local name. Local 
+A label started with a ```@``` is a local label, whose full name is the name
+of the previous non-local label, the ```@``` sign and the local name. Local 
 labels can be repeated in the same source file, and are resolved to the
 nearest definition. They can also be referenced by the full name.
 
