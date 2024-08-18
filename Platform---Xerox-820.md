@@ -1,6 +1,6 @@
 # Xerox X820
 
-* Z80 @ 2.5 Mhz
+* Z80 @ 2.5 Mhz / @4Mhz (x820-ii)
 * 64k RAM
 * 80x24 character based display
 
@@ -21,7 +21,7 @@
 * [x] Lores graphics
 * [ ] Hires graphics
 * [ ] PSG sound
-* [ ] One bit sound
+* [x] One bit sound (x820-ii)
 * [ ] Inkey driver
 * [ ] Hardware joystick
 * [x] File I/O
