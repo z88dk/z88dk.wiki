@@ -12,7 +12,7 @@
 ## Aquarius Plus hardware
 
 * Z80 @ 3.5Mhz
-* 512kb RAM (expandable to 52kb)
+* 512kb RAM 
 * 8kb ROM (Microsoft BASIC)
 * Display capabilities
   * 40x25 character mapped display with redefinable PCG
