@@ -25,8 +25,8 @@ The resulting .imd file is a valid disk image for both the Xbeaver and MAME emul
 
 The Alphatronic PC supports 40 and 80 column modes and the corresponding lores graphical. You can switch modes using `console_ioctl()` with the following mode values:
 
-* Mode 0: 40x24 text, 80x48 graphics
-* Mode 1: 80x24 text, 160x48 graphics
+* Mode 0: 40x24 text, 80x72 graphics
+* Mode 1: 80x24 text, 160x72 graphics
 
 Colour is supported in both modes.
 
