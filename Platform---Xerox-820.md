@@ -39,4 +39,4 @@ Will create a raw disc image suitable for use by CP/M
 
 ## Lores graphics
 
-Lores graphics uses an incomplete character to represent a pixel which results in pixels not actually adjoining. By calling `gfx_set_fatpix(0)` an alternate mode is enabled which doubles the vertical resolution, and provides for squarer pixels at the cost of more whitespace.
+The default lores graphics resolution is 80x24, which uses an incomplete character to represent a pixel which results in pixels not actually adjoining. By calling `gfx_set_fatpix(0)` an alternate 80x48 mode is enabled which doubles the vertical resolution, and provides for squarer pixels at the cost of more whitespace.
