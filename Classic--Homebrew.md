@@ -86,7 +86,7 @@ We can see that a sensible symbolic disassembly is achieved which means that we'
 The "Monitor/OS" for this machine exposes a couple of functions that permit reading and writing to the console. What that console is (serial, crt, TCP/IP connection) is of no concern to us. We just have the following entry points that we could call:
 
 * `$1000` - print character to console (character in a)
-* `$1003` - wait for console (returns a=chaacter read from keyboard)
+* `$1003` - wait for console (returns a=character read from keyboard)
 
 ### Printing to the console
 
@@ -106,6 +106,7 @@ __asm
     push    bc
     ld      a,l
     call    $1000
+    ret
 __endasm;
 } 
 ```
@@ -148,6 +149,7 @@ __asm
     call    $1003
     ld      l,a     ;Return the result in hl
     ld      h,0
+    ret
 __endasm;
 }
 ```
