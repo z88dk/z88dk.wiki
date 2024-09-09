@@ -246,7 +246,7 @@ For this tutorial we've mostly relied on the default configurations for various 
 
 ## Switching compilers
 
-This tutorial has used the default `sccz80` compiler. You can switch to using sdcc by adding the command line option `-compiler=sdcc` however if you do, you should ensure that hardware/firmware file is either written in assembler or compiled itself with sccz80.
+This tutorial has used the default `sccz80` compiler. You can switch to using sdcc by adding the command line option `-compiler=sdcc`  if sdcc supports your chosen CPU. However if you do, you should ensure that hardware/firmware file is either written in assembler or compiled itself with sccz80.
 
 ## Custom CRT0
 
