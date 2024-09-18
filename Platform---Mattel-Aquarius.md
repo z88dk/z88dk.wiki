@@ -141,6 +141,12 @@ Note for the Aquarius+, high resolution graphics are supported and the default l
 
 Compiling with `-clib=aqplus` allows access to fcntl provided by the ESP32 and attached SD storage.
 
+By default when `-create-app` is supplied, a .caq file is produced, providing `-subtype=aqx -create-app` will create a .aqx which can be loaded and run with, for example:
+
+    run a.aqx
+
+
+
 ### 512k memory support
 
 The extra memory of the Aquarius+ can be accessed in a number of ways:
