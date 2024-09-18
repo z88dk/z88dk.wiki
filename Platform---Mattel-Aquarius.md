@@ -109,17 +109,16 @@ The stack address chosen is at the top of unexpanded RAM. If your program requir
 
 The ROM printer doesn't appear to work correctly when used from cartridges. If you wish to print to console then you should use `--generic-console` to switch to the generic console.
 
-### Banked program support (Aquarius+)
-
-Compiling with `-subtype=banked` will enable banking support and the code to automatically load banked code from the attached ESP32/sd card. With this option a `.bin` file will be generating along with a series of `..BANK_nn.bin` files.
-
-To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` where `xxxx` is the filename which is then appended with `.01` ... `.1d`. For ease of sharing code with other banked systems, z88dk refers to the banks as `1 .. 29` which map into AQ+ banks `35 .. 63`.
 
 ## Graphics support
 
 Although the text display is 40x25, the top line also controls the border colour. As a result, z88dk deliberately doesn't use the top row of the screen reducing the resolution to 40x24.
 
 Lores graphics by default is 80x72, a more evenly sized 80x48 graphical mode is available by linking `-lgfxaq48`.
+
+
+
+## Aquarius Plus library
 
 Compiling with `-clib=aqplus` enables Aquarius Plus support which provides additional screen modes.
 
@@ -137,14 +136,11 @@ Note that only one of tile map or bitmap mode can be enabled at one time. When t
 
 Note for the Aquarius+, high resolution graphics are supported and the default lores graphics resolution is 80x48.
 
-## Aquarius Plus library
-
-Compiling with `-clib=aqplus` allows access to fcntl provided by the ESP32 and attached SD storage.
+Compiling with `-clib=aqplus` also provides access to files attached to the ESP32 and associated SD storage.
 
 By default when `-create-app` is supplied, a .caq file is produced, providing `-subtype=aqx -create-app` will create a .aqx which can be loaded and run with, for example:
 
     run a.aqx
-
 
 
 ### 512k memory support
@@ -154,7 +150,15 @@ The extra memory of the Aquarius+ can be accessed in a number of ways:
 * [Banked executable](https://github.com/z88dk/z88dk/wiki/More-Than-64k#__banked-function-calls-classic-sccz80-and-zsdcc)
 * [Far memory](https://github.com/z88dk/z88dk/wiki/More-Than-64k#far-memory-classic---sccz80)
 
-By default, far memory will start using banks from bank 35, this can be configured with `-pragma-define:CLIB_FARHEAP_FIRST=nn`. The size of the heap can be configured with `-pragam-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of 16k banks to use.
+By default, the far heap will start from bank 35, this can be configured with `-pragma-define:CLIB_FARHEAP_FIRST=nn`. The size of the heap can be configured with `-pragam-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of 16k banks to use.
+
+### Banked program support
+
+Compiling with `-subtype=banked` will enable banking support and the code to automatically load banked code from the attached ESP32/sd card. With this option a `.bin` file will be generating along with a series of `..BANK_nn.bin` files.
+
+To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` where `xxxx` is the filename which is then appended with `.01` ... `.1d`. For ease of sharing code with other banked systems, z88dk refers to the banks as `1 .. 29` which map into AQ+ banks `35 .. 63`.
+
+
 
 ## Emulators
 
