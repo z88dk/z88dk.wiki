@@ -51,6 +51,7 @@ To get the program from tape, use the 'L' command, followed by 'G6000' to run it
 # CP/M
 
 Most of the Sharp systems required hardware extensions to run CP/M
+
 Currently z88dk permits the following build options:
 
 MZ-80A or MZ-80B compatible floppy disk image file
