@@ -54,9 +54,11 @@ Most of the Sharp systems required hardware extensions to run CP/M
 Currently z88dk permits the following build options:
 
 MZ-80A or MZ-80B floppy disk format
+
     zcc +cpm -create-app -subtype=mz80 --generic-console program.c
 
 MZ-800 or MZ-700 with MZ-1U06
+
     zcc +cpm -create-app -subtype=mz800 --generic-console program.c
 
 The older MZ-80 models keep the expansion system silent, to boot from disk type "FD" or "F" depending on the MONITOR version.
