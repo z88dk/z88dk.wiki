@@ -154,9 +154,9 @@ By default, the far heap will start from bank 35, this can be configured with `-
 
 ### Banked program support
 
-Compiling with `-subtype=banked` will enable banking support and the code to automatically load banked code from the attached ESP32/sd card. With this option a `.bin` file will be generating along with a series of `..BANK_nn.bin` files.
+Banking support is enabled by default and will automatically load banked code from the attached ESP32/sd card. With this option a `.bin` file will be generating along with a series of `.._BANK_nn.bin` files.
 
-To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` where `xxxx` is the filename which is then appended with `.01` ... `.1d`. For ease of sharing code with other banked systems, z88dk refers to the banks as `1 .. 29` which map into AQ+ banks `35 .. 63`.
+To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` where `xxxx` is the filename which is then appended with `01.bin` ... `1D.bin`. For ease of sharing code with other banked systems, z88dk refers to the banks as `1 .. 29` which map into AQ+ banks `35 .. 63`.
 
 
 
