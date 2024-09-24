@@ -5,7 +5,7 @@ Many features can be tested programmatically using `<features.h>` which is gener
 _Not all columns are visible. Horizontal scroll to see them._
 
  | Machine | Native Console I/O | [Portable Console](Classic-GenericConsole) | ["Monochrome" Graphics](library/monographics) | [File I/O](library/stdio) | [Sound](library/sound) | Other features / notes | 
- |------|------|------|------|------|------|------|
+ |------------|------------|------------|------------|------------|------------|------------|
 [ABC80](Platform---Luxor-ABC80) | Yes | 40x24 | 78x72 | No | No | 
 [ABC800](Platform---Luxor-ABC800)| Yes | No | No | No | No | Untested |
 [Agon Light](Platform---AgonLight) | Yes | Yes | Yes| No | No | |
