@@ -78,6 +78,8 @@
 * [x] File I/O
 * [x] Far heap
 * [ ] Interrupts
+    * [ ] IM1
+    * [ ] IM2
 * [ ] RS232
 
 ## Quick start
