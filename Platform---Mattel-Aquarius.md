@@ -40,12 +40,12 @@
 * [x] PSG sound
     * [ ] ETracker (SAA tracker)
     * [ ] PSG Lib (SN76489)
-    * [ ] Arkos2 Player (AY)
+    * [x] Arkos2 Player (AY)
     * [x] WYZ Player (AY)
     * [x] Vortex tracker (AY)
 * [x] One bit sound  (on the keyboard speaker)
 * [x] Inkey driver
-* [ ] Hardware joystick
+* [x] Hardware joystick
 * [ ] File I/O
 * [ ] Far heap
 * [ ] Interrupts
@@ -69,16 +69,16 @@
 * [x] PSG sound
     * [ ] ETracker (SAA tracker)
     * [ ] PSG Lib (SN76489)
-    * [ ] Arkos2 Player (AY)
+    * [x] Arkos2 Player (AY)
     * [x] WYZ Player (AY)
     * [x] Vortex tracker (AY)
 * [x] One bit sound  (on the keyboard speaker)
 * [x] Inkey driver
-* [ ] Hardware joystick
+* [x] Hardware joystick
 * [x] File I/O
 * [x] Far heap
-* [ ] Interrupts
-    * [ ] IM1
+* [x] Interrupts
+    * [x] IM1
     * [ ] IM2
 * [ ] RS232
 
@@ -152,13 +152,13 @@ The extra memory of the Aquarius+ can be accessed in a number of ways:
 * [Banked executable](https://github.com/z88dk/z88dk/wiki/More-Than-64k#__banked-function-calls-classic-sccz80-and-zsdcc)
 * [Far memory](https://github.com/z88dk/z88dk/wiki/More-Than-64k#far-memory-classic---sccz80)
 
-By default, the far heap will start from bank 35, this can be configured with `-pragma-define:CLIB_FARHEAP_FIRST=nn`. The size of the heap can be configured with `-pragam-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of 16k banks to use.
+By default, the far heap will start from RAM page 36, this can be configured with `-pragma-define:CLIB_FARHEAP_FIRST=nn`. The size of the heap can be configured with `-pragam-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of 16k banks to use.
 
 ### Banked program support
 
 Banking support is enabled by default and will automatically load banked code from the attached ESP32/sd card. With this option a `.bin` file will be generating along with a series of `.._BANK_nn.bin` files.
 
-To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` where `xxxx` is the filename which is then appended with `01.bin` ... `1D.bin`. For ease of sharing code with other banked systems, z88dk refers to the banks as `1 .. 29` which map into AQ+ banks `35 .. 63`.
+To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` where `xxxx` is the filename which is then appended with `_BANK_00.bin` ... `_BANK_1f.bin`. For ease of sharing code with other banked systems, z88dk refers to the banks as `0 .. 31` which map into AQ+ RAM pages `32 .. 63`.
 
 
 
@@ -177,11 +177,9 @@ For emulators that can read the .caq format, the following procedure should be u
 - at the "OK" prompt, type `RUN` <ENTER>
 - Press <ENTER> then play the "filename.caq" cassette file (code)
 
-The easiest way to test with the Aquarius Plus emulator is to copy the generated .bin file into the emulated drive and then:
+The easiest way to test with the Aquarius Plus emulator is to use the `-subtype=aqx` option and copy the generated .aqx file into the emulated drive and then:
 
-    load "a.bin",14768
-    call 14768
-
+    run a.aqx
 
 # Links
 
