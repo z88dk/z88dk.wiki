@@ -14,6 +14,7 @@
 * Z80 @ 3.5Mhz (or 7Mhz)
 * 512kb RAM 
 * 8kb ROM (Microsoft BASIC)
+* 16kb Extended plusBasic ROM
 * Display capabilities
   * 40x25 character mapped display with redefinable PCG
   * 80x25 character mapped display
