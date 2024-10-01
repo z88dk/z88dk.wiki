@@ -16,8 +16,9 @@
 * 8kb ROM (Microsoft BASIC)
 * Display capabilities
   * 40x25 character mapped display with redefinable PCG
-  * 
+  * 80x25 character mapped display
   * 320x200 hi-resolution screen with 40x25 colour resolution
+  * 160x200 bitmapped mode, 16 colours per pixel
   * Tile map mode
   * Hardware sprites
 * 2x AY-3-8190
