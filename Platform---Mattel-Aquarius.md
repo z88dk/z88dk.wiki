@@ -22,7 +22,7 @@
   * Tile map mode
   * Hardware sprites
 * 2x AY-3-8190
-* ESP32 providing file and network facilities
+* ESP32 providing file, network, and XBox bluetooth controller facilities
 
 # Classic library support (`+aquarius`)
 
