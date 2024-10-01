@@ -11,12 +11,13 @@
 
 ## Aquarius Plus hardware
 
-* Z80 @ 3.5Mhz
+* Z80 @ 3.5Mhz (or 7Mhz)
 * 512kb RAM 
 * 8kb ROM (Microsoft BASIC)
 * Display capabilities
   * 40x25 character mapped display with redefinable PCG
-  * 320x192 hiresolution screen with 40x24 colour resolution
+  * 
+  * 320x200 hi-resolution screen with 40x25 colour resolution
   * Tile map mode
   * Hardware sprites
 * 2x AY-3-8190
@@ -128,11 +129,14 @@ The screen mode value is passed directly through to the hardware and is bit orie
 
 | Bit number | Value | Purpose |
 | - | - | - |
-| 0 | 1 | Enable text mode (40x24)|
+| 0 | 1 | Enable text mode (40x25)|
 | 1 | 2 | Enable tile map mode |
 | 2 | 4 | Enable bitmap mode (320x200)|
 | 3 | 8 | Enable sprites |
 | 4 | 16 | Text mode priority (i.e. on top of other modes) |
+| 5 | 32 | Remap border character to offset 1023 (offset 2047 in 80-columns mode) |
+| 6 | 64 | Enable 80 column text mode |
+| 7 | 128 | Map in 2nd text page |
 
 Note that only one of tile map or bitmap mode can be enabled at one time. When text mode is enabled, the `--generic-console` preferentially prints to the text layer, however graphics will preferentially plot to the bitmap layer.
 
