@@ -17,10 +17,10 @@
 * 36kb Extended plusBasic ROM
 * Display capabilities
   * 40x25 character mapped display with redefinable PCG
-  * 80x25 character mapped display
-  * 320x200 hi-resolution screen with 40x25 colour resolution
-  * 160x200 bitmapped mode, 16 colours per pixel
-  * Tile map mode
+  * 80x25 character mapped display with redefinable PCG
+  * 320x200 hi-resolution bitmap with 40x25 colour resolution
+  * 160x200 hi-color bitmap with 16 colours per pixel
+  * 40x25 Tile map mode
   * Hardware sprites
 * 2x AY-3-8190
 * ESP32 providing file, network, and XBox bluetooth controller facilities
