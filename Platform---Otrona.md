@@ -20,10 +20,17 @@ It is also possible to add "-Cz--container=imd" and produce a .imd file
 ### Emulator hints
 
 Please be aware that [MAME](http://www.mamedev.org/) is not yet working correctly and instabilities may happen.
-Later versions seem more stable but may fail booting CP/M.
+Later versions seem more stable but may fail booting CP/M. A known good MAME version is 0.228.
 
 The command line options to boot CP/M and use the created disk image will be something like:
 
     mame attache -flop1 oattache.td0 -flop2 a.dsk
 
 After the CP/M boot, just enter 'b:app.com' to run the program.
+
+
+## Links
+
+[Boot disk oattache.td0](http://www.retroarchive.org/maslin/disks/otrona/)
+
+[Technical Manual (July 1983)](https://archive.org/details/bitsavers_otronaOtroanualJul83_10040178/mode/2up)
