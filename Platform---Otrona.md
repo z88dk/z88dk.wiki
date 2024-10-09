@@ -21,13 +21,10 @@ It is also possible to add "-Cz--container=imd" and produce a .imd file
 
 The keyboard click sound can be disabled like this:
 
-`#include <cpm.h>`
+`#include <arch/attache.h>`
 
-`#define attache_kbclick(a) {bios(BIOS_CONOUT,27,0);bios(BIOS_CONOUT,64,0);bios(BIOS_CONOUT,9,0);bios(BIOS_CONOUT,a,0);}`
+`kbd_click(0);`
 
-`attache_kbclick(0);`
-
-This will take effect after the first reboot of the system. From then on, the keyboard sounds will be permanently disabled.
 
 ### Emulator hints
 
