@@ -80,7 +80,7 @@ To create a CP/M compatible program:
 In place of "lifeboat", you can use:
 
 	lifeboat	- ATON CP/M and LifeBoat CP/M (TRS-80 Model II only)
-	ptcpm		- Pickels & Trout CP/M
+	ptcpm		- Pickels & Trout CP/M or CP/M Plus
 	fmgcpm		- FMG CP/M
 
 
