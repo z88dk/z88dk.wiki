@@ -136,7 +136,7 @@ Some hardware specific functions have been adapted to run on both native platorm
 * **-ltrs80_cpm**, **-lgfxtrs80**, **-lgfxtrs80m2**, **-lgfxeg2000**, **-lgrafyx4**, **-lgrafyx4_3**  ([TRS-80 and clones](Platform---TRS80))
 * `-subtype=omikron` ([TRS-80 Model I](Platform---TRS80)) Omikron CP/M disk image
 * `-subtype=lifeboat`, **-lgfxtrs80m2** ([TRS-80 Model II](Platform---TRS80)) LifeBoat or ATON CP/M disk image
-* `-subtype=ptcpm`, **-lgfxtrs80m2** ([TRS-80 Model II](Platform---TRS80)) Pickles & Trout CP/M disk image
+* `-subtype=ptcpm`, **-lgfxtrs80m2** ([TRS-80 Model II](Platform---TRS80)) Pickles & Trout CP/M or CP/M Plus disk image
 * `-subtype=fmgcpm`, **-lgfxtrs80m2** ([TRS-80 Model II](Platform---TRS80)) FMG CP/M disk image
 * `-subtype=holmes`, ([TRS-80](Platform---TRS80)) Holmes VID-80 upgrade CP/M disk image
 * `-subtype=merchant`, ([TRS-80 Model III](Platform---TRS80)) Memory Merchant CP/M disk image
