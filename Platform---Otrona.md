@@ -30,7 +30,14 @@ The keyboard click sound can be disabled like this:
 
 Please be aware that [MAME](http://www.mamedev.org/) is not yet working correctly and instabilities may happen.
 Later versions (after v0.228) fail booting CP/M at the first attempt. 
-To overcame this, after starting the emulator wait for the ROM BIOS message, then press right ALT, F3, (and right ALT again if you need the full keyboard emulation).
+To overcame this, after starting the emulator wait for the ROM BIOS message, then press:
+
+right ALT,
+
+F3,
+
+(and right ALT again if you need the full keyboard emulation).
+
 The Attachè's CP/M includes a 'VALET' menu which pops up by pressing CTRL-ESC, but the ESC key needs to be remapped on MAME to avoid the operating system to intercept it.
 
 The command line options to boot CP/M and use the created disk image will be something like:
