@@ -32,9 +32,9 @@ Please be aware that [MAME](http://www.mamedev.org/) is not yet working correctl
 Later versions (after v0.228) fail booting CP/M at the first attempt. 
 To overcame this, after starting the emulator wait for the ROM BIOS message, then press:
 
-right ALT,
+right ALT (for a partial keyboard emulation),
 
-F3,
+F3 (to RESET the emulated system),
 
 (and right ALT again if you need the full keyboard emulation).
 
