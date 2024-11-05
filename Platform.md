@@ -58,6 +58,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Micro 8085](Platform--Micro8085) | - |  - | - | No | No |
 [MicroBee](Platform---Microbee)| Yes |  40x25,64x16,80x24 | 80x50,128x32,160x48 and optional 640x275, 512x256, 320x275, 160x75 | CP/M | 1 bit| Native console: 64x16 when in RUNM mode, 80x24 when used as an extension library to the CP/M base | 
 [Mikro 80](Platform--Mikro80) | 64x32 |  64x32 | 128x64 | No | No |
+[Micronique Hector](Platform---Hector) | Yes | 28x9 or 30x28 | 112x77 or 240xx226 | No | No |
 [Mitsubishi Multi8](Platform---Mitsubishi-Multi8)| Yes |  40x25, 80x25 | 640x200 | No | PSG |
 [MSX](Platform---MSX)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour) |  256x192| No | 1 bit, 4 bit, PSG | GFXLIB by Rafael de Oliveira Jannone| 
 [Nabu PC](Platform---Nabu)| 32x24 | 32x24 | 256x192 | No | PSG |
