@@ -10,7 +10,8 @@ There are many models in the range, the following have been tested.
 * 112x77 px display with 4 colours / 8 available
 * sn76477 sound generator (unsupported)
 
-## Hector HR
+
+## Hector HR
 
 * Z80 @ 5Mhz
 * 32kb RAM
