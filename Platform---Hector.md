@@ -11,7 +11,7 @@ There are many models in the range, the following have been tested.
 * sn76477 sound generator (unsupported)
 
 
-## Hector HR
+## Hector HR / Hector HRX
 
 * Z80 @ 5Mhz
 * 32kb RAM
@@ -37,7 +37,7 @@ There are many models in the range, the following have been tested.
 * [x] Hires graphics
 * [ ] PSG sound
 * [ ] One bit sound
-* [ ] Inkey driver
+* [x] Inkey driver
 * [ ] Hardware joystick
 * [ ] File I/O
 * [ ] Interrupts
@@ -70,6 +70,10 @@ Because of the low resolution, the generic console within the Hector1 library ut
 Compared to the Hector1, the HR provides a more comfortable programming environment. The firmware appears to force loading of a bootstrap to 0x4c00, setting sp to 0xc000 with the main program loaded to 0x6000. This provides around 24kb of available memory.
 
 The VRAM is located at 0xc000.
+
+# Hector HRX notes
+
+The updated ROM on the HRX is not supported. `--generic-console` must be used to print to the screen and `--hardware-keyboard` must be used to read from the keyboard.
 
 # Graphics
 
