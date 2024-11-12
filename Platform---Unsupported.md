@@ -211,11 +211,6 @@ CP/M computer in a briefcase.
 
 [TPC1 shown in an online museum](http://home.total.net/~hrothgar/museum/TPC1/index.html)
 
-##### Visual Technology 1050
-
-[The Visual 1050 at old-computers.com](http://www.old-computers.com/museum/computer.asp?st=1&c=842)
-
-
 ##### Amstrad 6128+
 
 [Amstrad models and emulator drivers overview](http://www.seasip.demon.co.uk/Cpm/gsxint.html)
@@ -298,11 +293,6 @@ Made in 1978, 7K RAM
 
 http://www.old-computers.com/museum/computer.asp?c=350
 This document about the display of the PC-8201 could be valid also for the PC-8401: https://www.masswerk.at/rc2016/01/04.html
-
-### Micronique Victor / Hector
-
-Two series were made, tbe "Victor II" had more memory and better graphics.
-
 
 ### Micronic 1000
 
