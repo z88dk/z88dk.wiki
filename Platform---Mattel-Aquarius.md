@@ -171,7 +171,7 @@ To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` 
 ## Emulators
 
 * Mame
-* [Aquarius+ emulator](https://github.com/fvdhoef/aquarius-plus/tree/master)
+* [Aquarius+ project page](https://github.com/fvdhoef/aquarius-plus/tree/master) and [emulator](https://github.com/fvdhoef/aquarius-plus/releases)
 * [AquaLite](https://aquarius.je/aqualite/) (Richard Chandler - maintained)
 * [Virtual Aquarius](https://www.zophar.net/aquarius/virtual-aquarius.html) (James the Animal Tamer - no longer maintained) 
 
