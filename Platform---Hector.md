@@ -75,7 +75,11 @@ The VRAM is located at 0xc000.
 
 The updated ROM on the HRX is not supported. `--generic-console` must be used to print to the screen and `--hardware-keyboard` must be used to read from the keyboard.
 
-# Graphics
+# Library notes
+
+## Joysticks
+
+Two hardware joysticks are supported, the fire button for Joystick 1 is SPACE, and for Joystick 2 is TAB. Emulated keyboard joysticks are also available.
 
 ## Palette
 
