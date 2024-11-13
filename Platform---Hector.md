@@ -38,7 +38,7 @@ There are many models in the range, the following have been tested.
 * [ ] PSG sound
 * [ ] One bit sound
 * [x] Inkey driver
-* [ ] Hardware joystick
+* [x] Hardware joystick
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
