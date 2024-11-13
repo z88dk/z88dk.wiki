@@ -77,6 +77,13 @@ The updated ROM on the HRX is not supported. `--generic-console` must be used to
 
 # Graphics
 
+## Palette
+
+The Hector variants support a modifiable palette - each of the 4 pens can be set to one of 8 colours. By default z88dk sets the palette to 
+"black, blue, red, white" which provides a good-enough mapping of the ANSI colours defined in `<conio.h>`. A function has been provided in `<arch/hector.h>` to allow the palette to be redefined. Should you do this, it's recommended that the ANSI palette normalisation code is removed. This can be disabled using the pragma `-pragma-define:CLIB_CONIO_NATIVE_COLOUR=1` 
+
+## Screen dimensions
+
 The screensize of both models is unusual with the result that the hires graphics area is not the same as the generic console area. This has a further knock-on effect that detecting the screen resolution for the `c_plot()` family must be calculated as follows:
 
 ```
