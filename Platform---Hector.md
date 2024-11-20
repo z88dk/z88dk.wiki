@@ -106,4 +106,4 @@ if ( (maxx % 4) == 0 ) maxx = maxx/4; else maxx - (maxx/4)-1;
 # Links
 
 * [DCHector Emulator](http://dchector.free.fr)
-
+* [VB Hector Emulator](http://hectorvictor.free.fr/index.php?page=8ALh79=UoEsI)
