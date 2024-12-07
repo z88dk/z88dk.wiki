@@ -39,9 +39,11 @@ This will create a .CAS file.
 Once compiled, run the SVI emulator and load the "tape" with the /r option.
 
 If you are using the Jimmy Mårdell's ["SVI" emulator](http://www.acc.umu.se/~yarin/sviemu/), you can specify the autoload option:
+
     svi -tapa adv.cas
 
 Other emulators, in example BlueMSX need the full BASIC command to be typed in:
+
     bload "cas:",r
  
 A WAV audio file can be created too, with the following option:
@@ -49,10 +51,17 @@ A WAV audio file can be created too, with the following option:
     zcc  +svi -lm -create-app -subtype=wav program.c
 
 
-### 16K model
+### 16K model (SVI-318)
 
-To run on a 16K machine, you need to move the code origin to the upper half.
-'-zorg=49200' should be a good option for you zcc command line.  Any working address for the 16k model will still work on the 32k models.
+The RAM on a 16k machine is placed at 0xc000, as a result the origin needs to be changed.
+
+For example:
+
+    zcc  +svi -lm -create-app program.c -pragma-define:CRT_ORG_CODE=49200
+
+Will generate a file that will also run on the SVI-328.
+
+
 
 ### ROM cartridge
 
