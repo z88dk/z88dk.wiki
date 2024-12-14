@@ -21,6 +21,10 @@ The generic console allows supporting either a custom font (`-pragma-redirect:CR
 
 You should switch to mode 1 to enable use of the custom font and more than 32 UDGs.
 
+## Colour Palettes
+
+EG2000 machines have been produced for the regional markets with two different palettes: the Genieous emulator calls them "Northern" and "Southern". According to the M.A.M.E. source, the "Southern" palette was used in New Zealand.
+By default, the Northern palette is used in z88dk for named colours,  To support the southern palette machines as well, `eg2000_switch_palette_mode(int)` in <arch/trs80/eg2000.h> can be used for switching between these two palettes. Use 0 for the Northern palette and 1 for the Southern palette.
 
 ## Links
 
