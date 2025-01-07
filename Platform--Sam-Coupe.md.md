@@ -89,7 +89,11 @@ The screen modes are presented as they are for SAM Basic, that is with mode=1 re
 
 ### Startup mode
 
-The pragma `-pragma-define:CLIB_DEFAULT_SCREEN_MODE=XX` (where XX is one of: 1,2,3,4,-1) can be used to configure the startup mode. By default the target will startup in mode 4, but if XX=-1 then the screen mode isn't changed.
+The pragma `-pragma-define:CLIB_DEFAULT_SCREEN_MODE=XX` (where XX is one of: 1,2,3,4,-1) can be used to configure the startup mode. By default the target will startup in mode 4 and clear the screen, but if XX=-1 then the screen mode isn't changed and the screen not cleared.
+
+### Return to BASIC
+
+The pragma `-pragma-define:CRT_ON_EXIT=0x10002` will allow the program to page back in the ROM when it exits and return to SAM Basic.
 
 ## Screen Fonts
 
