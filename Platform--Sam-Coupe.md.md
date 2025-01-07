@@ -91,10 +91,6 @@ The screen modes are presented as they are for SAM Basic, that is with mode=1 re
 
 The pragma `-pragma-define:CLIB_DEFAULT_SCREEN_MODE=XX` (where XX is one of: 1,2,3,4,-1) can be used to configure the startup mode. By default the target will startup in mode 4 and clear the screen, but if XX=-1 then the screen mode isn't changed and the screen not cleared.
 
-### Return to BASIC
-
-The pragma `-pragma-define:CRT_ON_EXIT=0x10002` will allow the program to page back in the ROM when it exits and return to SAM Basic.
-
 ## Screen Fonts
 
 Alternative SAM Coupé fonts can be loaded using .asm files as per the guide in the [Generic Console](https://github.com/z88dk/z88dk/wiki/Classic-GenericConsole) instructions, CH8 format is the same format as used on the SAM (768 bytes for ASCII set, 1096 bytes for extended set).
@@ -126,6 +122,10 @@ Graphic support is available in all 4 modes. The current `textcolor()` value is 
 # Hardware support 
 
 The file [<arch/sam.h>](https://github.com/z88dk/z88dk/blob/master/include/arch/sam.h) defines additional functions and features for controlling the hardware of the target.
+
+## Return to BASIC
+
+The pragma `-pragma-define:CRT_ON_EXIT=0x10002` will allow the program to page back in the ROM when it exits and return to SAM Basic.
 
 ## Interrupts
 
