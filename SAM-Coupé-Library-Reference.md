@@ -12,8 +12,6 @@ Total functions: 158
 
 Missing/Unaccounted for: 62
 
-**Note:** Do not update this table, it is generated off-site.
-
 | SAM C Library | Type | Function | Sam Specific | Addional Details | Matching | Matching Lib | Priority | Status |  
 | ------------- | ---- | -------- | ------------ | ---------------- | -------- | ------------ | -------- | ------ |
 | conio.h | void | blocks(int b); | Y | BASIC Blocks toggle UDG Graphics for foreign chars(1=on/0=off) |  |  | 1 - High | MISSING |  
