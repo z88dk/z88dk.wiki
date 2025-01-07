@@ -119,7 +119,7 @@ Palette changes can be made through the following functions:
 
 Graphic support is available in all 4 modes. The current `textcolor()` value is applied to the plotted pixels. This is particular useful in mode 3/4 where there is no attribute clash. Pixel based operations, primitive drawing, stencils and profiles are supported. The bk* routines for saving and restoring background are not currently available.
 
-# Hardware support 
+## Hardware support 
 
 The file [<arch/sam.h>](https://github.com/z88dk/z88dk/blob/master/include/arch/sam.h) defines additional functions and features for controlling the hardware of the target.
 
