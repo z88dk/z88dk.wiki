@@ -5,7 +5,10 @@ The Sharp PC-Gxxx are programmable calculators featuring C and assembly low leve
 Basic support (24x4 text mode) is provided via BIOS (IOCS) for the following models:
 PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815, PC-G820, PC-G830
 
-Advanced graphics functions are available for:
+Graphics functions are available for:
+PG-G815, PC-E200 series
+
+Graphics functions and compact text option is available for:
 PC-G850, PC-G850S, PC-G850V, PC-G850VS
 
 Sound mod is supported.
@@ -19,7 +22,7 @@ Sound mod is supported.
 
 4 rows text, 144x32 gfx:
 
-    zcc +g800 -clib=g512 -create-app program.c
+    zcc +g800 -clib=g815 -create-app program.c
 
 6 rows text:
 
