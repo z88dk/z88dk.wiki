@@ -13,10 +13,13 @@ Sound mod is supported.
 
 ### Command Line
 
-4 rows text:
+4 rows text, 120x28 gfx:
 
-    zcc +g800 -create-app program.c
+    zcc +g800 -clib=e200 -create-app program.c
 
+4 rows text, 144x32 gfx:
+
+    zcc +g800 -clib=g512 -create-app program.c
 
 6 rows text:
 
