@@ -64,6 +64,8 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Nabu PC](Platform---Nabu)| 32x24 | 32x24 | 256x192 | No | PSG |
 [Nascom](Platform---Nascom)| 48x16 | 48x16 - default| 96x48 | (CP/M) | No | | 
 [Grundy Newbrain](Platform---Grundy-Newbrain)| Yes | No | No* | (CP/M) | No | * could work on expanded systems in non-standard mode, via [stream functions](Platform---Grundy-Newbrain#newbrain-specific-functions) | 
+[NEC PC-6001](Platform---NEC-PC6001) | 32x16, 32x24| 32x16 | 64x48, 128x192, 256x192 | No | PSG only | | 
+[NEC PC-8801](Platform---NEC-PC8801) | 40x25, 80x25 | 40x25, 80x25 | 160x100, 600x200 | No | 1 bit + PSG | Sound supported only on MKII or later models, higher pitch is expected with higher CPU clocks |
 [Nichibutsu My Vision](Platform---Nichibutsu-My-Vision) | No |  32x24 | 256x192 | No | PSG |
 [Nintendo Gameboy](Platform---Gameboy)| 20x18 | 20x18 | 40x36 | No | No | Uses GBDK library | 
 [Osborne 1](Platform---Osborne)| 52x24 |  No | 104x48| CP/M | No | Extension library to the CP/M base (* an official HW mod permitted higher resolutions)| 
@@ -71,8 +73,6 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Otrona Attachè](Platform---Otrona) | 80x25 (ADM3) | No |  320x240 | CP/M | No | Extension library to the CP/M base | 
 [Memotech MTX](Platform---Memotech-MTX)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour)| 256x192 | CP/M | PSG | Most of GFXLIB by Rafael de Oliveira Jannone| 
 [Pac Man HW](Platform---Pacman)| 28x36| No |  84x72* | No | No lib | * the special font provided in support/pacman must be used| 
-[PC-6001](Platform---NEC-PC6001) | 32x16, 32x24| 32x16 | 64x48, 128x192, 256x192 | No | PSG only | | 
-[PC-8801](Platform---NEC-PC8801) | 40x25, 80x25 | 40x25, 80x25 | 160x100, 600x200 | No | 1 bit + PSG | Sound supported only on MKII or later models, higher pitch is expected with higher CPU clocks |
 [Philips P2000](Platform---Philips-P2000)| 40x24| Monochrome 40x24 |  78×72 | No | 1 bit| | 
 [Philips C7420](Platform---Philips-C7420)| 39x20| No |  Not Yet | No | No | | 
 [Philips VG-5000](Platform----Philips-VG5000)| 40x24| 40x24| 80×72 | No | 1 bit| | 
@@ -95,6 +95,9 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Sharp MZ2500](Platform---Sharp-MZ2500) | 40(80)x25 | 40x24, 80x24 | No | No | No  | Initial support, max 24kb | 
 [Sharp X1](Platform---Sharp-X1)| No | 40(80)x25|  320(640)x200  | No | PSG only | | 
 [S1MP3](Platform---S1MP3)| No | Yes | No | No | No | | 
+[Sinclair ZX80](Platform---Sinclair-ZX80) | 32x24| 32x24 (TXT)| 32x24 - default| 64x48[+graylib](library/graylib) | as for ZX81| Good compatibility with ZX81, tricks to try keeping the display stable| 
+[Sinclair ZX81](Platform---Sinclair-ZX81) | 32x24| 32x24 (TXT), [24..85x24](Platform---Sinclair-ZX81#the-vtansi-console-driver) (HRG)| 64x48, 64x72, +HRG [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | [32x24 and 64x24](Platform---Sinclair-ZX-Spectrum#the-standard-zx-spectrum-console-driver) | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 | Yes | 1 bit + PSG| Sprite Pack. Native file IO available for +3 and Microdrive; BASIC driver supports many other disc types. | 
+[Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) | [32x24,64x24] | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) |  256x192 | Yes | 1 bit + PSG|  | 
 [Exidy Sorcerer](Platform---Sorcerer)| 64x30| 64x30 | 128x60| No | No | '--300bps' extra mode in appmake| 
 [Sol20](Platform---Sol20)| No | 64x16 | 64x16 | No | No | | 
 [Sony SMC-70/SMC-777](Platform---SMC-777)| 80x24| 40x25 + 80x25 | 80x50, 160x50, 320x200, 640x200 | CP/M | PSG | Extension library to CP/M.|
@@ -124,8 +127,5 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Xerox 820 / Ferguson BigBoard](Platform---Xerox-820) | 80x24| 80x24 | 80x24| CP/M | 1bit (820ii only) | CP/M base libraries| 
 [Xircom Rex 6000](Platform---Xircom-REX6000) | No  | No | No | No | No | Graham Cobb's stdio library was due to be integrated into z88dk v1.6. The Rex supplies has its own library mostly divergent from the standard z88dk library | 
 [Z80 TV Game](Platform--Z80TVGame) | No  | 21x26 | 168x208 | no | 1bit | |
-[ZX80](Platform---Sinclair-ZX80) | 32x24| 32x24 (TXT)| 32x24 - default| 64x48[+graylib](library/graylib) | as for ZX81| Good compatibility with ZX81, tricks to try keeping the display stable| 
-[ZX81](Platform---Sinclair-ZX81) | 32x24| 32x24 (TXT), [24..85x24](Platform---Sinclair-ZX81#the-vtansi-console-driver) (HRG)| 64x48, 64x72, +HRG modes [+graylib](library/graylib)| No | 1 bit + PSG| Sprite Pack, 1bit sound blanks the screen | 
-[ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | [32x24 and 64x24](Platform---Sinclair-ZX-Spectrum#the-standard-zx-spectrum-console-driver) | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 | Yes | 1 bit + PSG| Sprite Pack. Native file IO available for +3 and Microdrive; BASIC driver supports many other disc types. | 
-[ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) | [32x24,64x24] | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) |  256x192 | Yes | 1 bit + PSG|  | 
+modes [+graylib](library/graylib)| No | 1 bit + PSG| Sprite Pack, 1bit sound blanks the screen | 
 ZXVGS| -| No | - | Yes | -| Not entirely integrated since we're not sure how to classify it!| 
