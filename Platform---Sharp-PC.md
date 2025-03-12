@@ -7,7 +7,7 @@ PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815,
 
 - Graphics functions are available for:  
 PC-G815 (own graphics mode, select "g815")  
-PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815, PC-G820, PC-G830 (For other models, select "e200")
+PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815, PC-G820, PC-G830 (select "e200")
 
 - Graphics functions and compact text option is available for:  
 PC-G850, PC-G850S, PC-G850V, PC-G850VS (select "g850b" and "g850")
