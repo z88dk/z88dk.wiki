@@ -6,10 +6,10 @@ Basic support (24x4 text mode) is provided via BIOS (IOCS) for the following mod
 PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815, PC-G820, PC-G830
 
 Graphics functions are available for:
-PG-G815, PC-E200 series
+PG-G815 (own graphics mode, select "g815"), PC-E200 and G series (For other models, select "e200")
 
 Graphics functions and compact text option is available for:
-PC-G850, PC-G850S, PC-G850V, PC-G850VS
+PC-G850, PC-G850S, PC-G850V, PC-G850VS (select "g850")
 
 Sound mod is supported.
 
