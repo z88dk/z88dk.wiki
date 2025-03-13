@@ -2,6 +2,16 @@
 
 The Sharp PC-Gxxx are programmable calculators featuring C and assembly low level programming features.
 
+|Model         |Text size  |Graphics|-clib=      |
+|--------------|-----------|--------|------------|
+|PC-G850 series|24x6 (36x8)|144x48  |g850b (g850)|
+|PC-G815       |24x4       |144x32  |g815 (none) |
+|Others        |24x4       |120x28  |e200 (none) |
+
+- PC-G850 series: PC-G850, PC-G850S, PC-G850V, PC-G850VS
+- Others: PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815, PC-G820, PC-G830
+
+<!--
 - Basic support (24x4 text mode) is provided via BIOS (IOCS) for the following models:  
 PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815, PC-G820, PC-G830
 
@@ -13,26 +23,32 @@ PC-E200, PC-E220, PC-G801, PC-G802, PC-G803, PC-G805, PC-G811, PC-G813, PC-G815,
 PC-G850, PC-G850S, PC-G850V, PC-G850VS (select "g850b" and "g850")
 
 Sound mod is supported.
+-->
+
 
 
 ### Command Line
 
+Other than PC-G850: 4 rows text, (When not using graphics or When directly manipulating the BIOS (IOCS) or I/O ports):
+
+    zcc +g800 -create-app program.c
+
 Other than PC-G815, PC-G850: 4 rows text, 120x28 gfx:
 
-    zcc +g800 -clib=e200 -create-app program.c
+    zcc +g800 -create-app -clib=e200 program.c
 
 PC-G815: 4 rows text, 144x32 gfx:
 
-    zcc +g800 -clib=g815 -create-app program.c
+    zcc +g800 -create-app -clib=g815 program.c
 
 PC-G850 series: 6 rows text, 144x48 gfx:
 
-    zcc +g800 -clib=g850b -create-app program.c
+    zcc +g800 -create-app -clib=g850b program.c
 
 
 PC-G850 series: 8 rows text (progam must first initialize the screen by clearing it [e.g. fputc_cons(12)] ), 144x48 gfx:
 
-    zcc +g800 -clib=g850 -create-app program.c
+    zcc +g800 -create-app -clib=g850 program.c
 
 
 
