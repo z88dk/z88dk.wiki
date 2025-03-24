@@ -5,7 +5,7 @@ The Sharp PC-Gxxx and PC-E2xx (not PC-E5xx, PC-E6xx) are programmable calculator
 |Model         |Text size  |Graphics|-clib=      |
 |--------------|-----------|--------|------------|
 |PC-G850 series|24x6 (36x8)|144x48  |g850b (g850)|
-|PC-G815       |24x4       |144x32  |g815 (none) |
+|PC-G815       |24x4 (36x6)|144x32  |g815b (g815)|
 |Others        |24x4       |120x28  |e200 (none) |
 
 - PC-G850 series: PC-G850, PC-G850S, PC-G850V, PC-G850VS
