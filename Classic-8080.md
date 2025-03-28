@@ -61,6 +61,8 @@ The following features from `<stdio.h>` are not available in the 8080/5 library:
 The following features from `<stdlib.h>`are not available in the 8080/5 library:
 
 * z88dk extension: `extract_bits`
+* `qsort()`
+* `bsearch()`
 
 ### `<math.h>`
 
