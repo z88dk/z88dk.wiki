@@ -229,13 +229,13 @@ The files created with the **open** function are of the "PRINT" type, which mean
 ### rs232
 The serial interface is currently selected at linking time, the following library files are available:
 
-rs232plus.lib
+rs232plus.lib - 
   ZX Spectrum Plus
 
-rs232if1.lib
+rs232if1.lib - 
   ZX Interface 1
 
-rs232morex.lib
+rs232morex.lib - (untested) 
   Morex Peripherals, B&V Interface, Indescomp
 
 
