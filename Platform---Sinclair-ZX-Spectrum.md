@@ -226,6 +226,19 @@ The zxmdv.lib library is particularly powerful as it permits true random file ac
 
 The files created with the **open** function are of the "PRINT" type, which means you can also use them with the BASIC OPEN command.
 
+### rs232
+The serial interface is currently selected at linking time, the following library files are available:
+
+rs232if1.lib
+  ZX Interface 1
+
+rs232morex.lib
+  Morex Peripherals Ltd (a.k.a. Abbeydale Designers Ltd)
+  B&V Interface, Forlì - Italy, by Simone Majocchi
+  Indescomp - Spain, by MHT ingenieros
+  Elettronica 2000 magazine n.53, Spet. 1983, p.41 (https://win.adrirobot.it/E2000/pdf/E2000_053_Set_1983.pdf)
+
+
 ### ZX Basic I/O
 
 To support the many other disc systems that are available for the Spectrum, a [generic basic driver](Platform-ZX-Basic-Driver) can also be linked in. To adapt this library for the target disc system a BASIC program will need to be written.
