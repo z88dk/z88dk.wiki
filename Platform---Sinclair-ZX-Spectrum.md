@@ -229,14 +229,14 @@ The files created with the **open** function are of the "PRINT" type, which mean
 ### rs232
 The serial interface is currently selected at linking time, the following library files are available:
 
+rs232plus.lib
+  ZX Spectrum Plus
+
 rs232if1.lib
   ZX Interface 1
 
 rs232morex.lib
-  Morex Peripherals Ltd (a.k.a. Abbeydale Designers Ltd)
-  B&V Interface, Forlì - Italy, by Simone Majocchi
-  Indescomp - Spain, by MHT ingenieros
-  Elettronica 2000 magazine n.53, Spet. 1983, p.41 (https://win.adrirobot.it/E2000/pdf/E2000_053_Set_1983.pdf)
+  Morex Peripherals, B&V Interface, Indescomp
 
 
 ### ZX Basic I/O
