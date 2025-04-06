@@ -18,8 +18,8 @@ The TMS9918a/TMS9928a VDP chip is used by the following targets supported by z88
 
 The classic library supplies a library, based on the Hitech-C library by Rafael de Oliveira Jannone. The library provides both high- and low-level access to the VDP chip using the header `<video/tms99x8.h>`. The following features are supported:
 
-* ANSI vt100 console using VDP mode 2
-* vt52 console using VDP modes 0,1,2
+* ANSI vt100 console using VDP mode 2 (-clib=ansi)
+* vt52 console using VDP modes 0,1,2 (--generic-console)
 * High resolution graphics (256x192), multicolour graphics (64x48)
 * Entering "mangled" mode
 * Raster interrupt handler
