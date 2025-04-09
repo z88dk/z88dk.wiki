@@ -113,7 +113,7 @@ console_ioctl(IOCTL_GENCON_SET_UDGS, &param);
 
 ## Text attributes
 
-The generic console attempts to support inverse, bold and underline attributes. Information on whether they are supported by a particular target is on the target page. It should be noted that both bold and underline attributes prevent the `cvpeek()` from functioning in bitmap mode.
+The generic console attempts to support inverse, bold and underline attributes. Information on whether they are supported by a particular target is on the target page, and can be obtained programmatically using the `IOCTL_GENCON_GET_CAPS` feature described below. It should be noted that both bold and underline attributes prevent the `cvpeek()` from functioning in bitmap mode.
 
 ## Setting the screen mode
 
@@ -162,7 +162,7 @@ Where XXX is machine dependent and more information can be found on the relevant
 
 ## Combining with the generic console
 
-In general, the ANSI screen drivers contain self-modifying code and such cannot be placed into the ROM. If your application is dependent on VT100 codes then you utilise the VT100 frontend with the gencon backend with the following option:
+In general, the target specific ANSI drivers contain self-modifying code and such cannot be placed into the ROM. If your application is dependent on VT100 codes then you utilise the VT100 frontend with the gencon backend with the following option:
 
    -pragma-define:CLIB_ANSITERMINAL_BRIDGE=1
 

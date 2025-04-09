@@ -1,4 +1,4 @@
-# Calling BASIC
+# +zx: Calling BASIC
 
 This example shows the capabilities of the functions to interface to the ZX Spectrum BASIC.
 It is possible to pass parameters and to call "subroutines".
@@ -20,10 +20,10 @@ It is possible to pass parameters and to call "subroutines".
 
 */
 
-#include `<spectrum.h>`
+#include `<arch/zx/spectrum.h>`
 
-#include `<zxcurrah.h>`
-#include `<zxinterface1.h>`
+#include `<arch/zx/currah.h>`
+#include `<arch/zx/zxinterface1.h>`
 
 #include `<stdio.h>`
 
@@ -101,4 +101,4 @@ Now you can restart the loader...
 
 ...you should get an output like this:
 
-{{examples:snippets:zxspectrum:zxbasic.gif|}}
+![](images/examples/snippets/zxspectrum/zxbasic.gif)

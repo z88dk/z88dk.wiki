@@ -8,7 +8,7 @@ sccz80 makes no assumptions about registers that need to be preserved, however t
 
 **Example**:  accessing local variables from assembler embedded in a C function.
 
-    int myfunc(char b, unsigned char *p)
+    int myfunc(char b, unsigned char *p) __smallc
     {
       #asm
       

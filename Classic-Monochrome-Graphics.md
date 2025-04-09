@@ -258,6 +258,19 @@ A programmer might prepare his own pictures by just drawing them with InkScape, 
 
 Render a picture defined in a 'profile' byte stream.
 
+# X11/xlib emulation
+
+Using the building blocks of the mono-graphics support, `<X11/Xlib.h>` is available to ease porting of older X11 programs. For obvious reasons the network layer of the original X11 implementation isn't present and only a subset of the functions are available. However what is present is sufficient to be usable.
+
+This [example source program](https://raw.githubusercontent.com/z88dk/z88dk/master/examples/graphics/xample.c?revision=1.2&content-type=text%2Fplain) can be compiled and run with almost no changes for both the z88dk systems and a Unix X-Windows system.
+
+The window background is saved and the window title, and the XPM icon are managed as expected.
+The font loading is cleverly simulated, and the size is adapted by choosing between two base fonts.
+
+
+### Support tools
+
+An [AWK script](https://raw.githubusercontent.com/z88dk/z88dk/master/support/X11/bdf2c.awk?view=markup) is provided to easily convert the X font in a form suitable for the library.
 
 
 # Links for external tools

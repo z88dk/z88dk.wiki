@@ -89,15 +89,21 @@ Assemble for the given architecture. The following architectures are supported:
 | Option   | Description
 |---       |---
 |-mz80     |Z80
+|-mz80_strict     |Z80 without undocumented opcodes
 |-mz80n    |Z80 variant of the ZX Next
 |-mgbz80   |GameBoy Z80
 |-m8080    |8080 with Zilog or Intel mnemonics
 |-m8085    |8085 with Zilog or Intel mnemonics
+|-mr800    | R800 
 |-mz180    |Z180
 |-mez80    |eZ80 in 24-bit mode (ADL=1)
 |-mez80_z80|eZ80 in 16-bit mode (ADL=0)
 |-mr2ka    |Rabbit 2000A
 |-mr3k     |Rabbit 3000
+|-mr4k     |Rabbit 4000
+|-mr5k     |Rabbit 5000
+|-mkc160   |KC160 with segments |
+|-mkc160_z80 | KC160 in 16-bit mode |
 |-mti83plus|TI83Plus
 |-mti83    |TI83
 

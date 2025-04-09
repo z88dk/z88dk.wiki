@@ -25,7 +25,7 @@ Every rule is separated by a blank line.   Then a number of 'matching lines' is 
 
 		ld	hl,%1	;const
 		ld	(%2),hl
-		ld	hl,0	;const
+		ld	hl,%1	;const
 	=
 		ld	hl,%1	;const
 		ld	(%2),hl

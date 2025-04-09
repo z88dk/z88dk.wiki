@@ -33,7 +33,7 @@
 
     zcc +sv8000 program.c -create-app
 
-Will create a 4k ROM suitable for loading into Mame. Large cartridges can be created using `-subtype=32k` however loading them isn't support by the Mame emulator
+Will create a 4k ROM suitable for loading into Mame. Large cartridges can be created using `-subtype=32k` however loading them isn't supported by the Mame emulator
 
 # Screenmodes and graphics
 

@@ -112,23 +112,25 @@ Additional, NewBrain specific functions and variables are provided in `<newbrain
 
 main()
 {
-char buf[150];
+    char buf[150];
 
-	/*  Open the directory device on stream 15 */
-	nb_open( OUTP, NBCHAN, DEV_SDISCIO, 0, "" );
-	
-	/* send 'DIR' command (3) for 'A:*.*' to directory device */
-	nb_puts( NBCHAN, "3A:*.*\n" );
-	
-	while (strlen( nb_gets(NBCHAN, buf) )>0) {
-	  printf ("%s\n",buf);
-	  nb_puts( NBCHAN, "4");	/* ask for next item */
-	}
+    /*  Open the directory device on stream 15 */
+    nb_open( OUTP, NBCHAN, DEV_SDISCIO, 0, "" );
 
-	nb_close( NBCHAN );
+    /* send 'DIR' command (3) for 'A:*.*' to directory device */
+    nb_puts( NBCHAN, "3A:*.*\n" );
+
+    while (strlen( nb_gets(NBCHAN, buf) )>0) {
+        printf ("%s\n",buf);
+        nb_puts( NBCHAN, "4");	/* ask for next item */
+    }
+
+    nb_close( NBCHAN );
 }
 
 ```
+
+
 
 ## Tips and tricks
 

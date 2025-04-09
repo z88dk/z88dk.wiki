@@ -1,28 +1,7 @@
-# RS232 Serial Interfaces API (rs232.h)
+# Classic: RS232 Serial Interfaces API (<rs232.h>)
 
- |            |                                                                                                                |
- | -----------|----------------------------------------------------------------------------------------------------------------|
- | Header     | [{z88dk}/include/rs232.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/rs232.h?view=markup)    |
- | Source     | [{z88dk}/z88dk/libsrc/rs232](https://github.com/z88dk/z88dk/tree/master/libsrc/rs232)                     |     
- | Include    | #include `<rs232.h>`           |                                                                                  
- | Linking    | n/a                          |                                                                                  
- | Compile    | n/a                          |                                                                                  
- | Comments   |                              |                                                                                  
+Classic provides a generalised interface for a single serial port. It's implemented for a number of targets including +z88, +zx, +cpc and +svi
 
-Support for RS232.  Not all the platforms are supported, at the moment.
-
-
-	/* Handshaking codes used in XMODEM and its derivatives */
-
-	#define	SOH    1
-	#define	EOT    4
-	#define	ACK    6
-	#define	DLE    16
-	#define	DC1    17    /* X-On  */
-	#define	DC3    19    /* X-Off */
-	#define	NAK    21
-	#define	SYN    22
-	#define	CAN    24
 
 
 # RS232 API
@@ -91,7 +70,6 @@ Write a byte to the serial interface
 
 ## rs232_get(char *)
 
-
 Read a byte from the serial, returns RS_ERR_NO_DATA if an error, places data in the pointer supplied
 
 # API test program
@@ -155,26 +133,5 @@ The following program requires a serial terminal connected to the serial port to
 			printf ("  Error.  Exiting...\n");
 			exit(0);
 		}
-	}
-	
-
-
-# Available RS232 libraries
-
-The current versions are at the moment avaiable
-
-## ZX Spectrum
-
-(The [Paul Farrow's website](http://www.fruitcake.plus.com/Sinclair/Interface2/Cartridges/Interface2_RC_New_RS232.htm) has a nice section about the RS232 cabling)
-
-    * **rs232if1.lib**, ZX Interface 1
-    * **rs232plus.lib**, ZX Spectrum 128, and Plus/clones
-    
-
-## Amstrad CPC
-
-
-    * **rs232cpc_booster.lib**, 'booster' rs232 interface
-    * **rs232cpc_sti.lib**, STI interface
-    
-
+    }
+```

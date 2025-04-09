@@ -2,7 +2,7 @@
 
 ### Usage
 
-    zobjopy input [options] [output]
+    zobjcopy input [options] [output]
 
 ### Description
 

@@ -15,6 +15,7 @@
   * [Memory Allocation](Classic-allocation)
   * [Data Structures](Classic-DataStructures)
   * [Maths Libraries](Classic--Maths-Libraries)
+  * [Serial/rs232](Classic-Serial)
 * [Platform List](Platform)
 * [Unsupported Platforms](Platform---Unsupported)
 * [i8080/5 Support](Classic-8080)

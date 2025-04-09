@@ -3,7 +3,7 @@
 This program looks for all the microdrives and performs a "seek test".
 An arrow is displayed near the drive icon while it is being inspected.
 
-{{examples:snippets:zxspectrum:mdvtest.gif|}}
+[](./images/examples/snippets/zxspectrum/mdvtest.gif)
 
 
 ```

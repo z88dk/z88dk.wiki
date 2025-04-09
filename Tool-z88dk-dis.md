@@ -28,6 +28,7 @@ The following options control which CPU z88dk-dis will interpret the binary as.
 | -mr2ka | Rabbit 2000 | |
 | -mr3k | Rabbit 3000 | |
 | -mr4k | Rabbit 4000 | |
+| -mr6k | Rabbit 6000 | |
 | -mr800 | Ascii R800 | As used in the MSX Turbo |
 | -mc160 | Kawasaki KC160 | |
 | -mgbz80 | Gameboy z80 | |

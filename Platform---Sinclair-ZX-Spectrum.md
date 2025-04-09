@@ -218,6 +218,8 @@ Link with the esxdos library instead of ndos like so:
 
 ### Microdrive Support
 
+Example: [Microdrive status](mdvtest)
+
 The Interface 1 is supported by both a low-level library that talks to the hardware directly and also the [generic basic driver](Platform-ZX-Basic-Driver). To use the low-level library, add -lzxmdv to the command line, like so:
 
     zcc +zx -lzxmdv -DAMALLOC file.c 
@@ -225,6 +227,8 @@ The Interface 1 is supported by both a low-level library that talks to the hardw
 The zxmdv.lib library is particularly powerful as it permits true random file access and the number of files that can potentially be opened simultaneously is limited only by the cartridge's capacity and the available system memory. However, by default z88dk limits the number of open files to 10, see 'FOPEN_MAX' in `stdio.h`. To achieve all this the malloc() function is used internally, but the rename() function does not need any dynamically allocated memory.
 
 The files created with the **open** function are of the "PRINT" type, which means you can also use them with the BASIC OPEN command.
+
+
 
 ### rs232
 The serial interface is currently selected at linking time, the following library files are available:
@@ -245,9 +249,9 @@ To support the many other disc systems that are available for the Spectrum, a [g
 
 ## Interaction with ZX Basic and Add-On Hardware 
 
-### General Support (`<arch/zx/spectrum.h>`)
+### General Support ([`<arch/zx/spectrum.h>`](zxbasic.md))
 
-Provides functionality to interact with ZX Basic as well as to detect or interact with add-on hardware devices. This includes Kempston and AMX mice.
+Provides functionality to interact with ZX Basic as well as to detect or interact with add-on hardware devices. This includes Kempston and AMX mice. 
 
 However, some more complex add-on devices have their own separate header files (see the sections below)
 
