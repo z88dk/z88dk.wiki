@@ -41,6 +41,10 @@ PC-G815: 5 rows text, 144x32 gfx:
 
     zcc +g800 -create-app -clib=g815 program.c
 
+PC-G815: 8 rows (barely readable) text, 144x32 gfx:
+
+    zcc +g800 -create-app -clib=g815c program.c
+
 PC-G850 series: 6 rows text, 144x48 gfx:
 
     zcc +g800 -create-app -clib=g850b program.c
