@@ -41,13 +41,17 @@ The following CLIB options (use "-clib=xxxx") are available:
 
 *  udg: mid rez graphics (64x72), default clib.  Requires a mod permitting to redefine the ZX81 font.
 
+*  udgansi: as above, with text emulation (12 rows, 16 coumns)
+
 *  ansi: ANSI VT emulation in WRX mode, 192 lines HRG lib is included, also good in chroma mode
 
-*  arx, arx64: default clib, 192/64 lines HRG in ARX mode
+*  arx, arx128, arx64: default clib, 192/64 lines HRG in ARX mode
 
-*  wrx, wrx64: default clib, 192/64 lines HRG in WRX mode, also good in chroma mode
+*  arxansi, arx128ansi, arx64ansi: ansi VT emulation, 192/128/64 lines HRG in WRX mode, also good in chroma mode
 
-*  wrxansi, wrx64ansi: ansi VT emulation, 192/64 lines HRG in WRX mode, also good in chroma mode
+*  wrx, wrx128, wrx64: default clib, 192/128/64 lines HRG in WRX mode, also good in chroma mode
+
+*  wrxansi, wrx128ansi, wrx64ansi: ansi VT emulation, 192/128/64 lines HRG in WRX mode, also good in chroma mode
 
 *  mt, mt64: default subtype, MemoTech HRG modes
 
