@@ -11,7 +11,11 @@ Console disk programs (.CMD files) should be fairly portable between the EG2000 
 
 The following command will build a .CMD system file, ready for almost all the existing emulators:
 
-    zcc  +trs80 -lndos -lm -create-app -subtype=eg2000disk program.c
+    zcc  +trs80 -lndos -lm -create-app -subtype=eg2000 program.c
+
+..or, to display text in graphics mode:
+
+    zcc  +trs80 -lndos -lm -create-app -subtype=eg2000ansi program.c
 
 This can then be loaded into Genieous using the `File->Autostart File` menu option and selecting the produced .cmd file.
 
