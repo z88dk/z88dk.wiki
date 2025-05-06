@@ -27,13 +27,15 @@ The following SUBTYPE options (use ”-subtype=xxxx”) are available:
 
 *  fast: no handler
 
-*  wrx, wrx64, _wrx, _wrx64: High Resolution Graphics modes, Wilf Rigter's mod
+*  wrx, wrx64, wrx128, _wrx, _wrx64, _wrx128: High Resolution Graphics modes, Wilf Rigter's mod
+
+*  wrxi: 384 interlaced rows in High Resolution Graphics modes, Wilf Rigter's mod requires 32K (set hrgpage and add phase tuning in the program)
 
 *  gray: two 64 line GFX pages being interlaced in WRX mode
 
 *  chroma, _chroma, chroma64, _chroma64, chromag: similar to WRX and gray libs above + colour attributes area
 
-*  arx, arx64, _arx, _arx64: High Resolution Graphics modes, Andy Rea's mod
+*  arx, arx64, arx128, _arx, _arx64, _arx12i: High Resolution Graphics modes, Andy Rea's mod
 
 The following CLIB options (use "-clib=xxxx") are available:
 
@@ -52,6 +54,8 @@ The following CLIB options (use "-clib=xxxx") are available:
 *  wrx, wrx128, wrx64: default clib, 192/128/64 lines HRG in WRX mode, also good in chroma mode
 
 *  wrxansi, wrx128ansi, wrx64ansi: ansi VT emulation, 192/128/64 lines HRG in WRX mode, also good in chroma mode
+
+*  wrxiansi: ansi VT emulation, 384 lines HRG in WRX mode, 42x32 text characters
 
 *  mt, mt64: default subtype, MemoTech HRG modes
 
