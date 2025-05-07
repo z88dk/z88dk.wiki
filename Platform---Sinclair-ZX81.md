@@ -55,7 +55,7 @@ The following CLIB options (use "-clib=xxxx") are available:
 
 *  wrxansi, wrx128ansi, wrx64ansi: ansi VT emulation, 192/128/64 lines HRG in WRX mode, also good in chroma mode
 
-*  wrxiansi: ansi VT emulation, 384 lines HRG in WRX mode, 42x32 text characters
+*  wrxiansi: ansi VT emulation, 384 lines HRG in WRX mode, 42x32 text characters, use ansicolumns to reduce up to 32x32.
 
 *  mt, mt64: default subtype, MemoTech HRG modes
 
@@ -245,7 +245,7 @@ If you have 32K or more you can move the "graphics" page on the upper half, e.g.
 
     -pragma-define:hrgpage=36096
 
-If you need to save further space, you can rebuild the graphics libraries to use the standard ROM font (note that no undercase letters will be displayed in that case: a converter will re-map the missing symbols).
+If you need to save further space, you can rebuild the graphics libraries to use the standard ROM font (note that no lowercase letters will be displayed, uppercase characters will be in "vertical bold": a converter will re-map the missing symbols).
 THIS LAST OPTION IS FOR EXPERT USERS ONLY and requires the ROMFONT option set in "ansi/zx81/f_ansi_char.asm" and a rebuild of the graphics libraries.
 This custom library variant requires special command line parameters.
 Good values for "ansicolumns" is between 24 and 42, (please refer to the list above):
