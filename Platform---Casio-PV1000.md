@@ -64,21 +64,36 @@ By default, a z88dk ROM builds with the following character set (starting at cod
 
 Byte codes 0x10 - 0x1f are used to implement lores graphics.
 
-The colour information is embedded within the tileset, so changing the colours requires rebuilding the tileset, for this purpose the font2pv1000 is provided:
+The colour information is embedded within the tileset, so changing the colours requires rebuilding the tileset, for this purpose the font2pv1000 is provided.
 
-   Usage: font2pv1000 [options] input > output
+### Deprecated tile management
 
-    Convert a z88dk font/8x8 monochrome tileset to PV-1000 format
+This method directly includes the tileset files into the crt0 file. It works well for smaller projects, but with larger projects filenames may clash.
 
-     -f|--fgcolour=value                  set the foreground colour for all tiles
-     -b|--bgcolour=value                  set the background colour for all tiles
-     -c|--charcode=value                  set the initial character code
+First of all convert a font using `font2pv1000`, to replicate the default font the command line would be:
 
-To replicate the default font the command line would be:
+    font2pv1000 -f 6 -b 0 -c 32 {z88dk}/libsrc/_DEVELOPMENT/font/font_8x8/font_8x8_cpc_system.bin > tileset.asm
 
-    font2pv1000 -f 6 -b 0 -c 32 {z88dk}/libsrc/_DEVELOPMENT/font/font_8x8/font_8x8_cpc_system.bin > pv1000_tileset.asm
+If you then supply the option `-pragma-define:PV1000_CUSTOM_TILESET=1` to the compilation line your tileset will be included. 
 
-If you then supply the option `-pragma-define:PV1000_CUSTOM_TILESET=1` to the compilation line your tileset will be included. Note that characters 0x0a - 0x1f cannot be changed using this method.
+To redefine characters points 0x0a - 0x1f, follow a similar recipe but use `-pragma-define:PV1000_CUSTOM_LORES=1` on the command line.
+
+### Managing using sections
+
+This newer method works better for larger projects and is the recommended approach. The crt0 provides two sections `pv1000_lores` for codes 0x0a - 0x1f and `pv1000_tileset` for codes from 0x20.
+
+First of all convert a font using `font2pv1000`, to replicate the default font the command line would be:
+
+    font2pv1000 -f 6 -b 0 -c 32 -s {z88dk}/libsrc/_DEVELOPMENT/font/font_8x8/font_8x8_cpc_system.bin > mytiles.asm
+
+Note the addition of the `-s` option to write a section header. You can then include mytiles.asm with the rest of the files in your project. Add `-pragma-define:PV1000_CUSTOM_TILESET=2` to stop the default tileset from being included.
+
+The default section that `font2pv1000` writes the tiles into  `pv1000_tileset`. To define the lores set specify `-s pv1000_lores`.  Add `-pragma-define:PV1000_CUSTOM_TILESET=2` to stop the default lores tiles from being included.
+
+
+
+
+
 
 ## Links
 
