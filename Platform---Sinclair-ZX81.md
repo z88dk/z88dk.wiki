@@ -218,6 +218,14 @@ Just add the following line in your C program:
 
 The original SP value will be restored on exit.
 
+Alternatively in BASIC, before loading the program, it is possible to:
+
+    POKE 16389,192   (for the 32K)
+
+    POKE 16389,255   (for the 32K)
+
+    ... followed by NEW and LOAD ""
+
 
 ### The VT/ANSI console driver
 
