@@ -35,7 +35,9 @@ With the classic library, selecting which compiler to use is a command line swit
 
 ### Downloading and installing ez80-clang
 
-The z88dk project doesn't make any modifications to clang, so download it from the upstream project: https://github.com/jacobly0/llvm-project/wiki and copy `ez80-clang[.exe]` into `z88dk/bin`.
+The z88dk project doesn't make any modifications to clang, so you download CEDev-toolchain from https://github.com/CE-Programming/toolchain/releases and copy CEDev/bin/ez80-clang[.exe] into z88dk/bin.
+
+Note on windows, CEDev releases newer than 11.2 do not appear to work on Windows. The new MacOS builds however to work.
 
 ### Code generation characteristics 
 
