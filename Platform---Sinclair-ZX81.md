@@ -165,7 +165,7 @@ The Alan's ARX816 HRG mode is based on a RAM expansion overlapping the ROM locat
 ![](images/platform/zx81-arx816.gif)
 
 
-The Wilf's WRX HRG mode uses a different trick.. the historical tweak is done with germanium diodes: *"The RAMPACK is modified to enable the data output at RFSH time by cutting the RD and RFSH lines at the edge connector and installing 2 only 1N34A Germanium diodes and a 4.7K pull-up resistor. Modify at your own risk!"*
+The Wilf's WRX HRG mode uses a different trick.. the historical tweak is done with germanium diodes: *"The RAMPACK is modified to enable the data output at RFSH time by cutting the RD and RFSH lines at the edge connector and installing 2 only 1N34A Germanium diodes and a 4.7K pull-up resistor. Modify at your own risk!" - "This mod disables several chips in the 16K RAMPACK which could have been tossed out to save manufacturing cost."*
 
 ![](images/platform/zx81-wrx-txt.gif)
 
