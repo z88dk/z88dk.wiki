@@ -77,19 +77,27 @@ Programs cannot easily be run over the first 16K memory limit: the RAMTOP is not
 Z88DK is capable of running in graphics mode with a small hardware modification to the memory expansion, known as the Wilf Rigter's WRX mode.
 There are many ways to modify your memory circuitry to make the High Resolution work; see the hardware related information [below](Platform---Sinclair-ZX81#hrg-hardware-hints).
 
-The High Resolution can be activated by passing a value greater than 2 to the "startup" parameter, in example:
+The High Resolution can be activated at compile time with the proper "subtype" and "clib" options:
 
-    zcc +zx81 -subtype=wrx -clib=ansi -lm81 -create-app program.c
+    zcc +zx81 -subtype=wrx -clib=wrxansi -lm81 -create-app program.c
 
 ..will enable the 256x192 graphics in WRX mode and the ANSI VT emulation.
 
-    zcc +zx81 -clib=mt -lm81 -create-app program.c
+    zcc +zx81 -subtype=wrxi  -pragma-define:hrgpage=32768 -create-app program.c
+
+..will enable the 256x384 graphics in WRX interlaced mode (32K RAM needed, no text support, sorry).
+
+    zcc +zx81 -subtype=arx -clib=arxansi -create-app program.c
+
+..will enable the 256x192 graphics in ARX mode and the ANSI VT emulation.
+
+    zcc +zx81 -clib=mt -create-app program.c
 
 ..will enable the graphics in Memotech mode (no text support, sorry).
 
-    zcc +zx81 -clib=g007 -lm81 -create-app program.c
+    zcc +zx81 -clib=g007 -create-app -Cz--disable-autorun program.c
 
-..will enable the graphics in G007 mode (no text support, sorry).
+..will enable the graphics in G007 mode (no text support, sorry, add "CLS 4" between "1 REM.." and "2 RAND USR..").
 
 
 If you are testing your program with the EightyOne emulator please be aware that at the moment only the earlier versions do correctly emulate the G007 and the MemoTech HRG boards.  Version 0.42 (TestZ) is a good option for the Memotech board; the 1.0 (Test a) can still support the G007 but could fail with Memotech.   On the recent versions of the emulator it is necessary to disable the "Advanced Effects" flag in the "TV emulation" options set.
