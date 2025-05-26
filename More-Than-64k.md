@@ -27,7 +27,7 @@ A functioning example for the +zx is in the [classic examples directory](https:/
 
 The named address space feature allows the data address space of the z80 to be extended to >64k, where as `__banked` functions allow the creation of projects that contain more than 64k code. 
 
-The general principle behind the feature is that the memory space is divided into a common area containing library and other support routines and a pageable segment where code and const data is paged in. An example implementation for (classic) +msx +gb +zx +sms +cpc can be found in the [classic examples directory](https://github.com/z88dk/z88dk/tree/master/examples/banked).
+The general principle behind the feature is that the memory space is divided into a common area containing library and other support routines and a pageable segment where code and const data is paged in. An example implementation for (classic) Aquarius+, +msx +gb +zx +sms +cpc can be found in the [classic examples directory](https://github.com/z88dk/z88dk/tree/master/examples/banked).
 
 # Far Memory (classic - sccz80)
 
@@ -39,7 +39,7 @@ The far pointers used by z88dk are 24 bits long i.e. 3 bytes, this enables the t
 
 ## Compiler support
 
-Out of the two compilers with z88dk, only sccz80 supports far pointers, at present there are implementations for +msx, +z88, +zx as well as the +test target.
+Out of the two compilers with z88dk, only sccz80 supports far pointers, at present there are implementations for (classic) Aquarius+, +msx, +z88, +zx as well as the +test target.
 
 A far pointer can be declared using the left-associative `__far` decorator, for example:
 
