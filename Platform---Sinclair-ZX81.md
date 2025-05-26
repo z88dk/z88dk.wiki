@@ -91,9 +91,13 @@ The High Resolution can be activated at compile time with the proper "subtype" a
 
 ..will enable the 256x192 graphics in ARX mode and the ANSI VT emulation.
 
-    zcc +zx81 -clib=mt -create-app program.c
+    zcc +zx81 -clib=mt64 -create-app program.c
 
-..will enable the graphics in Memotech mode (no text support, sorry).
+..will enable the graphics in Memotech mode (only 64 rows, no text support).
+
+    zcc +zx81 -clib=mtansi -pragma-define:hrgpage=32768 -create-app program.c
+
+..will enable the graphics in Memotech mode (full size with text support, requires 32K).
 
     zcc +zx81 -clib=g007 -create-app -Cz--disable-autorun program.c
 
