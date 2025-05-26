@@ -9,7 +9,7 @@ Starting from z88dk v1.8 the actual port has been greatly improved.
 
 # Quick start
 
-zcc  +zx81 -lzx81_math -create-app program.c
+zcc  +zx81 -lm81 -create-app program.c
 
 --or--
 
@@ -64,7 +64,7 @@ The following CLIB options (use "-clib=xxxx") are available:
 The default math library does not work due to the fact the IY register is used so specific libraries are provided:
 
 
-*  zx81_math: bigger but much faster library, all the functions are provided by z88dk
+*  m: bigger but much faster library, all the functions are provided by z88dk
 
 *  m81: much smaller and slower library, all the computations happen in ROM
 
