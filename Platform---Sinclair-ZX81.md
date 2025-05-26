@@ -157,7 +157,7 @@ The "bogomips" tool gives the following results, it is supposed the ZX81 in fast
 
 ### HRG Hardware hints
 
-[ARX816 related article](http://homepage.ntlworld.com/deborah.clayton1/zx81+2.html)
+[ARX816 related article](https://web.archive.org/web/20150216222608/http://homepage.ntlworld.com/deborah.clayton1/zx81+2.html)
 
 The Alan's ARX816 HRG mode is based on a RAM expansion overlapping the ROM locations, in such a way to make the ROM accessible when the instructions have to be executed and the RAM when the data is being read/written.
 
