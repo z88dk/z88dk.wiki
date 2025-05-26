@@ -75,7 +75,7 @@ I.E. include "-lm81" in your command line.
 Programs cannot easily be run over the first 16K memory limit: the RAMTOP is not positioned automatically over it.  There is also a further problem when running in HRG mode, a special character vector declared in the startup code need to be kept in that limit too.
 
 Z88DK is capable of running in graphics mode with a small hardware modification to the memory expansion, known as the Wilf Rigter's WRX mode.
-There are many ways to modify your memory circuitry to make the High Resolution work; here is a link to the original [article](http://www.user.dccnet.com/wrigter/index_files/BMP2P.htm), explaining (at the end) how to do it easily with the original 16K RAMPACK expansion.
+There are many ways to modify your memory circuitry to make the High Resolution work; see the hardware related information [below](Platform---Sinclair-ZX81#hrg-hardware-hints).
 
 The High Resolution can be activated by passing a value greater than 2 to the "startup" parameter, in example:
 
