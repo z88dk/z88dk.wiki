@@ -101,7 +101,11 @@ The High Resolution can be activated at compile time with the proper "subtype" a
 
     zcc +zx81 -clib=g007 -create-app -Cz--disable-autorun program.c
 
-..will enable the graphics in G007 mode (no text support, sorry, add "CLS 4" between "1 REM.." and "2 RAND USR..").
+..will enable the graphics in G007 mode (no text, add "CLS 2" between "1 REM.." and "2 RAND USR..").
+
+    zcc +zx81 -clib=g007ansi -create-app -Cz--disable-autorun program.c
+
+..will enable the graphics in G007 mode (text support, add "CLS 2" between "1 REM.." and "2 RAND USR..").
 
 
 **If you are testing your program with the EightyOne emulator please be aware that at the moment only the earlier versions do correctly emulate the G007 and the MemoTech HRG boards.**  Version 0.42 (TestZ) is a good option for the Memotech board; the 1.0 (Test a) can still support the G007 but could fail with Memotech.   On the recent versions of the emulator it is necessary to **disable the "Advanced Effects" flag in the "TV emulation" options set**.
