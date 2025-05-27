@@ -1,7 +1,7 @@
 |            |                                                                                                 |
 | ---------- | ----------------------------------------------------------------------------------------------- |
-| Header     | [[https://raw.githubusercontent.com/z88dk/z88dk/master/include/zx81.h|{z88dk}/include/zx81.h]]  |
-| Source     | [[https://github.com/z88dk/z88dk/tree/master/libsrc/zx81/|{z88dk}/libsrc/zx81]]                 |
+| Header     | [{z88dk}/include/zx81.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/zx81.h)   |
+| Source     | [{z88dk}/libsrc/zx81](https://github.com/z88dk/z88dk/tree/master/libsrc/zx81/)                  |
 | Include    | #include <zx81.h>                                                                               |
 | Linking    | n/a                                                                                             |
 | Compile    | n/a                                                                                             |
