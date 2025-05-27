@@ -264,7 +264,7 @@ Makes the video visible again, back from the 'blank' status.
 # High resolution library related functions
 
 There are three available versions of the High resolution libraries, **gfx81hr192** (WRX hardware mod) and **gfx81arx192** (ARX816 hardware mod) providing a full 256x192 graphics map, and the smaller but faster **gfx81hr64**/**gfx81arx64** which is capable of 256x64 pixels.
-**gfx81mt64** (248x192) and **gfx81mt192** (248*64) do the same with The Memotech HRG while **g007** supports the G007 board (it needs to be initialized from BASIC with the "SLOW 4" command).
+**gfx81mt64** (248x192) and **gfx81mt192** (248*64) do the same with The Memotech HRG while **g007** supports the G007 board (it needs to be initialized from BASIC with the "SLOW 4" or "CLS 2" command).
 Look for more informations on how to activate the WRX style HRG engine at the [ZX81 platform description page](Platform---Sinclair-ZX81).
 
 
