@@ -59,8 +59,14 @@ The following CLIB options (use "-clib=xxxx") are available:
 
 *  mt, mt64: default subtype, MemoTech HRG modes
 
-*  g007: default subtype, G007 HRG mode 
+*  g007, g007ansi: default subtype, G007 HRG mode 
 
+With 32K, typing 
+    POKE 16389,255
+    NEW
+    LOAD ""
+
+..Will reserve more memory, this is particularly effective on the g007 modes.
 
 Target specific maths libraries are available:
 
