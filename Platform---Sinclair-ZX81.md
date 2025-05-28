@@ -61,9 +61,12 @@ The following CLIB options (use "-clib=xxxx") are available:
 
 *  g007, g007ansi: default subtype, G007 HRG mode 
 
-With 32K, typing 
+With 32K, typing:
+
     POKE 16389,255
+
     NEW
+
     LOAD ""
 
 ..Will reserve more memory, this is particularly effective on the g007 modes.
