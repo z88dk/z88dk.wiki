@@ -61,7 +61,8 @@ The following CLIB options (use "-clib=xxxx") are available:
 
 *  g007, g007ansi: default subtype, G007 HRG mode 
 
-With 32K, typing:
+
+With 32K or 48K typing:
 
     POKE 16389,255
 
@@ -69,7 +70,8 @@ With 32K, typing:
 
     LOAD ""
 
-..Will reserve more memory, this is particularly effective on the g007 modes.
+..will reserve more memory, this is particularly effective on the g007 modes.
+
 
 Target specific maths libraries are available:
 
