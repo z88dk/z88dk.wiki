@@ -285,9 +285,15 @@ If you have 32K or more you can move the "graphics" page on the upper half, e.g.
 If you need to save further space, you can rebuild the graphics libraries to use the standard ROM font (note that no lowercase letters will be displayed, uppercase characters will be in "vertical bold": a converter will re-map the missing symbols).
 THIS LAST OPTION IS FOR EXPERT USERS ONLY and requires the ROMFONT option set in "ansi/zx81/f_ansi_char.asm" and a rebuild of the graphics libraries.
 This custom library variant requires special command line parameters.
-Good values for "ansicolumns" is between 24 and 42, (please refer to the list above):
+Good values for "ansicolumns" is between 24 and 36, (please refer to the list above):
 
-    -pragma-define:ansifont=0 -pragma-define:ansifont_is_packed=0 -pragma-define:ansicolumns=36
+    -pragma-define:ansicolumns=36
+
+If not enough, define also:
+
+    -pragma-define:ansifont=0
+
+    -pragma-define:ansifont_is_packed=0
 
 
 # Character code translation
