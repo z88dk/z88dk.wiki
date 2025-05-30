@@ -57,9 +57,9 @@ The following CLIB options (use "-clib=xxxx") are available:
 
 *  wrxiansi: ansi VT emulation, 384 lines HRG in WRX mode, 42x32 text characters, use ansicolumns to reduce up to 32x32.
 
-*  mt, mt64: default subtype, MemoTech HRG modes
+*  mt, mtansi, mt64, mt64ansi: default subtype, MemoTech HRG modes
 
-*  g007, g007ansi: default subtype, G007 HRG mode 
+*  g007, g064, g064ansi, g007ansi: default subtype, G007 HRG mode 
 
 
 With 32K or 48K typing:
