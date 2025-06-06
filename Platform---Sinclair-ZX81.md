@@ -88,6 +88,9 @@ Programs cannot easily be run over the first 16K memory limit: the RAMTOP is not
 Z88DK is capable of running in graphics mode with a small hardware modification to the memory expansion, known as the Wilf Rigter's WRX mode.
 There are many ways to modify your memory circuitry to make the High Resolution work; see the hardware related information [below](Platform---Sinclair-ZX81#hrg-hardware-hints).
 
+![ZX81_WRXi](https://github.com/user-attachments/assets/66b59fd1-221a-45d6-bd54-2a1c978d6474)
+
+
 The High Resolution can be activated at compile time with the proper "subtype" and "clib" options:
 
     zcc +zx81 -subtype=wrx -clib=wrxansi -lm81 -create-app program.c
