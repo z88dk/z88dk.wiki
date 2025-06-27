@@ -61,7 +61,7 @@ It was converted from QL SuperBASIC version 0.956, initially ported to Lattice C
 It has been maintained since 2011 by Paulo Custodio.
 
 Copyright (C) Gunther Strube, InterLogic 1993-1999  
-Copyright (C) Paulo Custodio, 2011-2024
+Copyright (C) Paulo Custodio, 2011-2025
 
 ## License
 
