@@ -41,7 +41,7 @@ DEFW x ; 16-bit parameter
 ### CALL\_PKG expression
 
 Calls the Z88 operating system. The *expression* is a 16-bit expression and must 
-evaluate to a constant and be different from zero. This is assembled as follows:
+evaluate to a constant. This is assembled as follows:
 ```
 RST $08  
 DEFW expression
