@@ -219,29 +219,91 @@ Example:
 
 Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
 
+        dma.wr0 n [, w, x, y, z] with whitespace following comma including newline and
+        maybe comment to the end of the line so params can be listed on following lines
+        n: bit 7 must be 0, bits 1..0 must be 01 else error "base register byte is illegal"
+
+        If bit 3 of n is set then accept one following byte\
+        If bit 4 of n is set then accept one following byte/ set together, expect word instead
+        If bit 5 of n is set then accept one following byte\
+        If bit 6 of n is set then accept one following byte/ set together, expect word instead
+
 ### DMA.WR1
 
 Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
+
+        dma.wr1 n [,w]
+        or 0x04 into n
+        n: bit 7 must be 0, bits 2..0 must be 100 else error "base register byte is illegal"
+        If bit 6 of n is set then accept one following byte w.
+
+        In w bits 5..4 must be 0, bits 1..0 must not be 11 error "port A timing is illegal"
+        In w if any of bits 7,6,3,2 are set warning "dma does not support half cycle timing"
 
 ### DMA.WR2
 
 Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
 
+        dma.wr2 n [,w,x]
+        n: bit 7 must be 0, bits 2..0 must be 000 else error "base register byte is illegal"
+        If bit 6 of n is set then accept one following byte w
+
+        In w bit 4 must be 0, bits 1..0 must not be 11 error "port B timing is illegal"
+        In w if any of bits 7,6,3,2 are set warning "dma does not support half cycle timing"
+        If bit 5 of w is set then accept one following byte x that can be anything.
+
 ### DMA.WR3
 
 Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
+
+        dma.wr3 n [,w,x]
+        or 0x80 into n
+        n: bit 7 must be 1, bits 1..0 must be 00 else error "base register byte is illegal"
+        If any of bits 6,5,2 of n are set then warning "dma does not support some features"
+
+        If bit 3 of n is set then accept one following byte that can be anything.
+        If bit 4 of n is set then accept one following byte that can be anything.
 
 ### DMA.WR4
 
 Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
 
+        dma.wr4 n, [w,x]
+        or 0x81 into n
+        n: bit 7 must be 1, bits 1..0 must be 01 else error "base register byte is illegal"
+        If bit 4 of n is set then error "dma does not support interrupts"
+        If bits 6..5 of n are 00 or 11 error "dma mode is illegal"
+        If bit 2 of n is set then accept one following byte\
+        If bit 3 of n is set then accept one following byte/ set together, expect word instead
+
+        Again if both bits 2 & 3 are set, w,x must be combined into a single word parameter.
+
 ### DMA.WR5
 
 Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
 
+        dma.wr5 n
+        or 0x82 into n
+        n: bits 7..6 must be 10, bits 2..0 must be 010 else error "base register byte is illegal"
+        If bit 3 of n is set then warning "dma does not support ready signals"
+
 ### DMA.WR6|DMA.CMD
 
 Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
+
+        dma.wr6 n [,w] or dma.cmd n [,w]
+        n:
+        accept 0xcf, 0xd3, 0x87, 0x83, 0xbb
+        warning on 0xc3, 0xc7, 0xcb, 0xaf, 0xab, 0xa3, 0xb7, 0xbf, 0x8b, 0xa7, 0xb3
+        "dma does not implement this command"
+        anything else error "illegal dma command"
+
+        if n = 0xbb accept a following byte w
+        If bit 7 of w is set error "read mask is illegal"
+
+        If any of these are missing following bytes in the comma list then maybe error
+        "missing register group member(s)".
+        if there are too many bytes "too many arguments".
 
 ### EXTERN|XREF|LIB name,...
 
