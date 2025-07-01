@@ -136,7 +136,7 @@ Define a symbol variable that may either be a constant or an expression.
 Expressions may be computed at the link phase, i.e. they may refer to external 
 or address symbols.
 
-### DEFGROUP { name[=expression], ... }
+### DEFGROUP { name[=const-expression], ... }
 
 Define a set of symbols like the C *enum* statement. The symbol values start
 at zero and are incremented for each consecutive symbol, or a new value can be
@@ -150,7 +150,7 @@ defined with the optional constant expression, e.g.
   }
 ```
 
-### DEFINE name[=CONST-EXPR],...
+### DEFINE name[=const-expression],...
 
 Defines a set of symbols as logically true (1) or the value of the constant expression, if supplied.
 
