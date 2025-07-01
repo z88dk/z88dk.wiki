@@ -154,7 +154,7 @@ defined with the optional constant expression, e.g.
 
 Defines a set of symbols as logically true (1) or the value of the constant expression, if supplied.
 
-### DEFS size[, fill_byte]
+### DEFS|DS size[, fill_byte]
 
 Allocate a storage area of the given *size* with the given *fill_byte*, 
 where *size* and *fill_byte* are constant expressions. 
