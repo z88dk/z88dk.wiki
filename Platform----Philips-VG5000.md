@@ -53,3 +53,5 @@ The VG5k hardware provides an 8x10 character grid, however by default within z88
 [VG5000 WebSite, emulator and software](http://dcvg5k.free.fr/)
 
 [VG5000 WebSite](http://vg5k.free.fr/)
+
+[Commented VG5000 ROM Disassembly (in French)](https://github.com/Triceraprog/vg5000_rom_comments)
