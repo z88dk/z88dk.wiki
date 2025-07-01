@@ -150,9 +150,9 @@ defined with the optional constant expression, e.g.
   }
 ```
 
-### DEFINE name,...
+### DEFINE name[=CONST-EXPR],...
 
-Defines a set of symbols as logically true (1).
+Defines a set of symbols as logically true (1) or the value of the constant expression, if supplied.
 
 ### DEFS size[, fill_byte]
 
