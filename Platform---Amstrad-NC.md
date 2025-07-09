@@ -10,7 +10,7 @@ Other NTS-Dreamwriter models and clones are based on the NEC V20 CPU rather than
 ## Hardware summary
 
 
-* Z80 @ 4MHz
+* Z80 @ 4.606MHz
 * 64/128k RAM
 * LCD 480x64 (NC100) 480x128 (NC200)
 
