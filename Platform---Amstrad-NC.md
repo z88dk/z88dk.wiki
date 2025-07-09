@@ -7,7 +7,8 @@ This port covers the Amstrad NC-100, NC-150, NC-200 models and the NTS  Dreamwri
 
 Other NTS-Dreamwriter models and clones are based on the NEC V20 CPU rather than on the Z80 and aren't supported.
 
-## Hardware summary
+## Hardware summary
+
 
 * Z80 @ 4MHz
 * 64/128k RAM
