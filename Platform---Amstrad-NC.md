@@ -36,9 +36,9 @@ Other NTS-Dreamwriter models and clones are based on the NEC V20 CPU rather than
     * [ ] WYZ Player (AY)
     * [ ] Vortex tracker (AY)
 * [ ] One bit sound
-* [ ] Inkey driver
+* [x] Inkey driver
 * [ ] Hardware joystick
-* [ ] File I/O
+* [x] File I/O
 * [ ] Interrupts
 * [ ] RS232
 
