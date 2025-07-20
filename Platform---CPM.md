@@ -123,7 +123,7 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=pcw40` ([Amstrad PCW 8256](Platform---Amstrad-PCW))
 * `-subtype=pcw80` ([Amstrad PCW 9512](Platform---Amstrad-PCW))
 * `-subtype=bondwell` ([Bondwell 12/14](Platform---Bondwell))
-* `-subtype=bw2` ([Bondwell 2](Platform---Bondwell2))
+* `-subtype=bondwell2` ([Bondwell 2](Platform---Bondwell2))
 * `-subtype=einstein` ([Tatung Einstein](Platform---Tatung-Einstein))
 * `-subtype=px4` ([Epson PX4 (HC-40)](Platform---Epson-PX4))
 * `-subtype=px8` ([Epson PX8 (HC-80)](Platform---Epson-px8))
