@@ -24,7 +24,7 @@
     * [ ] WYZ Player (AY)
     * [ ] Vortex tracker (AY)
 * [X] One bit sound  (on the keyboard speaker)
-* [x]] Inkey driver
+* [x] Inkey driver
 * [ ] Hardware joystick
 * [x] File I/O (MSXDOS + MSXDOS2)
 * [x] Far heap
