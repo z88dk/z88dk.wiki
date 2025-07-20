@@ -1,6 +1,6 @@
 #  Bondwell Model 2
 
-## Classic library support (`+cpm -subtype=bw2`)
+## Classic library support (`+cpm -subtype=bondwell2`)
 
 * [x] Native console output
 * [x] Native console input
@@ -31,7 +31,7 @@ Library extras include the high resolution graphics support (640x200).
 
 ### Command Line
 
-    zcc  +cpm -subtype=bw2 -create-app program.c
+    zcc  +cpm -subtype=bondwell2 -create-app program.c
 
 A .dsk disc image (and a .COM file) will be created as a result.
 
