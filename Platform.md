@@ -129,5 +129,4 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Xerox 820 / Ferguson BigBoard](Platform---Xerox-820) | 80x24| 80x24 | 80x24| CP/M | 1bit (820ii only) | CP/M base libraries| 
 [Xircom Rex 6000](Platform---Xircom-REX6000) | No  | No | No | No | No | Graham Cobb's stdio library was due to be integrated into z88dk v1.6. The Rex supplies has its own library mostly divergent from the standard z88dk library | 
 [Z80 TV Game](Platform--Z80TVGame) | No  | 21x26 | 168x208 | no | 1bit | |
-modes [+graylib](library/graylib)| No | 1 bit + PSG| Sprite Pack, 1bit sound blanks the screen | 
 ZXVGS| -| No | - | Yes | -| Not entirely integrated since we're not sure how to classify it!| 
