@@ -13,7 +13,7 @@ The MicroBEE is a CP/M compatible platform, so the [same base library](Platform-
     * [ ] UDG support
     * [x] Paper colour
     * [x] Ink colour
-    * [ ]] Inverse attribute
+    * [ ] Inverse attribute
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Lores graphics
