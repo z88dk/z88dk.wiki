@@ -24,7 +24,7 @@ The MicroBEE is a CP/M compatible platform, so the [same base library](Platform-
     * [ ] Arkos2 Player (AY)
     * [ ] WYZ Player (AY)
     * [ ] Vortex tracker (AY)
-* [x]] One bit sound
+* [x] One bit sound
 * [ ] Inkey driver
 * [x] Hardware joystick
 * [x] File I/O
