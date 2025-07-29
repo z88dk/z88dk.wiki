@@ -69,6 +69,12 @@ The LM80C firmware changes frequently. Different firmware versions are supported
 * LM80C 64k v105 `-clib=firmware64k105`
 * LM80C 64k v119 `-clib=firmware64k119`
 
+In the [Online Emulator](https://github.com/nippur72/lm80c-emu), the firmware can be selected by adding a parameter to the URL. For example, use
+
+https://nippur72.github.io/lm80c-emu?rom=314
+
+to start with firmware v314.
+
 # Keyboard
 
 The keyboard is supported by utilising the RAM addresses set by the firmware.
