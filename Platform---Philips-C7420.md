@@ -2,6 +2,8 @@
 The Philips Videopac C7420 was an expansion for the Philips Videopac gaming console.
 It consists in a second CPU (Z80), extra memory and a Microsoft BASIC interpreter.
 
+_This target is currently not functional. For the current status, see [here](https://github.com/z88dk/z88dk/issues/162) and [here](https://github.com/z88dk/z88dk/issues/974)._
+
 # Quick start
 
     zcc +c7420 -create-app program.c
