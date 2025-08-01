@@ -155,6 +155,8 @@ Then enter:
     export BUILD_SDCC=1
     export BUILD_SDCC_HTTP=1
     chmod 777 build.sh
+    export PATH=${PATH}:`pwd`/bin
+    export ZCCCFG=`pwd`/lib/config
     ./build.sh
 
 This will build z88dk include `zsdcc`. If you don't want to build `zsdcc` then omit the `export BUILD_SDCC=1` line. The source code for sdcc is downloaded from svn which can be slow, if it keeps failing then run the command: `export BUILD_SDCC_HTTP=1` before prior to running `./build.sh` - this will download a source code tarball from the z88dk nightly website.
