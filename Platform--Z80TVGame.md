@@ -45,3 +45,4 @@ This target is a home-brew console designed and built by Mr Isizu.
 
 * [Takeda Emulator](http://takeda-toshiya.my.coocan.jp/z80tvgame/index.html)
 * [Specification](http://w01.tp1.jp/~a571632211/z80tvgame/index.html)
+* [vdmgr: Multi-system emulator with Z80 TV Game support](http://vdmgr.g2.xrea.com/system_z80tvgame.html)
