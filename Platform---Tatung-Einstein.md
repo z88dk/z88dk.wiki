@@ -61,6 +61,44 @@ Alternatively, you can omit -create-app and use the [EDIP program](http://www.ei
 
 Be sure to create upper case files to make them readable by the Einstein operating system.
 
+
+### Native console output control codes
+
+The Einstein runs a CP/M compatible OS, however the screen driver doesn't use ADM3a control codes. A comparison between ADM3a and the XTal dos screen driver is below:
+
+```
+	ASCII	ADM			Einstein (where different)
+CTRL+@	NUL	 
+CTRL+A	SOH	 			Screen dump to printer
+CTRL+B	STX	 
+CTRL+C	ETX	 
+CTRL+D	EOT	 			Cursor right
+CTRL+E	ENQ	Initiates ID message	Not used
+CTRL+F	ACK	 			Del char from right
+CTRL+G	BEL	Sounds audible beep
+CTRL+H	BS	Backspace
+CTRL+I	HT	 
+CTRL+J	LF	Line feed
+CTRL+K	VT	Upline
+CTRL+L	FF	Forward space		Clear screen
+CTRL+M	CR	Return
+CTRL+N	SO	Unlock keyboard		Clear screen & set 40 col mode
+CTRL+O	SI	Lock keyboard		Clear screen & set 32 col mode
+CTRL+P	OLE	 			Clear screen & set 80 col mode (if 80 col card present)
+CTRL+Q	DCI	 			Turn on flashing cursor
+CTRL+R	DC2	 			Printer echo on
+CTRL+S	DC3	 			Printer echo off
+CTRL+T	DC4	 			Turn off flashing cursor
+CTRL+U	NAK	 			Erase to end of line
+CTRL+V	SYN	 			Erase to end of screen
+CTRL+W	ETB	 			Toggle inverse video
+CTRL+X	CAN	 			Erase whole line
+CTRL+Y	EM	 			Delete character to left
+CTRL+Z	SUB	Clear screen		Insert space at cursor
+CTRL+[	ESC	Initiate load cursor	Esc
+CTRL+^	FS	 			Home cursor
+```
+
 ### TK02 80 column card
 
 The TK02 is supported via switching to mode 10 using `console_ioctl`, you'll need to start Mame as follows:
