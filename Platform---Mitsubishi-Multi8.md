@@ -11,12 +11,12 @@
 * [x] Native console input
 * [ ] ANSI vt100 engine
 * [x] Generic console
-    * [ ] Redefinable font
-    * [ ] UDG support
-    * [ ] Paper colour
+    * [x] Redefinable font (Mode 2)
+    * [x] UDG support (Mode 2)
+    * [x] Paper colour (Mode 2)
     * [x] Ink colour
-    * [x] Inverse attribute
-    * [ ] Bold attribute
+    * [x] Inverse attribute (Mode 2)
+    * [x] Bold attribute (Mode 2)
     * [ ] Underline attribute
 * [ ] Lores graphics
 * [x] Hires graphics
