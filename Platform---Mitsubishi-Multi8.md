@@ -57,7 +57,7 @@ And then load that file as usual.
 
 # Graphics
 
-Use of the graphics library switches to mode 2 and provides a 640x200 monochrome resolution.
+Use of the graphics library switches to mode 2 and provides a 640x200 resolution.
 
 # Limitations
 
