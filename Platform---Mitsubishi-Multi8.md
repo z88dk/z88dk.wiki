@@ -15,7 +15,7 @@
     * [x] UDG support (Mode 2)
     * [x] Paper colour (Mode 2)
     * [x] Ink colour
-    * [x] Inverse attribute (Mode 2)
+    * [x] Inverse attribute
     * [x] Bold attribute (Mode 2)
     * [ ] Underline attribute
 * [ ] Lores graphics
