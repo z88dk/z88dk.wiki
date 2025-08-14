@@ -313,6 +313,19 @@ Blocked on understanding tape format.
 [Z80NE WebSite](http://www.z80ne.com/)
 
 
+### Philips P2000C
+
+Luggable CP/M computer from 1983 with 512x252 high-res monochrome graphics.
+
+Docs, ROMs and software can be found here:
+
+https://www.computinghistory.org.uk/det/7130/Philips-P2000C/
+
+https://electrickery.nl/comp/p2000c/
+
+http://oldcomputers-ddns.org/public/pub/rechner/philips/p2000c/index.html
+
+As of 2025, there seems to be no emulator for this machine yet.
 
 
 ### SORD
