@@ -793,7 +793,12 @@ Z80 & 8088 dual CPU, CP/M
 
 Being ROM based the gaming consoles need a slightly different software architecture; part of the z88dk functions need a valid RAM work area space.
 
-#### Bally family
+#### Bally family (Astrocade / Professional Arcade)
+
+From [Wikipedia](https://en.wikipedia.org/wiki/Bally_Astrocade):
+_Thus the Astrocade system was left with just the lower resolution 160 × 102 mode. In this mode the system used up 160 × 102 × 2bits = 4080 bytes of memory to hold the screen. Since the machine had only 4kiB (4096 bytes) of RAM, this left very little room for program functions such as keeping score and game options._
+
+Dom writes: "That's a little tight - we'd have to be dependent on cartridge RAM."
 
 #### Coleco ColecoVision
 
