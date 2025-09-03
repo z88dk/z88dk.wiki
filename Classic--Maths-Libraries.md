@@ -77,7 +77,7 @@ The library can be linked with the following alias: `--math-dai32`.
 
 __DAI maths can only be used with the sccz80 compiler.__
 
-## MBF64 - (64 bit maths from Microsoft) - z80
+### MBF64 - (64 bit maths from Microsoft) - z80
 
 Support has been added for the (8 byte, 8 bit exponent, 56 bit mantissa) Microsoft double precision library. This is available for machines that run Microsoft BASIC and the appropriate entry points have been located. To date, the following machines are supported:
 
