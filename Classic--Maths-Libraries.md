@@ -37,7 +37,7 @@ math48 is the default newlib floating point library, and it has been imported in
 
 math48 can be used with both sccz80 and (with precision loss) zsdcc compilers, and it is marginally faster than genmath.
 
-## BBC Maths - (40 bit maths from BBC BASIC for z80) - z80/z180/z80n/ez80_z80/kc160/Rabbit
+### BBC Maths - (40 bit maths from BBC BASIC for z80) - z80/z180/z80n/ez80_z80/kc160/Rabbit
 
 The BBC maths library provides a 32 bit mantissa and 8 bit exponent. It's the same library as the native maths library on the z88. The library makes extensive use of the alternate register set. It can be linked with the alias: `--math-bbc`.
 
@@ -85,6 +85,10 @@ Support has been added for the (8 byte, 8 bit exponent, 56 bit mantissa) Microso
 * TRS80/Color Genie
 
 __mbf64 can only be used with the sccz80 compiler.__
+
+### am9511 (32 bit maths using IEEE-754 format with AM9511 coprocessor) - z80/8085 `--math-am9511`
+
+The AM9511 maths coprocessor is supported. By default the data port is on 0x42 and the control/status register on port 0x43. To configure a different port use `-pragma-define:IO_AM9511_BASE_PORT=nn`
 
 ### 32 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
 
