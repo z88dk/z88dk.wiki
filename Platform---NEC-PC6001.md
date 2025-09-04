@@ -38,7 +38,7 @@ The Japanese series of PC-6001 computers includes the following systems:
     * [x] WYZ Player (AY)
     * [ ] Vortex tracker (AY)
 * [ ] One bit sound
-* [x] Inkey driver
+* [ ] Inkey driver
 * [x] Hardware joystick
 * [x] File I/O
 * [ ] Interrupts
