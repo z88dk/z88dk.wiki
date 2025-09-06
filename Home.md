@@ -25,11 +25,13 @@ The [classic library](Classic-Overview) is z88dk's traditional library and is wr
 
 ### Supported Platforms
 
-The classic library supports over [100 platforms](Platform) and provides many extensions (graphics, sound etc) as well as broadly supporting the C library standard.
+The "classic" library supports over [100 platforms](Platform) and provides many extensions (graphics, sound etc) as well as broadly supporting the C library standard.
 
 ## Newlib
 
-The new C library aims to implement as large a subset of C11 as is reasonable on an 8-bit target. The library does not confine itself to the standard and adds many non-standard functions drawn from BSD and GNU, as well as libraries aiming to support text, graphics and sound among other things. The library is slowly being merged into the classic library.
+"newlib" aims to implement as large a subset of C11 as is reasonable on an 8-bit target. The library does not confine itself to the standard and adds many non-standard functions drawn from BSD and GNU, as well as libraries aiming to support text, graphics and sound among other things.
+
+The libraries are slowly being merged with features being ported from "newlib" to "classic".
 
 
 ### Supported Platforms
