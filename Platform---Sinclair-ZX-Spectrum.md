@@ -38,6 +38,12 @@
 * [x] Interrupts
 * [x] RS232
 
+## Additional libraries
+
+* [x] BIFROST*2 - `<arch/zx/bifrost2.h>`
+* [x] NIRVANA+ - `<arch/zx/nirvana+.h>`
+* [x] SP1 - `<sprites/sp1.h>`
+
 # Compilation
 
     zcc +zx -lndos -create-app adv_a.c
@@ -281,7 +287,7 @@ Provides low resolution (32x48 or 64x48) colour graphics capabilities in the hea
   
 Unfortunately, this feature is implemented directly in the header file rather than as a linkable library.
 
-### SP1 Software Sprites (`<sp1.h>`)
+### SP1 Software Sprites (`<sprites/sp1.h>`)
 
 Provides facilities to use software sprites while using the classic library.
   
