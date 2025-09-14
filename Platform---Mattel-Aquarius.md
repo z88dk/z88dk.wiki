@@ -136,9 +136,11 @@ The screen mode value is passed directly through to the hardware and is bit orie
 | 2 | 4 | Enable bitmap mode (320x200)|
 | 3 | 8 | Enable sprites |
 | 4 | 16 | Text mode priority (i.e. on top of other modes) |
-| 5 | 32 | Remap border character to offset 1023 (offset 2047 in 80-columns mode) |
+| 5 | 32 | Remap border character to offset 1023 (offset 2047 in 80-columns mode) (*)|
 | 6 | 64 | Enable 80 column text mode |
 | 7 | 128 | Map in 2nd text page |
+
+(*) In text mode, both the Aquarius and Aquarius Plus will replicate the character printed at (0,0) all over the screen border. On the Aquarius Plus, Bit 5 can be used to disable this behaviour.
 
 Note that only one of tile map or bitmap mode can be enabled at one time. When text mode is enabled, the `--generic-console` preferentially prints to the text layer, however graphics will preferentially plot to the bitmap layer.
 
