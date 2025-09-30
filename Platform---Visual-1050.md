@@ -13,7 +13,7 @@
     * [x] Inverse attribute
     * [ ] Bold attribute
     * [ ] Underline attribute
-* [ ] Lores graphics
+* [X] Lores graphics
 * [x] Hires graphics (partial support)
 * [ ] PSG sound
 * [ ] One bit sound
@@ -33,8 +33,14 @@ Library extras include the high resolution graphics support (640x300).
     zcc  +cpm -subtype=v1050 -create-app program.c
     zcc  +cpm -subtype=v1050 -create-app -clib=ansi program.c
     zcc  +cpm -subtype=v1050 -create-app --generic-console program.c
+    zcc  +cpm -subtype=v1050 -create-app --generic-console -lgfx1050udg program.c
 
 A .imd disc image (including a .COM file) will be created as a result.
+
+### Generic Console mode
+
+The Generic Console driver provides a text buffer to check the display content.
+This feature is necessary for "vpeeking" the text content or running the fast 160x75 low resolution graphics (-lgfx1050udg).
 
 
 ### Native terminal ESC sequences
