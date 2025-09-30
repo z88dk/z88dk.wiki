@@ -122,7 +122,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [TRS80 M100, & Kyotronic compatibles](Platform---M100) | 40x8  | No |  240X64 | No | No | | 
 [TS2068](Platform---Timex-TS2068)| [32x24, 64x24, 128x24](Platform---Sinclair-ZX-Spectrum#the-standard-zx-spectrum-console-driver) | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 512x192 | No | 1 bit| Sprite Pack | 
 [Вектор-06Ц/Vector06c](Platform-Vector06c)| No  | 32x32 | 256x256 | No | PSG |  |
-[Visual 1050](Platform---Visual-1050) | 80x25 | 80x25 | 640x300 | CP/M | No | Extension library to the CP/M base |
+[Visual 1050](Platform---Visual-1050) | 80x25 | 80x25 | 640x300 160x75 | CP/M | No | Extension library to the CP/M base |
 [Videoton TV Computer](Platform--TVC)| 16x24, 32x24 - default, 64x24 | No  | No | No | No | graphics.h partially supported |
 [VTech Laser 350/500/700](Platform--Laser-350-500-700) | 40x24  | 40x24 and 80x24 | 80x48,160x48,320x192 | No | 1 bit | |
 [VZ/Laser 200](Platform---VZ200) | 32x16| 32x12 (B&W)| 128x64 + 64x32| No | 1 bit| | 
