@@ -42,6 +42,11 @@ A .imd disc image (including a .COM file) will be created as a result.
 The Generic Console driver provides a text buffer to check the display content.
 This feature is necessary for "vpeeking" the text content or running the fast 160x75 low resolution graphics (-lgfx1050udg).
 
+### Hires and Lores Graphics
+
+By default, 640x300 hires graphics is used. Note that `point()` is not supported in hires mode.
+
+For 160x75 lowres graphics, use `-lgfx1050udg`, and call `clg()` to activate the graphics mode. `point()` is supported here.
 
 ### Native terminal ESC sequences
 
