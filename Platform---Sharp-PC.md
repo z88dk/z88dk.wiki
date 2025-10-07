@@ -49,10 +49,13 @@ PC-G850 series: 6 rows text, 144x48 gfx:
 
     zcc +g800 -create-app -clib=g850b program.c
 
-
 PC-G850 series: 8 rows text (progam must first initialize the screen by clearing it [e.g. fputc_cons(12)] ), 144x48 gfx:
 
     zcc +g800 -create-app -clib=g850 program.c
+
+PC-G850 series: 12 rows text (progam must first initialize the screen by clearing it [e.g. fputc_cons(12)] ), 144x48 gfx:
+
+    zcc +g800 -create-app -clib=g850c program.c
 
 
 
