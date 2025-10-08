@@ -43,6 +43,11 @@
 A file with the suffix .phc will be created. This file can be loaded directly into emulators, or can
 be converting using Mame's casstool into a wav for use on hardware or other emulators.
 
+The file can be loaded and run with the following commands:
+
+    CLOAD
+    RUN
+
 # Screen modes and graphics
 
 The console subsystem for the PC6001 is completely decoupled from the ROM, this allows z88dk to transparently support multiple screen modes.
@@ -64,7 +69,7 @@ With Mode 1 and Mode 2 you will need to define a [font](Classic-GenericConsole#d
 
 To change the pixel colour you can call `textcolor()` with the desired colour.
 
-Of course, supported multiple screen modes does have an overhead, as a result if you don't use either mode 1 or mode2, then you can exclude their code from being included using the following pragmas: `-pragma-define:CLIB_DISABLE_MODE0=1` and `-pragma-define:CLIB_DISABLE_MODE1=1`
+Of course, supported multiple screen modes does have an overhead, as a result if you don't use either mode 1 or mode 2, then you can exclude their code from being included using the following pragmas: `-pragma-define:CLIB_DISABLE_MODE1=1` and `-pragma-define:CLIB_DISABLE_MODE2=1`
 
 # Notes
 
