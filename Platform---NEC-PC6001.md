@@ -40,17 +40,17 @@ The Japanese series of PC-6001 computers includes the following systems:
 * [ ] One bit sound
 * [ ] Inkey driver
 * [x] Hardware joystick
-* [x] File I/O
+* [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
 
 # Quick start
 
-    zcc +pc6001 -create-app -lm program.c
+    zcc +pc6001 -create-app program.c
 
 -- or --
 
-    zcc +pc6001 -clib=ansi -subtype=32k -oprogram -create-app -lm program.c
+    zcc +pc6001 -clib=ansi -subtype=32k -oprogram -create-app program.c
 
 The following "subtype" options are supported:
 
@@ -59,7 +59,7 @@ The following "subtype" options are supported:
     n60m                   ->  N60m BASIC (32K)
     rom                    ->  Cartridge, max 16K, not all the libraries will work
 
-Except for ROM mode, a file named 'program.cas' will be created.
+Except for ROM mode, a file named 'a' will be created.
 
 Alternatively an audio file can be created:
 
