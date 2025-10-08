@@ -3,7 +3,7 @@
 
 * z80 @ 4Mhz
 * MC6847
-* 16 RAM + 6k VRAM
+* 16k RAM + 6k VRAM
 * AY-3-8910
 * 24k ROM
 * 2 joystick ports
