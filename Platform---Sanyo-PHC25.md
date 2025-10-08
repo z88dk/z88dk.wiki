@@ -79,3 +79,8 @@ Of course, supported multiple screen modes does have an overhead, as a result if
 
 
 # Links
+
+* Takeda emulator 
+* Mame
+* http://www.geocities.jp/sanyo_phc_25/
+* http://www.phc25.com
