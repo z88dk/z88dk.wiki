@@ -38,9 +38,9 @@
 
 # Quick start
 
-    zcc +phc25 -create-app -lm program.c
+    zcc +phc25 -create-app  program.c
 
-A file woith the suffix .phc will be created. This file can be loaded directly into emulators, or can
+A file with the suffix .phc will be created. This file can be loaded directly into emulators, or can
 be converting using Mame's casstool into a wav for use on hardware or other emulators.
 
 # Screen modes and graphics
