@@ -1,7 +1,7 @@
 
 # Hardware Summary
 
-* NEC µPD780 (Z80 Clone) @ 4Mhz
+* z80 @ 4Mhz
 * MC6847
 * 16 RAM + 6k VRAM
 * AY-3-8910
