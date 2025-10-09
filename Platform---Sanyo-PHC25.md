@@ -41,7 +41,7 @@
     zcc +phc25 -create-app  program.c
 
 A file with the suffix .phc will be created. This file can be loaded directly into emulators, or can
-be converting using Mame's casstool into a wav for use on hardware or other emulators.
+be converting using MAME's castool into a wav for use on hardware or other emulators.
 
 The file can be loaded and run with the following commands:
 
@@ -50,7 +50,7 @@ The file can be loaded and run with the following commands:
 
 # Screen modes and graphics
 
-The console subsystem for the PC6001 is completely decoupled from the ROM, this allows z88dk to transparently support multiple screen modes.
+The console subsystem for the PHC-25 is completely decoupled from the ROM, this allows z88dk to transparently support multiple screen modes.
 
 Screen modes can be changed using the following code:
 
@@ -69,11 +69,11 @@ With Mode 1 and Mode 2 you will need to define a [font](Classic-GenericConsole#d
 
 To change the pixel colour you can call `textcolor()` with the desired colour.
 
-Of course, supported multiple screen modes does have an overhead, as a result if you don't use either mode 1 or mode 2, then you can exclude their code from being included using the following pragmas: `-pragma-define:CLIB_DISABLE_MODE1=1` and `-pragma-define:CLIB_DISABLE_MODE2=1`
+Of course, supporting multiple screen modes does have an overhead, as a result if you don't use either mode 1 or mode 2, then you can exclude their code from being included using the following pragmas: `-pragma-define:CLIB_DISABLE_MODE1=1` and `-pragma-define:CLIB_DISABLE_MODE2=1`
 
 # Notes
 
-* The firmware is commpletely bypassed by z88dk
+* The firmware is completely bypassed by z88dk.
 * Rudimentary encoding of the binary is performed by appmake to avoid tripping over the phc end of file indicator. This results in the binary size increasing.
 
 
@@ -82,5 +82,7 @@ Of course, supported multiple screen modes does have an overhead, as a result if
 
 * Takeda emulator 
 * Mame
-* http://www.geocities.jp/sanyo_phc_25/
 * http://www.phc25.com
+* [ROM disassembly](https://github.com/user-attachments/files/22716291/phc25.full.txt)
+* [Technical Information](https://gitlab.com/mokona/phc25_tools/-/blob/main/documentation/phc25-tech-information.md)
+* http://www.geocities.jp/sanyo_phc_25/
