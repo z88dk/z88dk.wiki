@@ -12,7 +12,7 @@
 
 * [ ] Native console output
 * [ ] Native console input
-* [x] ANSI vt100 engine
+* [ ] ANSI vt100 engine
 * [x] Generic console
     * [x] Redefinable font
     * [x] UDG support
@@ -73,7 +73,7 @@ Of course, supporting multiple screen modes does have an overhead, as a result i
 
 # Notes
 
-* The firmware is completely bypassed by z88dk.
+* The firmware is completely bypassed by z88dk
 * Rudimentary encoding of the binary is performed by appmake to avoid tripping over the phc end of file indicator. This results in the binary size increasing.
 
 
