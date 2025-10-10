@@ -80,9 +80,11 @@ Of course, supporting multiple screen modes does have an overhead, as a result i
 
 # Links
 
-* Takeda emulator 
-* Mame
 * http://www.phc25.com
+* [PHC-25 emulator made by TAGO](http://www.phc25.com/emulateur.htm)
+* [Improved version of the TAGO emulator](https://github.com/hitchhikr/phc25), activate "Load/Save Warp Mode" in the system menu
+* [MAME emulator](https://www.mamedev.org/)
+* [Takeda emulator](https://takeda-toshiya.my.coocan.jp/)
+* [Technical information](https://gitlab.com/mokona/phc25_tools/-/blob/main/documentation/phc25-tech-information.md)
 * [ROM disassembly](https://github.com/user-attachments/files/22716291/phc25.full.txt)
-* [Technical Information](https://gitlab.com/mokona/phc25_tools/-/blob/main/documentation/phc25-tech-information.md)
-* http://www.geocities.jp/sanyo_phc_25/
+* http://www.geocities.jp/sanyo_phc_25/ - offline, [archived version](https://web.archive.org/web/20190328121928/http://www.geocities.jp/sanyo_phc_25/)
