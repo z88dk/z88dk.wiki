@@ -65,9 +65,11 @@ The following modes are supported:
 * Mode 1 - 256x192, monochrome
 * Mode 2 - 128x192, colour
 
+By adding `32` to the mode value the CSS bit will be toggled which permits access to an alternate palette. 
+
 With Mode 1 and Mode 2 you will need to define a [font](Classic-GenericConsole#defining-a-custom-font) that can be used to print on console. Mode 1 and 2 support UDGs of course.
 
-To change the pixel colour you can call `textcolor()` with the desired colour.
+To change the pixel colour you can call `textcolor()` with the desired colour. 
 
 Of course, supporting multiple screen modes does have an overhead, as a result if you don't use either mode 1 or mode 2, then you can exclude their code from being included using the following pragmas: `-pragma-define:CLIB_DISABLE_MODE1=1` and `-pragma-define:CLIB_DISABLE_MODE2=1`
 
