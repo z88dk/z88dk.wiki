@@ -1,9 +1,19 @@
-
 # Hardware Summary
+
+# Sanyo PHC-25
 
 * z80 @ 4Mhz
 * MC6847
 * 16k RAM + 6k VRAM
+* AY-3-8910
+* 24k ROM
+* 2 joystick ports
+
+# Seiko MAP-1010
+
+* z80 @ 4Mhz
+* MC6847
+* 32k RAM + 6k VRAM
 * AY-3-8910
 * 24k ROM
 * 2 joystick ports
@@ -40,13 +50,22 @@
 
     zcc +phc25 -create-app  program.c
 
-A file with the suffix .phc will be created. This file can be loaded directly into emulators, or can
-be converting using MAME's castool into a wav for use on hardware or other emulators.
+A file with the suffix .phc will be created.
 
 The file can be loaded and run with the following commands:
 
     CLOAD
     RUN
+
+For the Seiko MAP-1010 add the option `-clib=map1010`, for example:
+
+    zcc +phc25 -clib=map1010 -create-app  program.c
+
+To convert a phc into a .wav for loading into Takeda or Mame, use castool from mame:
+
+    castool convert phc [phc file] [wav output file]
+
+
 
 # Screen modes and graphics
 
