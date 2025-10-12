@@ -48,8 +48,8 @@ This will create a .d88 image that's suitable for loading into FD1 of the Takeda
 # Limitations
 
 * Although the machine has 64k RAM, the ROM is copied into RAM so the maximum program size is around 20k   
-* Anything graphical has to go via the sub cpu. Communication with it is a little slow so displaying anything on screen is sluggish
-* Not all subcpu commands are known, so graphics are not available
+* Anything graphical has to go via the sub cpu. Communication with it is a little slow so displaying anything on screen is sluggish. 
+* The SubCPU can sometimes get confused when rapidly printing to the same screen location. As a workaround, print elsewhere on the screen - see [DStar](https://github.com/z88dk/z88dk/blob/master/examples/console/dstar_gencon.c#L669) for a workaround
 
 # CP/M
 
