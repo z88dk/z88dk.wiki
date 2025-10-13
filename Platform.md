@@ -88,7 +88,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [SAM Coupé](Platform--Sam-Coupe.md)| 32x24| [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) |  256x192 512x192  | No | PSG (SA1099 eTracker)+1 bit| Sprite Pack. Music might play at a higher pitch due to CPU frequency. | 
 [Samsung SPC-1000](Platform-Samsung-SPC-1000)| 32x16 | 32x16 + 32x24 | 64x32 + 256x192 | No | Yes | VDP extension is supported
 [Sanyo MBC-200/1200](Platform---Sanyo) | 80x33 | 80x33, 80x40 | 640x400 | CP/M | 1 bit | Extension library to the CP/M base |
-[Sanyo PHC25](Platform---Sanyo-PHC25) | 32x16, 32x24| 32x16 | 64x48, 128x192, 256x192 | No | PSG only | | 
+[Sanyo PHC-25](Platform---Sanyo-PHC-25)| 32x16, 32x24| 32x16 | 64x48, 128x192, 256x192 | No | PSG only | | 
 [Sega Master System](Platform---SMS) / (Game Gear) | 32x24 (20x16) | 32x24| 256x192 || PSG (+ 1 bit) | |
 [Sega SC-3000/Sega SG-1000](Platform---Sega-SC3000) | 40x24 | [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour) |  256x192 | No | PSG (+ 1 bit)  | Most of GFXLIB by Rafael de Oliveira Jannone | 
 [Sharp PC-G8xx, PC-E2xx](Platform---Sharp-PC)| No | 24x4 *(24x6 / 36x8 / 36x5)| 120x28, 144x32, 144x48 | No | 1 bit** | *(-clib=g850b / -clib=g850 / -clib=g815) **HW required |

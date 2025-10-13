@@ -8,7 +8,7 @@ The most common surprise to C programmers used to programming 32- and 64-bit mac
 | SDCC     |  8     |  16   |  32    |  64         |  n/a      | 32<sup>**(3)**</sup>       |  32<sup>**(3)**</sup>        |  16  |
 
 
-<sup>**1**</sup>`long long` is not supported on gbz80 or 8080 targets.
+<sup>**1**</sup>`long long` is not supported on gbz80 or 8080/8085 targets.
 
 <sup>**2**</sup> sccz80 does not distinguish between float and double and sdcc only supports the float type, however the library aliases float and double for sdcc so that source code is compatible between the two compilers.  In user code, use of types "float_t" and "double_t" as defined in "math.h" and "stdlib.h" will eliminate compiler warnings and allow seemless compatibility of source between both compilers.
 
