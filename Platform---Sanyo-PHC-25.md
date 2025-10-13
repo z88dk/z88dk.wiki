@@ -1,15 +1,17 @@
 # Hardware Summary
 
-# Sanyo PHC-25
+The PHC-25 target has been tested and validated on emulators for the Sanyo PHC-25 and the near clone Seiko MAP-1010. CEFUCOM-21 support has not been proven due to the lack of an emulator.
+
+## Sanyo PHC-25
 
 * z80 @ 4Mhz
-* MC6847
-* 16k RAM + 6k VRAM
+* MC6847 + 6k VRAM
+* 16k RAM 
 * AY-3-8910
 * 24k ROM
 * 2 joystick ports
 
-# Seiko MAP-1010
+## Seiko MAP-1010
 
 * z80 @ 4Mhz
 * MC6847
@@ -17,6 +19,19 @@
 * AY-3-8910
 * 24k ROM
 * 2 joystick ports
+
+## CEFUCOM-21
+
+This machine has 2 z80 processors, at the moment, only the main CPU is supported which has the following specification:
+
+* z80 @ 4Mhz
+* MC6847 + 6k VRAM
+* 32k RAM 
+* AY-3-8910
+* 26k ROM
+* 2 joystick ports
+
+Note that the top 4k of the address space is shared with the secondary processor.
 
 ## Classic library support (`+phc25`)
 
@@ -60,6 +75,10 @@ The file can be loaded and run with the following commands:
 For the Seiko MAP-1010 add the option `-clib=map1010`, for example:
 
     zcc +phc25 -clib=map1010 -create-app  program.c
+
+For the untested CEFUCOM-21 add the option `-clib=cefucom21`, for example:
+
+    zcc +phc25 -clib= cefucom21 -create-app  program.c
 
 To convert a phc into a .wav for loading into Takeda or Mame, use castool from mame:
 
