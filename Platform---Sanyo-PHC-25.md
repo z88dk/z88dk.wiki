@@ -128,3 +128,7 @@ Of course, supporting multiple screen modes does have an overhead, as a result i
 * [Technical information](https://gitlab.com/mokona/phc25_tools/-/blob/main/documentation/phc25-tech-information.md)
 * [ROM disassembly](https://github.com/user-attachments/files/22716291/phc25.full.txt)
 * http://www.geocities.jp/sanyo_phc_25/ - offline, [archived version](https://web.archive.org/web/20190328121928/http://www.geocities.jp/sanyo_phc_25/)
+
+## Cefucom-21
+
+* [ROM disassembly](https://github.com/ziggurat29/cefucom-21/tree/main)
