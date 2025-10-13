@@ -78,7 +78,7 @@ For the Seiko MAP-1010 add the option `-clib=map1010`, for example:
 
 For the untested CEFUCOM-21 add the option `-clib=cefucom21`, for example:
 
-    zcc +phc25 -clib= cefucom21 -create-app  program.c
+    zcc +phc25 -clib=cefucom21 -create-app  program.c
 
 To convert a phc into a .wav for loading into Takeda or Mame, use castool from mame:
 
