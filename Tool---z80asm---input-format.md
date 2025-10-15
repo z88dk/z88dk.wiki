@@ -11,7 +11,7 @@ an assembly source file (conventionally ```.asm```).
 A project list file may be supplied in the command line prefixed by the at-sign 
 (e.g. ```@project.lst```). The list file contains one input file name per line, 
 or another project list prefixed with an at-sign, which is opened recursively. 
-Hash signs (```#```) and semi-colons (```;```) mat be used at the start of lines 
+Hash signs (```#```) and semi-colons (```;```) may be used at the start of lines 
 in the list files to include comments.
 
 Both the command line and the list files support wild-cards to expand all 
@@ -68,7 +68,7 @@ contain letters, underscores or digits. Identifiers are case-sensitive.
 
 A label is defined at the start of a line by prefixing a symbol with 
 a dot (```.```) or suffixing it with a colon (```:```), i.e. either ```.label``` 
-or ```label:```. The symbol may be used to refer to address in the object code.
+or ```label:```. The symbol may be used to refer to an address in the object code.
 
 ### Local Labels
 
