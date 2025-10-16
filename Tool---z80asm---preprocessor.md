@@ -31,6 +31,11 @@ The token pasting operator ## can be used to glue together two tokens into one:
     
     cat(aa,bb)              ; expands to aabb
 
+Alternative syntax (Future Feature):
+
+    FOO DEFINE 42
+    LD A,FOO ; expands to LD A,42
+
 ### #undef
 
 `#undef` works like in the C preprocessor and allows a macro definition
