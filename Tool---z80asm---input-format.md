@@ -58,7 +58,7 @@ Note: the colon is still accepted as a label suffix and as an operator in the te
 
 Comments start with a semi-colon (```;```) and end at the end of the line.
 
-C-like multi-line comments /* */ and C++ like single-line comments are also skipped. (Future Feature)
+C-like multi-line comments ```/* */``` and C++ like single-line comments ```//``` are also skipped. (Future Feature)
 
 ### Symbols
 
