@@ -6,8 +6,7 @@ NOTE: This target port is highly experimental, any kind of feedback is welcome, 
 
     zcc +x07 -create-app program.c
 
-
-The binary converter (appmake) will create two files, "a.cas" (the BASIC loader) and "a_2.cas" (the M/C data).
+This will create a file named `a.cas` which can be loaded into an emulator.
 
     zcc +x07 -create-app -Cz--audio program.c
 
@@ -16,19 +15,14 @@ In this case also a wave audio file will be created.
 
 # Emulator hints
 
-- Start the emulator (e.g. the Takeda's "x07.exe", 20/05/2009 version.. the latest version doesn't seem to work well enough, you need to experiment).
+The cas file can be loaded and run with:
 
-- open the first tape file, containing the loader (a.cas)
+    CLOAD
+    RUN
 
-- CLOAD
+On exit, a syntax error will be reported.
 
 ![](images/platform/x07-emu1.png)
-
-- close the cassette file
-
-- RUN the loader
-
-- open the second tape file, containing the program (a.cas)
 
 
 
