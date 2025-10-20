@@ -55,7 +55,7 @@ Will enable support for the VTI display board and 128x48 lores graphics. Change 
 
 Adding the option:
 
-    -vdm
+    --vdm
 
 Will enable support for the VDM-1 display board and 64x16 super lores graphics. The memory mapped address of the board defaults to 0xcc00. Should your board be at a different address add the option `-pragma-export:VDM_DISPLAY=0xNNNN` where NNNN corresponds to the address. You will have to adjust the address of the BSS section as detailed above.
 
