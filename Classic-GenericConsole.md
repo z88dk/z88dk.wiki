@@ -110,6 +110,19 @@ void *param = &udgs;
 console_ioctl(IOCTL_GENCON_SET_UDGS, &param);
 ```
 
+## Setting the font height
+
+A small number of targets (mc6847 and Hector1 at present) support configuring the number of rows in a character. This increases the text density and allows more lines of text on screen for those targets with limited y resolution graphic modes.
+
+Font heights of 6 and 8 pixels are supported and can be selected using the following ioctl:
+
+```
+int height = 6;
+console_ioctl(IOCTL_GENCON_SET_FONT_H, &height);
+```
+
+Regardless of height selection, the font configuration is as above and based on an 8x8 matrix - in 6px font height mode, only the first 6 rows of the character definition are used.
+
 
 ## Text attributes
 
