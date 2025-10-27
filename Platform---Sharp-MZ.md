@@ -2,7 +2,7 @@
 ![](images/platform/sharplogo.gif)
 
 
-# Quick start (MZ-80K/700 series)
+# Quick start (MZ-80K/700/1500 series)
 
     zcc +mz -lm -o adventure -create-app -pragma-define:REGISTER_SP=0xd000 adv_a.c
 
@@ -37,14 +37,14 @@ A valid alternative for '-zorg' is 24576, in this case use 6000 hex for 'J'.
 Note that only the WAV audio version will be altered by the patching process, the intermediate .MZT file will not work with the MZ80B.
 
 
-# Sharp MZ-800 / MZ-1500
+# Sharp MZ-800
 
-As for the MZ80B, when not set to MZ-700 mode, those systems require a to boot BASIC first.
+As for the MZ-800, when not set to MZ-700 mode, those systems require a to boot BASIC first.
 No special patches are required, since the key entry points are present in the original monitor, (but the ansi library won't work):
 
     zcc +mz -create-app -startup=2 -zorg=24576 program.c
 
-To run the program, first load the MZ-5009 interpreter (or a compatible one) and enter 'BYE' to activate the MONITOR.
+To run the program, first load the MZ-5Z009 interpreter (or a compatible one) and enter 'BYE' to activate the MONITOR.
 To get the program from tape, use the 'L' command, followed by 'G6000' to run it.
 
 
