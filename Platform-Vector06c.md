@@ -1,7 +1,7 @@
 # Вектор-06Ц - Vector-06C Hardware summary
 
 * MHB 8080A  @ ~3Mhz
-* 64kb contiguous RAM
+* 64k contiguous RAM
 * 32k VRAM giving 256x256 resolution screen with 16 colours.
 
 ## Classic library support (`+vector06c`)
