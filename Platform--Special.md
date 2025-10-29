@@ -54,5 +54,5 @@ the program by entering:
 # Links
 
 * [Emu80](http://emu80.org) - information and emulators
-
 * [Micko's WIP blog](http://micko-wip.blogspot.it/2008_03_01_archive.html)
+* [Documentation of the Specialist and its variants](https://www.xn----7sbombne2agmgm0c.xn--p1ai/)
