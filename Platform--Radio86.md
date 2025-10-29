@@ -52,7 +52,7 @@ G0000
 
 # Library facilities
 
-The Radio-86RK was a build-at-home computer and such there's a large number of
+The Radio-86RK was a build-at-home computer and as such there's a large number of
 variants with different configurations. As a result, the z88dk port uses
 the firmware to interact with the hardware. This has the following
 limitations:
