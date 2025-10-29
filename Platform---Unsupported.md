@@ -429,28 +429,12 @@ A lot of expansions existed (video boards, I/O stuff, etc..): a possible approac
 
 ### Sanyo
 
-##### PHC-10, PHC-20, PHC-25
+##### PHC-10, PHC-20
 
     PHC-10: (Built-in 1-line LCD screen)
     PHC-20: 4K of RAM, Tiny BASIC, 32-character by 16-line text display, 64- by 64-pixel graphics.
-    PHC-25: 16K of RAM, GFX 64 x 48 (8 colors) / 192 x 128 (4 colors) / 256 x 192 (4 colors)
 
-The Seiko [MAP-1010](https://geolog.mydns.jp/www.geocities.jp/ahirudanna/zatsubun02.html) and the Hino Electronics [CEFUCOM 21](https://www.old-computers.com/museum/computer.asp?c=1320&st=1) are PHC relatives.
-
-The PHC-25 had some success in France, a few French software titles exist.
-
-[phc25.com web page (French)](http://phc25.com/) with docs, software and an [emulator](http://phc25.com/emulateur.htm)
-
-[KtJ Dragon's page about PHC-25/MAP-1010/CEFUCOM-21 (Japanese)](https://ktjdragon.com/nb/misc/arati_phc25)
-
-Status as of December 2022:
-
-_We have a placeholder already as a GitHub issue and even a very little bit of code written already._
-
-https://github.com/z88dk/z88dk/issues/836
-
-_The problem is that apparently the only known way to pass machine code to the PHC-25 is via a DATA READ/POKE loop in a BASIC program (as on the [ABC80](https://github.com/z88dk/z88dk/wiki/Platform---Luxor-ABC80))._
-
+The [PHC-25](https://github.com/z88dk/z88dk/wiki/Platform---Sanyo-PHC-25) and its clones Seiko MAP-1010 and CEFUCOM 21 are already supported, but the PHC-10 and PHC-20 are fundamentally different machines.
 
 ##### MBC-200
 
@@ -461,13 +445,6 @@ Weird dual Z80 CPU system.
 CP/M systems w/460x400 graphics capabilities.
 
 They featured two z80 CPUs, the latter meant for graphics operations.
-
-
-### Seiko MAP-1010
-
-Compatible to the Sanyo PHC-25, see above.
-
-[Ahirudanna's page about MAP-1010 (Japanese)](https://geolog.mydns.jp/www.geocities.jp/ahirudanna/zatsubun02.html)
 
 
 ### Sharp
@@ -798,7 +775,7 @@ Being ROM based the gaming consoles need a slightly different software architect
 From [Wikipedia](https://en.wikipedia.org/wiki/Bally_Astrocade):
 _Thus the Astrocade system was left with just the lower resolution 160 × 102 mode. In this mode the system used up 160 × 102 × 2bits = 4080 bytes of memory to hold the screen. Since the machine had only 4kiB (4096 bytes) of RAM, this left very little room for program functions such as keeping score and game options._
 
-Dom writes: "That's a little tight - we'd have to be dependent on cartridge RAM."
+However, there was a 16K or 32K RAM expansion, which can be activated in the MAME emulator in the "slot devices" menu.
 
 #### Coleco ColecoVision
 
