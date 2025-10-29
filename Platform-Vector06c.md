@@ -1,7 +1,7 @@
-# Вектор-06Ц - Vector06c Hardware summary
+# Вектор-06Ц - Vector-06C Hardware summary
 
 * MHB 8080A  @ ~3Mhz
-* 64kk contiguous RAM
+* 64kb contiguous RAM
 * 32k VRAM giving 256x256 resolution screen with 16 colours.
 
 ## Classic library support (`+vector06c`)
@@ -36,7 +36,7 @@ A rom file is created suitable for loading into the Virtual Vector emulator.
 
 ## Bootable disc
 
-A bootable disc can be created for programs up-to around 20k can be created with:
+A bootable disc for programs up to around 20k can be created with:
 
     zcc +vector06c program.c -subtype=disk -create-app
 
@@ -45,4 +45,5 @@ Insert the disc, wait for the blocks to appear on screen and then press F12 to s
 # Links
 
 * [Virtual Vector](http://sensi.org/~svo/virtualvector/)
+* [Emu80, an emulator for several 8080-based Soviet computers, including the Vector-06C](https://emu80.org/)
 * [Software](http://sensi.org/scalar/categories/) - downloads including CP/M
