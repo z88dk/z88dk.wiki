@@ -55,3 +55,4 @@ The font is fixed in ROM and contains the following characters:
 
 # Links
 
+* [Emu80, an emulator for several 8080-based Soviet computers, including the Mikro-80](https://emu80.org/)
