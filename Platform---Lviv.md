@@ -1,3 +1,5 @@
+![lvivpc](https://github.com/user-attachments/assets/4436e940-22f5-490f-9569-3f03189d9ec9)
+
 # Lviv/Lvov PK-01 Hardware summary
 
 * MHB 8080A  @ 2.5Mhz
@@ -50,4 +52,7 @@ a qwerty keymap with the additional option:
 
 # Links
 
-* [PK01 Emulator](https://github.com/izhaks/PK01LvovEmulator)
+* [Emu80, an emulator for several 8080-based Soviet computers, including the PK-01](https://emu80.org/)
+* [PK-01 Emulator](https://github.com/izhaks/PK01LvovEmulator) [(dead link, archive here)](https://web.archive.org/web/20201215185518/https://github.com/izhaks/PK01LvovEmulator)
+* [PK-01 website with games and documentation (in Russian)](http://pc01.lviv.ua/)
+* [Aleksey Morozov's PK-01 documentation page (in Russian)](https://alemorf.github.io/retro_computers/computer.html?id=Lvov_PK-01)
