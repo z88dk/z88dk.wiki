@@ -92,6 +92,7 @@ The classic CP/M target supports file access and distinguishes between text and 
 The default configuration provides space for 3 FCBs, to configure more use the pragma: `-pragma-define:CLIB_OPEN_MAX=nn`
 
 'stdin' and 'stdout' redirection is also supported at startup, by passing the "<filein" or ">fileout" command arguments. This will have an impact on FCB usage.
+If not
 
 
 A fixed program name for argv[0] can be set with the following #pragma directive:
@@ -106,6 +107,30 @@ There are a couple of #pragma commands which might be used to cut down the size 
 * `-pragma-define:CRT_COMMANDLINE_REDIRECTION=0` - Disable command line argument redirection ('<', '>')
 * `-pragma-define:CRT_OPEN_MAX=0` - Disable file support, you will link with `-lndos`
 * `#pragma output noprotectmsdos` - strip the [MS-DOS protection header](platform/cpm#program_boot_protection)
+
+
+
+## Relocating programs
+
+z88dk provides a couple of experimental options to help in relocating a program interactig with the CP/M system.
+
+
+### Relocating programs for a CP/M system with a different base address (a.k.a. ALTCPM)
+
+All the official commercial systems with a different base address had the base address shifted at 4200h.  The known ones were the TRS80 Model 1, Heath Zenith H8/H89, Triumph Adler P2, Sharp PC-3200.  All of them were later improved with a hardware memory mapper to shuffle the RAM pages and a new CP/M version supporting the standard CP/M memory addresses.
+
+A recent implementation for the ZX Spectrum with BetaDisk and 640K floppy drives had had the base address shifted at 6000h.
+
+To relocate the programs for such systems add "-zorg=0x4300" or "-zorg=0x6100".
+
+
+
+### Putting programs in ROM or in a non-volatile RAM position
+
+Using the "-zorg" parameter shift also the pointers to the CP/M system.
+In case of a relocated program also the desired CP/M base address needs to be manually specified, e.g.:
+    -zorg=0xc000 -pragma-define:CPM_BASE_ADDRESS=0x0000
+
 
 
 ## Hardware specific extensions
