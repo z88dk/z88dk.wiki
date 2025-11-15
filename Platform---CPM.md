@@ -119,7 +119,7 @@ z88dk provides a couple of experimental options to help in relocating a program 
 
 All the official commercial systems with a different base address had the base address shifted at 4200h.  The known ones were the TRS80 Model 1, Heath Zenith H8/H89, Triumph Adler P2, Sharp PC-3200.  All of them were later improved with a hardware memory mapper to shuffle the RAM pages and a new CP/M version supporting the standard CP/M memory addresses.
 
-A recent implementation for the ZX Spectrum with BetaDisk and 640K floppy drives had had the base address shifted at 6000h.
+A recent implementation for the ZX Spectrum with BetaDisk and 640K floppy drives sets the base address at 6000h.
 
 To relocate the programs for such systems add "-zorg=0x4300" or "-zorg=0x6100".
 
