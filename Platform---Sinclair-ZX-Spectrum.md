@@ -41,8 +41,8 @@
 ## Additional libraries
 
 * [x] BIFROST*2 - `<arch/zx/bifrost2.h>`
-* [x] BIFROST*L - `<arch/zx/bifrost_l.h>
-* [x] BIFROST*H - `<arch/zx/bifrost_h.h>
+* [x] BIFROST*L - `<arch/zx/bifrost_l.h>`
+* [x] BIFROST*H - `<arch/zx/bifrost_h.h>`
 * [x] NIRVANA+ - `<arch/zx/nirvana+.h>`
 * [x] NIRVANA- - `<arch/zx/nirvana-.h>`
 * [x] SP1 - `<sprites/sp1.h>`
