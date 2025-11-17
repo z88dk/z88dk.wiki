@@ -139,6 +139,7 @@ Some hardware specific functions have been adapted to run on both native platorm
 
 * `-subtype=actrix` (Actrix disk image format)
 * `-subtype=alphatro` ([Alphatronic PC](Platform---Alphatronic-PC))
+* `-subtype=alphatp2 -clib=8085` ([Triump Adler P2](Platform---Alphatronic-P2))
 * `-subtype=altos5` (Altos 5 disk image format)
 * `-subtype=altos580` (Altos 580 disk image format)
 * `-subtype=apple2` (Apple II Softcard disk image format)
