@@ -80,7 +80,7 @@ For the untested CEFUCOM-21 add the option `-clib=cefucom21`, for example:
 
     zcc +phc25 -clib=cefucom21 -create-app  program.c
 
-To convert a phc into a .wav for loading into Takeda or Mame, use castool from mame:
+To convert a phc into a .wav for loading into a real machine, use castool from MAME:
 
     castool convert phc [phc file] [wav output file]
 
