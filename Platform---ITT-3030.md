@@ -5,7 +5,7 @@
 * [x] Native console output
 * [x] Native console input
 * [ ] ANSI vt100 engine
-* [x] Generic console
+* [ ] Generic console
     * [ ] Redefinable font
     * [ ] UDG support
     * [ ] Paper colour
@@ -13,7 +13,7 @@
     * [ ] Inverse attribute
     * [ ] Bold attribute
     * [ ] Underline attribute
-* [x] Lores graphics
+* [ ] Lores graphics
 * [ ] Hires graphics
 * [ ] PSG sound
 * [x] One bit sound
