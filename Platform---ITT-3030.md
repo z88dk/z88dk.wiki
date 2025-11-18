@@ -43,4 +43,5 @@ The command line options to boot CP/M and use the created disk image will be som
     mame itt3030-flop1 3030mast.td0 -flop2 a.dsk
 
 **To boot from disk, the 'B' key must be pressed, otherwise the system will stay dormant.**
+
 After the CP/M boot, just enter 'b:a.com' to run the program.
