@@ -154,6 +154,7 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=px4` ([Epson PX4 (HC-40)](Platform---Epson-PX4))
 * `-subtype=px8` ([Epson PX8 (HC-80)](Platform---Epson-px8))
 * `-subtype=gemini` ([Gemini Galaxy](Platform---Gemini))
+* `-subtype=itt3030' ([ITT 3030](Platform---ITT-3030))
 * `-subtype=microbee` ([MicroBEE](Platform---Microbee))
 * **-lnewbrain_cpm** ([Grundy NewBrain](Platform---Grundy-Newbrain))
 * `-subtype=dmv` (NCR DecisionMate disk image format)
