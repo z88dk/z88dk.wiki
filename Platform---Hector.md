@@ -31,6 +31,7 @@ There are many models in the range, the following have been tested.
     * [x] Paper colour
     * [x] Ink colour
     * [x] Inverse attribute
+    * [x] (Hector1 only) font height 6/8
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Lores graphics
