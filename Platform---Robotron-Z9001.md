@@ -1,5 +1,5 @@
 # Robotron Z9001, KC85/1 and KC87
-
+<img width="368" height="336" alt="kc87" src="https://github.com/user-attachments/assets/fb92ac2b-5196-43a2-909e-36f8693e0c9e" />
 
 ## Classic library support (`+z9001`)
 
