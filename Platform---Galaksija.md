@@ -58,10 +58,6 @@ For text output in mode 1, a [custom font](https://github.com/z88dk/z88dk/wiki/C
 
 The option `-pragma-define:CLIB_DEFAULT_SCREEN_MODE=1` will make the program start in graphics mode 1 by adding the command GRAPH to the BASIC loader.
 
-## Compact graphics library
-
-For low memory compiles where the generic console isn't used, the original lores graphics library can be linked in using `-lgfxgaltext` 
-
 ## Audio output
 
 [1-bit sound](https://www.z88dk.org/wiki/doku.php?id=library:sound) is provided via tape output. This is fully functional, although its usability is limited because the Galaksija turns off the screen while playing tape output sounds. Currently (as of 2022), 1-bit sound can only be tested on the real hardware, because the available emulators and the ZX-Uno core do not reproduce tape output sound.
