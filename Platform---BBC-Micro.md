@@ -1,4 +1,4 @@
-#  Amstrad PCW
+#  BBC Micro (Z80 expansions)
 
 ## Classic library support (`+cpm -subtype=bbc`, `+cpm -subtype=bbctorch`)
 
@@ -14,12 +14,7 @@
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Hires graphics
-* [ ] PSG sound (DK'Tronics) (AY)
-    * [ ] ETracker (SAA tracker)
-    * [ ] PSG Lib (SN76489)
-    * [ ] Arkos2 Player (AY)
-    * [ ] WYZ Player (AY)
-    * [ ] Vortex tracker (AY)
+* [ ] Sound
 * [ ] Inkey driver
 * [ ] Hardware joystick
 * [x] File I/O
