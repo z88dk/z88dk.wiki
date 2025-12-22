@@ -13,8 +13,6 @@
 * [x] Generic console
     * [ ] Redefinable font
     * [ ] UDG support
-    * [ ] Paper colour
-    * [ ] Ink colour
     * [ ] Inverse attribute
     * [ ] Bold attribute
     * [ ] Underline attribute
