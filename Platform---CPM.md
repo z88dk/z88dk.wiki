@@ -201,7 +201,7 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=msx` (MSX for use with MSXDOS, the [MSX](Platform---MSX) specific target is generally preferrable)
 * `-subtype=bic` (A5105/BIC)
 * `-subtype=nabu`, `-subtype=nabubdos` ([NabuPC](Platform---Nabu))
-* `-subtype=rm380z` (Research Machines RM-380Z)
+* `-subtype=rm380z` ([Research Machines RM-380Z](Platform---RM-380Z))
 * `-subtype=tim011` ([TIM-011](Platform---TIM011))
 * `-subtype=v1050` ([Visual Technology - Visual 1050](Platform---Visual-1050))
 * `-subtype=vt180` (DEC VT-180 disk image format)
