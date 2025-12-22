@@ -38,4 +38,4 @@ Will create a raw disc image suitable for use by CP/M
 MAME has been recently improved and the video display is now properly emulated.
 The systems disk can be virtually inserted by the "disks" menu or at command line level:
 
-    rm380z -flop1 380Z_SYS.IMD -flop2 a.imd
+    mame rm380z -flop1 380Z_SYS.IMD -flop2 a.imd
