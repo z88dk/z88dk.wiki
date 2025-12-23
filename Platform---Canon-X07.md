@@ -35,7 +35,7 @@
 * [ ] Interrupts
 * [ ] RS232
 
-Note the optional X-720 interface (with a MC6847) is not yet supported due to a lack of emulator support.
+Note, the optional X-720 interface (with a MC6847) is not yet supported due to a lack of emulator support.
 
 
 # Quick start
@@ -48,6 +48,16 @@ This will create a file named `a.cas` which can be loaded into an emulator.
 
 In this case also a wave audio file will be created.
 
+## Text resolution
+
+By default `--generic-console` uses the native 20x4 text resolution. However, by using the following:
+
+```
+int height = 4;
+console_ioctl(IOCTL_GENCON_SET_FONT_H,&height);
+```
+
+A small 4x4 font will be used resulting in a resolution of 80x16. Note that only printing characters is supported in 4x4 mode - vpeek is not available.
 
 # Emulator hints
 
