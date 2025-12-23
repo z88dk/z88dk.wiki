@@ -1,8 +1,41 @@
 # Hardware summary
 
 * CPU: NSC800 @ 3.84MHz
+* SubCPU: Toshiba T6834
+* RAM: 8/24kb
+* Graphics: 120x32 px
+* TexT: 20x4 characters
 
-NOTE: This target port is highly experimental, any kind of feedback is welcome, please post your comment in the z88dk.org forum.
+## Classic library support (`+x07`)
+
+* [x] Native console output
+* [x] Native console input
+* [ ] ANSI vt100 engine
+* [x] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [ ] Lores graphics
+* [x] Hires graphics
+* [ ] PSG sound
+    * [ ] ETracker (SAA tracker)
+    * [ ] PSG Lib (SN76489)
+    * [ ] Arkos2 Player (AY)
+    * [ ] WYZ Player (AY)
+    * [ ] Vortex tracker (AY)
+* [ ] One bit sound  (on the keyboard speaker)
+* [ ] Inkey driver
+* [ ] Hardware joystick
+* [ ] File I/O (MSXDOS + MSXDOS2)
+* [ ] Far heap
+* [ ] Interrupts
+* [ ] RS232
+
+Note the optional X-720 interface (with a MC6847) is not yet supported due to a lack of emulator support.
 
 
 # Quick start
@@ -24,6 +57,8 @@ The cas file can be loaded and run with:
     RUN
 
 On exit, a syntax error will be reported.
+
+The cas files load and run in both Mame and Takeda, Mame appears to implement more methods within the T6834 sub-processor.
 
 ![](images/platform/x07-emu1.png)
 
