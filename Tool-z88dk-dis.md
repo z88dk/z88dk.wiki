@@ -41,3 +41,17 @@ The following options control which CPU z88dk-dis will interpret the binary as.
 | -mgbz80 | Gameboy z80 | |
 | -m8080 | Intel 8080 | Using Z80 Opcodes |
 | -m8085 | Intel 8085 | Using Z80 Opcodes |
+
+### Specifying the target
+
+`z88dk-dis` supports the `+target` argument supported by other z88dk tools. This option turns on `rst` decoding for several targets.
+
+* `+zx` - enables `rst $28` calculator handling and `rst $08` error, IF1, +D, ESXDOS hook code decoding
+* `+zx81` - enables `rst $28` calculator handling
+* `+sam` - enables `rst $28` calculator handling
+* `+z88` - enables FPP and call_oz pseudo opcode handling
+
+
+
+
+
