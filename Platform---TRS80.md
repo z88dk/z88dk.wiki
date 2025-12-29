@@ -149,3 +149,5 @@ http://www.classic-computers.org.nz/system-80/
 http://ianmav.customer.netspace.net.au/cpm/
 
 https://www.prof-80.fr/
+
+[TRS-80 Model II CP/M Boot Discs](https://github.com/pski/model2archive/tree/master/Software/CPM)
