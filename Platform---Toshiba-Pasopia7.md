@@ -53,7 +53,7 @@ The system runs in all RAM mode, meaning that a full 64k is available to your ap
 
     zcc +cpm -subtype=pasopia -create-app app.c
 
-A .D88 file will be created that can be inserted into an emulator.  A CP/M disk image must be loaded first.
+A .imd file will be created that can be inserted into an emulator.  A CP/M disk image must be loaded first, the Toshiba T100 boot disk c.
 
 
 ## Emulators
