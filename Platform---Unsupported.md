@@ -68,11 +68,6 @@ The MESS emulator emulates it, another Russian computer with the same name exist
 
 [Eckard Shiller's BCS microcomputers](http://hc-ddr.hucki.net/wiki/doku.php/homecomputer:bcs3)
 
-### Bondwell
-
-They are CP/M systems. Support for their Speech Synthetizer could be nice, though.
-
-
 ##### FX-9000P
 
 ### Compucorp 600 Series
@@ -198,10 +193,6 @@ CP/M computer in a briefcase.
 
 ##### Sperry Univac UTS series
 
-
-##### Televideo TS-803
-
-[A YouTube Video showing the GSX-80 capabilities](http://www.youtube.com/watch?v=otf6H8sGldA)
 
 ##### Televideo Teletote I
 
