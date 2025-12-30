@@ -39,6 +39,38 @@ The z88 operating system, OZ, provides a lot of functionality for programmers wh
 
 For details of the functionality OZ exposes, it's advisable to read the [Z88 Developer Notes](http://www.worldofspectrum.org/z88forever/dn327/index.htm). The notes describe a lot of detail that is skipped over here.
 
+## Screen handling
+  
+Due to a combination of factors: the unusual size of the z88 display, the nature of the OZ operating system, displaying text and graphics on the z88 is slightly different to other machines:
+
+* Both text and graphics can be presented at the same time.
+* Text isn't displayed on the graphics display.
+* Text display is handled using the firmware printer: this provides a large number of useful features with a low memory overhead.
+* The graphics section of the screen must be explicitly opened.
+
+The graphics display can be opened using the following code:
+
+     struct window gfx; /* Window structure */
+
+     gfx.graph = 1;
+     gfx.width = 255;
+     gfx.number = '4';
+
+     /* Open map with width 256 on window #4 */
+     window(&gfx);
+
+### 512px wide graphics display
+
+_Yet to be merged_
+
+A 512px wide graphics display can be created with the following code:
+
+     struct window gfx; /* Window structure */
+
+     gfx.graph = 2;
+     window(&gfx);
+
+
 ## Maths Library
 
 The z88's floating point routines are supported, to use them, add `-lmz` to the command line when compiling with sccz80.
