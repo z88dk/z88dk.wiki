@@ -142,7 +142,7 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=alphatp2 -clib=8085` ([Triump Adler P2](Platform---Alphatronic-P2))
 * `-subtype=altos5` (Altos 5 disk image format)
 * `-subtype=altos580` (Altos 580 disk image format)
-* `-subtype=apple2` ([Apple II][Platform---Apple-2] Softcard disk image format)
+* `-subtype=apple2` ([Apple II Z80 Softcard](Platform---Apple-2))
 * `-subtype=aussie` ([Aussie Byte](Platform---Aussie))
 * **-lcpccpm** ([Amstrad CPC](Platform---Amstrad-CPC)), e.g. Amstrad CPC464 SS
 * **-lc128cpm**, **-lgfx128**, **-lgfx128hr**, **-lgfx128hr480** ([Commodore 128](Platform---Commodore-128))
