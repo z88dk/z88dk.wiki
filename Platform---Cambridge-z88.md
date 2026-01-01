@@ -26,7 +26,7 @@
 * [X] One bit sound  (on the keyboard speaker)
 * [x] Inkey driver
 * [ ] Hardware joystick
-* [x] File I/O (MSXDOS + MSXDOS2)
+* [x] File I/O
 * [x] Far heap
 * [ ] Interrupts
 * [x] RS232
