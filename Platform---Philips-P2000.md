@@ -10,6 +10,34 @@ The P2000T display output was built around the SAA5050 video chip, originally de
 
 The P2000M had an MC6845 video chip to display 80 columns monochrome text
 
+## Classic library support (`+p2000`)
+
+* [x] Native console output
+* [x] Native console input
+* [x] ANSI vt100 engine
+* [ ] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [x] Lores graphics
+* [ ] Hires graphics
+* [ ] PSG sound
+    * [ ] ETracker (SAA tracker)
+    * [ ] PSG Lib (SN76489)
+    * [ ] Arkos2 Player (AY)
+    * [ ] WYZ Player (AY)
+    * [ ] Vortex tracker (AY)
+* [X] One bit sound  (on the keyboard speaker)
+* [x] Inkey driver
+* [ ] Hardware joystick
+* [ ] File I/O
+* [ ] Far heap
+* [ ] Interrupts
+* [ ] RS232
 
 
 # Quick start
