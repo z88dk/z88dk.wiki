@@ -7,14 +7,14 @@
 * [x] Native console output
 * [x] Native console input
 * [x] ANSI vt100 engine
-* [ ] Generic console
-    * [ ] Redefinable font
-    * [ ] UDG support
+* [x] Generic console
+    * [x] Redefinable font
+    * [x] UDG support
     * [ ] Paper colour
     * [ ] Ink colour
-    * [ ] Inverse attribute
-    * [ ] Bold attribute
-    * [ ] Underline attribute
+    * [x] Inverse attribute
+    * [x] Bold attribute
+    * [x] Underline attribute
 * [ ] Lores graphics
 * [x] Hires graphics
 * [ ] PSG sound
@@ -43,12 +43,23 @@ For details of the functionality OZ exposes, it's advisable to read the [Z88 Dev
   
 Due to a combination of factors: the unusual size of the z88 display, the nature of the OZ operating system, displaying text and graphics on the z88 is slightly different to other machines:
 
-* Both text and graphics can be presented at the same time.
-* Text isn't displayed on the graphics display.
-* Text display is handled using the firmware printer: this provides a large number of useful features with a low memory overhead.
-* The graphics section of the screen must be explicitly opened.
+* Both text and graphics can be presented at the same time using different areas of the screen.
+* Text can either be displayed using the z88 firmware or in the graphical area.
 
-The graphics display can be opened using the following code:
+The easiest way to leverage this duality is to use `--generic-console`, this supports the following screen modes:
+
+* Mode 0: z88 native text window with a 94x8 text display
+* Mode 1: z88 native text window (54x8) and a 256x64 graphical display
+* Mode 2: A 512x64 graphical display and a very small text window
+
+The `--generic-console` driver determines whether to print in the text window or graphics based on CRT_FONT being defined. This can be configured using the command line `--pragma-redirect:CRT_FONT=....` or using `console_ioctl()` and `IOCTL_GENCON_SET_FONT32`.
+
+Note, the function `fputc_cons_native()` defined in `<stdio.h>` always prints using the firmware printer.
+
+
+### Lower level support
+
+Alternatively, if you wish to handle all the window management yourself, the graphics display can be opened using the following code:
 
      struct window gfx; /* Window structure */
 
@@ -59,9 +70,7 @@ The graphics display can be opened using the following code:
      /* Open map with width 256 on window #4 */
      window(&gfx);
 
-### 512px wide graphics display
-
-_Yet to be merged_
+#### 512px wide graphics display
 
 A 512px wide graphics display can be created with the following code:
 
