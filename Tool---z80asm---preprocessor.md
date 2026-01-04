@@ -41,6 +41,11 @@ Alternative syntax (Future Feature):
 `#undef` works like in the C preprocessor and allows a macro definition
 to be deleted, if it exists.
 
+### ASSERT expression, ["message"]
+
+Evaluate the constant expression and abort assembly with an assertion failure error if the expression is false. The optional message is shown 
+if the assertion fails.
+
 ### DEFL
 
 Define a text macro that can be redefined and that can refer to it's previous 
