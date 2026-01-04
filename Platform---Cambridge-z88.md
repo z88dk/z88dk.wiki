@@ -146,8 +146,20 @@ ZSock devices can be compiled with z88dk, these are raw binary blobs that sit at
 	
 	zcc +z88 -clib=net
 
+## Emulator Notes
 
-### Links
+### OZvm
+
+https://cambridgez88.jira.com/wiki/spaces/OZVM/
+
+At the bottom of the keyboard window, you first have to change "Slot 0" to 128K RAM, otherwise you will get a message that an expanded machine is required. Then click "Slot 1", change the type to "EPROM", click "Load Images" and select the .epr file containing your program. After clicking "Yes", your program will show up in the "Applications" window at the bottom of the list.
+
+### MAME
+
+Attach the .epr file as Cartridge 1. From the command line, this can be done using the -cart1 option. Your program will show up in the "Applications" window at the bottom of the list.
+
+
+## Links
 
 [Compiled Z88dk demos in 'Z88 forever'](http://www.worldofspectrum.org/z88forever/rom-z88dkdemos.html)
 
