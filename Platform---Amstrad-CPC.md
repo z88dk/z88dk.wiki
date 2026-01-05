@@ -65,6 +65,9 @@ To load from disc:
     load "program.cpc",&1200
     call &1200
 
+Alternatively start it directly, because the AMSDOS header contains already the target and entry address:
+
+    run"program.cpc
 
 If you produce code under $1200 and needs to get loaded then run from BASIC, the "memory" command is required; in example, to compile and run a program located at $400:
 
