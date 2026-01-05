@@ -154,9 +154,13 @@ https://cambridgez88.jira.com/wiki/spaces/OZVM/
 
 At the bottom of the keyboard window, you first have to change "Slot 0" to 128K RAM, otherwise you will get a message that an expanded machine is required. Then click "Slot 1", change the type to "EPROM", click "Load Images" and select the .epr file containing your program. After clicking "Yes", your program will show up in the "Applications" window at the bottom of the list.
 
+Currently (as of Release 1.3.0), sound is not implemented yet.
+
 ### MAME
 
 Attach the .epr file as Cartridge 1. From the command line, this can be done using the -cart1 option. Your program will show up in the "Applications" window at the bottom of the list.
+
+Currently (as of Release 0.282), in screen mode 2 the lower half of the screen is filled with characters, this is an emulator issue. Use OZvm for testing programs using screen mode 2.
 
 
 ## Links
