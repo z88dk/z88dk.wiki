@@ -56,6 +56,7 @@ The `--generic-console` driver determines whether to print in the text window or
 
 Note, the function `fputc_cons_native()` defined in `<stdio.h>` always prints using the firmware printer.
 
+You can call `z88_disable_cursor()` to remove the blinking cursor from the text display.
 
 ### Lower level support
 
@@ -96,6 +97,25 @@ By default, z88dk generates binaries that can be LOADed into the BBC Basic appli
 ## Z88 Application Target
 
 Z88dk can be used to create a z88 [Applications](z88_applications) that can be run from the Main Menu. Both good, bad and ugly applications can be constructed. When creating applications, the farheap is available.
+
+You have to add this section to the top of your code (replace "Hello World" with your application name):
+
+     #if defined(__Z88__)	
+          #include <arch/z88/dor.h>
+
+          #define HELP1 "Hello World"
+          #define HELP2 ""
+          #define HELP3 ""
+          #define HELP4 ""
+          #define HELP5 ""
+          #define HELP6 ""
+          #define APP_INFO "HelloWorld app"
+          #define APP_KEY 'H'
+          #define APP_NAME "HelloWorld"
+          #define APP_TYPE AT_Bad
+
+          #include <arch/z88/application.h>
+     #endif
 
 ### Command Line
 
@@ -157,6 +177,8 @@ At the bottom of the keyboard window, you first have to change "Slot 0" to 128K 
 Currently (as of Release 1.3.0), sound is not implemented yet.
 
 ### MAME
+
+https://www.mamedev.org/
 
 Attach the .epr file as Cartridge 1. From the command line, this can be done using the -cart1 option. Your program will show up in the "Applications" window at the bottom of the list.
 
