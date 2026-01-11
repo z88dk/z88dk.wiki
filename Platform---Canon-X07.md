@@ -57,7 +57,7 @@ int height = 4;
 console_ioctl(IOCTL_GENCON_SET_FONT_H,&height);
 ```
 
-A small 4x4 font will be used resulting in a resolution of 80x16. Note that only printing characters is supported in 4x4 mode - vpeek is not available.
+A small 4x4 font will be used resulting in a resolution of 30x8. Note that only printing characters is supported in 4x4 mode - vpeek is not available.
 
 # Emulator hints
 
