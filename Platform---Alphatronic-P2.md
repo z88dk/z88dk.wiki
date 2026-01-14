@@ -42,15 +42,17 @@ The resulting .dsk file can be loaded into MAME and run as follows:
 
     mame64 alphatp2 -flop1 a.dsk
 
+Wait until the startup procedure has finished, this takes about ten seconds. Then at the "dot prompt", enter B to boot from the disc.
+
 ## CP/M mode
 
-    zcc  +cpm -lm -create-app -subtype=alphatp2 -oPROGRAM program.c
+    zcc  +cpm -lm -create-app -subtype=alphatp2 -o PROGRAM program.c
 
 The resulting .imd file can be loaded into CP/M
 
 # Notes
 
-
 # Links
 
 * [Technical info](http://www.waltroper-aufbruch.de/Archiv/AlphatronicP2.php)
+* [CP/M Boot Disc](https://drive.google.com/file/d/1nluXcLicLtxuXAzDrUHxGi-K2T-q8wHX/view?usp=drive_link)
