@@ -38,6 +38,8 @@
 
     zcc +alphatp2 world.c -create-app
 
+For floating point calculation, you can use the [math library](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) `--math-mbf32`.
+
 The resulting .dsk file can be loaded into MAME and run as follows:
 
     mame64 alphatp2 -flop1 a.dsk
