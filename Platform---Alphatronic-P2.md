@@ -52,6 +52,8 @@ Wait until the startup procedure has finished, this takes about ten seconds. The
 
 The resulting .imd file can be loaded into CP/M
 
+The CP/M target hasn't (at present) got any target specific functionality (like low-res graphics or virtual joysticks input) - it just generates a disc in the correct format.
+
 # Notes
 
 # Links
