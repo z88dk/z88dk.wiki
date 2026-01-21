@@ -44,7 +44,7 @@ ________________________________________
 ________________________________________
   
 #### ‘Area’ commands  
-**0x80, 0x81 — AREA_INIT / BORDER INIT**  
+**0x80, 0x81 — AREA_INIT / BORDER INIT**
 Opcodes:  
 * 0x80 → AREA_INIT: initialize stencil (no params).  
 * 0x81 → AREA_INITB: activate border mode (two pass: save pointer for border, then fill).  The Z80SVG tool uses it in converting the SVG group start marker.  
