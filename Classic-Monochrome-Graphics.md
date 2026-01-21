@@ -245,7 +245,7 @@ bkrestore(background);
 
 
 
-# Monochrome vector pictures `<gfxprofile.h>`
+# Monochrome vector pictures
 
 *Not available on 8080 targets*
 
@@ -257,6 +257,7 @@ A programmer might prepare his own pictures by just drawing them with InkScape, 
 ## `void draw_profile(int dx, int dy, int scale, unsigned char *metapic)`
 
 Render a picture defined in a 'profile' byte stream.
+[`<gfxprofile.h>`](Classic-Monochrome-Graphics-Draw-Profile) holds the definitions for the byte stream format.
 
 # X11/xlib emulation
 
