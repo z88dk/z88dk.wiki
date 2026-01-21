@@ -56,7 +56,9 @@ The CP/M target hasn't (at present) got any target specific functionality (like 
 
 # Notes
 
+Some Alphatronic P2 character ROMs seem to have a wrong block graphics character #29. In these ROMs, character #29 is identical to #145, while the #29 block combination is unavailable. This results in a low-res graphics glitch for that particular pixel combination. In MAME, the bios can be selected using the "BIOS selection menu". The systems "caap94-96" and "caap04-06" are affected by this problem, while the Spanish version "p2_es" is not affected. Use this set for correct low-res graphics.
+
 # Links
 
-* [Technical info](http://www.waltroper-aufbruch.de/Archiv/AlphatronicP2.php)
+* [Technical info](https://bitspassats.com/helwie/)
 * [CP/M Boot Disc](https://drive.google.com/file/d/1nluXcLicLtxuXAzDrUHxGi-K2T-q8wHX/view?usp=drive_link)
