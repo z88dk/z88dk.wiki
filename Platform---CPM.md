@@ -247,3 +247,4 @@ In example, supposing we created a disk image for LNW-80, we can borrow the 3 bo
 
 * http://www.seasip.info/Cpm/index.html
 * http://zxvgs.yarek.com/en-index.html   (ZXVGS is also natively supported)
+* https://techtinkering.com/articles/tag/cpm/
