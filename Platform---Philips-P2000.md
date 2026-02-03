@@ -54,3 +54,6 @@ The p2000 option in the appmake tool is meant for the [m2000 emulator](http://ww
 
 This emulator has been recently ported to the Allegro 5 library.   [This latest update ](http://www.freewebs.com/stefanob/emulators.htm)does not add extra functionality but the "window stretch" feature and the extra compatibility gain.
 
+# External links
+
+[philips-p2000t.nl](https://philips-p2000t.nl/software/z88dk.html)
