@@ -23,7 +23,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Bondwell 12/14](Platform---Bondwell) | Yes | 80x25 | 160x75 | CP/M | 1 bit, 4 bit |Extension library to the CP/M base |
 [Bondwell 2](Platform---Bondwell2) | Yes | No | 640x200 | CP/M | No |Extension library to the CP/M base |
 [Knight 2000 (Aussie Byte)](Platform---Aussie) | Yes | 80x25| not yet | CP/M | 1 bit| Untested and incomplete graphics lib| 
-[Canon X-07](Platform---Canon-X07) | Yes |  No | No | No | No | Initial stage | 
+[Canon X-07](Platform---Canon-X07) | Yes |  20x4 | 120x32 | No | No | Initial stage | 
 [Casio FP-1100](Platform---Casio-FP1000) | No |  40x25,80x25 | 640x200,320x200 | No | No |
 [Casio PV-1000](Platform---Casio-PV1000) | No | 28x24 | 56x48 | No | No |
 [Casio PV-2000](Platform---Casio-PV2000) | No | 32x24 | 256x192 | No | PSG |
