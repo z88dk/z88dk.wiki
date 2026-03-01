@@ -63,3 +63,6 @@ the generic console.
 * [MAME](http://www.mamedev.org/)
 * [Boot disks](https://cloud.mail.ru/public/FaGH/Jeve8hrKJ/Diskete) - tim011pcw.img was used during development of this target
 
+### Notes
+
+At the CP/M prompt, whenever you enter anything else than DIR or a program file name, keyboard shortcuts will appear on the screen and you will have to restart the computer, so carefully enter your program name without any typos.
