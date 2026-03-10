@@ -75,7 +75,7 @@ Use the example above for the "CMD" formats.
 
 To create a CP/M compatible program:
 
-    zcc  +cpm -subtype=lifeboat  -lm -create-app -subtype=cmd program.c
+    zcc  +cpm -subtype=lifeboat -lm -create-app program.c
 
 In place of "lifeboat", you can use:
 
