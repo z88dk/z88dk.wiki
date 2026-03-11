@@ -146,7 +146,7 @@ You will need the following libraries/packages installed to successfully build z
 
 You will also need the following Perl modules:
 
-    cpanm --local-lib=~/perl5 App::Prove CPU::Z80::Assembler Data::Dump Data::HexDump File::Path List::Uniq Modern::Perl Object::Tiny::RW Regexp::Common Test::Harness Text::Diff Text::Table YAML::Tiny
+    cpanm --local-lib=~/perl5 App::Prove CPU::Z80::Assembler Data::Dump Data::HexDump Test::HexDifferences File::Path List::Uniq Modern::Perl Object::Tiny::RW Regexp::Common Test::Harness Text::Diff Text::Table YAML::Tiny
     eval $(perl -I ~/perl5/lib/perl5/ -Mlocal::lib)
 
 Then enter:
