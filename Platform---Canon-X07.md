@@ -6,7 +6,6 @@
 * Graphics: 120x32 px
 * TexT: 20x4 characters
 
-_Note. Although the NSC800 is z80 compatible, the firmware's interrupt routines use the alternate register set without saving them. At present, this target is treated as an 8080 machine._
 
 ## Classic library support (`+x07`)
 
@@ -60,10 +59,6 @@ console_ioctl(IOCTL_GENCON_SET_FONT_H,&height);
 ```
 
 A small 4x4 font will be used resulting in a resolution of 30x8. Note that only printing characters is supported in 4x4 mode - vpeek is not available.
-
-## Maths libraries
-
-Due to this target being treated as an 8080, only DAI32 (`--math-dai32`) and MBF32 (`--math-mbf32`) maths libraries are supported. 
 
 # Emulator hints
 
