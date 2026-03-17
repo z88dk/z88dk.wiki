@@ -37,7 +37,7 @@
 
 The z88 operating system, OZ, provides a lot of functionality for programmers which permit multiple applications to co-exist and conserve resources (i.e. memory) as necessary. z88dk aims to hide away a lot of the details and provide a relatively simple solution to developing of applications.
 
-For details of the functionality OZ exposes, it's advisable to read the [Z88 Developer Notes](http://www.worldofspectrum.org/z88forever/dn327/index.htm). The notes describe a lot of detail that is skipped over here.
+For details of the functionality OZ exposes, it's advisable to read the [Z88 Developer Notes](https://cambridgez88.jira.com/wiki/spaces/DN/overview). The notes describe a lot of detail that is skipped over here.
 
 ## Screen handling
   
@@ -87,7 +87,7 @@ The z88's floating point routines are supported, to use them, add `-lmz` to the 
 
 ## BBC Basic Target
 
-By default, z88dk generates binaries that can be LOADed into the BBC Basic application and run. Using this target is the easiest way to get an application up and running on the z88.
+By default, z88dk generates binaries that can be LOADed into the BBC Basic application and run. Using this target is the easiest way to get an application up and running on a real z88.
 
 ### Command Line
 
@@ -96,7 +96,7 @@ By default, z88dk generates binaries that can be LOADed into the BBC Basic appli
 
 ## Z88 Application Target
 
-Z88dk can be used to create a z88 [Applications](z88_applications) that can be run from the Main Menu. Both good, bad and ugly applications can be constructed. When creating applications, the farheap is available.
+Z88dk can be used to create a z88 [Applications](z88_applications) that can be run from the Main Menu. When using emulators this is by far the easiest way to developer. All application types: good, bad and ugly can be constructed. When creating applications, the farheap is available.
 
 You have to add this section to the top of your code (replace "Hello World" with your application name):
 
@@ -175,6 +175,10 @@ https://cambridgez88.jira.com/wiki/spaces/OZVM/
 At the bottom of the keyboard window, you first have to change "Slot 0" to 128K RAM, otherwise you will get a message that an expanded machine is required. Then click "Slot 1", change the type to "EPROM", click "Load Images" and select the .epr file containing your program. After clicking "Yes", your program will show up in the "Applications" window at the bottom of the list.
 
 Currently (as of Release 1.3.0), sound is not implemented yet.
+
+### Zesarux
+
+[Zesarux](https://github.com/chernandezba/zesarux) also supports the z88. However usage is not as user friendly as OZvm.
 
 ### MAME
 
