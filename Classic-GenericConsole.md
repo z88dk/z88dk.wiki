@@ -11,7 +11,7 @@ The terminal libraries have different advantages, the ANSI/VT100 terminal unders
 
 In general, the vt100 library will prefer using a graphics mode which may well be slow, additionally the ANSI/VT100 driver is a large chunk of code, adding into the project may well increase the size of your project by around 2-3K.
 
-On the other hand, the VT52/gencon terminal is a smaller alternative, and allows both text and hires graphics screen modes to be used to display text and, where possible UDGs.
+On the other hand, the VT52/gencon terminal is a smaller alternative, and allows both text and hi-res graphics screen modes to be used to display text and, where possible UDGs.
 
 #  Generic console
 
@@ -22,7 +22,7 @@ The generic console supports both ZX style and an extended VT52 control set.
 ```
 4,x       - Disable (0) or enable (1) vertical scrolling
 
-8,9,11    - Move in x and y as you would expect
+8,9,11    - Move in x and y as you would expect (left, right, up)
 12        - Form feed - clears the screen and moves print posn to 0,0
 10        - Line feed - advances y and sets x to 0
 13        - Carriage return - sets x to 0
@@ -33,7 +33,7 @@ The generic console supports both ZX style and an extended VT52 control set.
             NB. y and x are displaced by 32 eg to move the print position
             to (0,0) use 22,32,32.
 
-The parameter for those marked with (*) is taken as a bitwise and of the lower 4 bits. Typically these are offset to [0-9] for the lower values.
+The parameters marked with (*) are taken as a bitwise AND of the lower 4 bits. Typically these are offset to [0-9] for the lower values.
 ```
 
 ### VT52 control codes
@@ -88,7 +88,7 @@ DamienG has designed a large number of fonts and shares them on his webpage: htt
 
 The font can be included in your binary using a .asm file similar to the below:
 
-```
+```z80
 SECTION rodata_user
 PUBLIC _font
 
@@ -97,7 +97,6 @@ _font:
 ```
 
 You can then switch to the font with the following pragma: `-pragma-redirect:CRT_FONT=_font`
-
 
 ## Defining UDGs
 
@@ -164,7 +163,9 @@ The terminal works with a 256 character font, so UDGs have to part of the font
 
 For bitmapped displays, z88dk auto-configures the required font. This auto-configuration can be disabled (on certain platforms) using the following options:
 
-    -pragma-define:ansifont=XXXX -pragma-define:ansifont_is_packed=0
+```sh
+-pragma-define:ansifont=XXXX -pragma-define:ansifont_is_packed=0
+```
 
 The packed flag indicates that for fonts smaller than 4 pixels wide, two separate characters are included in each 8x8 character cell. The ANSI terminal works with a 256 character font, so UDGs must be included within the font. The address given should correspond to character 0x20/32/SPACE within the font.
 
@@ -172,7 +173,9 @@ The packed flag indicates that for fonts smaller than 4 pixels wide, two separat
 
 The number of columns shown on screen can be configured with:
 
-    -pragma-define:ansicolumns=XXX
+```sh
+-pragma-define:ansicolumns=XXX
+```
 
 Where XXX is machine dependent and more information can be found on the relevant target page. 
 
@@ -180,8 +183,10 @@ Where XXX is machine dependent and more information can be found on the relevant
 
 In general, the target specific ANSI drivers contain self-modifying code and such cannot be placed into the ROM. If your application is dependent on VT100 codes then you utilise the VT100 frontend with the gencon backend with the following option:
 
-   -pragma-define:CLIB_ANSITERMINAL_BRIDGE=1
+```sh
+-pragma-define:CLIB_ANSITERMINAL_BRIDGE=1
+```
 
 When using this option, sub-character width fonts (eg 80/85 columns on a 256 pixel display) are not yet supported.
 
-The reset attribute escape code `\e[m` also doesn't reset the colours in this mode.
+The reset attribute escape code `\e[m` also does not reset the colours in this mode.
