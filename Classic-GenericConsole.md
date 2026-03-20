@@ -103,7 +103,7 @@ You can then switch to the font with the following pragma: `-pragma-redirect:CRT
 
 Characters > 128 are treated as UDGs on platforms that support them. The number available depends on the platform, but at present is either 128 or 32 (Jupiter Ace, Exidy). The address for these can be set programmatically using: `console_ioctl(IOCTL_GENCON_SET_UDGS, &addr)`. For example:
 
-```
+```c
 unsigned char udgs[] = { .... }
 
 void *param = &udgs;
@@ -116,7 +116,7 @@ A small number of targets (mc6847 and Hector1 at present) support configuring th
 
 Font heights of 6 and 8 pixels are supported and can be selected using the following ioctl:
 
-```
+```c
 int height = 6;
 console_ioctl(IOCTL_GENCON_SET_FONT_H, &height);
 ```
@@ -136,20 +136,23 @@ Some of the platforms support alternate screen modes, these can be switched to u
 
 The generic console has been ported to run on a large number of machines of varying capability. The capabilities of a machine will also vary depending on the screen mode that is currently active: for example the MC6847 routines support defining a font in a bitmapped graphics screen mode, but not in text, to provide some information, a `console_ioctl()` call is available to query the current capabilities:
 
+```c
+int  caps;
 
-    int  caps;
-
-    console_ioctl(IOCTL_GENCON_GET_CAPS, &caps)
+console_ioctl(IOCTL_GENCON_GET_CAPS, &caps)
+```
 
 On return, `caps` will be a bitset of the following capabilities (an updated list can be found in `{z88dk}/include/sys/ioctl.h`:
 
-    #define CAP_GENCON_CUSTOM_FONT  1
-    #define CAP_GENCON_UDGS         2
-    #define CAP_GENCON_FG_COLOUR    4
-    #define CAP_GENCON_BG_COLOUR    8
-    #define CAP_GENCON_INVERSE      16
-    #define CAP_GENCON_BOLD         32
-    #define CAP_GENCON_UNDERLINE    64
+```c
+#define CAP_GENCON_CUSTOM_FONT  1
+#define CAP_GENCON_UDGS         2
+#define CAP_GENCON_FG_COLOUR    4
+#define CAP_GENCON_BG_COLOUR    8
+#define CAP_GENCON_INVERSE      16
+#define CAP_GENCON_BOLD         32
+#define CAP_GENCON_UNDERLINE    64
+```
 
 # VT100 Terminal
 
@@ -165,7 +168,7 @@ For bitmapped displays, z88dk auto-configures the required font. This auto-confi
 
 The packed flag indicates that for fonts smaller than 4 pixels wide, two separate characters are included in each 8x8 character cell. The ANSI terminal works with a 256 character font, so UDGs must be included within the font. The address given should correspond to character 0x20/32/SPACE within the font.
 
-## Console width
+## Console width
 
 The number of columns shown on screen can be configured with:
 
