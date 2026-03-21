@@ -40,7 +40,7 @@ The parameters marked with (*) are taken as a bitwise AND of the lower 4 bits. T
 
 ### VT52 control codes
 
-The generic console additional supports VT52 control codes, the following are supported:
+The generic console additionally supports VT52 control codes, the following are supported:
 
 | Code            |Ext| Meaning
 | --------------- | - | :--------------------------------------
