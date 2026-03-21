@@ -17,52 +17,58 @@ On the other hand, the VT52/gencon terminal is a smaller alternative, and allows
 
 The generic console supports both ZX style and an extended VT52 control set.
 
-### ZX Control codes
+### ZX control codes
 
-```
-4,x       - Disable (0) or enable (1) vertical scrolling
+These match the control codes used by Sinclair ZX Spectrum Basic - see [Appendix A](https://worldofspectrum.net/ZXBasicManual/zxmanappa.html).
 
-8,9,11    - Move in x and y as you would expect (left, right, up)
-12        - Form feed - clears the screen and moves print posn to 0,0
-10        - Line feed - advances y and sets x to 0
-13        - Carriage return - sets x to 0
-16,n      - Set the ink colour (*)
-17,n      - Set the paper colour (*)
-20,n      - Enable/disable inverse video (*)
-22,y,x    - Move to position y,x on the screen (0<=y<=23, 0<=x<=63)
-            NB. y and x are displaced by 32 eg to move the print position
-            to (0,0) use 22,32,32.
+| Code   | Meaning
+| ------ | :-------------------------------------------
+| 4,x    | Disable (0) or enable (1) vertical scrolling
+|        | &nbsp;
+| 8      | Move left
+| 9      | Move right
+| 11     | Move up
+| 12     | Form feed - clears the screen and moves print posn to 0,0
+| 10     | Line feed - advances y and sets x to 0
+| 13     | Carriage return - sets x to 0
+| 16,n   | Set the ink colour (*)
+| 17,n   | Set the paper colour (*)
+| 20,n   | Enable/disable inverse video (*)
+| 22,y,x | Move to position y,x on the screen (0<=y<=23, 0<=x<=63) NB. y and x are displaced by 32 eg to move the print position to (0,0) use 22,32,32.
 
 The parameters marked with (*) are taken as a bitwise AND of the lower 4 bits. Typically these are offset to [0-9] for the lower values.
-```
 
 ### VT52 control codes
 
 The generic console additional supports VT52 control codes, the following are supported:
 
-```
-[ESC] A - Move the cursor to line above.
-[ESC] B - Move the cursor to line below.
-[ESC] C - Move the cursor right by one.
-[ESC] D - Move the cursor left by one
-[ESC] E - Clear the screen and place the cursor in the upper left corner.
-[ESC] H - Move the cursor to the upper left corner.
-[ESC] J - Erase all lines after our current line
-[ESC] K - Clear the current line from the current cursor position.
-[ESC] Y - row col 'Goto' Coordinate mode - first will change line number, then cursor position (both ASCII - 32)
-[ESC] b - Byte after 'b' sets new foreground colour (ASCII - 32)
-[ESC] c - Byte after 'c' sets new background colour (ASCII - 32)
-[ESC] p - start inverse video
-[ESC] q - stop inverse video
-[ESC] 0 - start underlined
-[ESC] 1 - stop underlined
-[ESC] 2 - start bold
-[ESC] 3 - stop bold
-[ESC] r - nn print the nn character without translation (useful on non-ASCII text terminals)
-[ESC] s - Enable/disable vertical scrolling
-```
+| Code            |Ext| Meaning
+| --------------- | - | :--------------------------------------
+| `ESC` `A`       |   | Move cursor one line upwards.
+| `ESC` `B`       |   | Move cursor one line downwards.
+| `ESC` `C`       |   | Move cursor one column to the right.
+| `ESC` `D`       |   | Move cursor one column to the left.
+| `ESC` `H`       |   | Move cursor to the upper left corner.
+| `ESC` `J`       |   | Clear screen from cursor onwards.
+| `ESC` `K`       |   | Clear line from cursor onwards.
+|`ESC` `Y` `r` `c`|   | Move cursor to position c,r, encoded as single characters (*).
+|                 |   | &nbsp;
+| `ESC` `E`       |GEM| Clear the screen and place the cursor in the upper left corner.
+| `ESC` `b` `#`   |GEM| Set text colour to the selected value (*)
+| `ESC` `c` `#`   |GEM| Set background colour (*)
+| `ESC` `p`       |GEM| Switch on inverse video text.
+| `ESC` `q`       |GEM| Switch off inverse video text.
+|                 |   | &nbsp;
+| `ESC` `0`       | X | Start underlined
+| `ESC` `1`       | X | Stop underlined
+| `ESC` `2`       | X | Start bold
+| `ESC` `3`       | X | Stop bold
+| `ESC` `r` `nn`  | X | Print the `nn` character without translation (useful on non-ASCII text terminals)
+| `ESC` `s`       | X | Enable / disable vertical scrolling
 
-Both sets of control codes are active, if memory is extremely tight then one or the other set can be disabled and the library rebuilt - this will save around 40-60 bytes
+(*) add 31 to the row, column or colour value (1-8) to get a printable ASCII character.
+
+Both sets of control codes are active, if memory is extremely tight then one or the other set can be disabled and the library rebuilt - this will save around 40-60 bytes.
 
 ## Colour mapping
 
