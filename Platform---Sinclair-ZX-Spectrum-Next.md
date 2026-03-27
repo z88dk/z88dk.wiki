@@ -55,7 +55,7 @@ File operations are available via `<stdio.h>` (so `fopen()` and friends) and `<f
 
 # Generic console screen modes
 
-The generic console supports switching between the Timex screen modes:
+The generic console supports switching between the following screen modes:
 
 * Mode 0 = Standard ZX Screen mode (256x192)
 * Mode 1 = Uses Time Screen 1 (256x192)
@@ -65,8 +65,9 @@ The generic console supports switching between the Timex screen modes:
 * Mode 65 = Tilemap mode 40x32 (no attributes)
 * Mode 66 = Tilemap mode 80x32
 * Mode 67 = Tilemap mode 80x32 (no attributes)
+* Mode 128 = Layer2 256x192 8bpp
 
-The colours for the hires mode can modified by OR (|) the following values with the mode value:
+The colours for the hires Timex mode can modified by OR (|) the following values with the mode value:
 
 | Value | Colour |
 |-|-|
