@@ -1,4 +1,4 @@
-**This page describes the ZX Next as used under the classic library. If you're creating software solely for the ZX Next then it's recommended that you use newlib. However, if you aim to create software that can be ported to many machines, carry on reading.**
+**This page describes the ZX Next as used under the classic library. Most documentation on other sites is written for newlib. However, the classic library provides more out-of-the-box functionality and as such should be the first choice if you aim to create software that can be ported to many machines and should be considered for projects that only target the ZX Next.**
 
 # Hardware summary
 
