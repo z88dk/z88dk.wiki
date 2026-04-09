@@ -33,6 +33,7 @@
 
     zcc +hdos -lm -create-app -pragma-define:CRT_ENABLE_COMMANDLINE=0 -o adva adv_a.c
 --or--
+
     zcc +hdos -lm -create-app -pragma-define:CRT_ENABLE_COMMANDLINE=0 -o adva -Cz--abs adv_a.c
 
 This command will build either an HDOS disk image : "adva.h8d" or a binary file "adva.abs", choose the one suitable for your emulator/target system.
