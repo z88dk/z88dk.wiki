@@ -1,0 +1,64 @@
+
+## Hardware summary
+
+* Heath H8 : i8080 (not yet supported)
+* Heath H89 / Zenith Z89: z80 @ 2Mhz
+* H19 display terminal
+
+## Classic library support (`+hdos`, `+cpm -subtype=h89`)
+
+* [x] Native console output
+* [x] Native console input
+* [ ] ANSI vt100 engine
+* [ ] Generic console
+    * [ ] Redefinable font
+    * [ ] UDG support
+    * [ ] Paper colour
+    * [ ] Ink colour
+    * [ ] Inverse attribute
+    * [ ] Bold attribute
+    * [ ] Underline attribute
+* [ ] Lores graphics
+* [ ] Hires graphics
+* [ ] PSG sound
+* [ ] One bit sound
+* [ ] Inkey driver
+* [ ] Hardware joystick
+* [ ] File I/O
+* [ ] Far heap
+* [ ] Interrupts
+* [ ] RS232
+
+# Quick start (HDOS)
+
+    zcc +hdos -lm -create-app -pragma-define:CRT_ENABLE_COMMANDLINE=0 -o adva adv_a.c
+--or--
+    zcc +hdos -lm -create-app -pragma-define:CRT_ENABLE_COMMANDLINE=0 -o adva -Cz--abs adv_a.c
+
+This command will build either an HDOS disk image : "adva.h8d" or a binary file "adva.abs", choose the one suitable for your emulator/target system.
+
+
+
+## Advanced options
+
+#### Command line
+Only HDOS v3 supported a way to read the arguments from the user command line prompt, is HDOS 3 is available, add '-startup=3'.
+By default an interactive "ARG>" prompt will be presented at program startup, it can be disabled with 'pragma-define:CRT_ENABLE_COMMANDLINE=0'
+
+
+
+## Hints for emulators
+
+#### js-H89
+https://heathkit.garlanger.com/emulator/jsH89/
+
+#### H89Emu
+
+#### MAME
+
+## Graphics
+
+
+## Links
+
+
