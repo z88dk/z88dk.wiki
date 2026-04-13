@@ -77,7 +77,7 @@ or ```label:```. The symbol may be used to refer to an address in the object cod
 A label started with a ```@``` is a local label, whose full name is the name
 of the previous non-local label, the ```@``` sign and the local name. Local 
 labels can be repeated in the same source file, and are resolved to the
-nearest definition. They can also be referenced by the full name.
+last non-local label definition. They can also be referenced by the full name.
 
 ```
     subroutine:                 ; previous non-local label
