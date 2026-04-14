@@ -32,6 +32,9 @@
 # Quick start (HDOS)
 
     zcc +hdos -lm -create-app -pragma-define:CRT_ENABLE_COMMANDLINE=0 -o adva adv_a.c
+
+Alternatively, add "-Cz--container=h17raw" or "-Cz--container=h17" to use hard-sector specific disk containers.
+
 --or--
 
     zcc +hdos -lm -create-app -pragma-define:CRT_ENABLE_COMMANDLINE=0 -o adva -Cz--abs adv_a.c
