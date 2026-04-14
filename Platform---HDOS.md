@@ -49,6 +49,9 @@ This command will build either an HDOS disk image : "adva.h8d" or a binary file 
 Only HDOS v3 supported a way to read the arguments from the user command line prompt, is HDOS 3 is available, add '-startup=3'.
 By default an interactive "ARG>" prompt will be presented at program startup, it can be disabled with 'pragma-define:CRT_ENABLE_COMMANDLINE=0'
 
+#### Cursor
+The software cursor is probably useless if the standard hardware cursor is enabled.
+For console applications it is advisable to use "-pragma-define:CLIB_DISABLE_FGETS_CURSOR=1"
 
 
 ## Hints for emulators
