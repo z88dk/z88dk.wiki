@@ -5,7 +5,7 @@
 * Z80 @ 4 Mhz
 * 16k RAM, 8k VRAM
 * 32k cartridge support
-* Single 2-button joystick
+* Single 2-button joystick. Second joystick supported on "z80tvgame2"
 * 1 bit sound
 * Custom B&W graphics 
 
@@ -47,6 +47,7 @@ This target is a homebrew console designed and built by Mr Isizu in 1987.
 
 * [Takeda Emulator](http://takeda-toshiya.my.coocan.jp/z80tvgame/index.html)
 * [Specifications (by creator)](http://w01.tp1.jp/~a571632211/z80tvgame/index.html)
+* [Z80tvgame2](https://alex-j-lowry.github.io/z80tvg2.html)
 * [vdmgr: Multi-system emulator with Z80 TV Game support](http://vdmgr.g2.xrea.com/system_z80tvgame.html)
 * [PCB version of the Z80 TV Game with VGA output](https://github.com/inufuto/Z80TVGA/tree/main)
 * [PCB version of the Z80 TV Game with plug-in cartridges](https://alex-j-lowry.github.io/z80tvg.html)
