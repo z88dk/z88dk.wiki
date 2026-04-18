@@ -25,7 +25,7 @@
 * [ ] Lores graphics
 * [x] Hires graphics
 * [ ] PSG sound
-* [ ] One bit sound
+* [x] One bit sound
 * [ ] Inkey driver
 * [x] Hardware joystick
 * [ ] File I/O
