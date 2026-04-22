@@ -94,3 +94,7 @@ The console driver supports your application changing the addresses for the tile
 The classic graphics operations are supported in all available screen modes. In tilemap mode you must call `zxn_create_tilemap_graphics()` from `<arch/zxn.h>` to setup the lores graphics set prior to plotting anything.
 
 It's possible to draw on level2 graphics whilst printing text on one of the ULA screens. The function `zxn_set_graphics_mode()` in `<arch/zxn.h>` can be used to select an alternate graphics mode. Note, unlike the ioctl method of changing modes the graphics screen isn't automatically cleared - use `clg()` for that.
+
+### Sprites
+
+`<arch/zxn/sprites.h>` provides a wrapper around the sprite hardware. An example of using sprites is provided as an [example](https://github.com/z88dk/z88dk/tree/master/examples/zxn/classic/level2_sprites).
