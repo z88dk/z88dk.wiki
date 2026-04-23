@@ -46,7 +46,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Gemini Galaxy](Platform---Gemini) | Yes | 80x25, 40x25, 32x24 | 160x75 | CP/M | No |Extension library to the CP/M base |
 [Genius Leader](Platform-Genius-Leader)| No | 20x2,20x4,30x12 | 240x100 (6000SL)| No | Yes (2000/4000) |
 [Hanimex Pencil II](Platform--Hanimex-Pencil-II)| No |32x24 | 256x192 | No | PSG |
-[Heath/Zenith HDOS](Platform---HDOS) | OS calls | No | No | No | No | | 
+[Heath/Zenith HDOS](Platform---HDOS) | OS calls | 80x24 | No | No | No | | 
 [Homelab 2](Platform---Homelab2) | No | 40x25 | 80x50 | No | No |
 [Homelab 4](Platform---Homelab) | No |  64x32 | 128x64 | No | No |
 [Hübler/Evert-MC](Platform--HueblerEvertMC) | 64x24 |  64x24 | 64x24 | No | No |
