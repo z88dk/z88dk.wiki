@@ -10,7 +10,7 @@
 * [x] Native console output
 * [x] Native console input
 * [ ] ANSI vt100 engine
-* [ ] Generic console
+* [x] Generic console
     * [ ] Redefinable font
     * [ ] UDG support
     * [ ] Paper colour
@@ -45,6 +45,9 @@ This command will build a naked binary file "adva.abs".
 
 
 ## Advanced options
+
+#### Generic console
+Add "--generic-console" to enable it, part of the HDOS filters will be disabled.
 
 #### Command line
 Only HDOS v3 supported a way to read the arguments from the user command line prompt, is HDOS 3 is available, add '-startup=3'.
