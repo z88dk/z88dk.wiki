@@ -12,7 +12,7 @@
 * [x] Native console input (CP/M)
 * [ ] ANSI vt100 engine
 * [x] Generic console
-    * [ ] Redefinable font 
+    * [x] Redefinable font 
     * [ ] UDG support
     * [ ] Paper colour
     * [ ] Ink colour
@@ -37,9 +37,31 @@ Will create a raw disc image suitable for use by CP/M
 
 # Library support
 
-## Lores graphics
+## Screen modes
 
-The lores graphics uses an incomplete character to represent a pixel which results in pixels not actually adjoining. Although the RC700 has onboard lores graphics, they are sized such that pixels are not evenly sized, as a result they aren't used by the z88dk driver.
+The display of the rc700 can work in several ways:
+
+* Mode 0: with the following character set
+
+<img width="227" height="193" alt="image" src="https://github.com/user-attachments/assets/0921e423-2341-4cf5-9cab-6de77a1ad33b" />
+
+* Mode 1: semigraphics mode. This provides the following character set:
+
+<img width="241" height="198" alt="image" src="https://github.com/user-attachments/assets/b8ca4978-00f5-4c3b-a2e6-1525a43fe615" />
+
+Which provides the lores graphics used on the rc700. Note that only the capital letters are available.
+
+These characters can be redefined and the generic console driver uses them to support a custom font. However should you do that lores graphics will not be available.
+
+It is possible to switch between the two character sets, but at present this isn't supported transparently by z88dk. You will need to print a character which is a binary or of the following attributes:
+
+* 0x80 - always required, indicates an attribute change
+* 0x02 - Blink
+* 0x04 - Semigraphic character set
+* 0x10 - Reverse
+* 0x20 - Underline
+
+The attributes will persist until the next attribute character is found.
 
 # Links
 
