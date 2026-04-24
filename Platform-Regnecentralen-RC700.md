@@ -35,9 +35,7 @@
 
 Will create a raw disc image suitable for use by CP/M
 
-# Library support
-
-## Screen modes
+# Screen modes
 
 The display of the rc700 can work in several ways:
 
