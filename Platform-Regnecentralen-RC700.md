@@ -16,10 +16,10 @@
     * [ ] UDG support
     * [ ] Paper colour
     * [ ] Ink colour
-    * [ ] Inverse attribute
+    * [x] Inverse attribute
     * [ ] Bold attribute
-    * [ ] Underline attribute
-* [x] Lores graphics (80x25)
+    * [x] Underline attribute
+* [x] Lores graphics (160x75)
 * [ ] Hires graphics
 * [ ] PSG sound
 * [ ] One bit sound
