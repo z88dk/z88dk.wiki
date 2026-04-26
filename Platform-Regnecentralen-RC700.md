@@ -35,7 +35,9 @@
 
 Will create a raw disc image suitable for use by CP/M
 
-# Screen modes
+# Screen driver
+
+Attributes are handled as embedded characters within the display. As such changing an attribute will advance the printing position.
 
 The display of the rc700 can work in several ways:
 
