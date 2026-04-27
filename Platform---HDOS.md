@@ -48,6 +48,14 @@ This command will build a naked binary file "adva.abs".
 
 #### Generic console
 Add "--generic-console" to enable it, part of the HDOS filters will be disabled.
+The new terminal implementation is closer to the z88dk way to emulate the VT52 than to the original H19 terminal.
+The graphics symbols are transparently remapped as follows:
+
+<img width="603" height="719" alt="HDOS_GENCON_1" src="https://github.com/user-attachments/assets/0ec0be0d-adbc-44b1-b40b-32b077f51802" />
+
+<img width="462" height="708" alt="HDOS_GENCON_2" src="https://github.com/user-attachments/assets/3cd18238-518c-4a44-9552-0204b94904e1" />
+
+
 
 #### Command line
 Only HDOS v3 supported a way to read the arguments from the user command line prompt, is HDOS 3 is available, add '-startup=3'.
