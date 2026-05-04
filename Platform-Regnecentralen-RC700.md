@@ -63,7 +63,7 @@ It is possible to switch between the two character sets, but at present this isn
 
 To switch to semigraphics mode, output 0x84. To switch back to the standard character set, output 0x80.
 
-The attributes will persist until the next attribute character is found.
+The attributes will persist until the next attribute character is found in the display file.
 
 # Links
 
