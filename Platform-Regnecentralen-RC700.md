@@ -53,13 +53,15 @@ Which provides the lores graphics used on the rc700. Note that only the capital 
 
 These characters can be redefined and the generic console driver uses them to support a custom font. However should you do that lores graphics will not be available.
 
-It is possible to switch between the two character sets, but at present this isn't supported transparently by z88dk. You will need to print a character which is a binary or of the following attributes:
+It is possible to switch between the two character sets, but at present this isn't supported transparently by z88dk. You will need to print a character which is a binary "or" combination of the following attributes:
 
 * 0x80 - always required, indicates an attribute change
 * 0x02 - Blink
 * 0x04 - Semigraphic character set
 * 0x10 - Reverse
 * 0x20 - Underline
+
+To switch to semigraphics mode, output 0x84. To switch back to the standard character set, output 0x80.
 
 The attributes will persist until the next attribute character is found.
 
