@@ -51,10 +51,10 @@ Add "--generic-console" to enable it, part of the HDOS filters will be disabled.
 The new terminal implementation is closer to the z88dk way to emulate the VT52 than to the original H19 terminal.
 The graphics symbols are transparently remapped as follows:
 
-<img width="603" height="719" alt="HDOS_GENCON_1" src="https://github.com/user-attachments/assets/0ec0be0d-adbc-44b1-b40b-32b077f51802" />
 
-<img width="462" height="708" alt="HDOS_GENCON_2" src="https://github.com/user-attachments/assets/3cd18238-518c-4a44-9552-0204b94904e1" />
+<img width="603" height="719" alt="HDOS_GENCON_1" src="https://github.com/user-attachments/assets/a538d3ce-676f-4e96-9b07-575af0e52c3d" />
 
+<img width="462" height="708" alt="HDOS_GENCON_2" src="https://github.com/user-attachments/assets/2694b935-2b59-4b14-9067-abcf508965a6" />
 
 
 #### Command line
