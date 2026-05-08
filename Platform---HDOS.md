@@ -62,6 +62,9 @@ The graphics symbols are transparently remapped as follows:
 
 The 160x50 graphics mode requires the Generic Console library to be activated.
 
+<img width="616" height="449" alt="hdos_160x50" src="https://github.com/user-attachments/assets/8be16a40-d8b2-478a-b5fd-cf1dd449faad" />
+
+
 
 #### Command line
 Only HDOS v3 supported a way to read the arguments from the user command line prompt, is HDOS 3 is available, add '-startup=3'.
@@ -81,7 +84,6 @@ https://heathkit.garlanger.com/emulator/jsH89/
 
 #### MAME
 
-## Graphics
 
 
 ## Links
