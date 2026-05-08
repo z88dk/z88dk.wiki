@@ -15,16 +15,16 @@
     * [ ] UDG support
     * [ ] Paper colour
     * [ ] Ink colour
-    * [ ] Inverse attribute
+    * [x] Inverse attribute
     * [ ] Bold attribute
     * [ ] Underline attribute
-* [ ] Lores graphics
+* [x] Lores graphics
 * [ ] Hires graphics
 * [ ] PSG sound
 * [ ] One bit sound
 * [ ] Inkey driver
 * [ ] Hardware joystick
-* [ ] File I/O
+* [x] File I/O
 * [ ] Far heap
 * [ ] Interrupts
 * [ ] RS232
