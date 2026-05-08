@@ -47,7 +47,7 @@ This command will build a naked binary file "adva.abs".
 ## Advanced options
 
 #### Generic console
-Add "--generic-console" to enable it, part of the HDOS filters will be disabled.
+For a full 80x25 text resolution use "-clib=h19", part of the HDOS filters will be disabled.
 The new terminal implementation is closer to the z88dk way to emulate the VT52 than to the original H19 terminal.
 The graphics symbols are transparently remapped as follows:
 
@@ -55,6 +55,12 @@ The graphics symbols are transparently remapped as follows:
 <img width="603" height="719" alt="HDOS_GENCON_1" src="https://github.com/user-attachments/assets/a538d3ce-676f-4e96-9b07-575af0e52c3d" />
 
 <img width="462" height="708" alt="HDOS_GENCON_2" src="https://github.com/user-attachments/assets/2694b935-2b59-4b14-9067-abcf508965a6" />
+
+
+
+#### Low resolution graphics
+
+The 160x50 graphics mode requires the Generic Console library to be activated.
 
 
 #### Command line
