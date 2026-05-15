@@ -316,7 +316,18 @@ https://electrickery.nl/comp/p2000c/
 
 http://oldcomputers-ddns.org/public/pub/rechner/philips/p2000c/index.html
 
-As of 2025, there seems to be no emulator for this machine yet.
+As of 2026, there seems to be no emulator for this machine yet.
+
+
+### Philips VideoWriter
+
+Word processor system using a Z80 clone CPU (Hitachi HD64180 or National Semiconductor NSC800N) and an unusual NCR 7250 video controller.
+
+_"It should be noted that the VideoWriter appears to have the ability to run programs located on floppy disks. However, none of them were ever commercially released. That's a shame."_ - [silicium.org (French)](https://silicium.org/index.php/catalogue/divers/philips-videowriter)
+
+As of 2026, there seems to be no emulator for this machine yet.
+
+[Philips VideoWriter on Wikipedia](https://en.wikipedia.org/wiki/VideoWriter)
 
 
 ### SORD
