@@ -33,7 +33,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Colecovision Adam](Platform--Colecovision-Adam)| No | 32x24 | 256x192 | CP/M only | PSG | CP/M extension
 [Commodore 128 (z80)](Platform--Commodore-c128)| No | 40x25 | 80x50, 80x75, 640x200, 640x480 | CP/M only | SID + PSG + 1 bit + 4 bit | [Steve Goldsmith tools](library/c128/sgtools) are supported | 
 [CCE MC-1000](Platform---CCE-MC1000) | Yes | 24..85x24, (hires)/32x16 | 256×192| No | 1 bit | | 
-[CP/M](Platform---CPM) | OS calls | ADM-3a + Target specific | Target specific | Yes | No | | 
+[CP/M](Platform---CPM) | OS calls | ADM-3a / H19 / VT52 + Target specific | Target specific | Yes | No | | 
 [Corvette](Platform---Corvette) | CP/M | 64x16 | 512x256 | CP/M | No | | 
 [DAI](Platform---DAI) | Yes |No | No | No | No | |
 [Dick Smith Super-80](Platform---Super80)| No | 32x16 / 80x25 | 64x48 / 160x50 | No | Yes | Both TTL and 6845 video supported 
