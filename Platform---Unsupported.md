@@ -291,6 +291,27 @@ Micronic 1000 is a handheld terminal with infrared port and a small LCD display,
 Micronic was the UK subsidiary of Swedish Datronic AB; eventually Tandy acquired it.
 
 
+### MUPID C2A2
+
+Austrian "BTX" Videotex decoder and full-fledged Z80 Computer with 128K RAM.
+
+As of 2026, there seems to be no working emulator for this machine yet. M.A.M.E. emulation (system "mupid2") is at a very early stage without video output.
+
+[MUPID on Wikipedia](https://en.wikipedia.org/wiki/MUPID)
+
+[Description of CEPT Codes (in German)](https://github.com/bildschirmtext/bildschirmtext/blob/master/doc/CEPT-Codes%20f%C3%BCr%20BTX.md)
+
+[Sokoban game for the MUPID using CEPT codes for screen output](https://github.com/linuxforum5/mupidgames)
+
+[Mupid C2A2 utils allowing Z80 binary code to be embedded in a BTX page](https://github.com/linuxforum5/mupidutils)
+
+[Norbert's BTX Server](https://norbertkehrer.github.io/btx_server.html)
+
+[Presentation on programming the MUPID by Norbert K. at the VCFe 2026 (in German)](https://www.youtube.com/watch?v=TDYsFDqbm74)
+At 15:50: Embedding Z80 machine code into BTX pages:
+_The page must contain the bytes 1F 3C followed by a memory address, followed by a byte stream containing the program data, this gets loaded into RAM at the given location._
+_The byte 29 signals the end of the machine code stream and initiates the execution of the loaded program._
+
 
 ### MYCOM Z80-A
 
