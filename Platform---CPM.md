@@ -209,8 +209,8 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=bigboard` ([Xerox 820 / Ferguson BigBoard](Platform---Xerox-820), 8" 77trk disk image format)
 * `-subtype=x820` ([Xerox 820 / Ferguson BigBoard](Platform---Xerox-820), 5" 40trk disk image format)
 * `-subtype=h8d`  Heath/Zenith Z89, H17 disk unit H77/Z-77 or H87/Z-87 SSSD drives, 100K
-* `-subtype=hz89 -Cz--container=h17` (or '-Cz--container=h17raw`) -> as above, hard sectored specific disk containers
-* `-subtype=hz89b -Cz--container=imd` (or '-Cz--container=td0`) -> Heath/Zenith Z89, soft sectored interleaved 100K disk images
+* `-subtype=hz89  as above, .H17 hard sectored specific disk container
+* `-subtype=hz89b  Heath/Zenith Z89, soft sectored interleaved 100K disk images (IMD)
 * `-subtype=magnolia` Heath/Zenith H89/Z89/Z90 SSDD (Magnolia 180K disk unit)
 * `-subtype=hz100` Heath/Zenith Z100
 * `-subtype=z80pack` Z80pack emulator floppy format
