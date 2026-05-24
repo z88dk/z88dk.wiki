@@ -60,11 +60,9 @@ The graphics symbols are transparently remapped as follows:
 
 #### Low resolution graphics
 
-The 160x50 graphics mode requires the Generic Console library to be activated.
+The 160x50 graphics mode requires the Generic Console library to be activated. The character set is missing the diagonal thick checkered element, so a diagonal line character is used as a compromise.
 
 <img width="616" height="449" alt="hdos_160x50" src="https://github.com/user-attachments/assets/8be16a40-d8b2-478a-b5fd-cf1dd449faad" />
-
-
 
 #### Command line
 Only HDOS v3 supported a way to read the arguments from the user command line prompt, is HDOS 3 is available, add '-startup=3'.
@@ -84,7 +82,7 @@ https://heathkit.garlanger.com/emulator/jsH89/
 
 #### MAME
 
-
+Note that the CP/M disc image file cpm22041.IMD from [Don Maslin's archive](http://www.gaby.de/sysdisk.htm) no longer works with the current MAME version (as of 0.287), use an older version like 0.270 instead.
 
 #### Virtual Magnolia Microsystems Z89 computer
 
