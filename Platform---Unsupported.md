@@ -68,7 +68,16 @@ The MESS emulator emulates it, another Russian computer with the same name exist
 
 [Eckard Shiller's BCS microcomputers](http://hc-ddr.hucki.net/wiki/doku.php/homecomputer:bcs3)
 
-##### FX-9000P
+
+### Bull Micral P2
+
+Luggable CP/M computer used by the French Gendarmerie, probably generating a Teletext character set (the board contains the chips SAA5070, SAA5120 and SAA5150). As of 2026, this machine is not emulated yet by any emulator.
+
+[Technical detail and ROM images at altoma.re](https://altoma.re/docs/micral-p2/)
+
+
+### Casio FX-9000P
+
 
 ### Compucorp 600 Series
 
