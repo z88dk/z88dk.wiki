@@ -71,7 +71,7 @@ To speed-up the loading a bit in WAV mode you can modify the appmake options, ju
 
 ### Model II
 
-Use the example above for the "CMD" formats.
+Use "-subtype=m2" for the "CMD" formats (TRSDOS).
 
 To create a CP/M compatible program:
 
@@ -84,9 +84,7 @@ In place of "lifeboat", you can use:
 	fmgcpm		- FMG CP/M
 
 
-To add support the the Model II "business graphics" (80x72 pixel), add "-lgfxtrs80m2" to any of the suggested build commands (TRS-DOS or CP/M). This will also disable the blinking cursor, even for text-based programs.
-
-Similarly the graphics extensions are allowed.
+To add support the the Model II "business graphics" (80x72 pixel), add "--generic-console" to any of the suggested build commands (TRS-DOS or CP/M).
 
 Sound is _not_ supported, the Model II does not have a tape interface.
 
