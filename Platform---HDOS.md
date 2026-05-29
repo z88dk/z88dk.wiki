@@ -60,7 +60,7 @@ The graphics symbols are transparently remapped as follows:
 
 #### Low resolution graphics
 
-The graphics modes requires the Generic Console library to be activated using `--generic-console`, and one of the following parameters:
+The graphics modes require the Generic Console library to be activated using `--generic-console`, and one of the following parameters:
 
 `-lgfxh19` (160x50)
 or
