@@ -60,7 +60,13 @@ The graphics symbols are transparently remapped as follows:
 
 #### Low resolution graphics
 
-The 160x50 graphics mode requires the Generic Console library to be activated. The character set is missing the diagonal thick checkered element, so a diagonal line character is used as a compromise.
+The graphics modes requires the Generic Console library to be activated using `--generic-console`, and one of the following parameters:
+
+`-lgfxh19` (160x50)
+or
+`-lgfxh19alt` (80x75)
+
+In 160x50 mode, the character set is missing the diagonal thick checkered element, so a diagonal line character is used as a compromise.
 
 <img width="616" height="449" alt="hdos_160x50" src="https://github.com/user-attachments/assets/8be16a40-d8b2-478a-b5fd-cf1dd449faad" />
 
