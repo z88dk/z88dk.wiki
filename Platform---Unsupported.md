@@ -259,6 +259,15 @@ They were mostly CP/M systems, but the model 1080 had a resident program only.
 
 [A page related to the Idea computer at computerhistory.it](http://www.computerhistory.it/index.php?option=com_content&view=article&id=354&Itemid=172)
 
+### MBC Alcyane
+
+French 8085 computer with optional 256 x 256 high-res graphics
+
+[Technical info and emulator (French)](http://michel.mbc.free.fr/)
+
+[Discussion thread on forum.system-cfg.com (French)](https://forum.system-cfg.com/viewtopic.php?f=1&t=1184)
+
+
 ### Micro Office 100 / RoadRunner
 
 http://vintage-laptops.com/?page_id=48&lang=en
