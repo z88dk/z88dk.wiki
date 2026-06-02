@@ -72,6 +72,11 @@ The RC2014 8085 has access to the `am9511_8085` maths library when it is equippe
 
 [Aliases are available](https://github.com/z88dk/z88dk/blob/master/lib/config/alias.inc) for specific CPU types to simplify the use of any of these maths libraries.
 
+### `<games.h>`
+
+[putsprite()](https://github.com/z88dk/z88dk/wiki/Classic-Monochrome-Graphics#void-putspriteint-ortype-int-x-int-y-void-sprite) is not supported because ix is used by the routine, so it needs a Z80 CPU.
+
+
 ### z88dk extension libraries
 
 The following extension libraries are not available in the 8080/5 library:
