@@ -100,7 +100,7 @@ at the current location.
 Expressions may be computed at the link phase, i.e. they may refer to external 
 or address symbols.
 
-### DEFW_BE|DW_BE|DEFDB|DDB expression[,...]
+### DEFW_BE|DW_BE|DEFDB|DDB|WORD_BE expression[,...]
 
 Stores a sequence of 16-bit words in **high-low** byte order (big endian)
 at the current location. 
