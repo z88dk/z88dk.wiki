@@ -46,6 +46,14 @@ to be deleted, if it exists.
 Evaluate the constant expression and abort assembly with an assertion failure error if the expression is false. The optional message is shown 
 if the assertion fails.
 
+### BINARY|INCBIN "filename"
+
+Loads a binary file at the current location in the object file.
+
+### DEFINE name[=const-expression]
+
+Defines a symbol as logically true (1) or the value of the constant expression, if supplied.
+
 ### DEFL
 
 Define a text macro that can be redefined and that can refer to it's previous 
@@ -69,6 +77,57 @@ Exits the current macro expansion. It is normally used inside a conditional.
     endif
     ...
     ENDM
+
+### IF expression ... [ELIF expression] ... [ELSE] ... ENDIF
+
+Evaluate the constant *expression* and assembles the lines up to the `ELSE`
+clause if it is true (i.e. not zero), or the lines from `ELSE` to `ENDIF`
+otherwise. The `ELSE` clause is optional. This structure may be nested.
+
+Optional `ELIF` clauses may be added to check for other conditions if the 
+previous conditions failed.
+
+Note: These directives can preceded by a hash to allow for compatibility with the C preprocessor.
+
+### IFDEF name ... [ELIFDEF name] ... [ELSE] ... ENDIF
+
+Check if the give symbol name is defined and assembles the lines up to the `ELSE`
+clause if true (i.e. defined), or the lines from `ELSE` to `ENDIF` otherwise. 
+The `ELSE` clause is optional. This structure may be nested.
+
+Optional `ELIFDEF`|`ELINDEF` clauses may be added to check for other symbols 
+if the previous conditions failed.
+
+Note: These directives can preceded by a hash to allow for compatibility with the C preprocessor.
+
+### IFNDEF name ... [ELIFNDEF name] ... [ELSE] ... ENDIF
+
+Check if the give symbol name is defined and assembles the lines up to the `ELSE`
+clause if false (i.e. not defined), or the lines from `ELSE` to `ENDIF` 
+otherwise. The `ELSE` clause is optional. This structure may be nested.
+
+Optional `ELIFDEF`|`ELINDEF` clauses may be added to check for other symbols 
+if the previous conditions failed.
+
+Note: These directives can preceded by a hash to allow for compatibility with the C preprocessor.
+
+### INCLUDE "filename"
+
+Include the given file in the current assembly position. The file is searched in
+the path pointed by the `-IPATH` options. Detects and reports an attempt to
+recursively include the same file.
+
+Note: This directives can preceded by a hash to allow for compatibility with the C preprocessor.
+
+### LINE|C_LINE line_num[, "filename"]
+
+Tells the assembler that the next input line is from the given source file and
+line number. This information is used for error messages.
+
+`LINE` is used to synchronize the assembly source line number.
+
+`C_LINE` is used by the C-compiler to point the error messages to the original
+C source file.
 
 ### LOCAL
 
@@ -135,3 +194,8 @@ Repeat a block of code for each of the given expressions.
     REPTI reg, bc, de, hl, af
     push reg
     ENDR
+
+### UNDEFINE name
+
+Removes the definition of a symbol, if it exists.
+

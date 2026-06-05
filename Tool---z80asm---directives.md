@@ -15,10 +15,6 @@ A subsequent `ALIGN` statement is translated into `DEFS`.
 
 Used in ez80/ez80_z80 machine to change the ADL mode. The ADL mode influences how some opcodes are coded (for 16 or 24 bit addresses).
 
-### BINARY|INCBIN "filename"
-
-Loads a binary file at the current location in the object file.
-
 ### CALL\_OZ expression
 
 Calls the Z88 operating system. The *expression* is a 16-bit expression and must 
@@ -144,10 +140,6 @@ defined with the optional constant expression, e.g.
      sym_ten = 10, sym_eleven, sym_twelve  
   }
 ```
-
-### DEFINE name[=const-expression],...
-
-Defines a set of symbols as logically true (1) or the value of the constant expression, if supplied.
 
 ### DEFS|DS size[, fill_byte]
 
@@ -333,47 +325,6 @@ Calls the Z88 operating system floating point library. The *expression* is a
 Declares symbols `PUBLIC` if they are defined locally in the module or 
 `EXTERN` otherwise.
 
-### IF expression ... [ELIF expression] ... [ELSE] ... ENDIF
-
-Evaluate the constant *expression* and assembles the lines up to the `ELSE`
-clause if it is true (i.e. not zero), or the lines from `ELSE` to `ENDIF`
-otherwise. The `ELSE` clause is optional. This structure may be nested.
-
-Optional `ELIF` clauses may be added to check for other conditions if the 
-previous conditions failed.
-
-Note: These directives can preceded by a hash to allow for compatibility with the C preprocessor.
-
-### IFDEF name ... [ELIFDEF name] ... [ELSE] ... ENDIF
-
-Check if the give symbol name is defined and assembles the lines up to the `ELSE`
-clause if true (i.e. defined), or the lines from `ELSE` to `ENDIF` otherwise. 
-The `ELSE` clause is optional. This structure may be nested.
-
-Optional `ELIFDEF`|`ELINDEF` clauses may be added to check for other symbols 
-if the previous conditions failed.
-
-Note: These directives can preceded by a hash to allow for compatibility with the C preprocessor.
-
-### IFNDEF name ... [ELIFNDEF name] ... [ELSE] ... ENDIF
-
-Check if the give symbol name is defined and assembles the lines up to the `ELSE`
-clause if false (i.e. not defined), or the lines from `ELSE` to `ENDIF` 
-otherwise. The `ELSE` clause is optional. This structure may be nested.
-
-Optional `ELIFDEF`|`ELINDEF` clauses may be added to check for other symbols 
-if the previous conditions failed.
-
-Note: These directives can preceded by a hash to allow for compatibility with the C preprocessor.
-
-### INCLUDE "filename"
-
-Include the given file in the current assembly position. The file is searched in
-the path pointed by the `-IPATH` options. Detects and reports an attempt to
-recursively include the same file.
-
-Note: This directives can preceded by a hash to allow for compatibility with the C preprocessor.
-
 ### INVOKE expression
 
 Special CALL instruction for the TI83 calculator; it is coded as a `RST 28H` 
@@ -468,8 +419,4 @@ Sets the floating point format used by subsequent `FLOAT` statements. The `type`
 |mbf40  |-float=mbf40   |-fp-mode=mbf40 |40 bit Microsoft, stored with a following zero byte
 |mbf64  |-float=mbf64   |-fp-mode=mbf64 |64 bit Microsoft double precision
 |am9511 |-float=am9511  |-fp-mode=am9511|AM9511 math processor format
-
-### UNDEFINE name,...
-
-Removes the definition of a set of symbols, if they exist.
 
