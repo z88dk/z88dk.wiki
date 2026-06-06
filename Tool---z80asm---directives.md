@@ -333,16 +333,6 @@ followed by the 16 bit expression if the `-mti83plus` option is given, or as a n
 
 Issues an illegal opcode error if not assembling for one of the TI83 machines.
 
-### LINE|C_LINE line_num[, "filename"]
-
-Tells the assembler that the next input line is from the given source file and
-line number. This information is used for error messages.
-
-`LINE` is used to synchronize the assembly source line number.
-
-`C_LINE` is used by the C-compiler to point the error messages to the original
-C source file.
-
 ### LSTOFF
 
 Switches off temporarily the generation of a list file.
