@@ -120,7 +120,7 @@ at the current location.
 Expressions may be computed at the link phase, i.e. they may refer to external 
 or address symbols.
 
-### DEFC|DC name = expression, ...
+### DEFC|DC name = expression
 
 Define a symbol variable that may either be a constant or an expression.
 
