@@ -342,6 +342,16 @@ Switches off temporarily the generation of a list file.
 Switches on the generation of a list file, if enabled by the command line
 option `-l`.
 
+### MMU slot, page
+
+Defines the ram page (0..0xFF) to map in the given slot (0..7).
+This is a z80n specific opcode.
+
+### MMU slot, A
+
+Defines the ram page (0..0xFF) in register A to map in the given slot (0..7).
+This is a z80n specific opcode.
+
 ### MODULE name
 
 Defines the object file module name, which defaults to a name derived from the
