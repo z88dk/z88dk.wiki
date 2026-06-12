@@ -194,6 +194,9 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=mbc1160` (Sanyo MBC-1160 or MBC-200/1200/1250 with no extra lib)
 * `-subtype=mbc2000` (Sanyo MBC-2000)
 * `-subtype=mz2500` ([Sharp MZ2500](Platform---Sharp-MZ2500))
+* `-subtype=northstar` (Northstar Horizon), (Northstar Advantage), double density format
+* `-subtype=northstards` (Northstar Horizon), (Northstar Advantage), double side and double density format
+* `-subtype=northstarsd` (Northstar Horizon), (Northstar Advantage), single density format
 * `-subtype=osborne1` (Osborne 1), (Osborne Executive)
 * `-subtype=osborne1sd` (Osborne 1), single density format
 * `-subtype=smc777` ([Sony SMC-70/SMC-777](Platform---SMC-777))
