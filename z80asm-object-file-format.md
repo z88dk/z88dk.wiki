@@ -100,7 +100,7 @@ structures.
 |&nbsp;| long  |*length*: contains the length of this object file, or<br>*0* if this object files has been marked "deleted" and will not be used
 |&nbsp;|byte[length]|contains the object module
 |...|...|...|
-|&nbsp; |&nbsp; | **String Table**<br>contains the array of strings used in the object file |
+|&nbsp; |&nbsp; | **String Table**<br>contains the array of defined symbols in any of the object files |
 |table+0| long  | *count*, number of strings in the table |
 |&nbsp; | long  | *size*, total size of blob of all the strings rounded up to the next aligned address |
 |...|...|...|
