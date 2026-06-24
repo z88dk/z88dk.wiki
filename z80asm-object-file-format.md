@@ -33,14 +33,14 @@ The format of the object file is as follows:
 |---   |---    |---   |
 |&nbsp;|&nbsp; | **File header**|
 |   0  |8 chars|'Z80RMF18' - file signature and version|
-|   8  | long  | File pointer to *Module Name* |
-|  12  | long  | File pointer to *Expressions*, may be -1               |
-|  16  | long  | File pointer to *Defined Symbols*, may be -1              |
-|  20  | long  | File pointer to *External Symbols*, may be -1            |
-|  24  | long  | File pointer to *Sections*, may be -1              |
-|  28  | long  | File pointer to *String Table*                         |
-|  32  | long  | CPU id: <br> 1 : z80 <br> 2 : z80_strict <br> 3 : z180 <br> 4 : ez80_z80 <br> 5 : ez80 <br> 6 : z80n <br> 7 : r2ka <br> 8 : r3k <br> 9 : gbz80 <br> 10 : i8080 <br> 11 : i8085 <br> 12 : r800 <br> 13 : r4k <br> 14 : r5k <br> 15 : kc160 <br> 16 : kc160_z80 <br> 17 : i8080_strict <br> 18 : i8085_strict <br> 19 : gbz80_strict <br> 20 : z180_strict <br> 21 : z80n_strict <br> 22 : ez80_z80_strict <br> 23 : ez80_strict <br> 24 : r800_strict <br> 25 : kc160_strict <br> 26 : kc160_z80_strict <br> 27 : r2ka_strict <br> 28 : r3k_strict <br> 29 : r4k_strict <br> 30 : r5k_strict <br> 31 : r6k <br> 32 : r6k_strict <br> 33 : ti83 <br> 34 : ti83_strict <br> 35 : ti83plus <br> 36 : ti83plus_strict <br> |
-|  36  | long  | -IXIY option used in the assembly: <br> 0 : no -IXIY option used <br> 1 : -IXIY option used |
+|   8  | long  | CPU id: <br> 1 : z80 <br> 2 : z80_strict <br> 3 : z180 <br> 4 : ez80_z80 <br> 5 : ez80 <br> 6 : z80n <br> 7 : r2ka <br> 8 : r3k <br> 9 : gbz80 <br> 10 : i8080 <br> 11 : i8085 <br> 12 : r800 <br> 13 : r4k <br> 14 : r5k <br> 15 : kc160 <br> 16 : kc160_z80 <br> 17 : i8080_strict <br> 18 : i8085_strict <br> 19 : gbz80_strict <br> 20 : z180_strict <br> 21 : z80n_strict <br> 22 : ez80_z80_strict <br> 23 : ez80_strict <br> 24 : r800_strict <br> 25 : kc160_strict <br> 26 : kc160_z80_strict <br> 27 : r2ka_strict <br> 28 : r3k_strict <br> 29 : r4k_strict <br> 30 : r5k_strict <br> 31 : r6k <br> 32 : r6k_strict <br> 33 : ti83 <br> 34 : ti83_strict <br> 35 : ti83plus <br> 36 : ti83plus_strict <br> |
+|  12  | long  | -IXIY option used in the assembly: <br> 0 : no -IXIY option used <br> 1 : -IXIY option used |
+|  16  | long  | File pointer to *Module Name* |
+|  20  | long  | File pointer to *Expressions*, may be -1               |
+|  24  | long  | File pointer to *Defined Symbols*, may be -1              |
+|  28  | long  | File pointer to *External Symbols*, may be -1            |
+|  32  | long  | File pointer to *Sections*, may be -1              |
+|  36  | long  | File pointer to *String Table*                         |
 |&nbsp;|&nbsp; | **Expressions**<br> expressions defined in this module
 |expr+0| long  | Expression type: <br> 0 : end marker <br> 1 : signed 8-bit value, JR-offset <br> 2 : unsigned 8-bit value <br> 3 : signed 8-bit value <br> 4 : 16-bit value <br> 5 : 16-bit value, big-endian <br> 6 : 32-bit value <br> 7 : unsigned 8-bit value, extended to 16 bits (appending a 0) <br> 8 : signed 8-bit value, sign-extended to 16 bits (appending a 0xff if negative or 0 otherwise) <br> 9 : 24-bit value <br> 10 : unsigned 8-bit value, offset to 0xFF00 <br> 11 : DEFC expression copmputed at link time and assigning a symbol <br> 12 : signed 16-bit value, JRE-offset |
 |&nbsp;| strid | Source file name where expression was defined |
