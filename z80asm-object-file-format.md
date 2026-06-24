@@ -100,15 +100,15 @@ structures.
 |&nbsp;| long  |*length*: contains the length of this object file, or<br>*0* if this object files has been marked "deleted" and will not be used
 |&nbsp;|byte[length]|contains the object module
 |...|...|...|
-|&nbsp; |&nbsp; | **String Table**<br>contains the array of defined symbols in any of the object files |
-|table+0| long  | *count*, number of strings in the table |
-|&nbsp; | long  | *size*, total size of blob of all the strings rounded up to the next aligned address |
+|&nbsp; |&nbsp; | **String Table**<br>contains the array of PUBLIC symbols defined in any of the object files |
+|table+0| long  | *count*, number of symbols in the table |
+|&nbsp; | long  | *size*, total size of blob of all the symbols rounded up to the next aligned address |
 |...|...|...|
 |...|...| Table of indices: |
-|&nbsp; | long  | *index*, index of first character of this string in the end blob of all strings |
+|&nbsp; | long  | *index*, index of first character of this symbol in the end blob of all strings |
 |...|...|...|
 |...|...| Blob of strings: |
-|&nbsp; | char[] | Characters of the string followed by '\0' terminator |
+|&nbsp; | char[] | Characters of the symbol followed by '\0' terminator |
 History
 -------
 
