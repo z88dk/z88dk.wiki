@@ -94,6 +94,7 @@ structures.
 |---   |---    |---   |
 |&nbsp;|&nbsp; |**File header**
 |   0  |8 chars|'Z80LMF18' - file signature and version
+|   8  | long  | File pointer to *String Table*                         |
 |&nbsp;|&nbsp; |**Object Modules**<br>object files in the library
 |mod+0 | long  |*next*: contains the file pointer of the next object file in the library, or<br>*-1* if this object file is the last in the library
 |&nbsp;| long  |*length*: contains the length of this object file, or<br>*0* if this object files has been marked "deleted" and will not be used
