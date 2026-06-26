@@ -84,7 +84,7 @@ The format of the object file is as follows:
 |&nbsp; | long  | *index*, index of first character of this string in the end blob of all strings |
 |...|...|...|
 |...|...| Blob of strings: |
-|&nbsp; | char[] | Characters of the string followed by '\0' terminator |
+|&nbsp; | char[] | Characters of the strings followed by '\0' terminator |
 
 Library file format
 -------------------
@@ -116,7 +116,7 @@ structures.
 |&nbsp; | long  | *index*, index of first character of this string in the end blob of all strings |
 |...|...|...|
 |...|...| Blob of strings: |
-|&nbsp; | char[] | Characters of the string followed by '\0' terminator |
+|&nbsp; | char[] | Characters of the strings followed by '\0' terminator |
 
 History
 -------
