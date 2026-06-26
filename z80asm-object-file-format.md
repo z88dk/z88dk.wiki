@@ -141,4 +141,5 @@ History
 |*16*   |convert all *string* to *lstring* in the object file to allow for very large symbol names, needed for C debugging symbols
 |*17*   |add size of opcode so that DJNZ emulation on Intel and ALD DJNZ on Rabbit compute the right offset
 |*18*   |add CPU and -IXIY option to disallow linking of objects built for a different architecture; add a string table to remove duplicate strings and speed up linking
+|*19*   |(not yet in production) add symbol index in the library to speed up linking - only the modules that will be needed are parsed; add end marker in the library instead of -1 file pointer in the last module (easier parsing).
 
