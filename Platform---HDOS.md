@@ -62,13 +62,15 @@ The graphics symbols are transparently remapped as follows:
 
 The graphics modes require the Generic Console library to be activated using `--generic-console`, and one of the following parameters:
 
-`-lgfxh19` (160x50)
+`-lgfxh19` (160x48)
 or
-`-lgfxh19alt` (80x75)
+`-lgfxh19alt` (80x72)
 
-In 160x50 mode, the character set is missing the diagonal thick checkered element, so a diagonal line character is used as a compromise.
+In 160x48 mode, the character set is missing the diagonal thick checkered element, so a diagonal line character is used as a compromise.
 
 <img width="616" height="449" alt="hdos_160x50" src="https://github.com/user-attachments/assets/8be16a40-d8b2-478a-b5fd-cf1dd449faad" />
+
+In theory, it should be possible to enable three more lines at the bottom of the screen, so the resolutions would be 160x50 and 80x75, but this has not yet been verified.
 
 #### Command line
 Only HDOS v3 supported a way to read the arguments from the user command line prompt, is HDOS 3 is available, add '-startup=3'.
@@ -83,6 +85,21 @@ For console applications it is advisable to use "-pragma-define:CLIB_DISABLE_FGE
 
 #### js-H89
 https://heathkit.garlanger.com/emulator/jsH89/
+
+After starting the emulator, the CP/M boot disk should already be inserted in drive 0:
+For drive 1:, first click "Eject Disk" and answer "Cancel" when asked whether to save.
+Then select the .h17 CP/M disk file containing your program.
+Click "ON" to start the machine, the H: prompt should appear.
+Now press B and then Enter to boot the machine. When booting is finished, you will get to the A> prompt where you can change to drive B and run your program.
+
+For using HDOS, restart the emulator by reloading it in your browser.
+Eject the CP/M disk from drive 0: and select an HDOS boot disk. For drive 1:, insert the .h17 HDOS disk file containing your program.
+Click "ON" to start the machine, the H: prompt should appear.
+Press b and Enter, then Space and b, the boot process should now start.
+Then you have to enter the system date, use e.g. 01-MAY-99 (you can't enter the current date because of the machine's Y2K problem).
+At the HDOS prompt, enter MOUNT SY1:
+You can now list the disk contents with DIR SY1:
+Start the program with SY1:HELLO if your program is named "hello".
 
 #### H89Emu
 
