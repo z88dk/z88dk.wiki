@@ -1,5 +1,6 @@
 > [!WARNING]  
 > Clang support is experimental, your experience and satisfaction may vary.
+> 80cc is still being built, miscompiles are possible.
 
 z88dk supports 3 different compilers as code generators. Each compiler has different strengths and features thus it's not trivial to say which compiler is recommended. The characteristics of sccz80 and sdcc have and are discussed elsewhere.
 
