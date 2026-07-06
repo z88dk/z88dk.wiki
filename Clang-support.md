@@ -75,6 +75,10 @@ Not all of classic has been exported to clang yet. However most applications jus
 
 80cc is an experimental compiler being built in-house. The overall aim is to compile as quickly as sccz80, generated code to run as quickly as sdcc, and support as many target CPUs as sccz80. 
 
+### Code generation characteristics
+
+80cc supports both framepointer and sp relative based compilation. Despite not having a global register allocator, the irregular z80 register set doesn't really need it and 80cc can generate well optimised code. 
+
 ### Calling convention
 
 80cc supports the same calling conventions as sccz80 - it defaults to `__smallc` for compatibility with the classic library.
