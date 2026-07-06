@@ -7,18 +7,19 @@ z88dk supports 3 different compilers as code generators. Each compiler has diffe
 
 One factor in choosing which compiler to use, is what CPU is being targeted. Unfortunately not all compilers support all the CPUs supported by z88dk.
 
-| CPU | sccz80 | sdcc | ez80-clang |
-|-|-|-|-|
-| 8080 | :white_check_mark: | :x:| :x: |
-| 8085 | :white_check_mark: | :x: | :x: |
-| gbz80 | :white_check_mark: | :white_check_mark: | :x: |
-| z80 | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| z80n | :white_check_mark: | :white_check_mark: | :white_check_mark:(1) |
-| z180 | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| ez80_z80 | :white_check_mark: | :white_check_mark: | :white_check_mark:(2) |
-| r2ka | :white_check_mark: | :white_check_mark: | :x: |
-| r3k | :white_check_mark: | :white_check_mark: | :x: |
-| r4k | :white_check_mark:(3) | :white_check_mark:(3) | :x: |
+| CPU | sccz80 | 80cc | sdcc | ez80-clang |
+|-|-|-|-|-|
+| 8080 | :white_check_mark: | :white_check_mark: | :x:| :x: |
+| 8085 | :white_check_mark: | :white_check_mark: | :x: | :x: |
+| gbz80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
+| z80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| z80n | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark:(1) |
+| z180 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| ez80_z80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark:(2) |
+| r2ka | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
+| r3k | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
+| r4k | :white_check_mark:(3) |:white_check_mark: | :white_check_mark:(3) | :x: |
+| kc160 | :white_check_mark:(4) | :white_check_mark: | :white_check_mark:(4) | :x: |
 
 (1) Compiles to z80 code only and doesn't take benefit of added instructions
 
@@ -26,9 +27,11 @@ One factor in choosing which compiler to use, is what CPU is being targeted. Unf
 
 (3) Generates r2ka/r3ka compatible code and assembles for r4k
 
+(4) Generates z80 code and assembles for kc160
+
 ## Selecting which compiler to use
 
-With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`.
+With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`.
 
 ## Clang
 
@@ -62,10 +65,22 @@ Parameter size (bytes) | Stack size  (bytes) | Return registers |
 
 The `__smallc`, `__z88dk_callee`, `__z88dk_fastcall` or any other calling conventions provided by z88dk are not supported.
 
-This calling convention has, somewhat surprisingly, proven to more compatible with the classic library (where for historical reasons 8 bit return values and parameters have been avoided) than newlib. Compatibility with classic is achieved by using an macro (`__ZPROTOx`) that creates an inline function prototype with the parameters reversed. This does not create any additional overhead, except when the address of the function is taken as a function pointer.
+This calling convention has, somewhat surprisingly, proven to more compatible with the classic library (where for historical reasons 8 bit return values and parameters have been avoided) than newlib. Compatibility with classic is achieved by using a macro (`__ZPROTOx`) that creates an inline function prototype with the parameters reversed. This does not create any additional overhead, except when the address of the function is taken as a function pointer.
 
 ### Library support
 
 Not all of classic has been exported to clang yet. However most applications just using the C standard library should work. If you need a function, check the header files, if takes multiple arguments it will be defined using `__ZPROTOx` when it's been exported to clang. Should something you need not be available raise in the forum or here with an Issue.
+
+## 80cc
+
+80cc is an experimental compiler being built in-house. The overall aim is to compile as quickly as sccz80, generated code to run as quickly as sdcc, and support as many target CPUs as sccz80. 
+
+### Calling convention
+
+80cc supports the same calling conventions as sccz80 - it defaults to `__smallc` for compatibility with the classic library.
+
+
+
+
 
 
