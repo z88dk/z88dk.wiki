@@ -40,7 +40,7 @@ The following unsupported machines are very similar in hardware and software to 
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Lores graphics
-* [x] Hires graphics (no point/xor)
+* [x] Hires graphics (no point/xor, use -pragma-redirect:xorpixel=plotpixel)
 * [ ] PSG sound
 * [ ] One bit sound
 * [ ] Inkey driver
