@@ -49,7 +49,8 @@ linking by specifying it with the ```-l``` option.
 * [z80asm Preprocessor](Tool---z80asm---preprocessor)
 * [z80asm Expressions](Tool---z80asm---expressions)
 * [z80asm Directives](Tool---z80asm---directives)
-* [z80asm Object File Format](z80asm-object-file-format)
+* [z80asm Object File Format v18](https://raw.githubusercontent.com/z88dk/z88dk/master/src/z80nm/object-file-format/obj_v18.txt) (current version)
+* [z80asm Object File Format v19](https://raw.githubusercontent.com/z88dk/z88dk/master/src/z80nm/object-file-format/obj_v19.txt) (next version)
 * [z80asm Old Manual](Tool---z80asm---old-manual)
 * [z80asm Recognized Opcodes](https://raw.githubusercontent.com/z88dk/z88dk/master/src/z80asm/dev/cpu/opcodes.txt)
 
