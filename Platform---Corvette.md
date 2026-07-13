@@ -16,7 +16,7 @@
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Lores graphics
-* [ ] Hires graphics
+* [ ] Hires graphics (512x256)
 * [ ] PSG sound
 * [ ] One bit sound
 * [ ] Inkey driver
