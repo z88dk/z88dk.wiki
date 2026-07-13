@@ -8,22 +8,29 @@
 ```
 
 Command line options start with the dash `-`. The option name and the argument,
-if any, are joined together without a separator, e.g. `-Idirectory`.
+if any, are joined together without a separator, e.g. `-Idirectory`, or
+with an equal-sign, e.g. `-I=directory`. Options cannot be bundled, i.e. 
+each dash is followed by exacly one option, e.g. `-b -l`.
+
+The double-dash `--` can be used to signal the end of command line options; 
+a following argument starting with a dash is considered a file name.
 
 Files are either source or object file names, or project list files preceeded 
 by `@`. 
 
 An input file with a `.o` extension is assumed to be already in object file
 format and is just read by the linker. Any other extension is considered an 
-assembly source file (conventionally `.asm`). 
+assembly source file (usually `.asm`). 
 
 The file extension may be left out to mean either assemble the `.asm` file or 
-link the `.o` file, depending on what file is found.
+link the `.o` file, depending on what file is found. This is usefull in 
+combination with the `-d` option, that tells the assembler to take the 
+object file if it is newer than the source file, or assemble if it is older.
 
 A project list file may be supplied in the command line prefixed by the at-sign
-(e.g. `@project.lst`). The list file contains input file names, project lists 
-prefixed with an at-sign (which are opened recursively) or assembler options
-separated by spaces or newlines.  
+(e.g. `@project.lst`). The list file contains source file names or project lists 
+prefixed with an at-sign, which are opened recursively.
+
 Hash signs (`#`) and semi-colons (`;`) cause the rest of the line to be ignored
 and can be used to include comments.
 
@@ -40,8 +47,6 @@ expands to the complete directory sub-tree, when searched recursively.
 
 Both the command line and the list files support the syntax `${ENVVAR}` to 
 expand the given environment variable in the file name.
-
-
 
 ### Help options:
 
