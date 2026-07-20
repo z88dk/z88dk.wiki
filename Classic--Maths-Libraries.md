@@ -85,21 +85,20 @@ Support has been added for the (8 byte, 8 bit exponent, 56 bit mantissa) Microso
 
 __mbf64 can only be used with the sccz80 compiler.__
 
-### am9511 (32 bit maths using IEEE-754 format with AM9511 coprocessor) - 8085/z80 - `--math-am9511`
+### am9511 (32 bit maths using IEEE-754 format with AM9511 coprocessor) - z80/8085 `--math-am9511`
 
-The AM9511 maths coprocessor is supported. By default the data port is on 0x42 and the control/status register on port 0x43.
+The AM9511 maths coprocessor is supported. By default the data port is on 0x42 and the control/status register on port 0x43. To configure a different port use `-pragma-define:IO_AM9511_BASE_PORT=nn`
 
-To configure a different port use `-pragma-define:IO_AM9511_BASE_PORT=nn`
-
-### 32 bit maths using IEEE-754 format - 8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
+### 32 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit/8085 - `--math32`
 
 math32 provides a 32 bit floating point format that is mostly compliant with IEEE-754, which is also the native floating point format of zsdcc. The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On **8085**, use sccz80 with `-clib=8085` (zsdcc is Z80-only).
 
-`math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through unrolled mantissa multiply routines which provide good performance. The 8085 build (`math32_8085.lib`) is a separate stack-based core set: no alternate register set, no index registers; it uses 8085 extended opcodes and synthetic post-increment addressing on HL/DE.
+`math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through unrolled mantissa multiply routines which provide good performance. The **8085** build (`math32_8085.lib`) is a separate stack-based core set: no alternate register set, no index registers; it uses 8085 extended opcodes and synthetic post-increment addressing on HL/DE.
 
 The intrinsic functions are written in assembler. The higher level functions (trigonometric, exp, pow) are implemented by C functions extracted from the Cephes Maths Library and the Hi-Tech C Floating point library (precompiled with sccz80 for the 8085 library).
 
-Link with **`--math32`**. The alias expands to `-lmath32@{ZCC_LIBCPU}`, so for example with `-clib=8085` / `-m8085` the linker selects **`math32_8085`**.
+Link with **`--math32`**. The alias expands to `-lmath32@{ZCC_LIBCPU}`, so with `-clib=8085` / `-m8085` the linker selects **`math32_8085`**. There is no separate `--math32_8085` flag.
+
 More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math32) (see especially `readme.md` and `asm/8085/`).
 
 ### 16 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
