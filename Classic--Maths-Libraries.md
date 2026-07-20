@@ -1,4 +1,3 @@
-
 ## Fixed point maths (z80/z80n/z180/ez80_z80/kc160/Rabbit)
 
 The classic library provides a Q8.8 fixed point ( 1 sign bit, 7 bits integer, 8 bits fraction) maths library that is defined via `<math/math_fix16.h>`. A full range of mathematical functions are available, however due to the limited size of the data type accuracy may be limited.
@@ -86,19 +85,22 @@ Support has been added for the (8 byte, 8 bit exponent, 56 bit mantissa) Microso
 
 __mbf64 can only be used with the sccz80 compiler.__
 
-### am9511 (32 bit maths using IEEE-754 format with AM9511 coprocessor) - z80/8085 `--math-am9511`
+### am9511 (32 bit maths using IEEE-754 format with AM9511 coprocessor) - 8085/z80 - `--math-am9511`
 
-The AM9511 maths coprocessor is supported. By default the data port is on 0x42 and the control/status register on port 0x43. To configure a different port use `-pragma-define:IO_AM9511_BASE_PORT=nn`
+The AM9511 maths coprocessor is supported. By default the data port is on 0x42 and the control/status register on port 0x43.
 
-### 32 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
+To configure a different port use `-pragma-define:IO_AM9511_BASE_PORT=nn`
 
-math32 provides a 32 bit floating point format that is mostly compliant with IEEE-754, which is also the native floating point format of zsdcc. The library can be used with both sccz80 and zsdcc.
+### 32 bit maths using IEEE-754 format - 8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
 
-`math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through `24_16x8` and `32_16x16` unrolled mantissa multiply routines which provide good performance.
+math32 provides a 32 bit floating point format that is mostly compliant with IEEE-754, which is also the native floating point format of zsdcc. The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On **8085**, use sccz80 with `-clib=8085` (zsdcc is Z80-only).
 
-The intrinsic functions are written in assembler. The higher level functions (trigonometric, exp, pow) are implemented by C functions extracted from the Cephes Maths Library and the Hi-Tech C Floating point library.
+`math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through unrolled mantissa multiply routines which provide good performance. The 8085 build (`math32_8085.lib`) is a separate stack-based core set: no alternate register set, no index registers; it uses 8085 extended opcodes and synthetic post-increment addressing on HL/DE.
 
-More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math32).
+The intrinsic functions are written in assembler. The higher level functions (trigonometric, exp, pow) are implemented by C functions extracted from the Cephes Maths Library and the Hi-Tech C Floating point library (precompiled with sccz80 for the 8085 library).
+
+Link with **`--math32`**. The alias expands to `-lmath32@{ZCC_LIBCPU}`, so for example with `-clib=8085` / `-m8085` the linker selects **`math32_8085`**.
+More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math32) (see especially `readme.md` and `asm/8085/`).
 
 ### 16 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
 
@@ -117,7 +119,7 @@ The sccz80 compiler supports `_Float16` as a native type, and therefore arithmet
 
 The `math16` library is considered an adjunct library. When printing format conversion and other facilities are required, it is linked together with a main maths library (which provides the conversion routines). The invocation command will typically include `--math32 --math16`, or `-lm --math16` to provide both main and adjunct maths libraries.
 
-More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16).
+More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math16).
 
 ### Machine specific libraries
 
@@ -146,11 +148,11 @@ Aliases are provided to make usage of maths libraries straight forward. Includin
 * __`--math-am9511`__ is alias for<br>`-Cc-fp-mode=ieee -lam9511@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_AM9511 -Ca-D__MATH_AM9511 -D__MATH_AM9511`
 * __`--math-cpc`__ is alias for<br>`-Cc-fp-exponent-bias=128 -Cc-fp-mantissa-size=5 -lcpcz80_math -D__MATH_CPC`
 
-Where `@{ZCC_LIBCPU}` is replaced with the appropriate library for the selected CPU type. 
+Where `@{ZCC_LIBCPU}` is replaced with the appropriate library for the selected CPU type. With `-clib=8085`, `--math-mbf32` therefore links `mbf32_8085` (there is no `--math-mbf32_8085` alias).
 
 ### classic + newlib
 
-The `--math16` and `--math32` aliases are supported across z80, z180, and z80n (SpectrumNext) architectures, and automatically provides each target with the correct hardware multiply opcodes (or for z80 emulation code) to enable best performance.
+The `--math16` and `--math32` aliases select the correct library for the active CPU via `@{ZCC_LIBCPU}` (z80, z180, z80n / Spectrum Next, and related targets; **math32 also includes 8085**), and automatically provide each target with the correct hardware multiply opcodes (or software mantissa kernels) for best performance.
 
 The `math16` library uses 16-bit (integer) memory moves extensively, and therefore optimising code by in-lining memory get and put subroutines has a positive impact on performance, without increasing program size substantially.
 
@@ -162,13 +164,20 @@ Where `@{ZCC_LIBCPU}` is replaced with the appropriate CPU for classic, and with
 
 ## Benchmarks
 
-The maths libraries have been lightly benchmarked using a couple of test programs within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES/benchmarks). These were tested using the classic library and the following compilation line:
+Recorded classic timings and compile recipes live under [`support/benchmarks`](https://github.com/z88dk/z88dk/tree/master/support/benchmarks). Each program directory has a top-level `readme.txt` plus toolchain notes (for example `z88dk-classic/`). Summary n-body and mandelbrot tables for math32 also appear in [`libsrc/math/float/math32/readme.md`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md).
 
-`zcc +test -DPRINTF [file.c] [maths flags]`
+Preferred timing method (classic `+test`, timed region only — not printf):
 
-As a result, the numbers include the time spent printing, however this isn't particularly time consuming in the overall scheme:
+```
+zcc +test -vn -DSTATIC -DTIMER -D__Z88DK -O2 n-body.c -o n-body.bin --math32 -m -lndos
+z88dk-ticks n-body.bin -x n-body.map -start TIMER_START -end TIMER_STOP -counter 999999999999
+```
 
-### [n-body](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES/benchmarks/n-body)
+For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. Use `--math-mbf32` instead of `--math32` when measuring MBF32.
+
+In the tables below, rows marked **(Jul 2026)** were remeasured with that TIMER method. Other library rows are historical figures retained from earlier wiki revisions (some originally taken under a printf-inclusive compile) and are kept for cross-library context.
+
+### [n-body](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/n-body)
 
 Library                  | Compiler | Value 1       | Value 2       | Ticks
 -|-|-|-|-
@@ -177,39 +186,46 @@ genmath                  | sccz80   | -0.169075164  | -0.169087605  | 3_652_736_
 mbf32 (gbz80)            | sccz80   | -0.169075083  | -0.169086337  | 2_555_855_304
 math48                   | sccz80   | -0.169075164  | -0.169087605  | 2_377_856_525
 cpcmath                  | sccz80   | -0.16907516   | -0.16908760   | 2_110_177_022
-mbf32 (z80)              | sccz80   | -0.169075083  | -0.169086337  | 1_936_249_932
+mbf32 (z80) (Jul 2026)   | sccz80   | -0.1699168    | -0.1699168    | 1_835_079_611
+mbf32_8085 (Jul 2026)    | sccz80   | -0.1699168    | -0.1699168    | 1_849_800_062
 daimath32                | sccz80   | -0.1690751    | -0.1690863    | 1_899_271_269
 bbcmath                  | sccz80   | -0.16907516   | -0.16908760   | 1_655_789_776
-math32                   | sccz80   | -0.1690752    | -0.1690867    | 0_993_265_277 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md#n-body)
-math32_z80n              | sccz80   | -0.1690752    | -0.1690867    | 0_576_942_516 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md#n-body)
-math32_z180 (ez80)       | sccz80   | -0.1690752    | -0.1690867    | 0_563_700_933 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md#n-body)
+math32 (Jul 2026)        | sccz80   | -0.1690752    | -0.1690864    | 1_000_372_169 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z80n (Jul 2026)   | sccz80   | -0.1690752    | -0.1690864    | 0_521_986_846 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z180 (ez80) (Jul 2026) | sccz80 | -0.1690752  | -0.1690864    | 0_500_336_363 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_8085 (Jul 2026)   | sccz80   | -0.1690752    | -0.1690864    | 1_986_100_862 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
 
-### [spectral-norm](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES/benchmarks/spectral-norm)
+### [spectral-norm](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/spectral-norm)
 
 Library                  | Compiler |  Value         | Ticks
 -|-|-|-
 correct value            | -->      | 1.274219991
 genmath                  | sccz80   | 1.274219989   | 14_817_735_124
 math32                   | zsdcc    | 1.274219      | 10_003_973_822
-math32                   | sccz80   | 1.274219      | 09_718_997_187
+math32 (Jul 2026)        | sccz80   | 1.274219      | 09_805_013_165
 math48                   | sccz80   | 1.274219989   | 09_035_519_932
 bbcmath                  | sccz80   | 1.27421999    | 08_017_859_189
 mbf32 (gbz80)            | sccz80   | 1.274220      | 07_941_220_888
 daimath32                | sccz80   | 1.274220      | 07_483_466_471
 cpcmath                  | sccz80   | 1.27421998    | 06_834_032_841
-mbf32 (z80)              | sccz80   | 1.274220      | 06_754_491_551
+mbf32 (z80) (Jul 2026)   | sccz80   | 1.274220      | 06_346_228_466
+mbf32_8085 (Jul 2026)    | sccz80   | 1.274220      | 06_227_757_878
 math32_z80n              | sccz80   | 1.274219      | 06_396_544_633
 math32_z180 (ez80)       | sccz80   | 1.274219      | 06_120_760_761
+math32_8085 (Jul 2026)   | sccz80   | 1.274219      | 19_330_977_133
 
-### [mandelbrot](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES/benchmarks/mandelbrot)
+### [mandelbrot](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/mandelbrot)
 
 Library                  | Compiler | Ticks
 -|-|-
 genmath                  | sccz80   | 3_589_992_847
 math48                   | zsdcc    | 3_766_086_833
 math48                   | sccz80   | 3_266_168_305
+mbf32 (z80) (Jul 2026)   | sccz80   | 1_798_158_288
+mbf32_8085 (Jul 2026)    | sccz80   | 1_805_825_674
 math32                   | zsdcc    | 1_410_662_416
-math32                   | sccz80   | 1_142_045_217 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md#mandelbrot)
+math32 (Jul 2026)        | sccz80   | 1_152_093_641 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
 math16                   | sccz80   | 1_103_113_465
-math32_z80n              | sccz80   | 0_922_658_537 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md#mandelbrot)
-math32_z180 (ez80)       | sccz80   | 0_892_842_610 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md#mandelbrot)
+math32_z80n (Jul 2026)   | sccz80   | 0_789_862_938 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_z180 (ez80) (Jul 2026) | sccz80 | 0_740_954_524 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_8085 (Jul 2026)   | sccz80   | 1_403_401_196 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
