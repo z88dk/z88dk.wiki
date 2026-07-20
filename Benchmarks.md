@@ -1,237 +1,263 @@
-# Benchmark Strategy
 
-In all cases a simple compile is done to verify the programs generate correct results. Then the programs are compiled for a minimal target `+test` that eliminates as much unnecessary code as possible; this includes elimination of stdio and as many device drivers as possible. Total program size is recorded (this includes the `CODE`, `DATA` and `BSS` sections but does not include the stack) and the execution time is measured by ticks. `z88dk-ticks` is a command line z80 emulator that comes with z88dk and can measure execution time of program fragments exactly.
+## Benchmarks
 
-# Compilers
+Recorded classic timings and compile recipes live under [`support/benchmarks`](https://github.com/z88dk/z88dk/tree/master/support/benchmarks). Each program directory has:
 
-To put the current compilers and libraries for z88dk into context, the benchmarks are conducted against common alternatives.
+* a top-level `readme.txt` with a **CLASSIC Z80 / 8085 SUMMARY** and a full multi-toolchain archive  
+* `z88dk-classic/readme.txt` (and other toolchain dirs) with compile recipes and full RESULT blocks  
 
-## HITECH-C CPM v3.09
+Summary n-body / mandelbrot tables for math32 also appear in [`libsrc/math/float/math32/readme.md`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md).
 
-Hitech-C (CP/M-80) v 3.09 
-Hitech's last CPM C compiler. One of the most capable native C compilers for CP/M. Runs under CP/M 2.2 and implements a large subset of C89. This compiler represents the best z80 native code generator. Hitech made this available for free many years ago.
+### How timings are taken
 
-[Efforts to maintain the v3.09 compiler](https://github.com/agn453/HI-TECH-Z80-C) are being made. Some benchmarks were run using Release 15, containing many patches including back ported from v7.80pl2 amongst many others.
+Preferred method: classic `+test`, **TIMER** region only (not printf):
 
-## HITECH-C MSDOS v7.80 Patch Level 2
+```
+zcc +test -vn -DSTATIC -DTIMER -D__Z88DK -O2 n-body.c -o n-body.bin --math32 -m -lndos
+z88dk-ticks n-body.bin -x n-body.map -start TIMER_START -end TIMER_STOP -counter 999999999999
+```
 
-The last z80 compiler from Hi-Tech, cross compiles z80 and z180 code from MSDOS (and Linux). Supports banking into the full z180 address space. Seems to be near complete compliance with C89. Has both an integrated development environment `HPDZ` and command line `ZC` options.<br>Compiler kindly provided by [@artrag](https://github.com/artrag).
+* **8085:** add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`.  
+* **MBF32:** use `--math-mbf32` (with `-clib=8085` this selects `mbf32_8085`; there is no `--math-mbf32_8085`).  
+* **math32 on 8085:** `--math32` + `-clib=8085` selects `math32_8085` (no `--math32_8085` flag).  
+* **80cc:** `-compiler=80cc`. Classic sources use `__asm__("TIMER_START:")` when `__80CC` is defined (`intrinsic_label` is for sccz80/zsdcc).
 
-## IAR Z80 V4.06A
+Rows marked **(Jul 2026)** were measured (or remeasured) with this TIMER method. Older multi-library rows on this page may be historical (some originally printf-inclusive) and are kept only for rough cross-library context.
 
-IAR's last z80 compiler running under windows. Although it's not currently listed on their webpage, they are willing to sell it to anyone who has the cash.
+### Compilers covered in the classic summaries
 
-## SDCC
+| Compiler | Notes |
+|----------|--------|
+| **sccz80** | Default classic C compiler; full float library choice |
+| **80cc** | `z88dk-80cc` via `-compiler=80cc`; z80 and 8085 primary |
+| **zsdcc** | z80-only (no 8085) |
 
-sdcc 4.2.0 r13131 (Linux)
-sdcc is a current open source C cross compiler targeting several small CPUs including the z80. Its primary feature is that it supports a large subset of modern C standards (C89, C99, C11, C23).<br>In these tests the new register based calling convention `__sdcccall(1)` is enabled.
+**80cc caveats (do not invent RESULT rows for these):**
 
-## Z88DK/SCCZ80_CLASSIC
+* **n-body** + math32: builds; second energy invalid — omitted  
+* **whetstone** + math32: does not reach `TIMER_STOP` in usable time — omit; use **mbf32**  
+* **binary-trees**: builds; TIMER completes but cycle counts are far below sccz80 — not published until correctness verified  
+* **dhrystone**: 80cc IR error on struct copy  
+* **sorting**: link failure (`qsort` / helpers) under 80cc  
 
-(Nightly build 28 April 2021) z88dk's native C compiler sccz80 using the classic C library in z88dk. sccz80 is a derivative of small C with most small C limitations eliminated. Its primary feature is a comprehensive (classic) C library written in assembly language.
+---
 
-## Z88DK/SDCC_CLASSIC
+### Classic z80 / 8085 — integer and mixed
 
-(Nightly build 10 March 2022) sdcc 4.2.0 r13131 is used to translate C code with z88dk supplying its (classic) C library and startup code for targets.<br>In these tests the traditional calling conventions `__sdcccall(0)`, with `__z88dk_callee` and `__z88dk_fastcall`, are enabled.
+#### [sieve](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/sieve)
 
-## Z88DK/SCCZ80_NEW
+Primes in [2, 7999]; 1007 primes. Loop-heavy.
 
-(Nightly build 28 April 2021) z88dk's native C compiler sccz80 using the new C library in z88dk. sccz80 is a derivative of small C with most small C limitations eliminated. Its primary feature is a comprehensive (new) C library written in assembly language.
+| Compiler | CPU | Ticks |
+|----------|-----|------:|
+| sccz80 | z80 | 4_769_143 |
+| sccz80 | 8085 | 5_129_695 |
+| 80cc | z80 | 6_560_973 (Jul 2026) |
+| 80cc | 8085 | 5_607_379 (Jul 2026) |
+| zsdcc | z80 | 4_110_873 |
 
-## Z88DK/SDCC_NEW
+#### [fannkuch](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/fannkuch)
 
-(Nightly build 10 March 2022) sdcc 4.2.0 r13131 is used to translate C code with z88dk supplying its (new) C library and startup code for targets.<br>In these tests the traditional calling conventions `__sdcccall(0)`, with `__z88dk_callee` and `__z88dk_fastcall`, are enabled.
+N=7. Integer permutations.
 
-# Binary-Trees
+| Compiler | CPU | Ticks |
+|----------|-----|------:|
+| sccz80 | z80 | 75_381_296 |
+| sccz80 | 8085 | 64_389_094 |
+| 80cc | z80 | 88_892_408 (Jul 2026, `-O2 --opt-code-speed`) |
+| 80cc | 8085 | 77_390_398 (Jul 2026) |
+| zsdcc | z80 | 59_756_269 |
+
+#### [pi](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/pi)
 
-The purpose of this benchmark is to verify that malloc/free function trouble free and to measure the speed of malloc/free with allocations done in the context of constructing binary trees.
+`pi.c` (no `ldiv`), 800 decimal places; 32-bit integer math stress.
 
-The work is to create binary trees - composed only of tree nodes all the way down-to depth 0, before any of those nodes are GC'd - using at-minimum the number of allocations of Jeremy Zerfas's C program. Don't optimize away the work.
+| Compiler | CPU | Ticks |
+|----------|-----|------:|
+| sccz80 | z80 | 4_028_061_102 |
+| sccz80 | 8085 | 7_824_146_079 |
+| 80cc | z80 | 4_197_516_586 (Jul 2026) |
+| 80cc | 8085 | 8_011_487_245 (Jul 2026) |
+| zsdcc | z80 | 4_013_954_322 |
+
+#### [binary-trees](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/binary-trees)
 
-|                    | SIZE	| Z80 Cycles    | Wall Clock @4Mhz| 
-|--------------------|----------|---------------|-----------------|
-| Hitech-C CPM v3.09 |	5821	| 298,416,076  	| 74.60 sec       |
-| Hitech-C Z80 v7.80 |	4247	| 240,336,355	| 60.09 sec       |
-| IAR Z80 V4.06A     |	4525	| 7,358,336,547	| 30 min 40 sec   |
-| SDCC	             |  7158	| 188,126,191	| 47.03 sec       |
-| Z88DK/SCCZ80_CLASSIC|	3800    | 145,563,150	| __36.39 sec__   |
-| Z88DK/SCCZ80_NEW  |	2711	| 6,582,763,903	| 27 min 25 sec   |
-| Z88DK/SDCC_CLASSIC|   3536	| 150,118,736	| 37.52 sec       |
-| Z88DK/SDCC_NEW    | __2689__	| 6,576,349,618	| 27 min 24 sec   |
+N=8; malloc/free under tree construction. Classic sccz80 uses `--math-mbf32` + heap amalloc for float prints/helpers.
 
-Notes:
-
-* NEW library [Issue #113](https://github.com/z88dk/z88dk/issues/113) Library optimization for fast realloc causes slow free block search when a thousand blocks are allocated in this benchmark.
-* IAR is likely implementing a heap similar to z88dk's new c library where an emphasis is placed on the speed of realloc().
-
-# Dhrystone 2.1
-
-Dhrystone was a common synthetic benchmark for measuring the integer performance of compilers in the 1980s until more modern benchmarks replaced it. It attempts to simulate typical programs by executing a set of statements statistically determined from common programs in the wild.
-
-The benchmark package is available for download.
-
-|                   | SIZE	| Z80 Cycles    | Wall Clock @4Mhz| DHRYSTONES/S| DMIPS  |
-|-------------------|-----------|---------------|-----------------|-------------|--------|
-|Hitech-C CPM v3.09 | 8988	| 356,235,065	| 89.06 sec	| 224.57	| 0.1278 |
-|Hitech-C Z80 v7.80 | 7002	| 280,100,135	| 70.02 sec	| 285.61	| 0.1625 |
-|IAR Z80 V4.06A     | 7371	| 306,860,580	| 76.72 sec	| 260.70	| 0.1484 |
-|SDCC	            | __6825__	| 225,522,684	| 56.38 sec	| __354.73__	| 0.2019 |							
-|Z88DK/SDCC_CLASSIC | 7882	| 251,880,052	| 62.97 sec	| 317.61	| 0.1808 |
-|Z88DK/SDCC_NEW     | 7072	| 254,720,052	| 63.68 sec	| 314.07	| 0.1787 |
-
-Notes:
-
-* Hitech-C Z80 v7.80 must be compiled with global optimizer set to two; higher causes the program to hang.
-* Dhrystone 2.1 is deprecated because optimizing compilers can eliminate redundant statements that were intended to add to execution time. However many z80-era compilers ran this benchmark so it is also available in the z88dk repository.
-
-# Fannkuch
-
-The fannkuch benchmark is defined by programs in Performing Lisp Analysis of the FANNKUCH Benchmark, Kenneth R. Anderson and Duane Rettig. FANNKUCH is an abbreviation for the German word Pfannkuchen, or pancakes, in analogy to flipping pancakes. The conjecture is that the maximum count is approximated by n*log(n) when n goes to infinity.
-
-|                    | SIZE	| Z80 Cycles    | Wall Clock @4Mhz| 
-|--------------------|----------|---------------|-----------------|
-| Hitech-C CPM v3.09 |	2771	| 56,614,856  	| 14.15 sec       |
-| Hitech-C Z80 v7.80 |	__868__	| 51,982,515	| __12.99 sec__   |
-| IAR Z80 V4.06A     |	1347	| 56,708,022	| 14.18 sec       |
-| SDCC	             |  962	| 57,325,388	| 14.33 sec       |
-| Z88DK/SCCZ80_CLASSIC|	1763	| 75,381,296	| 18.84 sec       |
-| Z88DK/SCCZ80_NEW  |	957	| 77,386,481	| 19.35 sec       |
-| Z88DK/SDCC_CLASSIC|   1304	| 59,756,269	| 14.94 sec       |
-| Z88DK/SDCC_NEW    |   1070	| 56,090,095	| 14.02 sec       |
-
-# Fasta
-
-The program should:
- - generate DNA sequences, by copying from a given sequence.
- - generate DNA sequences, by weighted random selection from 2 alphabets.
- - convert the expected probability of selecting each nucleotide into cumulative probabilities.
- - match a random number against those cumulative probabilities to select each nucleotide (use linear search or binary search).
- - use this naïve linear congruential generator to calculate a random number each time a nucleotide needs to be selected (don't cache the random number sequence).
-
-|                    | SIZE	| Z80 Cycles    | Wall Clock @4Mhz| 
-|--------------------|----------|---------------|-----------------|
-| Hitech-C CPM v3.09 |	5638	| 189,901,647  	| 47.47 sec       |
-| Hitech-C Z80 v7.80 |	4121	| DISQ   	|                 |
-| IAR Z80 V4.06A     |	6041	| 223,805,149	| 55.95 sec       |
-| SDCC	             |  5835	| 373,202,979	| 93.30 sec       |
-| Z88DK/SCCZ80_CLASSIC|	3291	| 243,021,012	| 60.76 sec       |
-| Z88DK/SCCZ80_CLASSIC/MATH32|	3978	| 136,057,474	| 34.01 sec       |
-| Z88DK/SCCZ80_NEW  |	__2998__	| 204,281,085	| 51.07 sec       |
-| Z88DK/SCCZ80_NEW/MATH32|	3729	| 136,057,141	| __34.01 sec__   |
-| Z88DK/SDCC_CLASSIC|   3583	| 248,331,410	| 62.08 sec       |
-| Z88DK/SDCC_NEW    |   3171	| 245,055,005	| 61.26 sec       |
-
-Notes:
-
-* Hitech-C Z80 v7.80pl2 produces incorrect results on all optimization levels.
-* SDCC's performance is hurt by a floating point package implemented in C.
-* Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
-* Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
-* Z88DK/SCCZ80/MATH32 uses the `math32` 32-bit IEEE-754 floating point package.
-
-# n-Body
-
-Model the orbits of Jovian planets, using the same simple symplectic-integrator. Thanks to Mark C. Lewis for suggesting this task.
-
-Useful symplectic integrators are freely available, for example the HNBody Symplectic Integration Package.
-
-|                    | SIZE	| Z80 Cycles    | Wall Clock @4Mhz| 
-|--------------------|----------|---------------|-----------------|
-| Hitech-C CPM v3.09 |	5633	| 1,594,771,948 | 6 min 38 sec    |
-| Hitech-C Z80 v7.80 |	3736	| 1,600,543,903 | 6 min 40 sec    |
-| IAR Z80 V4.06A     |	4084	| 2,331,516,019	| 9 min 43 sec    |
-| SDCC	             |  7141	| 3,163,137,393	| 13 min 11 sec   |
-| Z88DK/SCCZ80_CLASSIC|	4493	| 3,658,052,111	| 15 min 14 sec   |
-| Z88DK/SCCZ80_NEW  |	__3363__	| 2,376,486,525	| 9 min 53 sec    |
-| Z88DK/SCCZ80_NEW/MATH32|	5149	| 754,266,702	| __3 min 8 sec__  |
-| Z88DK/SCCZ80_NEW/MATH16|	3227	| 0,384,230,543	| __1 min 36 sec__  |
-| Z88DK/SDCC_CLASSIC|   5246	| 2,253,709,929	| 9 min 23 sec    |
-| Z88DK/SDCC_NEW    |   4332	| 2,247,889,896	| 9 min 22 sec    |
-
-Notes:
-
-* SDCC's performance is hurt by a floating point package implemented in C.
-* Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
-* Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
-* Z88DK/SCCZ80_NEW/MATH32 uses the `math32` 32-bit IEEE-754 floating point package.
-* Z88DK/SCCZ80_NEW/MATH16 uses the `math16` 16-bit IEEE-754 floating point package.
-
-# Pi
-
-Pi.c computes pi to 800 decimal places. It is based on an implementation found at crypto.stanford.edu.
-
-Pi.c measures 32-bit integer math performance. The computation can make good use of ldiv() but not all compilers supply this function so the program is run with and without ldiv() for comparison purposes.
-
-Z88DK's new C library has a fast integer math option so the table below shows results for it as well as the normal build using the small integer math option.
-
-The first set of numbers are without the use of __ldiv()__ and the second with using __ldiv()__.
-
-|                      |Size  | Z80 Cycles    |Wall Clock @4Mhz| Size | Z80 Cycles    | Wall Clock @4MHz
-|----------------------|------|---------------|----------------|------|---------------|---------------|
-| Hitech-C CPM v3.09   | 8342 |	5,532,347,800 |	23 min 03 sec  |      |               |               |				
-| Hitech-C Z80 v7.80   | 6593 |	5,528,979,464 |	23 min 02 sec  | 6728 |	5,892,567,264 |	24 min 33 sec |
-| IAR Z80 V4.06A       | 6789 |	8,762,223,085 |	36 min 31 sec  | 7006 |	8,799,503,282 |	36 min 40 sec |
-| SDCC		       | 6591 |	6,649,404,381 |	27 min 42 sec  |      |		      |	              |
-| Z88DK/SCCZ80_CLASSIC | 6508 |	4,012,440,830 |	16 min 43 sec  |      |	              |	              |
-| Z88DK/SCCZ80_NEW     | 6269 |	4,012,440,735 |	16 min 43 sec  | 6182 |	2,576,381,983 |	10 min 44 sec |
-| Z88DK/SCCZ80_NEW_FAST| 8999 |	1,696,878,309 |	__7 min 04 sec__   | 9131 |	1,301,832,933 |	__5 min 25 sec__  |
-| Z88DK/SDCC_CLASSIC   | 6600 |	4,169,137,078 |	17 min 22 sec  |      |	              |	              |
-| Z88DK/SDCC_NEW       | __6246__ |	4,067,517,071 |	16 min 57 sec  | 6388 |	2,609,489,119 |	10 min 52 sec |
-| Z88DK/SDCC_NEW_FAST  | 8997 |	1,756,864,232 |	7 min 19 sec   | 9097 |	1,339,849,656 |	5 min 35 sec  |
-
-Notes:
-
-* Although HITECH-C Z80 v7.80 supplies ldiv(), it still performs two divisions to get quotient and remainder.
-* SDCC's performance is hurt by having its 32-bit math routines implemented in C.
-* Z88DK's small integer math library demotes long multiplies to integer where possible.
-* Z88DK's fast integer math library is able to reduce most 32-bit divides to 16-bit divides. The loop unrolling option is not enabled.
-
-# Sieve of Eratosthenes (Prime Numbers)
-
-Sieve.c finds all the prime numbers in [2,7999]. The algorithm is known as the [Sieve of Eratosthenes](https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes).
-
-This is a popular benchmark for small machine compilers because just about every compiler is able to compile it. As a benchmarking tool it's mainly measuring loop overhead.
-
-|                    | SIZE	| Z80 Cycles    | Wall Clock @4Mhz| 
-|--------------------|----------|---------------|-----------------|
-| Hitech-C CPM v3.09 |	10297	| 7,916,099	| 1.9790 sec      |
-| Hitech-C Z80 v7.80 |  8472	| 3,885,436	| 0.9713 sec      |
-| IAR Z80 V4.06A     |	8772	| 3,714,152	| 0.9285 sec      |
-| SDCC	             | __8278__	| 4,219,481	| 1.0548 sec      |
-| Z88DK/SCCZ80_CLASSIC|	8589	| 4,957,733	| 1.2394 sec      |
-| Z88DK/SCCZ80_NEW  |	8362	| 4,957,733	| 1.2394 sec      |
-| Z88DK/SDCC_CLASSIC|   8558	| 4,510,806	| 1.1277 sec      |
-| Z88DK/SDCC_NEW    |   8315	| 3,665,494	| __0.9163 sec__      |
-
-Notes:
-
-* Z88DK/SCCZ80 tries to generate small code by turning primitive compiler operations into subroutine calls. The additional call/ret overhead of these subroutine calls is significant in the small loop code and this is what hurts its performance in comparison to other compilers.
-
-# Whetstone 1.2
-
-Whetstone is a synthetic floating point benchmark. The benchmark package is available for download.
-
-Floating point performance depends strongly on the number of mantissa bits in the float type.
-
-
-|                     |Float Size|Mantissa| Bytes| Z80 Cycles | Wall Clock @4MHz | KWIPS |
-|---------------------|----------|--------|------|------------|------------------|-------|
-| Hitech-C CPM v3.09  |	32	 | 24	  | 9076  | 646,520,995   | 161.6302 sec | 6.1870 |
-| Hitech-C Z80 v7.80  |	32	 | 24	  | 6919  | 614,748,605   | 153.6871 sec | 6.5067 |
-| IAR Z80 V4.06A      |	32	 | 24	  | 6524  | 732,360,277   | 183.0901 sec | 5.4618 |
-| SDCC	              | 32	 | 24	  | 10935 | 1,491,668,242 | 372.9170 sec | 2.6816 |
-| Z88DK/SCCZ80_CLASSIC| 48	 | 40	  | 6359  | 1,283,271,893 | 320.8179 sec | 3.1170 |
-| Z88DK/SCCZ80_NEW    |	48	 | 40	  | __5362__  | 972,899,568   | 243.2248 sec | 4.1114 |
-| Z88DK/SCCZ80/MATH32 | 32 	 | 24     | 8921  | 567,396,426   | 141.8491 sec | __7.0497__ |
-| Z88DK/SDCC_CLASSIC  | 32(48)	 | 24(40) | 7588  | 920,781,972   | 230.1954 sec | 4.3441 |
-| Z88DK/SDCC_NEW      | 32(48)	 | 24(40) | 6221  | 914,412,771   | 228.6031 sec | 4.3743 |
-| Z88DK/SDCC/MATH32   | 32 	 | 24     | 10113 | 576,187,434   | 144.0468 sec | 6.9421 |
-
-Notes:
-
-* Hitech-C CPM v3.09 produces some results with some error in the third decimal position.
-* SDCC's performance is hurt by a floating point package implemented in C.
-* Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
-* Z88DK/SCCZ80/MATH32 uses the `math32` 32-bit IEEE-754 floating point package.
-* Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
-* Z88DK/SDCC/MATH32 uses the `math32` 32-bit IEEE-754 floating point package.
+| Compiler | CPU | Library | Ticks |
+|----------|-----|---------|------:|
+| sccz80 | z80 | mbf32 | 145_563_150 |
+| sccz80 | 8085 | mbf32 | 137_783_936 |
+| zsdcc | z80 | math48 | 150_118_736 |
+| 80cc | z80/8085 | mbf32 | *not published* (TIMER too low vs sccz80; verify correctness) |
+
+---
+
+### Classic z80 / 8085 — floating point
+
+#### [n-body](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/n-body)
+
+N=1000. Energy pair should be near `-0.169075164` / `-0.169087605` (IEEE); MBF32 prints a different pair.
+
+| Compiler | CPU | Library | Ticks | Notes |
+|----------|-----|---------|------:|-------|
+| sccz80 | z80 | math32 | 1_000_372_169 | Jul 2026 |
+| sccz80 | 8085 | math32 | 1_986_100_862 | Jul 2026 |
+| sccz80 | z80 | mbf32 | 1_835_079_611 | Jul 2026 |
+| sccz80 | 8085 | mbf32 | 1_849_800_062 | Jul 2026 |
+| 80cc | * | math32 | — | builds; **invalid** 2nd energy |
+
+Wider library comparison (sccz80 unless noted; Jul 2026 for marked rows):
+
+Library | Compiler | Value 1 | Value 2 | Ticks
+-|-|-|-|-
+correct values | --> | -0.169075164 | -0.169087605 |
+genmath | sccz80 | -0.169075164 | -0.169087605 | 3_652_736_949
+mbf32 (gbz80) | sccz80 | -0.169075083 | -0.169086337 | 2_555_855_304
+math48 | sccz80 | -0.169075164 | -0.169087605 | 2_377_856_525
+cpcmath | sccz80 | -0.16907516 | -0.16908760 | 2_110_177_022
+mbf32 (z80) (Jul 2026) | sccz80 | -0.1699168 | -0.1699168 | 1_835_079_611
+mbf32_8085 (Jul 2026) | sccz80 | -0.1699168 | -0.1699168 | 1_849_800_062
+daimath32 | sccz80 | -0.1690751 | -0.1690863 | 1_899_271_269
+bbcmath | sccz80 | -0.16907516 | -0.16908760 | 1_655_789_776
+math32 (Jul 2026) | sccz80 | -0.1690752 | -0.1690864 | 1_000_372_169 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z80n (Jul 2026) | sccz80 | -0.1690752 | -0.1690864 | 0_521_986_846 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z180 (ez80) (Jul 2026) | sccz80 | -0.1690752 | -0.1690864 | 0_500_336_363 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_8085 (Jul 2026) | sccz80 | -0.1690752 | -0.1690864 | 1_986_100_862 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+
+#### [mandelbrot](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/mandelbrot)
+
+w=h=60 portrait.
+
+| Compiler | CPU | Library | Ticks |
+|----------|-----|---------|------:|
+| sccz80 | z80 | math32 | 1_152_093_641 (Jul 2026) |
+| sccz80 | 8085 | math32 | 1_403_401_196 (Jul 2026) |
+| 80cc | z80 | math32 | 1_290_571_216 (Jul 2026) |
+| 80cc | 8085 | math32 | 2_752_742_816 (Jul 2026) |
+| sccz80 | 8085 | mbf32 | 1_805_825_674 (Jul 2026) |
+
+Wider comparison:
+
+Library | Compiler | Ticks
+-|-|-
+genmath | sccz80 | 3_589_992_847
+math48 | zsdcc | 3_766_086_833
+math48 | sccz80 | 3_266_168_305
+mbf32 (z80) (Jul 2026) | sccz80 | 1_798_158_288
+mbf32_8085 (Jul 2026) | sccz80 | 1_805_825_674
+math32 | zsdcc | 1_410_662_416
+math32 (Jul 2026) | sccz80 | 1_152_093_641 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math16 | sccz80 | 1_103_113_465
+math32_z80n (Jul 2026) | sccz80 | 0_789_862_938 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_z180 (ez80) (Jul 2026) | sccz80 | 0_740_954_524 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_8085 (Jul 2026) | sccz80 | 1_403_401_196 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+80cc math32 (Jul 2026) | 80cc | 1_290_571_216
+80cc math32_8085 (Jul 2026) | 80cc | 2_752_742_816
+
+#### [fasta](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/fasta)
+
+N=1000. Classic builds use heap amalloc where noted in `z88dk-classic/readme.txt`.
+
+| Compiler | CPU | Library | Ticks |
+|----------|-----|---------|------:|
+| sccz80 | z80 | math32 | 122_328_869 (Jul 2026) |
+| sccz80 | 8085 | math32 | 216_105_363 (Jul 2026) |
+| 80cc | z80 | math32 | 273_699_521 (Jul 2026) |
+| 80cc | 8085 | math32 | 560_041_296 (Jul 2026) |
+| sccz80 | z80 | mbf32 | 165_734_164 (Jul 2026) |
+| sccz80 | 8085 | mbf32 | 205_137_817 (Jul 2026) |
+
+#### [spectral-norm](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/spectral-norm)
+
+N=100. Long-running float stress.
+
+| Compiler | CPU | Library | Ticks |
+|----------|-----|---------|------:|
+| sccz80 | z80 | math32 | 9_805_013_165 (Jul 2026) |
+| sccz80 | 8085 | math32 | 19_330_977_133 (Jul 2026) |
+| 80cc | z80 | math32 | 10_312_576_631 (Jul 2026) |
+| 80cc | 8085 | math32 | 20_146_695_596 (Jul 2026) |
+| sccz80 | z80 | mbf32 | 6_346_228_466 (Jul 2026) |
+| sccz80 | 8085 | mbf32 | 6_227_757_878 (Jul 2026) |
+
+Wider comparison (historical + Jul 2026 where marked):
+
+Library | Compiler | Value | Ticks
+-|-|-|-
+correct value | --> | 1.274219991 |
+genmath | sccz80 | 1.274219989 | 14_817_735_124
+math32 | zsdcc | 1.274219 | 10_003_973_822
+math32 (Jul 2026) | sccz80 | 1.274219 | 09_805_013_165
+math48 | sccz80 | 1.274219989 | 09_035_519_932
+bbcmath | sccz80 | 1.27421999 | 08_017_859_189
+mbf32 (gbz80) | sccz80 | 1.274220 | 07_941_220_888
+daimath32 | sccz80 | 1.274220 | 07_483_466_471
+cpcmath | sccz80 | 1.27421998 | 06_834_032_841
+mbf32 (z80) (Jul 2026) | sccz80 | 1.274220 | 06_346_228_466
+mbf32_8085 (Jul 2026) | sccz80 | 1.274220 | 06_227_757_878
+math32_z80n | sccz80 | 1.274219 | 06_396_544_633
+math32_z180 (ez80) | sccz80 | 1.274219 | 06_120_760_761
+math32_8085 (Jul 2026) | sccz80 | 1.274219 | 19_330_977_133
+80cc math32 (Jul 2026) | 80cc | 1.274219 | 10_312_576_631
+80cc math32_8085 (Jul 2026) | 80cc | 1.274219 | 20_146_695_596
+
+#### [whetstone](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/whetstone)
+
+LOOPS=10, ITERATIONS=1 default. Report float format with KWIPS/MWIPS in full RESULT blocks.
+
+| Compiler | CPU | Library | Ticks |
+|----------|-----|---------|------:|
+| sccz80 | z80 | mbf32 | 544_395_320 (Jul 2026) |
+| sccz80 | 8085 | mbf32 | 548_321_291 (Jul 2026) |
+| 80cc | z80 | mbf32 | 558_782_473 (Jul 2026) |
+| 80cc | 8085 | mbf32 | 561_486_320 (Jul 2026) |
+| sccz80 | z80 | genmath | 1_284_172_870 |
+| 80cc | * | math32 | **omit** (no `TIMER_STOP`) |
+
+Example KWIPS from classic RESULT (sccz80 mbf32 z80, Jul 2026):  
+time @ 4 MHz ≈ 136.1 s → KWIPS ≈ 7.35 → MWIPS ≈ 0.00735.
+
+---
+
+### Example classic recipes
+
+**sccz80 math32 (z80):**
+
+```
+zcc +test -vn -DSTATIC -DTIMER -D__Z88DK -O2 n-body.c -o n-body.bin --math32 -m -lndos
+z88dk-ticks n-body.bin -x n-body.map -start TIMER_START -end TIMER_STOP -counter 999999999999
+```
+
+**sccz80 math32 (8085):**
+
+```
+zcc +test -clib=8085 -vn -DSTATIC -DTIMER -D__Z88DK -O2 n-body.c -o n-body.bin --math32 -m -lndos
+z88dk-ticks -m8085 n-body.bin -x n-body.map -start TIMER_START -end TIMER_STOP -counter 999999999999
+```
+
+**80cc math32 (z80):**
+
+```
+zcc +test -compiler=80cc -vn -DSTATIC -DTIMER -D__Z88DK -O3 --opt-code-speed=inlineints mandelbrot.c -o mandelbrot.bin --math32 -m -lndos
+z88dk-ticks mandelbrot.bin -x mandelbrot.map -start TIMER_START -end TIMER_STOP -counter 999999999999
+```
+
+**80cc mbf32 (8085):**
+
+```
+zcc +test -clib=8085 -compiler=80cc -vn -DSTATIC -DTIMER -D__Z88DK -O2 whetstone.c -o whetstone.bin --math-mbf32 -m -lndos
+z88dk-ticks -m8085 whetstone.bin -x whetstone.map -start TIMER_START -end TIMER_STOP -counter 999999999999
+```
+
+---
+
+### Where to look next
+
+| Need | Location |
+|------|----------|
+| Classic z80/8085 one-page tables | this wiki section / parent `readme.txt` summaries |
+| Full RESULT history, bytes, KWIPS, other CPUs | `support/benchmarks/<bench>/z88dk-classic/readme.txt` |
+| Other compilers (Hi-Tech, IAR, SDCC standalone, newlib) | sibling dirs under each bench |
+| math32 algorithm notes + opt paths | `libsrc/math/float/math32/readme.md` |
+| Root project overview | [README.md Benchmarks](https://github.com/z88dk/z88dk/blob/master/README.md) |
