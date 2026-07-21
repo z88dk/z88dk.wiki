@@ -26,6 +26,8 @@
 * [ ] Interrupts
 * [ ] RS232
 
+_This machine is currently being worked on, hopefully more features will be forthcoming._
+
 ## Quick start
 
     zcc +cpm -clib=8080 -subtype-corvette -lm -o adventure -create-app adv_a.c
