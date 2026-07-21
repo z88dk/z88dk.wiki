@@ -74,8 +74,20 @@ The RC2014 8085 has access to the `am9511_8085` maths library when it is equippe
 
 ### `<games.h>`
 
-[putsprite()](https://github.com/z88dk/z88dk/wiki/Classic-Monochrome-Graphics#void-putspriteint-ortype-int-x-int-y-void-sprite) is not supported because ix is used by the routine, so it needs a Z80 CPU.
+[putsprite()](https://github.com/z88dk/z88dk/wiki/Classic-Monochrome-Graphics#void-putspriteint-ortype-int-x-int-y-void-sprite) is not available on all 8080/5 targets. It is available on the following targets:
 
+- Lviv/Lvov PK-01
+- Mikro 80 - currently broken (as of 21 July 2026), use nightly build 2026-07-01
+- PMD85 
+- Специалист/Specialist
+- Вектор-06Ц/Vector06c
+
+Limited support:
+
+- TRS80 M100, & Kyotronic compatibles (no XOR)
+
+Not yet available:
+- Krokha (tiny)
 
 ### z88dk extension libraries
 
