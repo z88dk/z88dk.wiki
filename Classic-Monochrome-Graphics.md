@@ -209,8 +209,6 @@ The bits are right-padded to fill the last byte in a row.
 
 ## `void putsprite(int ortype, int x, int y, void *sprite)`
 
-*Not available on 8080 targets.*
-
 Draw a sprite of variable size it can behave in three different ways, to be specified in the "ortype" parameter:
 
 * `SPR_OR` the sprite will just be printed on the screen without deleting what's already there
