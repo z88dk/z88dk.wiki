@@ -33,6 +33,7 @@
   * [clib_cfg.asm](Configuration#clib_cfgasm)
   * [clib_target_cfg.asm](Configuration#clib_target_cfgasm)
   * [Rebuilding the Library](Configuration#rebuilding-the-library)
+  * [File I/O and FatFS](Newlib_File_IO_and_FatFs)
 * [CRT](CRT)
   * [crt configuration](CRT)
   * [pragma overrides](CRT)
