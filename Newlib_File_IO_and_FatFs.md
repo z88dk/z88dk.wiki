@@ -5,7 +5,7 @@ This page expands the short **File I/O** summary on [Home](Home).  It covers dua
 Related:
 
 * [Platform — CPM](Platform---CPM) — classic `+cpm` FCB file access  
-* [z88dk-libraries](https://github.com/z88dk/z88dk-libraries) — third-party packages (`ff`, `diskio_*`, `time`, …)  
+* [z88dk-libraries](https://github.com/feilipu/z88dk-libraries) — third-party packages (`ff`, `diskio_*`, `time`, …)  
 * In-tree notes: `libsrc/_DEVELOPMENT/EXAMPLES/z80/stdio_target/readme.md` (dual-stack recipes); `libsrc/newlib/target/cpm/driver/file/README.md` (FCB bridge)
 
 ---
@@ -80,7 +80,7 @@ Libraries land under `lib/clibs/{sccz80,sdcc_ix,sdcc_iy}/lib/<target>/` and are 
 
 ## 4. Install and link recipes
 
-Requires `PATH` / `ZCCCFG` pointing at your z88dk build, and a checkout of [z88dk-libraries](https://github.com/z88dk/z88dk-libraries) as the working directory for `z88dk-lib` (or run `z88dk-lib` with packages available on its search path as you normally do).
+Requires `PATH` / `ZCCCFG` pointing at your z88dk build, and a checkout of [z88dk-libraries](https://github.com/feilipu/z88dk-libraries) as the working directory for `z88dk-lib` (or run `z88dk-lib` with packages available on its search path as you normally do).
 
 ### 4.1 FCB only (CP/M app, no FatFs)
 
@@ -182,4 +182,4 @@ rc2014 / yaz180 / scz180 **CPM** CRTs allocate a larger **stdio heap** and **`op
 * [Home](Home) — toolchain overview and short File I/O table  
 * [Platform — CPM](Platform---CPM) — classic CP/M target  
 * [Tool — ticks](Tool---ticks) — host-side testing (including CP/M-mode loads)  
-* [z88dk-libraries](https://github.com/z88dk/z88dk-libraries) — FatFs, diskio, time sources and package layout  
+* [z88dk-libraries](https://github.com/feilipu/z88dk-libraries) — FatFs, diskio, time sources and package layout  
