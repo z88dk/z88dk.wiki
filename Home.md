@@ -50,32 +50,6 @@ Newlib file support depends on the target and CRT subtype:
 
 **Dual-stack (CP/M applications):** under `-subtype=cpm`, a program may use **both** stacks in one binary — unprefixed `open`/`read`/… for BDOS files (e.g. `A:`) and `f_mount` / `f_open` / … for FatFs volumes on raw media (e.g. `0:`). Volumes stay independent.
 
-**FatFs and hardware disk I/O:** newlib targets generally support the external FatFs library together with target or package **diskio** layers for common media:
-
-* **16-bit IDE** (e.g. RC2014 IDE module — diskio in the target library)
-* **8-bit CF / PPIDE-style** access (e.g. YAZ180 — diskio in the target library)
-* **SD card** (e.g. SCZ180 CSIO — `diskio_sd` package; RomWBW HBIOS logical disks — `diskio_hbios` package)
-
-Typical install and link (packages from [z88dk-libraries](https://github.com/z88dk/z88dk-libraries); adjust target names as needed):
-
-```bash
-# diskio already in-tree for rc2014 / yaz180
-z88dk-lib +rc2014 ff time
-zcc +rc2014 -subtype=cpm -clib=new app.c -llib/rc2014/ff -llib/rc2014/time -o app
-
-# scz180: CSIO SD diskio is a package
-z88dk-lib +scz180 diskio_sd ff time
-zcc +scz180 -subtype=cpm -clib=new app.c \
-  -llib/scz180/ff -llib/scz180/diskio_sd -llib/scz180/time -o app
-
-# hbios: FatFs via HBIOS (no subtype=cpm dual-stack)
-z88dk-lib +hbios diskio_hbios ff time
-zcc +hbios -clib=new app.c \
-  -llib/hbios/ff -llib/hbios/diskio_hbios -llib/hbios/time -o app
-```
-
-Headers are installed under `lib/<target>/` (e.g. `#include <lib/rc2014/ff.h>`).  Firmware / bare-metal builds (non-CPM subtypes) use **`f_*` only** for device media; CP/M FCB `open` applies to **applications** linked with `-subtype=cpm`.
-
 #  Tools
 
 This is a quick overview of the tools included in Z88DK.
