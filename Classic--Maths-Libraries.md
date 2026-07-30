@@ -178,7 +178,7 @@ For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. Us
 
 In the tables below, rows marked **(Jul 2026)** were remeasured with that TIMER method. Other library rows are historical figures retained from earlier wiki revisions (some originally taken under a printf-inclusive compile) and are kept for cross-library context.
 
-In each table the **lowest tick count** (or **highest KWIPS** for whetstone) is shown in **bold** separately for the **z80** and **8085** categories. **z180**, **z80n**, and **math16** rows are listed for comparison but are **excluded** from the winning bold.
+In each table the **lowest tick count** (or **highest KWIPS** for whetstone) is shown in **bold** separately for the **z80** and **8085** categories. **z180**, **z80n**, and **math16** rows are listed for comparison but are not bolded for speed.
 
 ### [n-body](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/n-body)
 
@@ -193,11 +193,11 @@ mbf32 (z80) (Jul 2026)   | sccz80   | -0.1699168    | -0.1699168    | 1_835_079_
 mbf32_8085 (Jul 2026)    | sccz80   | -0.1699168    | -0.1699168    | __1_849_800_062__ [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/n-body/readme.txt)
 daimath32                | sccz80   | -0.1690751    | -0.1690863    | 1_899_271_269
 bbcmath                  | sccz80   | -0.16907516   | -0.16908760   | 1_655_789_776
-math32 (Jul 2026)        | sccz80   | -0.1690752    | -0.1690864    | __0_915_543_008__ [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32 (Jul 2026)        | sccz80   | -0.1690752    | -0.1690867    | __0_915_543_008__ [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
 math32 (Jul 2026)        | zsdcc    | -0.1690752    | -0.1690864    | 0_980_391_839 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/n-body/readme.txt)
-math32_z80n (Jul 2026)   | sccz80   | -0.1690752    | -0.1690864    | 0_522_166_846 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
-math32_z180 (ez80) (Jul 2026) | sccz80 | -0.1690752  | -0.1690864    | 0_500_666_363 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
-math32_8085 (Jul 2026)   | sccz80   | -0.1690752    | -0.1690864    | 1_986_100_862 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z80n (Jul 2026)   | sccz80   | -0.1690752    | -0.1690864    | 0_521_986_846 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z180 (ez80) (Jul 2026) | sccz80 | -0.1690752  | -0.1690864    | 0_500_336_363 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_8085 (Jul 2026)   | sccz80   | -0.1690752    | -0.1690808    | 1_950_732_364 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
 
 ### [spectral-norm](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/spectral-norm)
 
@@ -233,9 +233,9 @@ math32 (Jul 2026)        | zsdcc    | 1_399_389_032 [*](https://github.com/z88dk
 math32 (Jul 2026)        | sccz80   | __1_133_085_641__ [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
 math32 (Jul 2026)        | 80cc     | 1_270_862_832 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/mandelbrot/readme.txt)
 math16                   | sccz80   | 1_103_113_465
-math32_z80n (Jul 2026)   | sccz80   | 0_789_819_738 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
-math32_z180 (ez80) (Jul 2026) | sccz80 | 0_740_976_124 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
-math32_8085 (Jul 2026)   | sccz80   | __1_362_047_666__ [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_z80n (Jul 2026)   | sccz80   | 0_789_862_938 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_z180 (ez80) (Jul 2026) | sccz80 | 0_740_954_524 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_8085 (Jul 2026)   | sccz80   | __1_323_750_318__ [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
 math32_8085 (Jul 2026)   | 80cc     | 2_671_867_713 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/mandelbrot/readme.txt)
 
 ### [fasta](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/fasta)
@@ -265,4 +265,4 @@ mbf32 (z80) (Jul 2026)   | 80cc     | 558_782_473   | 7.1584 [*](https://github.
 mbf32_8085 (Jul 2026)    | 80cc     | 561_486_320   | 7.1240 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/whetstone/readme.txt)
 math32 (Jul 2026)        | sccz80   | 518_821_237   | __7.7098__ [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/whetstone/readme.txt)
 math32 (Jul 2026)        | zsdcc    | 526_621_262   | 7.5956 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/whetstone/readme.txt)
-math32_8085 (Jul 2026)   | sccz80   | 1_151_203_352 | 3.4746
+math32_8085 (Jul 2026)   | sccz80   | 1_141_789_754 | 3.5033 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/whetstone/readme.txt)
