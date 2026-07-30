@@ -33,11 +33,11 @@
 
     zcc +cpm -subtype=rc700 program.c -create-app
 
-Will create a raw RC702 5.25" mini-floppy image suitable for use by CP/M.  
+will create a raw RC702 5.25" mini-floppy image suitable for use by the RC700 emulator at jbox.  8" and RC703 quad density images usable by the MAME rc700 target is currently pending.
 
 # Screen driver
 
-Attributes are handled as embedded characters within the display, being shown as a black space. As such changing an attribute will advance the printing position.
+Attributes are handled as embedded characters within the display (2000 characters at $F800), being shown as a black space. As such changing an attribute will advance the printing position.
 
 The display of the rc700 can work in several ways:
 
