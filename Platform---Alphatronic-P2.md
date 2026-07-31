@@ -26,7 +26,7 @@
     * [x] Inverse attribute
     * [ ] Bold attribute
     * [ ] Underline attribute
-* [x] Lores graphics
+* [x] Lores graphics (160x72; hooked via classic gfx_narrow; sped-up plot path)
 * [ ] Hires graphics
 * [ ] PSG sound
     * [ ] ETracker (SAA tracker)

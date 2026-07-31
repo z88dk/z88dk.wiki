@@ -1,7 +1,23 @@
-<!-- draft:imported -->
+<!-- draft:verified -->
 
 ## Directives
 [[Top](Tool---z80asm)]
+
+Assembler **directives** (layout, sections, data) are listed here. Preprocessor features — `#define`, `MACRO` / `LOCAL` (macro-local names), `ASSERT`, `IF` / `IFDEF`, `REPT` — live on [Tool — z80asm — preprocessor](Tool---z80asm---preprocessor).
+
+### Module-local labels (`@name`)
+
+Since 2024, labels of the form **`@name`** are local to the preceding normal label (and may be written as `parent@name`). They require a normal label in the same section before use. See assembler tests `src/z80asm/t/local_labels.t`.
+
+```text
+func:
+    jp func
+@loop:
+    jp @loop
+    jp func@loop
+```
+
+Do not confuse with preprocessor `LOCAL` inside a `MACRO` (unique names per macro expansion).
 
 *z80asm* accepts the following assembly directives.
 

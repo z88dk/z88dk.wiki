@@ -1,4 +1,6 @@
-<!-- draft:imported -->
+<!-- draft:verified -->
+
+> Checked against `lib/clibs/*math*` products and live `zcc +cpm -h` math aliases (2026-07). Prefer tree readmes under `libsrc/math/` and `support/benchmarks/` for numbers.
 
 ## Fixed point maths (z80/z80n/z180/ez80_z80/kc160/Rabbit)
 
@@ -28,7 +30,7 @@ When using sdcc the additional granularity of the 6 byte floating point librarie
 
 ### 48 bit genmath - z80/z80n/ez80_z80 - `-lm`
 
-Genmath is z88dk's traditional maths library. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It utilises a single index register and runs on all of classic's targets (subject to memory). It should be noted that the library makes extensive use of the undocumented `ixh` and `ixy` register instructions and as such cannot be used on the 8080, 8085, gbz80, z180 or clones that do not support them.
+Genmath is z88dk's traditional maths library. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It utilises a single index register and runs on all of classic's targets (subject to memory). It should be noted that the library makes extensive use of the undocumented `ixh` and `ixl` register instructions and as such cannot be used on the 8080, 8085, gbz80, z180 or clones that do not support them.
 
 __Genmath can only be used with the sccz80 compiler.__
 
@@ -103,9 +105,11 @@ Link with **`--math32`**. The alias expands to `-lmath32@{ZCC_LIBCPU}`, so with 
 
 More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math32) (see especially `readme.md` and `asm/8085/`).
 
-### 16 bit maths using IEEE-754 format - z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
+### 16 bit maths using IEEE-754 format - 8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
 
-math16 provides a 16 bit floating point format that is mostly compliant with IEEE-754. The library can be used with both sccz80 and zsdcc.
+math16 provides a 16 bit floating point format that is mostly compliant with IEEE-754. The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On **8085**, use sccz80 or 80cc with `-clib=8085` (product **`math16_8085.lib`**; zsdcc is Z80-only).
+
+Link with **`--math16`**. The alias expands to `-lmath16@{ZCC_LIBCPU}`, so with `-clib=8085` the linker selects **`math16_8085`**. There is no separate `--math16_8085` flag.
 
 `math16` supports the z180 (ez80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for both these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through `32_16x16` unrolled mantissa multiply routines which provide good performance.
 

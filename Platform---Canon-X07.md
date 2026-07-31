@@ -5,8 +5,8 @@
 * [x] Native console output
 * [x] Native console input
 * [ ] ANSI vt100 engine
-* [x] Generic console
-    * [ ] Redefinable font
+* [x] Generic console (improved; default 20x4 onboard font)
+    * [x] Alternate 4x4 font via `IOCTL_GENCON_SET_FONT_H` (30x8 cells)
     * [ ] UDG support
     * [ ] Paper colour
     * [ ] Ink colour
@@ -14,7 +14,7 @@
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Lores graphics
-* [x] Hires graphics
+* [x] Hires graphics (120x32)
 * [ ] PSG sound
     * [ ] ETracker (SAA tracker)
     * [ ] PSG Lib (SN76489)

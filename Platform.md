@@ -43,9 +43,17 @@ Cross-check before relying on a claim. Smoke-tested where noted.
 | Migrated CRTs | +hbios, +scz180, +yaz180, +rc2014 under `libsrc/target/` (v2.5) | cfg paths |
 | Appmake +hdos | v2.5 | listed in appmake help |
 | CP/M disc subtypes | many formats v2.1–v2.4 | `zcc +cpm -h` |
-| z80asm local labels, Rabbit 5k/6k | v2.4 | tool pages |
+| z80asm local labels (`@name`), Rabbit 5k/6k | v2.4 | [z80asm directives](Tool---z80asm---directives) |
+| Classic graphics / gencon refresh | ongoing (2024–2026) | Many targets: shared classic gfx rearrange, gencon modes, font height on MC6847; see target pages |
+| +x07 gencon + 4x4 font / faster console | recent | [Canon X-07](Platform---Canon-X07) |
+| +z88 gencon + 512×64 mode | recent | [Cambridge Z88](Platform---Cambridge-z88) |
+| +alphatp2 lores / gencon | v2.5 | [Alphatronic P2](Platform---Alphatronic-P2) |
+| +zxn layer2 / multi-mode graphics | recent | [ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) |
+| +trs80 Model II gencon / inverted graphics | recent | [TRS-80](Platform---TRS80) |
+| +rc700 graphics build fix | recent | [RC700](Platform-Regnecentralen-RC700) |
+| +mc1000 / +phc25 mode + font height | recent | MC-1000, PHC-25 pages |
 
-Full release notes: tree `changelog.txt` (incomplete by its own admission).
+Truth for the matrix: `doc/features/features.csv` (and target pages). Full release notes: tree `changelog.txt` (incomplete by its own admission).
 
 ---
 
@@ -61,7 +69,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [ABC800](Platform---Luxor-ABC800)| Yes | No | No | No | No | Untested |
 [Agon Light](Platform---AgonLight) | Yes | Yes | Yes| No | No | |
 [MITS Altair 8800](Platform--Altair8800) | Yes | No | No | No | No | |
-[Alphatronic P2](Platform---Alphatronic-P2)| No | 80x24 |160x72 | No | No |
+[Alphatronic P2](Platform---Alphatronic-P2)| No | 80x24 |160x72 lores | No | No | gencon + lores; +cpm subtype |
 [Alphatronic PC](Platform---Alphatronic-PC)| No | 40x24 80x24 | 80x72 160x72 | No | No |
 [Amstrad CPC](Platform---Amstrad-CPC)| Yes |  Yes | 640x200[+graylib](library/graylib)| Yes | PSG | CPCRSlib partially imported (no tiles) |
 [Amstrad NC100/NC150](Platform---Amstrad-NC) | Yes | Yes | 480x64| No | No | | 
@@ -73,12 +81,12 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Bandai Supervision 8000](Platform-Bandai-Supervision-8000) | No | 32x16, 32x12 | 32x16,256x96| No | PSG | |
 [Bondwell 12/14](Platform---Bondwell) | Yes | 80x25 | 160x75 | CP/M | 1 bit, 4 bit |Extension library to the CP/M base |
 [Bondwell 2](Platform---Bondwell2) | Yes | No | 640x200 | CP/M | No |Extension library to the CP/M base |
-[Knight 2000 (Aussie Byte)](Platform---Aussie) | Yes | 80x25| not yet | CP/M | 1 bit| Untested and incomplete graphics lib| 
-[Canon X-07](Platform---Canon-X07) | Yes |  20x4 | 120x32 | No | No | Initial stage | 
+[Knight 2000 (Aussie Byte)](Platform---Aussie) | Yes | 80x25| experimental | CP/M | 1 bit| GFX flag set; hires incomplete / experimental | 
+[Canon X-07](Platform---Canon-X07) | Yes |  20x4 (30x8 with 4x4 font) | 120x32 | No | No | gencon + hires; font height ioctl | 
 [Casio FP-1100](Platform---Casio-FP1000) | No |  40x25,80x25 | 640x200,320x200 | No | No |
 [Casio PV-1000](Platform---Casio-PV1000) | No | 28x24 | 56x48 | No | No |
 [Casio PV-2000](Platform---Casio-PV2000) | No | 32x24 | 256x192 | No | PSG |
-[Cambridge Z88](Platform---Cambridge-Z88)| Yes | Yes| 256x64| Yes | 1 bit | Far memory support, ZSock + many other features | 
+[Cambridge Z88](Platform---Cambridge-Z88)| Yes | Yes (incl. 512x64 graph mode)| 256x64 / 512x64| Yes | 1 bit | Far memory, ZSock, gencon dual text/graph | 
 [Camputers Lynx](Platform---Camputers-Lynx)| Yes | 32x32 | 64x64 | No | 1 bit, 4 bit | Support is at an initial stage| 
 [Colecovision](Platform--Colecovision)| No | 32x24 | 256x192 | No | PSG |
 [Colecovision Adam](Platform--Colecovision-Adam)| No | 32x24 | 256x192 | CP/M only | PSG | CP/M extension
@@ -153,7 +161,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Sinclair ZX80](Platform---Sinclair-ZX80) | 32x24| 32x24 (TXT)| 32x24 - default| 64x48[+graylib](library/graylib) | as for ZX81| Good compatibility with ZX81, tricks to try keeping the display stable| 
 [Sinclair ZX81](Platform---Sinclair-ZX81) | 32x24| 32x24 (TXT), [24..85x24](Platform---Sinclair-ZX81#the-vtansi-console-driver) (HRG), 42x32 (WRXI) | 64x48, 64x72 (UDG), +HRG, 256x384 (WRXI)| No | PSG only | |
 [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | [32x24 and 64x24](Platform---Sinclair-ZX-Spectrum#the-standard-zx-spectrum-console-driver) | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 | Yes | 1 bit + PSG| Sprite Pack. Native file IO available for +3 and Microdrive; BASIC driver supports many other disc types. | 
-[Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) | [32x24,64x24] | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) |  256x192 | Yes | 1 bit + PSG|  | 
+[Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) | [32x24,64x24] | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 ULA + Timex hires + **Layer2** | Yes | 1 bit + PSG| Multi-mode gencon/graphics; see page | 
 [Exidy Sorcerer](Platform---Sorcerer)| 64x30| 64x30 | 128x60| No | No | '--300bps' extra mode in appmake| 
 [Sol20](Platform---Sol20)| No | 64x16 | 64x16 | No | No | | 
 [Sony SMC-70/SMC-777](Platform---SMC-777)| 80x24| 40x25 + 80x25 | 80x50, 160x50, 320x200, 640x200 | CP/M | PSG | Extension library to CP/M.|
@@ -172,8 +180,8 @@ _Not all columns are visible. Horizontal scroll to see them._
 [TIM-011](Platform---TIM011) | 80x24| 64x32 | 512x256 | CP/M | No  | CP/M base libraries| 
 [TIKI-100](Platform---Tiki100) | Yes | 128x32,64x32,32x32 | 1024x256 | CP/M | 4 bit, PSG | Extension library to the CP/M base| 
 [Toshiba Pasopia 7](Platform---Toshiba-Pasopia7) | No | 40x25 | 80x25 | No | No | |
-[TRS-80](Platform---TRS80) | 64x16 (80x72) | 64x16 - default| 128x48 384x192 512x192 640x240 | No | 1 bit| Sound output via cassette port, 80x72 on Model II |
-[TRS80 M100, & Kyotronic compatibles](Platform---M100) | 40x8  | No |  240X64 | No | No | | 
+[TRS-80](Platform---TRS80) | 64x16 (80x72) | 64x16 - default (+ Model II 80x72 gencon)| 128x48 384x192 512x192 640x240 | No | 1 bit| Cassette 1-bit; Model II business/inverted gencon; optional HR boards |
+[TRS80 M100, & Kyotronic compatibles](Platform---M100) | 40x8  | Yes (gencon) |  240x64 | No | No | Hires plot; limited point/xor | 
 [TS2068](Platform---Timex-TS2068)| [32x24, 64x24, 128x24](Platform---Sinclair-ZX-Spectrum#the-standard-zx-spectrum-console-driver) | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 512x192 | No | 1 bit| Sprite Pack | 
 [Вектор-06Ц/Vector06c](Platform-Vector06c)| No  | 32x32 | 256x256 | No | PSG |  |
 [Visual 1050](Platform---Visual-1050) | 80x25 | 80x25 | 640x300 160x75 | CP/M | No | Extension library to the CP/M base |

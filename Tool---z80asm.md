@@ -29,15 +29,15 @@ Via zcc, assembler flags pass through **`-Ca`**.
 
 ## Subpages (detail)
 
-| Page | Topic |
-|------|--------|
-| [command line](Tool---z80asm---command-line) | CLI notes (may lag live `-h`; prefer help dump below) |
-| [directives](Tool---z80asm---directives) | Assembler directives |
-| [expressions](Tool---z80asm---expressions) | Expression syntax |
-| [environment](Tool---z80asm---environment) | Environment |
-| [input format](Tool---z80asm---input-format) | Source format |
-| [preprocessor](Tool---z80asm---preprocessor) | m4 / preprocess |
-| [old manual](Tool---z80asm---old-manual) | Historical |
+| Page | Topic | Notes |
+|------|--------|--------|
+| [command line](Tool---z80asm---command-line) | CLI flags | Verified vs live `-h` (includes `-no-synth`, `-m4`, Rabbit 6k) |
+| [directives](Tool---z80asm---directives) | ORG, SECTION, FLOAT, … | Includes module-local `@labels` |
+| [preprocessor](Tool---z80asm---preprocessor) | `#define`, MACRO, ASSERT, IF | MACRO/`LOCAL`, REPT |
+| [expressions](Tool---z80asm---expressions) | Expression syntax | |
+| [environment](Tool---z80asm---environment) | Environment | thin |
+| [input format](Tool---z80asm---input-format) | Source format | |
+| [old manual](Tool---z80asm---old-manual) | Historical | |
 
 When a subpage disagrees with **`z88dk-z80asm -h`** or `src/z80asm/`, the tool and source win.
 

@@ -1,7 +1,9 @@
-<!-- draft:imported -->
+<!-- draft:verified -->
 
 ## Command Line
 [[Top](Tool---z80asm)]
+
+> Live binary: **`z88dk-z80asm`**. Prefer `z88dk-z80asm -h` for the current flag list. This page was checked against that help (tree build around mid‑2026).
 
 *z80asm* is invoked with:
 
@@ -87,21 +89,26 @@ Set the default floating point format to be used by the `FLOAT` directive, see [
 
 Does not interpret backslash sequences and newlines inside double-quotes, i.e. a string may span multiple lines and contain any binary character except zero and the double-quote.
 
+#### -m4[=OPTIONS]
+
+Pass options to the **m4** subprocess. Source files named `file.asm.m4` are processed by m4 then assembled as `file.asm` (changelog v2.4).
+
 ### Code Generation Options:
 
 #### -mARCH
 
-Assemble for the given architecture. The following architectures are supported:
+Assemble for the given architecture. Live help also accepts forms with optional `=` (`-m=z80`). Many CPUs have a **`_strict`** variant that only accepts documented opcodes (for example `-mz80_strict`, `-m8085_strict`).
 
 | Option   | Description
 |---       |---
 |-mz80     |Z80
-|-mz80_strict     |Z80 without undocumented opcodes
+|-mz80_strict |Z80 without undocumented opcodes
 |-mz80n    |Z80 variant of the ZX Next
+|-mz80n_strict |…
 |-mgbz80   |GameBoy Z80
 |-m8080    |8080 with Zilog or Intel mnemonics
 |-m8085    |8085 with Zilog or Intel mnemonics
-|-mr800    | R800 
+|-mr800    |R800
 |-mz180    |Z180
 |-mez80    |eZ80 in 24-bit mode (ADL=1)
 |-mez80_z80|eZ80 in 16-bit mode (ADL=0)
@@ -109,10 +116,17 @@ Assemble for the given architecture. The following architectures are supported:
 |-mr3k     |Rabbit 3000
 |-mr4k     |Rabbit 4000
 |-mr5k     |Rabbit 5000
-|-mkc160   |KC160 with segments |
-|-mkc160_z80 | KC160 in 16-bit mode |
+|-mr6k     |Rabbit 6000
+|-mkc160   |KC160 with segments
+|-mkc160_z80 |KC160 in 16-bit mode
 |-mti83plus|TI83Plus
 |-mti83    |TI83
+
+Use `z88dk-z80asm -h` for the full `strict` / `*` list on your install.
+
+#### -no-synth
+
+Do not assemble **synthetic** opcodes (multi-instruction expansions such as 16-bit moves and post-increment loads). By default synthetics are enabled.
 
 #### -opt-speed
 

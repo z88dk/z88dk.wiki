@@ -78,7 +78,7 @@ In place of "lifeboat", you can use:
 	ptcpm		- Pickels & Trout CP/M or CP/M Plus
 	fmgcpm		- FMG CP/M
 
-To add support the the Model II "business graphics" (80x72 pixel), add "--generic-console" to any of the suggested build commands (TRS-DOS or CP/M).
+To add support for the Model II "business graphics" (80x72 pixel), add `--generic-console` to any of the suggested build commands (TRS-DOS or CP/M). Recent classic work also improves Model II gencon (including inverted graphics handling).
 
 Sound is _not_ supported, the Model II does not have a tape interface.
 

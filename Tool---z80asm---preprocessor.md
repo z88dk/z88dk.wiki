@@ -1,10 +1,12 @@
-<!-- draft:imported -->
+<!-- draft:verified -->
 
 ## Preprocessor
 [[Top](Tool---z80asm)]
 
 **z80asm** runs a preprocessor on the input text and assembles the result 
-output. The preprocessor understands the following statements:
+output. The preprocessor understands the following statements.
+
+For **module-local labels** (`@name`), see [directives](Tool---z80asm---directives#module-local-labels-name). For `FLOAT` / `SETFLOAT` data, see [directives](Tool---z80asm---directives#float-expression).
 
 ### #define
 
@@ -12,6 +14,8 @@ output. The preprocessor understands the following statements:
 assembly macros. The macro definition may include `\` which is translated 
 to a newline. The macro definition can be continued on a subsequent line
 if the previous line ends with `\`.
+
+Changelog note: simple `#define` forms are also accepted as an alias for **`defc`**-style constant definition (v2.5).
 
 The macro name and the formal parameters names follow the rules of a C
 identifier. 
