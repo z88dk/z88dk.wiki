@@ -1,4 +1,6 @@
-<!-- draft:imported -->
+<!-- draft:verified | body mostly imported; maths 8085 updated 2026-07-31 -->
+
+# Classic 8080 / 8085
 
 After a few decades of not supporting 8080 code generation, z88dk can once again generate code that will run on 8080 and 8085 based computers.
 
@@ -68,11 +70,39 @@ The following features from `<stdlib.h>`are not available in the 8080/5 library:
 
 ### `<math.h>`
 
-There are two [maths libraries](Classic--Maths-Libraries) that are available for the 8080/8085: `dai32`, extracted from the [DAI](Platform---Dai) ROM, and `mbf32` Microsoft Basic Floating Point, extracted from Microsoft Basic 4.7 and optimised for the 8080, 8085, gbz80, and z80 CPUs. 
+Classic float support for 8080/8085 is **library-specific**. Prefer the zcc **aliases** in [`lib/config/alias.inc`](https://github.com/z88dk/z88dk/blob/master/lib/config/alias.inc) so `@{ZCC_LIBCPU}` picks the right product (with `-clib=8085` / `-m8085` that means the `*_8085` library name when one exists).
 
-The RC2014 8085 has access to the `am9511_8085` maths library when it is equipped with an APU Module. This maths library supports `long` and `float` operations with the APU, and provides a substantial performance gain over software floating point support.
+#### Shared 8080 and 8085 software floats
 
-[Aliases are available](https://github.com/z88dk/z88dk/blob/master/lib/config/alias.inc) for specific CPU types to simplify the use of any of these maths libraries.
+| Library | Alias (typical) | Notes |
+|---------|-----------------|--------|
+| **mbf32** | `--math-mbf32` | Microsoft BASIC 32-bit FP; products include **`mbf32_8080`** and **`mbf32_8085`** |
+| **dai32** | `--math-dai32` | From the [DAI](Platform---Dai) ROM; classic product naming via `daimath32@{ZCC_LIBCPU}` |
+
+#### 8085 only (IEEE adjunct packages)
+
+| Library | Alias | Product in this tree | 8080? |
+|---------|-------|----------------------|-------|
+| **math32** | **`--math32`** | **`math32_8085.lib`** | **No** — there is no `math32_8080` product |
+| **math16** | **`--math16`** | **`math16_8085.lib`** | **No** — there is no `math16_8080` product |
+
+- Link math32/math16 on 8085 with **sccz80** or **80cc** and **`-clib=8085`** (or another 8085 classic recipe). **zsdcc is Z80-class only** — do not expect zsdcc 8085 float builds.
+- Aliases expand to `-lmath32@{ZCC_LIBCPU}` / `-lmath16@{ZCC_LIBCPU}` (plus defines). There is **no** separate `--math32_8085` flag; the CPU comes from the CLIB / `-m8085`.
+- math32 on 8085 is a stack-based IEEE-ish 32-bit core (no alternate register set / index registers; uses 8085 extended ops). Details: [math32](Math32), [Classic Maths Libraries](Classic--Maths-Libraries), tree `libsrc/math/float/math32/` (see `asm/8085/`).
+- math16 is the half-float **adjunct**; for printf/dtoa-style conversion you often still want a main float lib as well (for example `--math32 --math16`). Details: [math16](Math16).
+
+Smoke-tested on this tree (changelog v2.5 / 2026-07):
+
+```text
+zcc +cpm -clib=8085 --math32 -vn hi.c -o m32_85
+zcc +cpm -clib=8085 --math16 -vn hi.c -o m16_85
+```
+
+Benchmarks (8085 TIMER rows): [Benchmarks](Benchmarks), `support/benchmarks/`.
+
+#### 8085 hardware APU
+
+The RC2014 8085 has access to the **`am9511_8085`** maths library when it is equipped with an APU Module (`--math-am9511` → `am9511_8085` with `-clib=8085`). This supports `long` and `float` via the APU and can outperform software floats for suitable workloads.
 
 ### `<games.h>`
 
@@ -101,5 +131,17 @@ The following extension libraries are not available in the 8080/5 library:
 
 ### Compiler support
 
-Only `sccz80` supports generation of 8080 and 8085 code.
+**sccz80** generates 8080 and 8085 code for classic recipes (`-clib=8080`, `-clib=8085`, and 8085 target subtypes).
+
+**80cc** can also be used on classic 8085 float benches (`-compiler=80cc -clib=8085`) where validated — see [Benchmarks](Benchmarks).
+
+**zsdcc** does **not** target 8080/8085 as a CPU for these classic float libraries.
+
+## Related
+
+- [Classic Maths Libraries](Classic--Maths-Libraries)
+- [math32](Math32) · [math16](Math16)
+- [Platform — CPM](Platform---CPM) (`-clib=8085`)
+- [Platform — RC2014](Platform---RC2014) (`-subtype=acia85` / `basic85`)
+- [Compilers](Compilers)
 
