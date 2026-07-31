@@ -1,58 +1,112 @@
-Ticks is a command line CPU emulator that can be used for testing and debugging algorithms and code. The classic library can compile binaries that run on ticks using the +test target.
-
-## Usage
-
-In it's simplest case, launch ticks with:
-
-    z88dk-ticks [binary file]
-
-It will run for around 10,000,000 ticks which may not be sufficient, to increase the time it will run use the `-w` option:
-
-    z88dk-ticks -w X [binary file]
-
-Where X counts the number of 400,000,000 cycles to wait before exiting.
-
-To specify command line options (which are picked up main in the `argc` and `argv` parameters invoke ticks as follows:
-
-    z88dk-ticks [binary file] -- [argv0] [argv1]
-
-## CPU Features
-
-Ticks supports emulating the z80 (default), 8080 (`-m8080`), 8085 (`-m8085`), gbz80 (`-gbz80`), z180 (`-mz180`), ZX Next z80 extensions (`-mz80-zxn`), R800 (`-mr800`), KC160 (`-mkc160`) and Rabbit processors (`-mr2k`, `-mr4k`), reporting accurate timing information for each target. _Note:_ Not all Rabbit or KC160 instructions are emulated.
-
-When emulating the ZX Next cpu, ZX Next style MMU paging is available.
-
-## CP/M Emulation
-
-Ticks supports a limit number of BDOS calls launching it to run a .COM file will enable this mode and can allow some CP/M programs to run.
+<!--
+  wiki-draft-status: verified
+  audience: both
+  phase: B
+  verified-date: 2026-07-30
+  truth: bin/z88dk-ticks bare usage (NOT -h)
+-->
 
 
-## Debugging
+> **Preservation:** The previous live-wiki text for this page is kept in [Tool---ticks.original.md](Tool---ticks.original.md) and in `_archive/`. Nothing from the old page was deleted.
+# Tool — ticks (`z88dk-ticks`)
 
-Ticks provides a command line debugger, this can be launched as follows:
+Ticks is a command-line CPU emulator used to **run** small binaries and **count cycles**. It includes a debugger and can use map/symbol files.
 
-    z88dk-ticks -d -x [map file] [binary file]
+## Quick start
 
-Specify `-x [map file]` is optional, however specifying it allows symbolic debugging. Ticks will then sit at address 0 waiting for an input from you. Type `help` to view the available commands.
+```text
+zcc +test -vn prog.c -o prog
+z88dk-ticks -mz80 prog
+```
 
-### Hotspot detection
+With a map file and limited run:
 
-Ticks can also report hotspots for code execution, launch the debugger, type `hotspot on` and then `cont`, on exiting a file called `hotspots` will be written in the current directory. This file reports the number of times an address has been executed along with a disassembly of that line. To order this in terms of frequency you can use the standard sort tool. For example:
+```text
+z88dk-ticks -x prog.map -mz80 prog
+```
 
-    sort -nr hotspots
+## Help path (important)
 
-Will show the commonest hit addresses first of all.
+Do **not** use `z88dk-ticks -h`. The tool treats `-h` as an input file name and fails.
 
+Run **`z88dk-ticks`** with no arguments to print usage.
 
-     sort -nr -k2 hotspots
+## Capability summary
 
-Will show the number of clock cycles spent at each address.
+| Area | Live options (this tree) |
+|------|---------------------------|
+| CPUs | `-m8080`, `-m8085`, `-mgbz80`, `-mz80`, `-mz80_strict`, `-mz180`, `-mz80n`, `-mez80_z80`, `-mr800`, `-mkc160`, `-mkc160_z80`, Rabbit `-mr2ka` … `-mr6k` |
+| Control | `-pc`, `-start`, `-end`, `-counter`, `-w`, `-trace`, `-d` debugger |
+| Memory | `-l` load address, `-b` model, `-rom`, `-output` dump |
+| Symbols | `-x` map/symbol file, `-script` |
+| I/O | `-iochar`, `-ide0`, `-ide1` |
 
-## Stdio and File I/O
+### Corrected names (old wiki was wrong)
 
-Ticks provides a full stdio that will output to the console, alongside this, file I/O is supported as well.
+| Old wiki text | Live tool |
+|---------------|-----------|
+| `-gbz80` | **`-mgbz80`** |
+| `-mz80-zxn` | **`-mz80n`** |
+| `-mr2k` | **`-mr2ka`** |
 
-## Hardware emulation
+## Full usage (from bare `z88dk-ticks`)
 
-* Ticks provides an ACIA emulation that is accessed using ports 0x80 (Ctrl/status) and 0x81 (in/out) that can be used to simulate the serial port on an RC2014 board.
-* An emulated AM9511 maths co-processor is available on ports 0x42 and 0x43
+```text
+z88dk-ticks is derived from a silent Z80 emulator by Antonio Villena (v0.14c beta)
+
+  z88dk-ticks [-x <file>] [-pc X] [-start X] [-end X] [-counter X] <input_file>
+
+  <input_file>   File between 1 and 65536 bytes with Z80 machine code
+  -trace         outputs register values and disassembly while executing
+  -pc X          X in hexadecimal is the initial PC value
+  -start X       X in hexadecimal is the PC condition to start the counter
+  -end X         X in hexadecimal is the PC condition to exit
+  -counter X     X in decimal is another condition to exit
+  -int X         X in decimal are number of cycles for periodic interrupts
+  -d             Enable debugger
+  -v             Verbose logging
+  -l X           Load file to address
+  -b <model>     Memory model (zxn/zx/z180/msx)
+  -m8080         Emulate an 8080
+  -m8085         Emulate an 8085 (mostly)
+  -mgbz80        Emulate a gbz80 (mostly)
+  -mz80          Emulate a z80
+  -mz80_strict   Emulate a z80
+  -mz180         Emulate a z180
+  -mr2ka         Emulate a Rabbit 2000
+  -mr3k          Emulate a Rabbit 3000
+  -mr4k          Emulate a Rabbit 4000
+  -mr5k          Emulate a Rabbit 5000
+  -mr6k          Emulate a Rabbit 6000
+  -mz80n         Emulate a Spectrum Next z80n
+  -mez80_z80     Emulate an ez80 (z80 mode)
+  -mr800         Emulate a r800 (ticks may not be accurate)
+  -mkc160        Emulate a kc160
+  -mkc160_z80    Emulate a kc160 (z80 mode)
+  -ide0 <file>    file to be ide device 0
+  -ide1 <file>   Set file to be ide device 1
+  -iochar X      Set port X to be character input/output
+  -output <file> dumps the RAM content to a 64K file
+  -rom X         write-protect memory, X in hexadecimal is first RAM address
+  -w X           Maximum amount of running time (400000000 cycles per unit)
+  -x <file>      Symbol or map file to read
+  -script <file> Script file to run at the console
+                 Use before -pc,-start,-end to enable symbols
+
+  Default values for -pc, -start and -end are 0000 if omitted.
+  When the program exits, it'll show the number of cycles between start and end trigger in decimal
+```
+
+## Timing notes
+
+1. Default for `-pc`, `-start`, and `-end` is `0000` if omitted.
+2. On exit, ticks prints the cycle count between start and end triggers.
+3. Classic benchmarks often use `+test` binaries and labels such as `TIMER_START` / `TIMER_STOP` (see `support/benchmarks` and tooling skill).
+4. For 8085 images use **`-m8085`**.
+
+## Related
+
+- [Benchmarks](Benchmarks)
+- [Tool — zcc](Tool---zcc)
+- [Tool — dis](Tool-z88dk-dis)
+- Source: `src/ticks/`

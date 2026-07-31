@@ -1,0 +1,94 @@
+<!--
+  wiki-draft-status: verified
+  audience: both
+  phase: A
+  verified-date: 2026-07-30
+  truth: src/sccz80, src/zsdcc, src/80cc, bin/zcc -compiler help, README.md, lib/config CLIB lines
+-->
+
+# Which C compiler?
+
+z88dk drives C through **`zcc`**. You pick a **compiler** and a **library world** (classic or newlib). The two choices travel together.
+
+## Quick decision
+
+| Need | Prefer | How |
+|------|--------|-----|
+| First classic program, widest CPUs (incl. 8080/8085/gbz80) | **sccz80** | Default for most classic recipes |
+| Z80-class target, heavier C, optimising compiler | **zsdcc** | `-clib=sdcc_iy` (preferred) or `-clib=sdcc_ix` |
+| A/B codegen vs sccz80, classic-compatible link | **80cc** | `-compiler=80cc` |
+| LLVM / ez80-clang experiments | **ez80clang** | Only if this tree’s `zcc` accepts it; experimental |
+
+Always state **CPU**, **library world**, and **compiler** together.
+
+## sccz80 (`z88dk-sccz80`)
+
+| | |
+|--|--|
+| **Role** | Native z88dk C compiler (Small-C lineage, extended) |
+| **Select** | Default for most classic CLIB recipes and newlib `-clib=new` |
+| **Why** | Broad CPU coverage with classic libraries. Stable day-to-day default. Strong fit to hand-written asm libraries |
+| **Standards** | Near C90/C89-class with later extensions as implemented. Not a full modern C11 compiler |
+| **Direct help** | `z88dk-sccz80 -h` |
+| **Truth** | `src/sccz80/`, `bin/z88dk-sccz80` |
+
+## zsdcc (`z88dk-zsdcc`)
+
+| | |
+|--|--|
+| **Role** | Patched SDCC for the z88dk toolchain |
+| **Select** | `-clib=sdcc_iy` or `-clib=sdcc_ix` on targets that define those CLIBs |
+| **Why** | Stronger optimising C generation on **Z80-class** targets. Larger C language surface than sccz80 |
+| **Limits** | Not the path for classic products that need **8080 / 8085 / gbz80** as the CPU. Use sccz80 (or 80cc) there |
+| **Library path note** | On many configs, `sdcc_iy` still links libraries from `lib/clibs/sdcc_ix` and defines `__SDCC_IX`. IY reservation is a **compiler** mode, not a separate library directory name. Read the target `lib/config/<name>.cfg` |
+| **Truth** | `src/zsdcc/`, SDCC revision in changelog/README, `lib/` peephole rules |
+
+### Example (verified)
+
+```text
+zcc +cpm -clib=sdcc_iy -vn hi.c -o hi_sdcc
+```
+
+Produces `hi_sdcc_CODE.bin` in this tree (newlib CP/M).
+
+## 80cc (`z88dk-80cc`)
+
+| | |
+|--|--|
+| **Role** | Alternate small-C style front end |
+| **Select** | `-compiler=80cc` on the `zcc` line |
+| **Why** | Cross-check codegen against sccz80. Used in some float benchmarks (math32 / mbf32) when the run is valid |
+| **Limits** | Not a full day-to-day replacement for sccz80 or zsdcc yet |
+| **Direct help** | `z88dk-80cc -h` |
+| **Truth** | `src/80cc/`, `support/benchmarks` |
+
+## Clang / LLVM (ez80-clang)
+
+| | |
+|--|--|
+| **Role** | Experimental path through zcc (`-compiler=ez80clang` appears in `zcc -h`) |
+| **Why** | Research and advanced experiments |
+| **Limits** | Not the teaching default. Do not treat as production-equal to sccz80/zsdcc unless you prove the recipe on your machine |
+| **Truth** | `zcc +<target> -h` Compiler section, [Clang-support](Clang-support), install docs |
+
+## How zcc selects the compiler
+
+1. A **CLIB** recipe may set `-compiler=sdcc` (see `lib/config/*.cfg`).
+2. You may override with **`-compiler=`** (`sccz80`, `sdcc`, `80cc`, `ez80clang` per live help).
+3. Newlib projects must use **one** compiler for the whole link. Classic projects can mix sccz80 and zsdcc objects more freely (see README).
+
+## Classic vs newlib (one paragraph)
+
+- **Classic** — default for most `+` targets. Headers under `include/`. Examples under `examples/`.
+- **Newlib** — selected with `-clib=new`, `-clib=sdcc_ix`, or `-clib=sdcc_iy` where the target cfg defines them. Headers under `include/_DEVELOPMENT/common/`. Examples under `libsrc/_DEVELOPMENT/EXAMPLES`.
+
+See [Headers: classic and newlib](Headers-Classic-vs-Newlib) and [Classic-Overview](Classic-Overview).
+
+## Related
+
+- [Getting started](Getting-Started)
+- [Tool — zcc](Tool---zcc)
+- [Tool — sccz80](Tool---sccz80)
+- [Tool — 80cc](Tool---80cc)
+- [Tool — zsdcc](Tool---zsdcc)
+- [Clang-support](Clang-support)

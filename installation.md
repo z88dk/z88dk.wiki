@@ -1,7 +1,36 @@
+<!--
+  wiki-draft-status: verified
+  audience: both (learning lead)
+  phase: A
+  verified-date: 2026-07-30
+  truth: README.md install section; build.sh -h; PATH and ZCCCFG required
+  note: full platform steps still largely imported; re-check host-specific sections before publish
+-->
+
+
+> **Preservation:** The previous live-wiki text for this page is kept in [installation.original.md](installation.original.md) and in `_archive/`. Nothing from the old page was deleted.
 # Installation
 
-z88dk is constantly evolving and although we do create release snapshots, it's usually preferable to use a [nightly build](http://nightly.z88dk.org). Documentation within this wiki is based on the state of nightly.
-.
+After install, continue with [Getting started](Getting-Started).
+
+z88dk changes often. Prefer a [nightly build](http://nightly.z88dk.org) or a git build over an old release snapshot when you need current tools.
+
+## Required environment
+
+| Variable | Value |
+|----------|--------|
+| `PATH` | Include `z88dk/bin` |
+| `ZCCCFG` | `z88dk/lib/config` |
+
+Without both, `zcc` cannot find targets.
+
+## Ways to install (overview)
+
+1. Official release — [GitHub releases](https://github.com/z88dk/z88dk/releases)
+2. Nightly binary (Windows / macOS) — http://nightly.z88dk.org/
+3. Snap — [Snap-usage](Snap-usage)
+4. Docker — [Docker-Usage](Docker-Usage)
+5. Build from git — `git clone --recursive https://github.com/z88dk/z88dk.git` then `./build.sh` (see `build.sh -h` for flags). Optional `BUILD_SDCC=1` when you need **zsdcc**.
 
 
 ## Docker usage
