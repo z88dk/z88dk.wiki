@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * U880 @ 2.5Mhz

@@ -1,3 +1,4 @@
+<!-- draft:imported -->
 
 z88dk provides a variety of decompression routines as part of the library covering a range of decompressors. These routines have been provided with C function wrappers and are callable from code compiled using both sccz80 and zsdcc.
 
@@ -10,8 +11,6 @@ Both classic and newlib libraries support storing the data sections compressed i
 * `CRT_MODEL=1` The data section is copied from ROM into RAM on program start.
 * `CRT_MODEL=2` The data section is stored compressed in ROM and decompressed into RAM on program start. The compression used is zx7.
 * `CRT_MODEL=3` The data section is stored compressed in ROM and decompressed into RAM on program start. The compression used is zx0.
-
-
 
 ## ZX0 Decompression `<compress/zx0.h>` 
 
@@ -37,18 +36,15 @@ C wrappers, including `__z88dk_callee` variants are available for all of the dec
 
 The compression tool is not supplied with z88dk, so you'll need to download and compile it from the upstream site linked above.
 
-
 ## ZX2 Decompression `<compress/zx2.h>`
 
 Source site: https://github.com/einar-saukas/ZX2
 
 Available: gbz80, z80, z80n, Rabbit
 
-
 ZX2 is a minimalist version of ZX1. It's intended to help compressing programs and data blocks so small that saving a few bytes in the decompressor itself can make a difference (for instance to create 1Kb demos).
 
 The compression tool is not supplied with z88dk, so you'll need to download and compile it from the upstream site linked above.
-
 
 ## ZX7 Decompression `<compress/zx7.h>`
 
@@ -61,7 +57,6 @@ C wrappers, including `__z88dk_callee` variants are available for all of the dec
 ## APLib Decompression `<compress/aplib.h>`
 
 Available: 8080, gbz80, z80, z80n
-
 
 [APLib](https://www.ibsensoftware.com/products_aPLib.html) is a general-purpose compression library written by Jørgen Ibsen, based on his aPACK executable compressor.
 
@@ -82,7 +77,6 @@ recommended that new projects use one of the ZX decompressors.
 Exomiser 2 decompression is available for +cpc only. The following function is provided:
 
     void cpc_UnExo(void *src, void *dest)
-
 
 This function is provided for legacy purposes only, and it isstrongly
 recommended that new projects use one of the ZX decompressors.

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 VTech Laser 350/500/700.
 
 # Hardware summary
@@ -49,7 +51,6 @@ To load and run the file enter:
 
 In addition to Mame, [laser500emu](https://nippur72.github.io/laser500emu/) is available. To load a file in this web based emulator, drag and drop the generated ".bin" file onto the display and then type run to start.
 
-
 # Features
 
 ## Generic console
@@ -84,7 +85,6 @@ This mode is only available when using sccz80 as the compiler.
 To compile:
 
     zcc +laser500 -fp-mode=mbf32 fp.c -lmbf32
-
 
 # Reference
 

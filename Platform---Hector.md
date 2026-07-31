@@ -1,4 +1,16 @@
+<!-- draft:verified -->
+
 # Micronique Hector
+
+## Smoke tests (this tree)
+
+| Recipe | Result |
+|--------|--------|
+| `zcc +hector -clib=hector1 -create-app` | **OK** — `.k7` produced |
+| `zcc +hector -clib=hectorhr -create-app` | **OK** — appmake `+hector` ran |
+| `zcc +hector -clib=interact` | 8080 Interact variant in cfg (not smoke-tested here) |
+
+New target in changelog **v2.4**.
 
 There are many models in the range, the following have been tested.
 
@@ -10,7 +22,6 @@ There are many models in the range, the following have been tested.
 * 112x77 px display with 4 colours / 8 available
 * sn76477 sound generator (unsupported)
 
-
 ## Hector HR / Hector HRX
 
 * Z80 @ 5Mhz
@@ -18,7 +29,6 @@ There are many models in the range, the following have been tested.
 * 16kb ROM
 * 240x226px display with 4 colours / 8 available
 * sn76477 sound generator (unsupported)
-
 
 ## Classic library support (`+hector`)
 
@@ -43,7 +53,6 @@ There are many models in the range, the following have been tested.
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
-
 
 # Compilation
 
@@ -102,7 +111,6 @@ if ( (maxx % 4) == 0 ) maxx = maxx/4; else maxx - (maxx/4)-1;
 # Issues
 
 * The target is untested against other models in the range
-
 
 # Links
 

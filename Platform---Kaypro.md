@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 #  Kaypro
 
 The Kaypro computers are CP/M compatible, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.
-
 
 ## Kaypro II (and other 83 models)
 
@@ -32,7 +33,4 @@ Example compile line:
     zcc  +cpm -subtype=kaypro84 -create-app program.c
 
 A .dsk file in Kaypro format is produced. This can be loaded into an emulator or transferred onto a physical disc as required.
-
-
-
 

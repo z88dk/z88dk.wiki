@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: imported-external
-  audience: both (RC2014-focused)
-  source-wiki: https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK
-  import-date: 2026-07-30
-  note: keep RC2014-specific detail here; link into z88dk wiki spine for install/compilers
--->
+<!-- draft:imported-external -->
 
 [__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, gbz80, z80, z180 (ez80), z80n and Rabbit processors.
 

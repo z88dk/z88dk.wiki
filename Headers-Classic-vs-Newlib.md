@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: A/C
-  verified-date: 2026-07-30
-  truth: include/, include/_DEVELOPMENT/, lib/config CLIB -isystem lines
--->
+<!-- draft:verified -->
 
 # Headers: classic and newlib
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Not Yet Supported Targets
 
 ![](images/platform/retro.gif)
@@ -12,7 +14,6 @@ Links are provided to help in studying them.
 
 COS (Cassette Operating System) support is missing, but this machine can be used with the generic CP/M port.
 
-
 ##### LINK 480Z
 
 ROS (Resident Operating System) was mostly compatible to COS, a resident BASIC interpreter was available as well as CP/M on the expanded systems.
@@ -25,14 +26,12 @@ Self-built computer project invented by a HAM radio group in Berlin.
 
 [www.ac1-info.de](http://www.ac1-info.de/)
 
-
 ### ACCESS / ACTRIX
 
 Transportable computer (like OSBORNE, KAYPRO and OTRONA)
 
 http://www.old-computers.com/museum/computer.asp?st=1&c=359
 https://en.wikipedia.org/wiki/Actrix_(computer)
-
 
 ### Amstrad
 
@@ -46,28 +45,23 @@ Great Graphical OS: 'Roseanne'
 
 Great Graphical OS: 'Roseanne'
 
-
 ##### PDA 600
 
 A pen-pad computer.  [Old rusty page with little technical insights](http://homepage.bg.bib.de/~bibhot/pda600/)
 
 < 1 million units sold.
 
-
 ### Argo (USSR)
 
 The MESS emulator emulates it, another Russian computer with the same name existed but it was a zx Spectrum clone.
-
 
 ### M.A.I. Basic Four series
 
 [M.A.I. S10 Basic Four](http://www.obsoletecomputermuseum.org/mai/)
 
-
 ### BCS 3
 
 [Eckard Shiller's BCS microcomputers](http://hc-ddr.hucki.net/wiki/doku.php/homecomputer:bcs3)
-
 
 ### Bull Micral P2
 
@@ -75,14 +69,11 @@ Luggable CP/M computer used by the French Gendarmerie, probably generating a Tel
 
 [Technical detail and ROM images at altoma.re](https://altoma.re/docs/micral-p2/)
 
-
 ### Casio FX-9000P
-
 
 ### Compucorp 600 Series
 
 Proprietary operating system
-
 
 ### Datec
 
@@ -91,10 +82,7 @@ Proprietary operating system
 NSC-800.   Battery powered, raised membrane keyboard with audio feedback (numpad and 11PF keys), 2 LCD text lines (40 columns), barcode reader, rs232, BASIC interpreter.
 48K->504K RAM
 
-
 ### Epson
-
-
 
 ##### QX-10
 
@@ -107,7 +95,6 @@ This is a z80 based clone of the "Specialist" russian computer (in turn built ar
 
 [The Erik computer on the Micko's WIP blog](http://micko-wip.blogspot.it/2008_03_01_archive.html)
 
-
 ### Fujitsu
 
 ##### FM-16 Beta
@@ -117,7 +104,6 @@ Already supported as a CP/M system but deserving specific extras
 ##### Micro 16s
 
 Already supported as a CP/M system but deserving specific extras
-
 
 ### GSX-80 - CP/M Graphics Extension
 
@@ -131,14 +117,11 @@ In the GSX documentation a GDOS software substrate is mentioned, but it leads to
 GSX (Graphics System eXtension) is a set of 32 "system calls" that get added to the BDOS and BIOS calls of a CP/M system, thus "extending" it (like CP/NET extends CP/M to provide Local Area Network capabilities).
 It was available for CP/M (both 2.2 and 3.1), CP/M-86 (2.2 and 3.1), and MS-DOS and sort of portable, depending on the device drivers affinity.  The skeleton driver was built around the "Tektronix 4010" graphics terminal showing that any CP/M computer could virtually be capable of graphics if improved.   GSX eventually evolved into a GUI called GEM.
 
-
-
 [GSX Programmer's Guide](http://bitsavers.trailing-edge.com/pdf/digitalResearch/gsx/GSX-80_Graphics_Extension_Programmers_Guide_Nov82.pdf)
 
 [GSX described in the John Elliott's web site](http://www.seasip.info/Cpm/gsx.html)
 
 [At bottom of this page in z80.de, GSX unofficial disassembly + others](http://www.cpm.z80.de/roche)
-
 
 ##### Epson QC-10 / QX-10 / QX-16
 
@@ -155,8 +138,6 @@ CP/M portable systems
 #### Janos Escort C1100
 
 #### Janos Escort C2100
-
-
 
 ##### Kyber Minus
 
@@ -182,8 +163,6 @@ http://www.old-computers.com/museum/computer.asp?c=211&st=1
 
 #### SKS 252 Pico
 
-
-
 ##### Ontel Amigo / Cortex C/WP
 
 [An article..  yes it is greek !](http://www.retrovisions.gr/inv/topic/2481-%CF%80%CE%B1%CF%81%CE%BF%CF%85%CF%83%CE%AF%CE%B1%CF%83%CE%B7ontel-amigo-cwp-cortex/)
@@ -199,9 +178,7 @@ Z80 or 8085 ??
 CP/M computer in a briefcase.
 40x12 plasma screen
 
-
 ##### Sperry Univac UTS series
-
 
 ##### Televideo Teletote I
 
@@ -221,7 +198,6 @@ CP/M computer in a briefcase.
 
 [MALLARD BASIC (for the PCW-8000 series) page, on its bottom GSX stuff is attached](http://www.fvempel.nl/basic.html)
 
-
 ### Husky Hunter
 
 [Wikipedia page about the Husky Hunter](http://en.wikipedia.org/wiki/Husky_(computer))
@@ -236,13 +212,9 @@ CP/M computer in a briefcase.
 
 _No way to load software onto the machine using Mame_
 
-
 ### Self Built ISA board for the IBM PC
 
 [Gyro adds a homebrew Z-80 to his 486 PC..](http://www.cryogenius.com/hardware/z80board/)
-
-
-
 
 ### Luxor
 
@@ -251,7 +223,6 @@ The ABC800 support is still at an earlier stage.  Target specific extensions cou
 ##### ABC802
 
 ##### ABC806
-
 
 ### Mael Idea
 
@@ -267,11 +238,9 @@ French 8085 computer with optional 256 x 256 high-res graphics
 
 [Discussion thread on forum.system-cfg.com (French)](https://forum.system-cfg.com/viewtopic.php?f=1&t=1184)
 
-
 ### Micro Office 100 / RoadRunner
 
 http://vintage-laptops.com/?page_id=48&lang=en
-
 
 ### NEC
 
@@ -308,7 +277,6 @@ This document about the display of the PC-8201 could be valid also for the PC-84
 Micronic 1000 is a handheld terminal with infrared port and a small LCD display, 8 lines by 20 characters (160x64 dots) based on an Hitachi HD61830 controller.
 Micronic was the UK subsidiary of Swedish Datronic AB; eventually Tandy acquired it.
 
-
 ### MUPID C2A2
 
 Austrian "BTX" Videotex decoder and full-fledged Z80 Computer with 128K RAM.
@@ -330,18 +298,15 @@ At 15:50: Embedding Z80 machine code into BTX pages:
 _The page must contain the bytes 1F 3C followed by a memory address, followed by a byte stream containing the program data, this gets loaded into RAM at the given location._
 _The byte 29 signals the end of the machine code stream and initiates the execution of the loaded program._
 
-
 ### MYCOM Z80-A
 
 Japan Electronics College MYCOMZ-80A. MC6845 based.
 
 Blocked on understanding tape format.
 
-
 ### Nuova Elettronica Z80NE
 
 [Z80NE WebSite](http://www.z80ne.com/)
-
 
 ### Philips P2000C
 
@@ -357,7 +322,6 @@ http://oldcomputers-ddns.org/public/pub/rechner/philips/p2000c/index.html
 
 As of 2026, there seems to be no emulator for this machine yet.
 
-
 ### Philips VideoWriter
 
 Word processor system using a Z80 clone CPU (Hitachi HD64180 or National Semiconductor NSC800N) and an unusual NCR 7250 video controller.
@@ -367,7 +331,6 @@ _"It should be noted that the VideoWriter appears to have the ability to run pro
 As of 2026, there seems to be no emulator for this machine yet.
 
 [Philips VideoWriter on Wikipedia](https://en.wikipedia.org/wiki/VideoWriter)
-
 
 ### SORD
 
@@ -397,9 +360,6 @@ Peaturing the PIPS spreadsheed as operating system, optional ROM could be added.
 
 ...Lots of infos at sapi.cz, [this is relevant](http://www.sapi.cz/sapi/doku2/mikrobasic.php)
 
-
-
-
 ##### Orion
 
 ##### Orion PRO
@@ -407,7 +367,6 @@ Peaturing the PIPS spreadsheed as operating system, optional ROM could be added.
 ### Conitec Datensysteme - PROF 80 / 180
 
 This one was compatible with the TRS80, but it'd be nice to add support for its GRIP (Graphical IO-Processor)
-
 
 ### Robotron / VEB Mikroelektronik
 
@@ -419,13 +378,11 @@ The [KCemu emulator](http://kcemu.sourceforge.net/) in another powerful and adva
 
 [Ulrich Zander](http://www.sax.de/~zander/index2h.html) hobby pages.   Lots of technical information and software.
 
-
 ##### K1520-Computer Standard
 
 Most of such systems were from Robotron, but some are from different manufacturers.
 
 [list of computers of the K1520 standard family](http://www.robotrontechnik.de/index.htm?/html/computer/k1520.htm)
-
 
 ##### BIC A5105
 
@@ -437,15 +394,11 @@ The "A 5105" mounts a uPD7220 clone, called U82720.  It normally had floppy disk
 
 [PC1715 page](http://www.robotrontechnik.de/html/computer/pc1715.htm) (a slightly compatible system)
 
-
-
 ##### Computerserie Mansfeld MPC (Mansfeld Prozess Controller)
 
 CP/M compatible, low and high resolution graphics might be supported
 
-
 [MPC related page](http://www.robotrontechnik.de/html/computer/mpc.htm)
-
 
 ##### UDOS Operating System
 
@@ -453,20 +406,17 @@ CP/M compatible, low and high resolution graphics might be supported
 
 ### Samsung
 
-
 ##### SPC-1500
 
 Very close to the Sharp X1 rather than to the SPC-1000
 
 [Korean website about SPC-1500](https://no-ssl.namu.wiki/w/SPC-1500) (if in trouble, use Google Translator)
 
-
 ### S-100 cards
 
 There's plenty of them, probably all the Z80 cards support CP/M, but there's space for native support here and there.
 
 A lot of expansions existed (video boards, I/O stuff, etc..): a possible approach is to provide tiny lib modules to link-in in a customized way.
-
 
 ### Sanyo
 
@@ -487,7 +437,6 @@ CP/M systems w/460x400 graphics capabilities.
 
 They featured two z80 CPUs, the latter meant for graphics operations.
 
-
 ### Sharp
 
 ##### PC-1600, PC-1600K
@@ -496,7 +445,6 @@ They featured two z80 CPUs, the latter meant for graphics operations.
     LH5803 / 1,30 MHz / for compatibility with PC-1500
     LU57813P / 0,3 MHz / auxiliary CPU
     32x156 pixel graphics
-
 
 ##### Sharp MZ-80B (MZ-2000)
 
@@ -511,7 +459,6 @@ The Sharp MZ80B is also partially supported natively using appmake extras to con
 Already supported as CP/M and S-OS systems but deserving specific extras.
 
 See above.
-
 
 #####  MZ-3500
 
@@ -534,7 +481,6 @@ Dual CPU, 8088 + Z80, 5.25 FDD,
 
 [Wikipedia page about the Avigo 10](http://en.wikipedia.org/wiki/Avigo)
 
-
 ### Telcon Zorba
 
 a.k.a.  Modular Computer Zorba
@@ -547,8 +493,6 @@ https://www.1000bit.it/js/web/viewer.html?file=%2Fad%2Fbro%2Fteleram%2Fteleram%2
 Teleram produced 3 CP/M compatible models:  3000, 4000 and 5000 respecively with 4, 8 and 16 rows LCD display.
 The display text oriented, 80 columns.
 
-
-
 ### Toshiba Pasopia / T100
 
 There were two models : the PA7010 with the T-BASIC built-in, and the PA7012 with the OA-BASIC built-in.
@@ -557,12 +501,9 @@ The optional 40-character by 8-line LCD display and battery-backed 16K and 32K R
 
 Already supported as CP/M and S-OS systems but deserving specific extras.
 
-
 ### Universal Data - UDI 500
 
 Two 3.5 inches drives, 40x8 LCD display, little information available.
-
-
 
 ### Video Technology
 
@@ -571,14 +512,12 @@ Two 3.5 inches drives, 40x8 LCD display, little information available.
 
 ##### Laser PC4
 
-
 ### Xerox
 
 #### 1810
 
 NSC800 (Z80 clone), CP/M.  The 1810 has an 80-character, three-line liquid crystal display with graphics ability as well as a built-in speaker phone, tape recorder, teletypewriter, text editor and a four-function calculator.
 When connected to the 1850 base station, it could run programs written for MS-DOS.
-
 
 ## Very small systems 
 
@@ -588,29 +527,23 @@ The platforms listed here could be supported in expanded versions only.
 https://github.com/thatoddmailbox/computer-emu
 https://thatoddmailbox.github.io/2019/02/04/computer
 
-
 ### Babbage-2nd
 
 The "Babbage-2nd" is a single-board Z80 computer designed by Mr. Aihara Takafumi.
 It is described in his book about IC circuits published by Gijutsu Hyoron Sha in 1986.
-
 
 ### Elettra Computer System
 
 This was a kit computer which was part of an electronics course sent via regular postal services.
 In Italy the course came by "Scuola Radio Elettra", in France it was known as "Eurotechnique".
 
-
-
 ### General Processor - Child Z
 
 [Child Z at computerhistory.it](http://www.computerhistory.it/index.php?option=com_content&view=article&id=46&Itemid=90)
 
-
 ### LLC-1 / LLC-2
 
 [A WEB page about the LLC-2](http://buebchen.jimdo.com/8-bit-selbstbau/llc2/)
-
 
 ### Dataman Designs MENTA
 
@@ -618,12 +551,10 @@ In Italy the course came by "Scuola Radio Elettra", in France it was known as "E
 
 [MENTA page in old-computers.com](http://old-computers.com/MUSEUM/computer.asp?st=1&c=1277)
 
-
 ### MultiTech - Micro-Professor MPF-I
 
 [MPF-I on Wikipedia](http://en.wikipedia.org/wiki/Micro-Professor_MPF-I)
 20 'characters' on 7 segments LED display, 8K ROM monitor, 4K RAM, 49 keys keyboard
-
 
 ### Martin Research
 
@@ -631,9 +562,7 @@ In Italy the course came by "Scuola Radio Elettra", in France it was known as "E
 
 1977, Base Configuration: Z80 CPU, 4K RAM, 1K ROM, LED readout, integral hex keypad, EROM programmer, power supply
 
-
 ### Practice Z80
-
 
 ### Protec Pro-80
 
@@ -645,7 +574,6 @@ In Italy the course came by "Scuola Radio Elettra", in France it was known as "E
 
 ### SLC-1
 
-
 ### Talking Electronics TEC-1
 
 [TEC-1 on Wikipedia](http://en.wikipedia.org/wiki/TEC-1)
@@ -653,8 +581,6 @@ In Italy the course came by "Scuola Radio Elettra", in France it was known as "E
 ### YS-6464A
 
 Shinko Sangyo YS-6464A
-
-
 
 ### SHARP SM-B-80T
 
@@ -681,7 +607,6 @@ VEB Polytechnik
 There is plenty of them (more or less historical).
 [List of Boards, Modules and Sub-Systems at www.z80.info](http://www.z80.info/z80bms.htm)
 
-
 ## Z80 add-on boards / Mixed CPU systems
 
 ### Computer Designed Systems - Adviser Micro Plus
@@ -694,13 +619,9 @@ Already supported as CP/M but deserving specific extras (graphics, native access
 
 Possibly the Korean Sambo (Trigem) Busicom (SE-6003) is a clone of such configuration.
 
-
-
 ### Applix 1616
 
 The main CPU is a Motorola 68000 but the disk controller CPU can be activated to run software.
-
-
 
 ### Atari 1600
 
@@ -712,13 +633,11 @@ Already supported as a CP/M machine but deserving specific extras
 
 Already supported as CP/M but deserving specific extras
 
-
 ### Commodore 64
 
 Already supported as CP/M but deserving specific extras
 
 [Article about the C64 CP/M cartridge](http://www.mos6502.com/commodore-tech-corner/running-cpm-on-the-c64)
-
 
 ### Data Tecnology Industries / GNAT
 
@@ -779,7 +698,6 @@ Baby Blue Z80 coprocessor card for the IBM PC
 This one had an optional i8088 add-in board and nice CP/M graphics extensions.
 GDOS is mentioned: is it the same of the GSX ?  Doesn't seem so.
 
-
 [NorthStar Graphics CP/M](https://archive.org/stream/bitsavers_northstaravantageGraphicsCPMPreface1982partial_4535300/North_Star_Advantage_Graphics_CPM_Preface_1982_partial#page/n0/mode/2up)
 
 [NorthStar Addendum to Graphics CPM Preface](https://archive.org/details/bitsavers_northstaradumtoGraphicsCPMPreface_1780469)
@@ -801,11 +719,9 @@ Z80C (CP/M) + 8088 CPU, high rez graphics.
 https://opencores.org/projects/vg_z80_sbc
 http://www.retroarchive.org/cpm/cdrom/SIMTEL/SIGM/VOLS000/VOL026/VEGAS.ASM
 
-
 ### Xerox 1850
 
 Z80 & 8088 dual CPU, CP/M
-
 
 ## Gaming consoles
 
@@ -833,17 +749,11 @@ There's plenty of pieces of history which can be insanely twisted,  out there..
 
 ## Various
 
-
 #### CIDCO MailStation (AKA Mivo)
-
 
 [CIDCO MailStation on Wikipedia](http://en.wikipedia.org/wiki/Cidco_MailStation)
 
 [A WEB page related to the CIDCO MailStartion insights and firmware replacement](http://www.fybertech.net/mailstation/)
 
 Probably > 120000 units sold.
-
-
-
-
 

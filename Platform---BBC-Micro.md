@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  BBC Micro (Z80 expansions)
 
 ## Classic library support (`+cpm -subtype=bbc`, `+cpm -subtype=bbctorch`)
@@ -23,19 +25,15 @@
 
 The BBC Micro computers are CP/M compatible, so the [same base library](Platform---CPM) can be used.
 
-
 ### Command Line
 
 To create a single side disk image (.SSD) for the Acorn CP/M:
 
     zcc  +cpm -subtype=bbc -create-app program.c
 
-
 To create a double side disk image (.DSD) for the Torch CPN:
 
     zcc  +cpm -subtype=bbctorch -create-app program.c
-
-
 
 ### Emulator hints
 
@@ -45,8 +43,6 @@ To create a double side disk image (.DSD) for the Torch CPN:
 
 For the Acorn Z80 a CP/M system disk is required, the Acorn Z80 CPU must be enabled.
 
-
 Vice versa, the Torch Z80 CPU requires the MCP ROM module, it can be configured manually but a startup script should be available too.
 To run the operating system, enter *CPN.
-
 

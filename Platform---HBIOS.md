@@ -1,15 +1,8 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: D
-  verified-date: 2026-07-30
-  truth: lib/config/hbios.cfg; target tree under libsrc
--->
+<!-- draft:verified -->
 
 # Platform — HBIOS
 
 `+hbios` — configuration file `lib/config/hbios.cfg`.
-
 
 ## Purpose
 
@@ -40,7 +33,6 @@ zcc +hbios -clib=sdcc_iy -vn hi.c -o hi -create-app
 
 - `lib/config/hbios.cfg`
 - `libsrc/target/hbios/`
-
 
 ## Always verify
 

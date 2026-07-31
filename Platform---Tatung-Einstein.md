@@ -1,10 +1,11 @@
+<!-- draft:imported -->
+
 # Machine Specifications
 
 * CPU: Z80 @ 4Mhz
 * VDP: TMS9929A, 16k VRAM + TK-02 (MC6845 with 2k VRAM), V9938 (Einstein 256)
 * PSG: AY-3-8910
 * RAM: 64k
-
 
 ## Classic library support (`+cpm -subtype=einstein`, `+cpm -subtype=einstein256`)
 
@@ -60,7 +61,6 @@ And your program will start.
 Alternatively, you can omit -create-app and use the [EDIP program](http://www.einstein.talktalk.net/edip.html) to create a bootable disc image.
 
 Be sure to create upper case files to make them readable by the Einstein operating system.
-
 
 ### Native console output control codes
 

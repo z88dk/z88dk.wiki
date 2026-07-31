@@ -1,6 +1,6 @@
+<!-- draft:imported -->
 
 ![](images/platform/sharplogo.gif)
-
 
 # Quick start (MZ-80K/700/1500 series)
 
@@ -10,12 +10,9 @@
 
     zcc +mz -subtype=ansi -lm -o adventure -create-app -pragma-define:REGISTER_SP=0xd000 adv_a.c
 
-
 This command will build a .MZT tape image (also known as MZF or M12).
 
 It is possible to choose a full VT/ANSI emulation or a tiny console support.
-
-
 
 # Sharp MZ-80B / MZ-2000 series
 
@@ -23,19 +20,16 @@ This group of systems features a different way to access to the I/O devices (the
 
 At the moment the differences are managed by the 'appmake tool', by patching the resulting code and encoding the audio output in the proper way:
 
-
     zcc +mz -create-app -startup=2 -Cz--audio -Cz--mz80b -Cz--src -Cz700 -Cz--dst -Cz80b program.c
 
 -- or -- (to produce only the intermediate file)
 
     zcc +mz -create-app -startup=2 -zorg=24576 -Cz--dst=80B program.c
 
-
 To load the program the SB-1510 monitor must be in memory, this is normally part of the BASIC boot tape, just enter the 'MON' (or 'MONIT') command to activate it, load the program with the 'L' command, then type 'J' to jump (default address is 1200 hexadecimal).
 A valid alternative for '-zorg' is 24576, in this case use 6000 hex for 'J'.
 
 Note that only the WAV audio version will be altered by the patching process, the intermediate .MZT file will not work with the MZ80B.
-
 
 # Sharp MZ-800
 
@@ -46,7 +40,6 @@ No special patches are required, since the key entry points are present in the o
 
 To run the program, first load the MZ-5Z009 interpreter (or a compatible one) and enter 'BYE' to activate the MONITOR.
 To get the program from tape, use the 'L' command, followed by 'G6000' to run it.
-
 
 # CP/M
 
@@ -64,13 +57,11 @@ Floppy disk image file for MZ-800 or MZ-700 with MZ-1U06
 
 The older MZ-80 models keep the expansion system silent, to boot from disk type "FD" or "F" depending on the MONITOR version.
 
-
 # Appmake extras
 
 The appmake tool is capable to create an audio version of the output program, ready for the original cassette player.   
 
     zcc +mz -subtype=ansi -lm -o adventure -create-app -Cz--audio -Cz--fast adv_a.c
-
 
 Appmake can also be run in "dumb" mode to generate the corresponding audio track of external programs, in the following example a tweaked fast audio track is generated for 'program.mzt':
 
@@ -85,7 +76,6 @@ More options:
 
 --fast   speeds up loading time, *experimental* if in use with "--mz80b"
 
-
 Overview:
 
  | Machine | (normal) | --fast   | --turbo  | --mz80b | 
@@ -99,7 +89,6 @@ Overview:
 (1) MZ800 only in MZ700 mode
 
 (2) for the MZ80B, patching is needed.
-
 
 	
 	Example on how to use the experimental patching options to convert external binary programs.
@@ -135,15 +124,12 @@ Overview:
 	Info: Patching location 32c3, opcode 'cd', address $1fd0->$871
 	Info: Patching location 32c3, opcode 'cd', address $1fd0->$871
 
-
 Many thanks to Fabrizio Freudiger for testing the appmake results on the real computers.
-
 
 # Hints on the Sharp MZ emulators
 
 There's a known issue with an old Sharp MZ emulator (MZ700WIN).
 If you experience problems, try running the program under a different emulator or an updated version.
-
 
 # Links
 

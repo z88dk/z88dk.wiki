@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # 3D function drawing
 
 This program will display the cos(x²+y²) function using the z-buffer algorithm.
@@ -32,10 +34,7 @@ char z,buf;
 
 ```
 
-
-
 ## Running on the Amstrad CPC
-
 
 #### Basic environment
 
@@ -45,9 +44,7 @@ Compile it with the following command:
 
 It will make a file named "coswave.cpc", producing the following output:
 
-
 {{examples:snippets:cpc_base.gif|}}
-
 
 #### CP/M 2.X and CP/M Plus
 

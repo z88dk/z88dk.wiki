@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  Visual Technology - Visual 1050
 
 ## Classic library support (`+cpm -subtype=v1050`)
@@ -27,7 +29,6 @@ The Visual 1050 is CP/M compatible, so the [same base library](Platform---CPM) c
 
 Library extras include the high resolution graphics support (640x300).
 
-
 ### Command Line
 
     zcc  +cpm -subtype=v1050 -create-app program.c
@@ -51,7 +52,6 @@ For 160x75 lowres graphics, use `-lgfx1050udg`, and call `clg()` to activate the
 ### Native terminal ESC sequences
 
 The Visual 1050 is natively able to work in VT100 mode, but the overall behavior is sightly different than when using the VT-ansi libraries.
-
 
 ### Emulator hints
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Snap usage
 
 Snaps for z88dk are now available on the Snap store. The version tracks the latest source code (and is built on every change). To install:
@@ -13,5 +15,4 @@ All commands within a snap are namespaced which means that by default to launch 
     sudo snap alias z88dk.z88dk-appmake z88dk-appmake
 
 And so on, for all the commands that you want to use.
-
 

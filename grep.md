@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 # GREP tool
 
 This 'grep' command implementation is a piece of history.   It was originally developed for the PDP-11 and then ported to several targets (CP/M, VAX, earlier MS DOS compilers, etc..).  Due to the very simple operating systems it had run on, some of its earlier implementations included internal tricks to simulate the file redirection and other similar workarounds which inspired some z88dk feature.
-
 
 ```
 
@@ -148,8 +149,6 @@ int cflag=0, fflag=0, nflag=0, vflag=0, nfile=0, debug=0;
 char *pp, lbuf[LMAX], pbuf[PMAX];
 
 extern char *cclass(), *pmatch();
-
-
 
 /*** Main program - parse arguments & grep *************/
 main(argc, argv)
@@ -703,7 +702,6 @@ Flags are single chars preceeded by '-':
  -v   Only print non-matching lines
 
 The file_list is a list of files 
-
 
 The file name is normally printed if 
 there is a file given.

@@ -1,9 +1,10 @@
+<!-- draft:imported -->
+
 # Research Machines RM-380Z
 
 * Z80 @4Mhz
 * 64k RAM (56k TPA)
 * 80x24 character based display
-
 
 ## Classic library support (`+cpm -subtype=x820`)
 
@@ -31,7 +32,6 @@
     zcc +cpm -subtype=rm380z program.c -create-app
 
 Will create a raw disc image suitable for use by CP/M
-
 
 # Emulator hints
 

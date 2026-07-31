@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 ## Homelab 2
@@ -47,7 +49,6 @@ The font is fixed in the machine ROM and only supports upper-case characters. Ma
 characters are available within the character set.
 
 ![](images/platform/homelab2_charset.png)
-
 
 # Links
 

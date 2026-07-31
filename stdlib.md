@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # STANDARD LIBRARY (stdlib.h)
 
  | | |
@@ -97,22 +99,17 @@ Equivalent to *exit(15)*
 
 Wait for a period of time measured in seconds.
 
-
 ## void csleep(int)
 
 Wait for a period of time measured in centiseconds.
-
 
 ## void msleep(int)
 
 Wait for a period of time measured in milliseconds.
 
-
 ## void t_delay(int)
 
 Accurate CPU T_STATE delay (min 141 T)
-
-
 
 ## int getopt(int nargc, char **nargv, const char *ostr)
 
@@ -143,7 +140,6 @@ Returns the absolute value of its integer argument.
 ## long labs(long n)
 
 Returns the absolute value of its long argument.
-
 
 # Non-Standard Additions
 
@@ -199,12 +195,9 @@ Reads the little endian word stored at the address specified and returns the res
 
 Return the integer square root of *n*. Where *n* is less than 16384.
 
-
-
 # Z88 Only
 
 ## int system(char *s)
 
 Executes a CLI command, details of the format of the supplied string can be found at  http://www.worldofspectrum.org/z88forever/dn327/stdiocli.htm
-
 

@@ -1,6 +1,6 @@
+<!-- draft:imported -->
+
 # CODE SNIPPETS
-
-
 
 ## Platform Independent
 
@@ -70,12 +70,9 @@
 
 *  [Opus Discovery disk transfer on tape, parallel or RS232](examples/snippets/zxspectrum/opusdump)
 
-
-
 ## Grundy NewBrain
 
 *  [Seeking the disk directory](examples/snippets/newbrain/nbdir)
-
 
 ## Enterprise 64/128
 

@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: new user primary
-  phase: A
-  verified-date: 2026-07-30
-  truth: smoke tests +cpm/+test classic world.c; +cpm -clib=new|sdcc_iy hi.c; bin/zcc
--->
+<!-- draft:verified -->
 
 # Getting started
 

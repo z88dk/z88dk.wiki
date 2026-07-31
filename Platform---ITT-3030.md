@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  ITT-3030
 
 ## Classic library support (`+cpm -subtype=itt3030`)
@@ -23,16 +25,13 @@
 * [ ] Interrupts
 * [ ] RS232
 
-
 The ITT-3030 computers are CP/M compatible, so the [same base library](Platform---CPM) can be used.
-
 
 ### Command Line
 
     zcc  +cpm -subtype=itt3030 -create-app program.c
 
 A .dsk disc image (containing a .COM file) will be created as a result.
-
 
 ### Emulator hints
 

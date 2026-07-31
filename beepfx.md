@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # BEEPFX.C
 
 {{libnew:examples:beepfx.png?316|beepfx}}
@@ -133,5 +135,4 @@
 	      }
 	   }
 	}
-
 

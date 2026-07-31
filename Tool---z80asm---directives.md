@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Directives
 [[Top](Tool---z80asm)]
 
@@ -308,7 +310,6 @@ The expressions can use:
 - the constants `pi` and `e`
 - the operators + - \* / \*\* (power)
 - the functions sin cos tan asin acos atan atan2 sinh cosh tanh asinh acosh atanh log log10 log2 exp exp2 pow sqrt cbrt ceil floor trunc round abs hypot fmod
-
 
 ### FPP expression
 

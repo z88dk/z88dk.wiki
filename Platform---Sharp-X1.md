@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware Summary
 
 * z80a @ 4MHz
@@ -7,7 +9,6 @@
 * AY8910
 
 This machine can run software natively (`+x1`), via CP/M (`+cpm -subtype=x1`) and SOS (`+sos`)
-
 
 ## Classic library support (`+x1`)
 
@@ -37,7 +38,6 @@ This machine can run software natively (`+x1`), via CP/M (`+cpm -subtype=x1`) an
 * [x] Interrupts
 * [ ] RS232
 
-
 # Quick start
 
 Two sets of memory configuration are supported for the X1: an "allram" configuration and a configuration where the IPL is paged in. The latter configuration should be useful for creating disc menu launchers.
@@ -50,9 +50,7 @@ IM2 mode (org address = 32768 or more):
 
     zcc +x1 -create-app -subtype=im2 -zorg=`<address>` -lm adv_a.c
 
-
 An autoboot d88 disk image (.d88 extension) is created automatically by appmake.
-
 
 ## Generic console
 

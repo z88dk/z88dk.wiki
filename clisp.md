@@ -1,16 +1,16 @@
+<!-- draft:imported -->
+
 # CLISP.C
 
 {{libnew:examples:clisp.png?312|clisp}}
 
 Campus Lisp is a lisp interpreter with an optional scheme dialect selectable at compile time ("-DSCHEME").  It was written by Hirotsugu Kakugawa and expanded by Stefano Bodrato.
 
-
 *  [Source Code](https://github.com/z88dk/z88dk/tree/master/examples/clisp)
 
 *  [Language Specification](Language Specification)
 
 *  [Examples](Examples)
-
 
 Unfortunately there is no mechanism to save and load defined words so it's best to run on a system that can save and load state.
 
@@ -29,7 +29,6 @@ All of this doesn't matter too much at this point as the first step is to find o
 The zx's library configuration file **clib_cfg.asm** is found in {z88dk}/libsrc/_DEVELOPMENT/target/zx.
 
 The defaults select most of the smallest options.  We'll make two changes:
-
 
 *  ** defc CLIB_OPT_PRINTF = $1200 **.  A search through the [clisp source](libnew/examples/clisp/source) reveals that printf only uses %s and %ld.
 
@@ -73,14 +72,12 @@ The program does not use malloc, it does not register functions with atexit() an
 	#pragma output CLIB_MALLOC_HEAP_SIZE = 0    // not using malloc
 	#pragma output CLIB_STDIO_HEAP_SIZE  = 0    // not opening files
 
-
 These pragmas have been added to the [source code](libnew/examples/clisp/source) already.
 
 ### The Compile Part 1
 
 	
 	zcc +zx -vn -startup=41 -clib=new clisp.c -o clisp
-
 
 A directory listing afterward:
 
@@ -89,13 +86,11 @@ A directory listing afterward:
 	21,549 clisp_CODE.bin
 	   510 clisp_DATA.bin
 
-
 Since the compressed ROM model is being used, the DATA section must be compressed and appended to the CODE section to generate the rom image.  At startup, the crt will decompress that section into RAM before main is called so that the program will have its variables properly initialized before starting.
 
 	
 	zx7 clisp_DATA.bin
 	copy /B clisp_CODE.bin+clisp_DATA.bin.zx7 clisp_if2.img
-
 
 (windows 'copy' is used to concatenate the two files)
 
@@ -107,7 +102,6 @@ A directory listing shows:
 	   510 clisp_DATA.bin
 	   341 clisp_DATA.bin.zx7
 	21,890 clisp_if2.img
-
 
 The next step would be to create a blank 16k ROM binary and insert the cartridge image into that at address 0 but perhaps you've already noticed that our image file is more than 16k and will not fit.
 
@@ -135,7 +129,6 @@ To make these changes, the following pragmas are added to the source:
 	#pragma output CRT_ORG_CODE = 28000
 	#pragma output CRT_ORG_DATA = 50497
 
-
 (these pragmas are already present in the [source code](libnew/examples/clisp/source) but they have been commented out)
 
 Recall that **CRT_ORG_BSS** is -1 by default.  This means BSS will follow DATA but a separate binary will be output by the assembler.
@@ -145,14 +138,12 @@ Compile again:
 	
 	zcc +zx -vn -startup=41 -clib=new clisp.c -o clisp
 
-
 Directory listing:
 
 	
 	13,505 clisp_BSS.bin
 	21,474 clisp_CODE.bin
 	   510 clisp_DATA.bin
-
 
 You'll note the CODE section has shrunk somewhat.  Now that the ORG has moved away from address 0, the crt is no longer supplying z80 restarts in the first 100 bytes of memory.
 
@@ -162,7 +153,6 @@ Form the image by appending the compressed DATA section to the CODE section:
 	zx7 clisp_DATA.bin
 	copy /B clisp_CODE.bin+clisp_DATA.bin.zx7 clisp_if2.img
 
-
 Directory listing:
 
 	
@@ -171,7 +161,6 @@ Directory listing:
 	   510 clisp_DATA.bin
 	   345 clisp_DATA.bin.zx7
 	21,819 clisp_if2.img
-
 
 "clisp_if2.img" is what needs to be stored at address 28000 and the program is started by jumping to that address.
 
@@ -195,19 +184,16 @@ The goal is still to generate a cartridge but we have a binary that can be loade
 	
 	appmake +zx
 
-
 There are many options to specify what sort of tap file is being created.  We'll use a straightforward basic loader.  When using the basic loader we do have to make sure the code being loaded is not located so far down in memory that basic is unable to operate.  28000 leaves plenty of room for the basic loader to run.
 
 	
 	appmake +zx --binfile clisp_if2.img --org 28000 --blockname clisp
-
 
 Directory listing:
 
 	
 	21,819 clisp_if2.img
 	21,899 clisp_if2.tap
-
 
 The tap file is ready to go!
 
@@ -218,13 +204,11 @@ The moment of truth has come.  Compress the binary image and see if it fits in 1
 	
 	zx7 clisp_if2.img
 
-
 Directory listing:
 
 	
 	21,819 clisp_if2.img
 	11,187 clisp_if2.img.zx7
-
 
 zx7 has managed to compress the image from 21k to 11k which fits into a 16k cartridge easily!
 
@@ -252,7 +236,6 @@ A short asm program at address 0 can uncompress this image and start it:
 	
 	   BINARY "clisp_if2.img.zx7"
 
-
 (notice that code is not assigned to any sections nor is a memory map specified.  code and data will appear in the resulting binary in the order they are encountered by the linker; this is the same behaviour as in assemblers that do not support sections)
 
 Save as "clisp_if2.asm".
@@ -263,7 +246,6 @@ To assemble this program run:
 
 	
 	z80asm -b -lc:\z88dk\libsrc\_DEVELOPMENT\lib\sccz80\zx.lib clisp_if2.asm
-
 
 "asm_dzx7_standard" is a library routine so the assembler must be told where to find the library.  You may need to change the path if z88dk was installed in a directory other than "c:\z88dk".
 
@@ -276,7 +258,6 @@ Directory listing:
 	11,373 clisp_if2.obj
 	   392 clisp_if2.sym
 
-
 The output binary is "clisp_if2.bin" and this bit of code is run from address 0, which is where the spectrum will begin executing a cartridge.
 
 A 16k ROM cartridge needs to be generated.  [APPMAKE](appmake) can manipulate binaries too:
@@ -286,19 +267,16 @@ Create a blank 16k ROM:
 	
 	appmake +rom -s 16384 -o if2_blank.rom
 
-
 Insert "clisp_if2.bin" into this rom at address 0:
 
 	
 	appmake +inject -b if2_blank.rom -i clisp_if2.bin -s 0 -o if2_clisp.rom
-
 
 Directory listing:
 
 	
 	16,384 if2_blank.rom
 	16,384 if2_clisp.rom
-
 
 And that's our cartridge ROM: "if2_clisp.rom"
 
@@ -329,7 +307,6 @@ sdcc can be used to compile the program as well.  If the sdcc_iy library is used
 
 	
 	zcc +zx -vn -startup=41 -SO3 -clib=sdcc_iy --max-allocs-per-node200000 clisp.c -o clisp
-
 
 "-SO3" enables the [aggressive peephole rules](temp/front#sdcc2) that reduces code size but might also cause incorrect code to be generated.  It's optional so it can be removed.
 

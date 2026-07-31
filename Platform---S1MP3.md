@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * ATJ2085 @ 25 Mhz?
@@ -37,7 +39,6 @@ This command will create a .bin image suitable for use with s1mulator.
 ## Notes about the port
 
 The port has been derived from a version of s1sdk that was found on archive.org. It has not been tested on real hardware.
-
 
 ### Technical notes
 

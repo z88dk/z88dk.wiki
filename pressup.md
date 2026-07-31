@@ -1,7 +1,6 @@
-	
-	
-	
-	/* Press-up game...
+<!-- draft:imported -->
+
+/* Press-up game...
 	       pressup `<options>`
 	  where `<options>` may include
 	       -f      Machine goes first
@@ -360,5 +359,4 @@
 	  }
 	
 	
-
 

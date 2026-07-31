@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Creating Libraries
 
 z88dk will link a C/asm program against libraries, only pulling out functions that are actually used by the program which is exactly what you want, especially as your library grows! It is a very good idea to write all your functions in asm. Library code should be as optimal as possible so that we can get at that "90% of execution time in asm and 10% in C" thing to maximize performance). C programs will be able to call these asm subroutines no problem as long as the header file tells the compiler how to do it and the asm file collects the C parameters in the way specified in the header file.
@@ -10,7 +12,6 @@ z88dk will link a C/asm program against libraries, only pulling out functions th
 
 ### PUBLIC and EXTERN
 
-
 *  PUBLIC and EXTERN are about controlling scope across user files, not libraries.  If the user program is spread across two files, 'PUBLIC name' will cause the assembler label 'name' to become global and therefore visible in the other file if an "EXTERN name' is added in the second file.
 
 For example, the beginning of [this](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/sprites/sp1_IterateSprChar_callee.asm?view=markup) asm function looks like:
@@ -20,7 +21,6 @@ For example, the beginning of [this](https://raw.githubusercontent.com/z88dk/z88
 	    6 PUBLIC ASMDISP_SP1_ITERATESPRCHAR_CALLEE
 	    7 
 	    8 EXTERN l_jpix
-
 
 The library function name and entry point is PUBLIC.
 An asm constant I want made globally visible is PUBLIC when this library function is used.
@@ -34,7 +34,6 @@ To compile a library you can use this command:
 	
 	z80asm -d -ns -nm -Mo -xlibname @file.lst
 
-
 where 'file.lst' contains a list of asm functions to include in the library.
 
 Example code snippet from "[/z88dk/libsrc/sprites/software/sp1/spectrum.lst](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum.lst?view=markup)"
@@ -46,12 +45,9 @@ Example code snippet from "[/z88dk/libsrc/sprites/software/sp1/spectrum.lst](htt
 	spectrum/sprites/sp1_AddColSpr_callee
 	...
 
-
 This would add the asm functions "_sp1_struct_cs_prototype.asm", etc to the library created "libname.lib".
 
-
 To compile a C program using this library you'd add "-llibname" to the compile command.  You may have to add some path info if the lib is not located in the place z88dk expects to find it (z88dk/lib/clibs).
-
 
 The header file is for the C compiler and indicates what functions are in the library and what linkage to use when calling them (linkage is how the parameters are passed to the function).
 
@@ -67,8 +63,6 @@ A header file would look something like:
 	extern void __LIB__ init(void);
 	
 	#endif
-
-
 
 The `__LIB__` qualifier will cause the C compiler to translate these header functions into sequences of "LIB myfunc", "LIB init", etc so that the linker will know those references are for library functions.  The C compiler will generate code like "call myfunc" and "call init" to call these functions.
 
@@ -98,13 +92,11 @@ One more complication regarding `__z88dk_callee` functions: the C compiler can o
 	  ...
 	  257 #define sp1_IterateSprChar(a,b)        sp1_IterateSprChar_callee(a,b)
 
-
 The C program will call the library function using this much nicer name as in "sp1_IterateSprChar(s,f);"  The pre-processor will change this to a call to "sp1_IterateSprChar_callee(s,f);" so that the `__z88dk_callee` linkage function gets called by default. However, if the program tries to call the function using a function pointer:
 
 	:::c
 	function_pointer = sp1_IterateSprChar;
 	(function_pointer)(s,f);
-
 
 The preprocessor does not make the callee substitution because the number of parameters doesn't match.  In this case the library function "sp1_IterateSprChar" is called using normal C linkage.  You can see that this function is only a shell that calls into the real callee function: [sp1_IterateSprChar.asm](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/sprites/sp1_IterateSprChar.asm?view=markup)
 
@@ -131,6 +123,5 @@ extern void  __LIB__  sp1_IterateSprChar_callee(struct sp1_ss *s, void *hook1) _
 ```
 
 [/z88dk/libsrc/sprites/software/sp1/spectrum/sprites/sp1_IterateSprChar_callee.asm](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/sprites/sp1_IterateSprChar_callee.asm?view=markup)
-
 
 This page is based on a forum post by Alvin (http://www.z88dk.org/forum/viewtopic.php?id=2637)

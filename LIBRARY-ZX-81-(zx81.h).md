@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 |            |                                                                                                 |
 | ---------- | ----------------------------------------------------------------------------------------------- |
 | Header     | [{z88dk}/include/zx81.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/zx81.h)   |
@@ -10,10 +12,7 @@
 
 The ZX 81 library contains functions specific to the Sinclair ZX81 / Timex 1000 family machines.
 
-
-
 ## Constants
-
 
 ### BASIC language keyword tokens
 
@@ -90,7 +89,6 @@ The ZX 81 library contains functions specific to the Sinclair ZX81 / Timex 1000 
 
 ## Configuration diagnostics
 
-
 ### int zx_basic_length()
 
 Computes the size of the BASIC program in memory (if any).
@@ -99,28 +97,21 @@ Computes the size of the BASIC program in memory (if any).
 
 Computes the current size of the BASIC variables area.
 
-
-
-
 ## Interfacing to the ZX 81 BASIC
 
 The following functions open a powerful way to exchange data between the BASIC environment and to develop programs mixing BASIC, C and machine code modules.
 The variable names are automatically translated from ASCII to the ZX81 char encoding, while the string content translator can, if necessary, be disabled to manage the ZX81 special characters.
-
 
 ### int zx_line(int line)
 
 Runs a single BASIC line.
 The returned value is zero or the BASIC error code, if any.
 
-
-
 ### int zx_getstr(char variable, char *value)
 
 Load the specified BASIC string variable into *value.
 
 The character codes are converted from ZX81 to ASCII.   (This behaviour can be changed with the //zx_asciimode// function).
-
 
 ### void zx_setstr(char variable, char *value)
 
@@ -146,13 +137,11 @@ Return the floating point value for the specified BASIC numeric variable.
 Copies "value" (floating point format) to the specified BASIC variable, creating it if necessary.
 *variable must be set with the BASIC variable name.
 
-
 #### Example
 
 Interfacing the ZX 81 BASIC
 
 This demonstration program computes the coordinates for a second level equation, then calls BASIC to plot the pixel.
-
 
 First compile the program:
 
@@ -162,10 +151,8 @@ First compile the program:
 
 Then load "zxbasic.p" in your (real or emulated) zx81, and add the following BASIC lines:
 
-
         100 PLOT X,Y
         900 STOP
-
 
 Now you can RUN the demo.
 Try also changing the BASIC sub as follows:
@@ -193,22 +180,15 @@ Try also changing the BASIC sub as follows:
 	zx_line (900); // 900 STOP
     }
 
-
 ## Miscellaneous functions
-
 
 ### invtxt()
 
 Invert the text mode screen
 
-
-
 ### mirrortxt()
 
 Mirror screen horizontally in text mode: rightmost character is put at leftmost position and vice versa.
-
-
-
 
 ### zx_asciimode()
 
@@ -216,16 +196,13 @@ Activates / Deactivates the ZX81 <-> ASCII converter used in some output routine
 
 Note that the normal console output library is based on this converter: when it is disabled and wrong characters are put on the screen, the display handler might be confused, making your program crash.
 
-
 ### zx_ascii(unsigned char character)
 
 ZX81 -> ASCII char conversion
 
-
 ### ascii_zx(unsigned char character)
 
 ASCII -> ZX81 char conversion
-
 
 ### zx_fast()
 
@@ -236,30 +213,21 @@ To gain speed with no screen flickering in HRG you can use blank()/noblank().
 
 Switch BACK to SLOW mode, not available if subtype=fast.
 
-
 ### hrg_tune_left()
 
 Hardware shifting of TV picture in HRG mode
-
 
 ### hrg_tune_right()
 
 Hardware shifting of TV picture in HRG mode
 
-
 ### blank()
 
 Hides the display picture with no flicker and lets the zx81 run faster.
 
-
-
 ### noblank()
 
 Makes the video visible again, back from the 'blank' status.
-
-
-
-
 
 # High resolution library related functions
 
@@ -267,12 +235,9 @@ There are three available versions of the High resolution libraries, **gfx81hr19
 **gfx81mt64** (248x192) and **gfx81mt192** (248*64) do the same with The Memotech HRG while **g007** supports the G007 board (it needs to be initialized from BASIC with the "SLOW 4" or "CLS 2" command).
 Look for more informations on how to activate the WRX style HRG engine at the [ZX81 platform description page](Platform---Sinclair-ZX81).
 
-
-
 !["microman" demo running on a Memotech HRG board](https://raw.githubusercontent.com/wiki/z88dk/z88dk/images/library/zx81_mt_hrg.jpg)
 
 !["wall" on a recent colour expansion (Chroma-81, 2014)](https://raw.githubusercontent.com/wiki/z88dk/z88dk/images/library/wall-chroma-81.jpg)
-
 
 The pictures above show the "microman" demo running on a Memotech HRG board and "wall" on a recent colour expansion (Chroma-81, 2014), comatible with the WRX mode.
 
@@ -291,35 +256,27 @@ For 8K models it is possible to modify the relocator with the following definiti
 It is also possible to specify the graphics page location at binary level, by POKEing locations 16518/16519.
 If the  " #pragma output hrgpage = "  directive is used, an alternate map can still be POKEd, but the automatic relocation engine is excluded.
 
-
-
-
 ### _clg_hr()
 
 Clear graphics page.  It is equal to clg().
-
 
 ### hrg_off()
 
 Disable the High Resolution Graphics mode and go back to text mode.
 
-
 ### hrg_on()
 
 Enable the High Resolution Graphics mode and go back to text mode.
-
 
 ### invhrg()
 
 Invert the video output if in High Resolution mode.
 This is done without affecting the data in the video memory.
 
-
 ## copytxt(int ovmode)
 
 Copies the text page to the HRG screen, permitting to mix text and graphics behaviours.
 The following modes can be used:
-
 
 |txt_and|"white ink"|
 

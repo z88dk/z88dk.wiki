@@ -1,10 +1,11 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * Z80 @ 4 Mhz
 * 64k RAM
 * MC6845 with 30k VRAM
 * Boots to BASIC or CP/M
-
 
 ## Classic library support
 

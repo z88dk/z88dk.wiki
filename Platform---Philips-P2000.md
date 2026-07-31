@@ -1,4 +1,4 @@
-
+<!-- draft:imported -->
 
 ![](images/platform/p2000gif.gif)
 
@@ -38,7 +38,6 @@ The P2000M had an MC6845 video chip to display 80 columns monochrome text
 * [ ] Far heap
 * [ ] Interrupts
 * [ ] RS232
-
 
 # Quick start
 

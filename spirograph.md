@@ -1,3 +1,4 @@
+<!-- draft:imported -->
 
 {{:examples:snippets:spirograph.gif|}}
 
@@ -66,5 +67,4 @@
 			while (getk() != 13) {};
 
 		}
-
 

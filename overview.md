@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Introduction
 
 z88dk has an extensive set of libraries that has evolved over many years; it comes to around 100,000 lines of assembly code.  This and the out-of-the-box targetting of a wide variety of z80 machines is what distinguishes z88dk from other z80 development environments.
@@ -5,7 +7,6 @@ z88dk has an extensive set of libraries that has evolved over many years; it com
 The libraries are designed to be called from either C or assembler and the inclusion of a C compiler in the project allows rapid, portable, and simpler program development as an option.  Over the years the libraries have grown in a somewhat disjoint manner and sdcc has arisen as an alternative for compiling C programs for the z80.  The C language itself has also evolved over the past 40 years and the C libraries available for the z80 have not kept pace, if they were ever fully compliant in the first place.
 
 The new clib is aiming to satisfy several goals:
-
 
 *  Implement as large a subset of the C11 standard as is reasonable on an 8-bit uP.
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 After a few decades of not supporting 8080 code generation, z88dk can once again generate code that will run on 8080 and 8085 based computers.
 
 The z88dk classic library also supports compiler intrinsic (`l_`) functions optimised for 8080, 8085, gbz80, or z80 CPUs. Specifically, the 8085 instruction extensions to the 8080 instruction set are supported and are used where appropriate, and gbz80 specific instructions are also issued where appropriate.
@@ -100,8 +102,4 @@ The following extension libraries are not available in the 8080/5 library:
 ### Compiler support
 
 Only `sccz80` supports generation of 8080 and 8085 code.
-
-
-
-
 

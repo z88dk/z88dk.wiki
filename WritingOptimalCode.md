@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # sdcc
 
 SDCC is an optimising compiler and will perform cse and other standard optimisation techniques, the degree of optimisation performed is controlled by the `--max-allocs-per-node` option. The recommended value for good results is 200000, thus give the option `--max-allocs-per-node200000` to the zcc command line.
@@ -97,7 +99,6 @@ Will generate worse code than:
 		
     a = 3 + 2 -a;		
 
-
 ## Prefer pre- to post-increment/decrement (sccz80)
 
 The post-increment operator requires the compiler to decrement the value, not all cases of this can be eliminated, so in general prefer the pre-increment version.
@@ -187,7 +188,6 @@ The different maths libraries have differing memory and performance profiles dep
 ## Don't initialise BSS memory
 
 By default, the classic library will initialise BSS memory to 0 on startup. You can save 13 bytes by using option `-pragma-define:CRT_INITIALIZE_BSS=0`
-
 
 ## Disable/reduce the atexit stack
 

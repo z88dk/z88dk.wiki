@@ -1,15 +1,8 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: D
-  verified-date: 2026-07-30
-  truth: lib/config/z180.cfg; target tree under libsrc
--->
+<!-- draft:verified -->
 
 # Platform — Z180
 
 `+z180` — configuration file `lib/config/z180.cfg`.
-
 
 ## Purpose
 
@@ -40,7 +33,6 @@ zcc +z180 -clib=new -vn hi.c -o hi -create-app
 
 - `lib/config/z180.cfg`
 - Newlib CRT path in cfg: `libsrc/newlib/target/z180/`
-
 
 ## Always verify
 

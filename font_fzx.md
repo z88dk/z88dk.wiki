@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # FONT/FZX.H
 
 | | |
@@ -7,9 +9,7 @@
 | | [{z88dk}/include/_DEVELOPMENT/sdcc/font/fzx.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/_DEVELOPMENT/sdcc/font/fzx.h?content-type=text%2Fplain) |
 | Source     | [{z88dk}/libsrc/_DEVELOPMENT/font/fzx](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/_DEVELOPMENT/font/fzx/)                     |
 
-
 [fonts list](fonts list)
-
 
 # EXTENT
 
@@ -25,7 +25,6 @@
 
 ## char *fzx_string_partition_ww(struct fzx_font *ff, char *s, uint16_t allowed_width)
 
-
 # RENDER
 
 ## int fzx_putc(struct fzx_state *fs, int c)
@@ -38,7 +37,6 @@
 
 ## int fzx_write_justified(struct fzx_state *fs, char *buf, uint16_t buflen, uint16_t allowed_width)
 
-
 # RENDER MODES
 
 ## void _fzx_draw_or(void)
@@ -46,7 +44,6 @@
 ## void _fzx_draw_reset(void)
 
 ## void _fzx_draw_xor(void)
-
 
 # MISCELLANEOUS
 
@@ -57,5 +54,4 @@
 ## uint16_t fzx_glyph_width(struct fzx_font *ff, int c)
 
 ## void fzx_state_init(struct fzx_state *fs, struct fzx_font *ff, struct r_Rect16 *window)
-
 

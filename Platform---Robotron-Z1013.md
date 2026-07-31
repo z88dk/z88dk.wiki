@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 <img width="304" height="400" alt="z1013" src="https://github.com/user-attachments/assets/9828b865-c78c-4b7b-9dcd-9c2c8a7ed99e" />
 
 ## Classic library support (`+z1013`)
@@ -33,20 +35,16 @@
 
 This command will build a file called "adventure.z80", a binary file suitable to be run on the existing emulators.
 
-
 # Generic console modes
 
 * Mode 0 = 32x32 text
 * Mode 1 = 32x32, 256x256px KRT graphics
-
 
 # JKCEMU emulator
 
 Download and build from http://www.jens-mueller.org/jkcemu
 
 To run a ".z80" program use the "Datei/Laden" menu, pick your file and click on "Starten".
-
-
 
 # KCemu Emulator
 
@@ -56,9 +54,7 @@ To run:
 
     start kcemu -0
 
-
 # Z1013 related WEB Links
 
 [The Z1013 at hc-ddr.hucki.net](http://hc-ddr.hucki.net/wiki/doku.php/z1013)
-
 

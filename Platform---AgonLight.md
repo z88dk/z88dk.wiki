@@ -1,9 +1,15 @@
+<!-- draft:verified -->
+
 ## Hardware summary
 
 * eZ80 @18MHz with 128KB flash 8KB SRAM
 * 512kb SRAM
 * ESP32 providing 320x200 64 colors, 512x384 16 colors, 640x480 16 colors, 1024x768 2 colors.
  
+
+## Smoke test (this tree)
+
+`zcc +agon hi.c -create-app` → **OK** (`.ihx` produced). Classic target added in changelog **v2.3**. Runs in z80 `ADL=0` mode per page notes.
 
 ## Classic library support (`+agon`)
 
@@ -34,7 +40,6 @@
 * [ ] RS232
 
 **Note**: *The Agon light target runs in z80 `ADL=0` mode. However, the assembler/linker z80asm supports `ADL=1` mode.* 
-
 
 ### Quick start
 
@@ -68,7 +73,6 @@ As a note, the VDP firmware automatically scrolls the screen when a character is
 ## Fonts and UDGs
 
 The Agon supports an 8x8 font, which can be changed using `IOCTL_GENCON_SET_FONT32`. Up to 128 UDGs are supported and can be set using `IOCTL_GENCON_SET_UDGS`. Note that at present, `cvpeek()` can only detect characters with codes in the range 32 to 127.
-
 
 ## Bugs and issues
 

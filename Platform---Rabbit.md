@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 #  Rabbit Core Module 2000, 3000, 4000
 
 ![](images/platform/rcm2200.jpg)
-
 
 This port is mostly from Erik Brage.
 It has been currently tested only on Linux environments only.
@@ -18,19 +19,14 @@ Rabbit Semiconductor brand name.
 Rabbit was swallowed by Digi International's Embedded Solutions division around 2010.
 All data is still available, at https://www.digi.com/products/browse/rabbit/
 
-
 ## Using Z88DK
 
 If you have a Unix/Linux system you can compile the utilities in [z88dk/support/rcmx000](https://raw.githubusercontent.com/z88dk/z88dk/master/support/rcmx000/) with the make command.
-
-
 
 ### Example programs
 
 The example programs are in [z88dk/examples/rcmx000](https://raw.githubusercontent.com/z88dk/z88dk/master/examples/rcmx000/).
 A Makefile is provided for the Unix users.
-
-
 
 ### The download utility (boot)
 
@@ -38,7 +34,6 @@ You should be able to run the [boot](https://raw.githubusercontent.com/z88dk/z88
 
 'boot' on its own on a command line will give a short hint of its usage.
 The lines run_example: and run_baudmeas in the Makefile should also give you a hint on how to use this tool.
-
 
 ### Obtaining your baudrate
 
@@ -52,7 +47,6 @@ If it takes longer than that, you might want to check your cabling the power sup
 
 If all goes well you should see a few lines of text and after that a number will be presented to you, it will be 120 for clocks of 9.216 MHz and 192 for clocks of 14.745600 MHz etc.
 
-
 ### Example programs
 
 Now that you know your baudrate divisor you can patch that into the Makefile at the run_example line.
@@ -64,8 +58,6 @@ The example.c program will then echo the characters one-by-one including the new
 Another example program, valid only for the Rabbit 2000 boards, is the [twinkle2000.c](https://raw.githubusercontent.com/z88dk/z88dk/master/examples/rcmx000/twinkle2000.c?view=markup) It will set the output bits of port "A" on the processor to flash on and off each second (using the RTC to get the timing).
 
 The final example program will flash the diodes on the Rabbit 3000 dev boards, located on port PGx, surprisingly named twinkle3000.c ;-)
-
-
 
 ## Hardware notes
 

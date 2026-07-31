@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # SP1_EX1.C
 
  | {{libnew:examples:sp1_ex1.png?316 | sp1_ex1}} | {{libnew:examples:sp1_ex1_2.png?316 | sp1_ex1_2}} | {{libnew:examples:sp1_ex1_bonus.png?315 | sp1_ex1_bonus}} | 
@@ -122,7 +124,6 @@ The source code is split between two files.  One contains the C source code whil
 	   }
 	}
 
-
 **File: "gr_window.asm"**
 
 	
@@ -165,7 +166,6 @@ The source code is split between two files.  One contains the C source code whil
 		DEFB	255,  0,255,  0,255,  0,255,  0
 		DEFB	255,  0,255,  0,255,  0,255,  0
 
-
 If you are familiar with the use of sp1 with the classic C library you will note one main difference: sp1 has been changed to implicitly use malloc for its memory allocations.  That means the special sp1 hooks to allocate and free memory are no longer required.  Further, the new C library automatically initializes malloc's heap in the CRT so heap initialization code is no longer required.
 
 The program can be compiled using any of the compile lines listed at the top of the source code.  We will use this one for explanatory purposes:
@@ -173,15 +173,11 @@ The program can be compiled using any of the compile lines listed at the top of 
 	
 	zcc +zx -vn -SO3 -clib=sdcc_iy -startup=31 --max-allocs-per-node200000 sp1_ex1.c gr_window.asm -o sp1_ex1 -create-app
 
-
 The output is a tap file "sp1_ex1.tap".
-
 
 *  **-clib=sdcc_iy** selects sdcc as compiler and chooses the IY version of the library which grants ownership of IX to sdcc for its frame pointer and ownership of IY to the C library.  Selection of sdcc_iy also automatically adds "--reserve-regs-iy" to the compile line so that sdcc is not allowed to use IY.  In this arrangement the library does not have to preserve the IX register in library calls (it uses IY) and this leads to smaller code in sdcc compiles.  On the zx target, the penalty for using IY is that the ROM's interrupt routine must not be run.  The ROM isr uses IY to index into the system variables area so if it runs it will be poking around in random memory locations eventually causing a mysterious crash.  So the first thing main() does is disable interrupts.  This penalty is not really a penalty at all for a couple of reasons: (1) The ROM isr does not do anything useful for a C program so having it run only wastes CPU cycles and (2) the sp1 library has some functions using both IX and IY so it's not compatible with the ROM isr anyway.
 
-
 *  [-SO3](temp/front#sdcc2) enables some aggressive peephole optimizer rules.  In this short program it manages to save around 40 bytes in comparison to sdcc's built-in rules.
-
 
 *  **-startup=31** selects a bare-bones crt that does not instantiate any drivers on stdin, stdout, stderr.  This means there will be no terminals available and printf/scanf cannot be used.  The sprintf/sscanf families can still be used to operate on memory buffers if needed; the stdio size will be much smaller since none of the terminal code will be attached to the binary.  Smaller alternatives to sprintf/sscanf may be found among the [stdlib functions](libnew/stdlib).  If the program does need terminal i/o, another [suitable startup](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/zx/zx_crt.asm.m4) can be chosen.
 
@@ -230,7 +226,6 @@ With these settings, the compile comes to 8631 bytes which does not include the 
 
 	
 	zcc +zx -vn -SO3 -clib=sdcc_iy -startup=31 --max-allocs-per-node200000 sp1_ex1.c gr_window.asm -o sp1_ex1 -Cl--split-bin
-
 
 A following dir listed this:
 
@@ -285,7 +280,6 @@ It's usually a good idea to construct a memory map to understand how things are 
 	; a1b7 - cdff     --free-  11337 bytes
 	; 8000 - a1b6     C.PROGR  8631 bytes for the C program
 
-
 The top portion of memory, from $ce00 and up, includes the default sp1 data structures and its suggestions for stack location and im2 vector table.  The latter is unused by this program and could be reclaimed as free memory by moving the stack further up in memory.
 
 The suggested size of the stack itself (512 bytes) is also rather large; less than 256 bytes is probably more in line with what is required for most programs.  Stack space is occupied by parameters and local variables during function calls and is used by the library if it needs to allocate temporary workspace.  The maximum amount needed depends very much on how the program is structured.  If memory is in desperate shortage people will sometimes fill the stack area with $ff bytes, let the program run a while, then examine the stack area to see what bytes were modified to gain a more accurate read on how much memory the stack really needs.  This simple program can likely get away with a stack size less than 64 bytes.
@@ -302,7 +296,6 @@ To move the heap down there we'll first tell the CRT not to make the heap by cha
 
 	:::c
 	#pragma output CLIB_MALLOC_HEAP_SIZE = 0         // do not create malloc's heap
-
 
 If the program were compiled in this state, z80asm would complain that "%%__malloc_heap%%" was not found; this is the name of the heap used by malloc and related functions.  Instead we will allocate memory for the heap ourselves in a new SECTION org'd at address 23296.  Call this section LOWMEM to indicate it immediately follows the display file.  "%%__malloc_heap%%" must hold the address of this memory block and since this memory address is non-zero it needs to be placed in a data section.  The CRT should also initialize the heap so that it doesn't have to be done in the C program.  These things are done in the following code snippet.
 
@@ -344,7 +337,6 @@ If the program were compiled in this state, z80asm would complain that "%%__mall
 	
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-
 Since those fragments are in the same file all asm labels are locally visible and nothing needs to be exported unless it needs to be seen by the rest of the program.  "%%__malloc_heap%%" needs to be PUBLIC so that the malloc family of functions can find the heap.  "asm_heap_init" needs to be EXTERN because it is supplied externally by the library.
 
 The SECTIONs determine where in memory the following code and data will be placed by the linker.  SECTION "data_user" is defined by the crt so that anything assigned here will be part of the main executable.  SECTION "code_crt_init" is defined by the crt as a place to put code that is executed just prior to calling main().  The heap initialization is placed there so that the heap is properly initialized before main runs.  This section will be part of the main executable. SECTION "LOWMEM" is not known to the crt.  The linker will emit a separate binary containing its contents.
@@ -353,7 +345,6 @@ Try another compile, remembering to add "heap.asm" to the list of files.
 
 	
 	zcc +zx -vn -SO3 -clib=sdcc_iy -startup=31 --max-allocs-per-node200000 sp1_ex1.c gr_window.asm heap.asm -o sp1_ex1 -create-app
-
 
 The output is:
 
@@ -386,17 +377,13 @@ The memory map now looks like:
 	; 6e88 - 7fff     --free-  4472 bytes
 	; 5b00 - 6e87     LOWMEM-  5000 bytes for heap
 
-
 By moving the heap down to 23296 ($5b00), space for the C program to expand has increased from 11337 bytes to 16337 bytes.
 
 The next question is how big does the heap actually need to be?  5000-bytes was just thrown at it as a number that should be well over what was required.  There are three ways to figure out what the minimum size of the heap needs to be:
 
-
 *  Reduce the heap size until the program cannot allocate memory.  If allocation failures are not tested for in the program (this means a return of 0 from malloc or the sprite create functions) the program will crash or show abberant behaviour.
 
-
 *  Use [heap_info()](libnew/alloc_malloc#named_heap_-_information) to find out what the largest available memory block is.  That would indicate the amount of slack in the heap.
-
 
 *  Calculate the amount of memory needed.
 
@@ -470,7 +457,6 @@ The portion configuring SP1 is this:
 	; d000 - d100     IM2.LIB  im 2 vector table (257 bytes)
 	; ce00 - cfff     -------  z80 stack (512 bytes) set SP=d000
 
-
 The display surface is measured in characters and by default it is the full 32x24 size.  The vertical size can be anything from 1 to 24 but the horizontal size is limited to 16, 24 and 32.  There is no reason for this other than the library needs to supply fast multiplication code and it only currently contains code for those sizes; if you really need something else you can modify the SP1 code to include more multiply cases.  Keep in mind that this rectangular surface corresponds to SP1's coordinate system but you can move each character cell to different places on the screen so it doesn't have to correspond to a rectangular area on screen.
 
 An appropriate size for the display is going to depend on the game.  Maybe it is full width and has 4 lines reserved at the bottom for a score and 2 lines removed from the top to keep the display vertically balanced on the TV.  In that case 6 lines out of 24 could be removed, a memory savings of 25%.  If the scoreboard is moved to the right side and the left side is kept a full 24 lines tall, there might be a 24x24 surface which would also correspond to a memory savings of 25%.  Since SP1 can only draw onto its surface the question then is how is the scoreboard going to be drawn.  Maybe the program supplies its own code for that but another method is to move some of SP1's display surface to certain areas on the scoreboard so that SP1 can draw on them.
@@ -509,7 +495,6 @@ The changes to the config file:
 	
 	; note: SP1V_UPDATELISTT is located inside the dummy struct_sp1_update pointed at by SP1V_UPDATELISTH
 
-
 This will change the memory map to:
 
 	
@@ -528,7 +513,6 @@ This will change the memory map to:
 	; d000 - d100     IM2.LIB  im 2 vector table (257 bytes)
 	; ce00 - cfff     -------  z80 stack (512 bytes) set SP=d000
 
-
 This opens up 2400 bytes at address $d1d4.  The im2 table and stack can be rearranged like so:
 
 	
@@ -546,7 +530,6 @@ This opens up 2400 bytes at address $d1d4.  The im2 table and stack can be rearr
 	; d901 - d9d8     --free-  216 bytes free
 	; d800 - d900     IM2.LIB  im2 vector table (257 bytes)
 
-
 The bottom of the area reserved by SP1 has moved from $ce00 to $d800, increasing available memory by 2560 bytes.
 
 To take advantage of this configuration the zx libraries need to be rebuilt.  Do that from the commandline by changing to directory {z88dk}/libsrc/_DEVELOPMENT and running "Winmake zx" (windows) or "make TARGET=zx" (non-windows).
@@ -557,7 +540,6 @@ The program will have to be changed a bit.  First the pragmas:
 	#pragma output REGISTER_SP           = 0xdb4d    // place stack at $db4d at startup
 	#pragma output CLIB_MALLOC_HEAP_SIZE = 0         // do not create malloc's heap
 
-
 The stack is moved to its new location and we keep the moved heap applied in the last section.
 
 The full size screen is now 24 chars wide and 22 chars high so the clipping rectangle will have to be modified:
@@ -566,7 +548,6 @@ The full size screen is now 24 chars wide and 22 chars high so the clipping rect
 	// Clipping Rectangle for Sprites
 	
 	struct sp1_Rect cr = { 0, 0, 24, 22 };           // rectangle covering the full screen
-
 
 In the source code we'll clear the screen to blue so that the area not managed by SP1 will be apparent.
 
@@ -578,7 +559,6 @@ In the source code we'll clear the screen to blue so that the area not managed b
 	   
 	   sp1_Initialize(SP1_IFLAG_MAKE_ROTTBL | SP1_IFLAG_OVERWRITE_TILES | SP1_IFLAG_OVERWRITE_DFILE, INK_BLACK | PAPER_WHITE, ' ');
 
-
 The width of the area is 24 characters and the height is 22 so the direction reverse code has to be tweaked:
 
 	:::c
@@ -588,12 +568,10 @@ The width of the area is 24 characters and the height is 22 so the direction rev
 	         if (se->s->col > 21)                   // notice if coord moves less than 0, it becomes
 	            se->dx = - se->dx;                  //   255 which is also caught by these cases
 
-
 Now compile using "heap.asm" as described in the last section:
 
 	
 	zcc +zx -vn -SO3 -clib=sdcc_iy -startup=31 --max-allocs-per-node200000 sp1_ex1.c gr_window.asm heap.asm -o sp1_ex1 -create-app
-
 
 The managed screen size is reduced and the program has an extra 2560 bytes available.  A screenshot can be seen at the top of this page.
 
@@ -602,7 +580,6 @@ The size of the display surface is not the only place where memory can be reclai
 	
 	; f200 - ffff     SP1.LIB  horizontal rotation tables
 	; f000 - f1ff     SP1.LIB  tile array
-
 
 The horizontal rotation tables occupy 3584 bytes.  These are table lookups used to quickly shift sprite graphics data so that they can be placed with pixel precision on the screen.  The table consists of seven parts each 512 bytes in size corresponding to lookups for sprites shifted right by 1-, 2-, 3-, ..., -7 pixels.  Address range f200-f3ff will be the 1-pixel lookup, f400-f5ff will be the 2-pixel lookup and so on up to fe00-ffff for the 7-pixel lookup.
 
@@ -807,7 +784,6 @@ Be sure the sp1 library configuration is back to defaults (copy from the backup 
 	   }
 	}
 
-
 **File: "graphics.asm"**
 
 	
@@ -917,7 +893,6 @@ Be sure the sp1 library configuration is back to defaults (copy from the backup 
 		DEFB	  0, 33,  0, 17,  0,255,255,  0
 	
 		DEFB	255,0,255,0,255,0,255,0,255,0,255,0,255,0	
-
 
 **File: "collision.asm"**
 
@@ -1096,5 +1071,4 @@ Be sure the sp1 library configuration is back to defaults (copy from the backup 
 	   sub b
 	   cp c
 	   ret
-
 

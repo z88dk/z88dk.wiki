@@ -1,4 +1,4 @@
-
+<!-- draft:imported -->
 
 ![](images/platform/trs80.gif)
 
@@ -38,11 +38,9 @@ Many companies all around the world produced [clones of such system](http://www.
 * [ ] Interrupts
 * [ ] RS232
 
-
 ## Building applications
 
 The output code can be optionally relocated, but its default position is at $5200, which fits in most of the hardware and software configurations.
-
 
 ### Quick Start
 
@@ -51,8 +49,6 @@ The following command will build a .CMD system file, ready for almost all the ex
     zcc  +trs80 -lndos -lm -create-app -subtype=cmd program.c
 
     zcc  +trs80 -lm -create-app -subtype=disk program.c
-
-
 
 The following command will build a .CAS file in 'system' binary format:
 
@@ -68,7 +64,6 @@ When the program is in memory, type '/' to run it.
 
 To speed-up the loading a bit in WAV mode you can modify the appmake options, just edit {z88dk}/lib/config/trs80.cfg and insert the '-Cz--fast' parameter in the wav subtype section.   If necessary the volume can be raised too, with the "-Cz--loud" option.
 
-
 ### Model II
 
 Use "-subtype=m2" for the "CMD" formats (TRSDOS).
@@ -83,11 +78,9 @@ In place of "lifeboat", you can use:
 	ptcpm		- Pickels & Trout CP/M or CP/M Plus
 	fmgcpm		- FMG CP/M
 
-
 To add support the the Model II "business graphics" (80x72 pixel), add "--generic-console" to any of the suggested build commands (TRS-DOS or CP/M).
 
 Sound is _not_ supported, the Model II does not have a tape interface.
-
 
 ## Optional graphics hardware
 
@@ -98,18 +91,15 @@ Sound is _not_ supported, the Model II does not have a tape interface.
 The graphics resolution is 384x192.
 The SDLTRS emulator supports it, but it appears not being able to properly refresh the display.
 
-
 ### Micro-Tech Grafyx and Tandy HR
 
 512x192, uTech board version 'model 4' installed on Model III, or Tandy HR board '26-1125'
 
     -lgrafyx4_3
 
-
 640x240, uTech board version 'model 4' installed on Model IV, or Tandy HR board '26-1126'
 
     -lgrafyx4
-
 
 ## CP/M on TRS80
 
@@ -129,12 +119,9 @@ In place of "montezuma", you can use:
 
 For the Model II see the ection above.
 
-
 To get the trs80gp emulator booting CP/M on the Model I:
 
 	trs80gp -m1 -omikron omikron_cpm221a1.dmk
-
-
 
 ## Links
 

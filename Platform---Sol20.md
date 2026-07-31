@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Sol20 Hardware summary
 
 * 8080 @ ~2Mhz
@@ -28,7 +30,6 @@
 * [ ] Interrupts
 * [ ] RS232
 
-
 # Compilation
 
     zcc +sol20 program.c -create-app
@@ -45,7 +46,6 @@ to start the program:
 ```
 EX 0
 ```
-
 
 # Links
 

@@ -1,11 +1,4 @@
-# Hardware summary
-
-* CPU: NSC800 @ 3.84MHz
-* SubCPU: Toshiba T6834
-* RAM: 8/24kb
-* Graphics: 120x32 px
-* TexT: 20x4 characters
-
+<!-- draft:verified -->
 
 ## Classic library support (`+x07`)
 
@@ -37,7 +30,6 @@
 * [ ] RS232
 
 Note, the optional X-720 interface (with a MC6847) is not yet supported due to a lack of emulator support.
-
 
 # Quick start
 
@@ -73,7 +65,15 @@ The cas files load and run in both Mame and Takeda, Mame appears to implement mo
 
 ![](images/platform/x07-emu1.png)
 
+## Smoke test (this tree)
 
+`zcc +x07 -create-app` → **OK** (`.cas` produced). Changelog v2.5: “Support much improved”.
 
+# Hardware summary
 
+* CPU: NSC800 @ 3.84MHz
+* SubCPU: Toshiba T6834
+* RAM: 8/24kb
+* Graphics: 120x32 px
+* TexT: 20x4 characters
 

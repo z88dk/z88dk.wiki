@@ -1,17 +1,14 @@
+<!-- draft:imported -->
 
 {{:examples:snippets:zxspectrum:textrotate.gif|}}
-
 
 To build it for a Spectrum:
     zcc +zx -create-app -lndos -lm rotate.c
 - or -
     zcc +zx -create-app -lndos -lmzx_tiny rotate.c
 
-
 To build it for a ZX81:
     zcc +zx81 -startup=3 -lgfx81hr192 -create-app -lm rotate.c
-
-
 
 	
 	
@@ -79,5 +76,4 @@ To build it for a ZX81:
 		rotate_text(3, 5, 0, 0, 38, "Hello World!");
 	}
 	
-
 

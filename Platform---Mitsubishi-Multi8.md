@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * Z80 @ 3.993600 Mhz
@@ -67,7 +69,6 @@ Scrolling in mode 2 is particularly slow - we have to move 48kb of data to scrol
 
 * [Takeda Emulator](http://takeda-toshiya.my.coocan.jp/multi8/)
 * [Technical documentation](http://takeda-toshiya.my.coocan.jp/multi8/tech.html)
-
 
 ## Technical notes (not yet implemented)
 

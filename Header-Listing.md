@@ -1,4 +1,6 @@
-  * [[libnew:adt|adt.h]] - a collection of container classes modelled on C++ STL
+<!-- draft:imported -->
+
+* [[libnew:adt|adt.h]] - a collection of container classes modelled on C++ STL
     * [[libnew:adt/b_array|adt/b_array.h]] - array of bytes
     * [[libnew:adt/b_vector|adt/b_vector.h]] - vector of bytes
     * [[libnew:adt/ba_priority_queue|adt/ba_priority_queue.h]] - priority queue of bytes built on b_array

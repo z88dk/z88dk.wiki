@@ -1,5 +1,6 @@
-	
-	/*
+<!-- draft:imported -->
+
+/*
 	        "LIFE"
 	
 	        The game invented by John Conway

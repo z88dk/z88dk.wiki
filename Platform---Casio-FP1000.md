@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * Z80 @ 4 Mhz + uPD7801G @ 2MHz
@@ -57,7 +59,6 @@ No specific libraries are at the moment available for the Casio FP-1100. A disc 
 
     zcc +cpm -subtype=fp1100 program.c -create-app
 
-
 ## CPM Tools
 
 A disc definition for CPMtools is provided below:
@@ -73,7 +74,6 @@ A disc definition for CPMtools is provided below:
       boottrk 4
       os 2.2
     end
-
 
 # Links
 

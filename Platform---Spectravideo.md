@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Spectravideo SVI
 
 ## Classic library support (`+svi`)
@@ -28,9 +30,6 @@
 * [x] Interrupts
 * [x] RS232
 
-
-
-
 ## Quick start
 
     zcc  +svi -lm -create-app program.c
@@ -50,7 +49,6 @@ A WAV audio file can be created too, with the following option:
 
     zcc  +svi -lm -create-app -subtype=wav program.c
 
-
 ### 16K model (SVI-318)
 
 The RAM on a 16k machine is placed at 0xc000, as a result the origin needs to be changed.
@@ -60,8 +58,6 @@ For example:
     zcc  +svi -lm -create-app program.c -pragma-define:CRT_ORG_CODE=49200
 
 Will generate a file that will also run on the SVI-328.
-
-
 
 ### ROM cartridge
 
@@ -86,7 +82,6 @@ An auto booting disk can be generated with:
 The .svi image created is a raw image file that is understood by mame. You can load it in Mame with the following options:
 
     ./mame64 svi328 -exp sv601 -exp:sv601:1 sv801 -flop1 a.svi
-
 
 ## 80 Column mode with the SV-806 expansion card
 

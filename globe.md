@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 {{:examples:snippets:3dglobe.gif|}}
 
 	

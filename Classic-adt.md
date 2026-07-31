@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # ABSTRACT DATA TYPES LIBRARY (adt.h, adt.lib)
 
  | Header     | [{z88dk}/include/adt.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/adt.h)                |          
@@ -13,7 +15,6 @@
 The [abstract data types](http://en.wikipedia.org/wiki/Abstract_data_type) library is a collection of common data structures frequently used in programs.  The intent is to provide a simple, comfortable, and debugged interface to commonly used software structures.
 
 Data structures included in this library:
-
 
 *  AVL Tree (not implemented yet, dynamic, a balanced binary tree)
 
@@ -50,7 +51,6 @@ Creates an empty list and returns a pointer to the list structure.  u_malloc() i
 	:::c
 	struct adt_List *adt_ListCreate(void); 
 
-
 **2. adt_ListDelete()** ; *O(N)* ; *Uses IX*
 
 Deletes the list.  The list handle will be deallocated and will no longer be valid.  u_free() is called to free any allocated memory associated with the list.
@@ -63,7 +63,6 @@ Deletes the list.  The list handle will be deallocated and will no longer be val
 	//            This is meant as an opportunity for user-cleanup of items that are in a non-empty list.
 	//          Set delete = 0 to do no user cleanup on items.
 
-
 **3. adt_ListCreateS()** ; *O(1)*
 
 Initializes an existing struct_adt_List to create an empty list.  This static create option is offered as an alternative to the dynamic version in order to simplify the implicit memory allocation function u_malloc() so that it only has to worry about allocating list nodes.
@@ -71,7 +70,6 @@ Initializes an existing struct_adt_List to create an empty list.  This static cr
 	:::c
 	void adt_ListCreateS(struct adt_List *list);
 	// list = pointer to an exiting struct_adt_List
-
 
 **4. adt_ListDeleteS()** ; *O(N)* ; *Uses IX*
 
@@ -85,7 +83,6 @@ Deletes the list.  The list handle will not be deallocated but will no longer be
 	//            This is meant as an opportunity for user-cleanup of items that are in a non-empty list.
 	//          Set delete = 0 to do no user cleanup on items.
 
-
 **5. adt_ListCount()** ; *O(1)*
 
 Returns number of items in list.
@@ -93,7 +90,6 @@ Returns number of items in list.
 	:::c
 	unsigned int adt_ListCount(struct adt_List *list); 
 	// list = pointer to list handle
-
 
 **6. adt_ListPushBack() *alias adt_ListAppend()*** ; *O(1)*
 
@@ -105,7 +101,6 @@ Adds item to the end of the list.  u_malloc is called to allocate a 6-byte node 
 	// list = pointer to list handle
 	// item = item to add to list
 
-
 **7. adt_ListPushFront() *alias adt_ListPrepend()*** ; *O(1)*
 
 Adds item to the beginning of the list.  u_malloc is called to allocate a 6-byte node to hold the item.  If allocation fails the item is not added to the list and 0 is returned to report failure.  If successful the list's current pointer will be updated to point at the new item.
@@ -116,7 +111,6 @@ Adds item to the beginning of the list.  u_malloc is called to allocate a 6-byte
 	// list = pointer to list handle
 	// item = item to add to list
 
-
 **8. adt_ListAdd()** ; *O(1)*
 
 Adds item after the the item pointed at by the list's current pointer.  u_malloc is called to allocate a 6-byte node to hold the item.  If allocation fails the item is not added to the list and 0 is returned to report failure.  If successful the list's current pointer will be updated to point at the new item.
@@ -125,7 +119,6 @@ Adds item after the the item pointed at by the list's current pointer.  u_malloc
 	int adt_ListAdd(struct adt_List *list, void *item); 
 	// list = pointer to list handle
 	// item = item to add to list
-
 
 **9. adt_ListInsert()** ; *O(1)*
 
@@ -136,7 +129,6 @@ Adds item before the item pointed at by the list's current pointer.  u_malloc is
 	// list = pointer to list handle
 	// item = item to add to list
 
-
 **10. adt_ListFirst()** ; *O(1)*
 
 Makes the list's current pointer point at the first item in the list.  Returns the first item or 0 if the list is empty.
@@ -144,7 +136,6 @@ Makes the list's current pointer point at the first item in the list.  Returns t
 	:::c
 	void *adt_ListFirst(struct adt_List *list); 
 	// list = pointer to list handle
-
 
 **11. adt_ListLast()** ; *O(1)*
 
@@ -154,7 +145,6 @@ Makes the list's current pointer point at the last item in the list.  Returns th
 	void *adt_ListLast(struct adt_List *list); 
 	// list = pointer to list handle
 
-
 **12. adt_ListNext()** ; *O(1)*
 
 Moves the list's current pointer to the next item in the list.  Returns this next item or 0 if the current pointer has moved past the end of the list.
@@ -162,7 +152,6 @@ Moves the list's current pointer to the next item in the list.  Returns this nex
 	:::c
 	void *adt_ListNext(struct adt_List *list); 
 	// list = pointer to list handle
-
 
 **13. adt_ListPrev()** ; *O(1)*
 
@@ -172,7 +161,6 @@ Moves the list's current pointer to the previous item in the list.  Returns this
 	void *adt_ListPrev(struct adt_List *list); 
 	// list = pointer to list handle
 
-
 **14. adt_ListCurr()** ; *O(1)*
 
 Returns the item pointed at by the list's current pointer.  Returns 0 if the list is empty or if the current pointer points either past the end of list or before the start of the list.
@@ -181,7 +169,6 @@ Returns the item pointed at by the list's current pointer.  Returns 0 if the lis
 	void *adt_ListCurr(struct adt_List *list); 
 	// list = pointer too list handle
 
-
 **15. adt_ListRemove()** ; *O(1)*
 
 Removes the item pointed at by the list's current pointer.  The just-removed item is returned and the current pointer is advanced to the next item in the list.  If the current pointer wasn't pointing at anything (the list is empty or it points either past the end of the list or before the start of the list) 0 is returned.  If an item is removed u_free is called to release the memory used as the item's container.
@@ -189,7 +176,6 @@ Removes the item pointed at by the list's current pointer.  The just-removed ite
 	:::c
 	void *adt_ListRemove(struct adt_List *list); 
 	// list = pointer to list handle
-
 
 **16. adt_ListPopBack() *alias adt_ListTrim()*** ; *O(1)*
 
@@ -200,7 +186,6 @@ Removes the item at the end of the list and returns it.  If the list is empty, 0
 	void *adt_ListTrim(struct adt_List *list);
 	// list = pointer to list handle
 
-
 **17. adt_ListPopFront()** ; *O(1)*
 
 Removes the item at the front of the list and returns it.  If the list is empty, 0 is returned and the carry flag is reset.  The list's current pointer points at the new first item in the list.  If an item is removed u_free is called to release the memory used as the item's container.
@@ -208,7 +193,6 @@ Removes the item at the front of the list and returns it.  If the list is empty,
 	:::c
 	void *adt_ListPopFront(struct adt_List *list);
 	// list = pointer to list handle
-
 
 **18. adt_ListConcat()** ; *O(1)*
 
@@ -219,7 +203,6 @@ Concatenates list2 to the end of list1.  List2 is destroyed in the process and t
 	// list1 = pointer to list handle
 	// list2 = pointer to list handle
 
-
 **19. adt_ListSetCurrBefore()** ; *O(1)*
 
 Sets the list's current pointer to point before the start of the list.
@@ -227,7 +210,6 @@ Sets the list's current pointer to point before the start of the list.
 	:::c
 	void adt_ListSetCurrBefore(struct adt_List *list);
 	// list = pointer to list handle
-
 
 **20. adt_ListSetCurrAfter()** ; *O(1)*
 
@@ -237,7 +219,6 @@ Sets the list's current pointer to point after the end of the list.
 	void adt_ListSetCurrAfter(struct adt_List *list);
 	// list = pointer to list handle
 
-
 **21. adt_ListSetCurr()** ; *O(1)*
 
 Set the list's current pointer to point at a specific node in the list.  This node must be a part of the list and may be obtained from a previous position of the current pointer directly from the struct adt_List.  If the specific node is 0, the list's current pointer is unchanged.
@@ -246,7 +227,6 @@ Set the list's current pointer to point at a specific node in the list.  This no
 	void adt_ListSetCurr(struct adt_List *list, struct adt_ListNode *n);
 	// list = pointer to list handle
 	//    n = pointer to struct adt_ListNode ; if 0 the list's current pointer is unchanged
-
 
 **22. adt_ListSearch()** ; *O(N)* ; *Uses IX, IY*
 
@@ -259,7 +239,6 @@ Searches the list FROM THE LIST'S CURRENT POINTER (this is easy to forget; to se
 	// match = char (*match)(void *item1, void *item2)
 	//         Return non-zero to indicate a match between item1 and item2.
 	//         This will terminate the list search and return item2 as result.
-
 
 ## Code Example 1
 
@@ -282,7 +261,6 @@ This code snippet shows a subroutine that takes as input a list and an index N. 
 	// example usage
 	
 	item = SelectNthInList(ls, 4);
-
 
 ## Code Example 2
 
@@ -339,7 +317,6 @@ This subroutine example takes an unsorted list of items and sorts the list accor
 	
 	ls = SortList(ls, myCriteria);          // sorts list in increasing cost order
 
-
 ## Code Example 3
 
 Declarations of the functions u_malloc() and u_free() which perform memory allocation on behalf of the ADT library are not shown.
@@ -373,7 +350,6 @@ This subroutine example shuffles a list into random order.  As with the previous
 	
 	ls = ShuffleList(ls);
 
-
 # Heap (static)
 
 A [ heap](http://en.wikipedia.org/wiki/Heap_%28data_structure%29 ) maintains a collection of items in a special order that allows insertion of a new item and extraction of either the largest or the smallest item quickly.  Because of this property a heap is also sometimes called a priority queue, a queue which allows random items to be added to it but items are removed from the queue in either increasing or decreasing order.
@@ -397,7 +373,6 @@ Takes an array of unsorted items as input and sorts it into a heap.
 	//             return negative if item1<item2 for min heap (extract smallest item first)
 	//           NOTE: item1 and item2 are addresses within the array not the void* values stored in the array
 
-
 **2. adt_HeapAdd()** ; *O(log(N))* ; *Uses IX, IY, AF'*
 
 Adds the item to the heap and increases N by one.
@@ -411,7 +386,6 @@ Adds the item to the heap and increases N by one.
 	//             return negative if item1>item2 for max heap (extract largest item first)
 	//             return negative if item1<item2 for min heap (extract smallest item first)
 	//           NOTE: item1 and item2 are addresses within the array not the void* values stored in the array
-
 
 **3. adt_HeapExtract()** ; *O(log(N))* ; *Uses IX, IY, AF'*
 
@@ -435,7 +409,6 @@ is proportional to the number of items being sorted.
 	//             return negative if item1>item2 for max heap (extract largest item first)
 	//             return negative if item1<item2 for min heap (extract smallest item first)
 	//           NOTE: item1 and item2 are addresses within the array not the void* values stored in the array
-
 
 ## Code Example
 
@@ -486,7 +459,6 @@ is proportional to the number of items being sorted.
 	   printf("\n\nTHE END\n\n");
 	}
 
-
 # Stack (dynamic)
 
 A [ stack](http://en.wikipedia.org/wiki/Stack_%28data_structure%29 ) is a container that holds a collection of items accessed in LIFO order.  That is, items are stored in Last-In-First-Out order: the last item pushed onto the stack is also the first item popped off it.  A common analogy of stack operation is a stack of plates in a cafeteria.  You can only put plates on top of the stack and you can only remove plates from the top.  Each plate you take off the top was also the last one added to the stack.
@@ -502,7 +474,6 @@ Creates an empty stack and returns a pointer to the stack structure.  u_malloc()
 	:::c
 	struct adt_Stack *adt_StackCreate(void);
 
-
 **2. adt_StackDelete()** ; *O(N)* ; *Uses IX*
 
 Deletes the stack, invalidating the stack handle. u_free() is called to deallocate memory used to store each user item in the stack.
@@ -515,7 +486,6 @@ Deletes the stack, invalidating the stack handle. u_free() is called to dealloca
 	//            This is meant as an opportunity for user-cleanup of items that are in a non-empty stack.
 	//          Set delete = 0 to do no user cleanup on items.
 
-
 **3. adt_StackCreateS()** ; *O(1)*
 
 Initializes an existing struct_adt_Stack to create an empty stack.  This static create option is offered as an alternative to the dynamic version in order to simplify the implicit memory allocation function u_malloc() so that it only has to worry about allocating stack nodes.
@@ -523,7 +493,6 @@ Initializes an existing struct_adt_Stack to create an empty stack.  This static 
 	:::c
 	void adt_StackCreateS(struct adt_Stack *s);
 	// s = pointer to an existing struct_adt_Stack
-
 
 **4. adt_StackDeleteS()** ; *O(N)* ; *Uses IX*
 
@@ -537,7 +506,6 @@ Deletes the stack.  Memory for the struct_adt_Stack is not deallocated but it is
 	//            This is meant as an opportunity for user-cleanup of items that are in a non-empty stack.
 	//          Set delete = 0 to do no user cleanup on items.
 
-
 **5. adt_StackPush()** ; *O(1)*
 
 Pushes the item onto the stack.  u_malloc is called to allocate a 4-byte node to hold the item.  If the 
@@ -548,7 +516,6 @@ allocation is unsuccessful, 0 is returned with the carry flag reset and the item
 	//    s = address of stack handle
 	// item = item to be pushed onto stack
 
-
 **6. adt_StackPop()** ; *O(1)*
 
 Pops the top item on the stack and returns it.  If the stack was empty, zero is returned with the carry flag reset.  If an item
@@ -558,7 +525,6 @@ was popped, u_free() is called to free the stack node used to hold the user item
 	void *adt_StackPop(struct adt_Stack *s);
 	// s = address of stack handle
 
-
 **7. adt_StackPeek()** ; *O(1)*
 
 Returns the top item on the stack without popping it.  If the stack was empty, zero is returned.
@@ -567,7 +533,6 @@ Returns the top item on the stack without popping it.  If the stack was empty, z
 	void *adt_StackPeek(struct adt_Stack *s);
 	// s = address of stack handle
 
-
 **8. adt_StackCount()** ; *O(1)*
 
 Returns the number of items in the stack.
@@ -575,7 +540,6 @@ Returns the number of items in the stack.
 	:::c
 	unsigned int adt_StackCount(struct adt_Stack *s);
 	// s = address of stack handle
-
 
 ## Code Example
 
@@ -643,7 +607,6 @@ This example uses the standard malloc() and free() functions for memory allocati
 	   printf("\n\nTHE END\n");
 	}
 
-
 # Queue (dynamic)
 
 A [ queue](http://en.wikipedia.org/wiki/Queue ) is a container that holds a collection of items accessed in FIFO order.  That is, items are stored in First-In-First-Out order: the first item placed in the queue is the first item retrieved from it.
@@ -659,7 +622,6 @@ Creates an empty queue and returns a pointer to the queue structure.  u_malloc()
 	:::c
 	struct adt_Queue *adt_QueueCreate(void);
 
-
 **2. adt_QueueDelete()** ; *O(N)* ; *Uses IX*
 
 Deletes the queue, invalidating the queue handle. u_free() is called to deallocate memory used to store each user item in the queue.
@@ -672,7 +634,6 @@ Deletes the queue, invalidating the queue handle. u_free() is called to dealloca
 	//            This is meant as an opportunity for user-cleanup of items that are in a non-empty queue.
 	//          Set delete = 0 to do no user cleanup on items.
 
-
 **3. adt_QueueCreateS()** ; *O(1)*
 
 Initializes an existing struct_adt_Queue to create an empty queue.  This static create option is offered as an alternative to the dynamic version in order to simplify the implicit memory allocation function u_malloc() so that it only has to worry about allocating queue nodes.
@@ -680,7 +641,6 @@ Initializes an existing struct_adt_Queue to create an empty queue.  This static 
 	:::c
 	void *adt_QueueCreateS(struct adt_Queue *q);
 	// q = pointer to an existing struct_adt_Queue
-
 
 **4. adt_QueueDeleteS()** ; *O(N)* ; *Uses IX*
 
@@ -694,7 +654,6 @@ Deletes the queue.  The struct_adt_Queue itself is not deallocated but it is inv
 	//            This is meant as an opportunity for user-cleanup of items that are in a non-empty queue.
 	//          Set delete = 0 to do no user cleanup on items.
 
-
 **5. adt_QueueCount()** ; *O(1)*
 
 Returns the number of items in the queue.
@@ -702,7 +661,6 @@ Returns the number of items in the queue.
 	:::c
 	unsigned int adt_QueueCount(struct adt_Queue *q);
 	// q = address of queue handle
-
 
 **6. adt_QueueFront()** ; *O(1)*
 
@@ -712,7 +670,6 @@ Returns the item at the front of the queue without removing it from the queue.  
 	void *adt_QueueFront(struct adt_Queue *q);
 	// q = address of queue handle
 
-
 **7. adt_QueueBack()** ; *O(1)*
 
 Returns the item at the end of the queue without removing it from the queue.  If the queue is empty, 0 is returned and the carry flag is reset.
@@ -720,7 +677,6 @@ Returns the item at the end of the queue without removing it from the queue.  If
 	:::c
 	void *adt_QueueBack(struct adt_Queue *q);
 	// q = address of queue handle
-
 
 **8. adt_QueuePushFront()** ; *O(1)*
 
@@ -731,7 +687,6 @@ Adds item to the front of the queue.  u_malloc() is called to get a 4-byte block
 	//    q = address of queue handle
 	// item = item to add to queue
 
-
 **9. adt_QueuePopFront()** ; *O(1)*
 
 Removes the item at the front of the queue and returns it.  If the queue is empty, 0 is returned and the carry flag is reset.
@@ -739,7 +694,6 @@ Removes the item at the front of the queue and returns it.  If the queue is empt
 	:::c
 	void *adt_QueuePopFront(struct adt_Queue *q);
 	// q = address of queue handle
-
 
 **10. adt_QueuePushBack()** ; *O(1)*
 
@@ -750,7 +704,6 @@ Adds item to the end of the queue.  u_malloc() is called to get a 4-byte block o
 	//    q = address of queue handle
 	// item = item to add to queue
 
-
 **11. adt_QueuePopBack()** ; *O(N)*
 
 Removes the item at the end of the queue and returns it.  If the queue is empty, 0 is returned and the carry flag is reset.
@@ -759,7 +712,6 @@ Removes the item at the end of the queue and returns it.  If the queue is empty,
 	void *adt_QueuePopBack(struct adt_Queue *q);
 	// q = address of queue handle
 
-
 ## Code Example
 
 This example uses the standard malloc() and free() functions for memory allocations.  It is usually a better idea to use the block memory allocator, especially for programs that allocate and free fixed-size memory blocks over and over again.  Visit the [memory allocation](library/memory allocation) page for a discussion on this topic.
@@ -767,5 +719,4 @@ This example uses the standard malloc() and free() functions for memory allocati
 # Questions & Answers
 
 Post common questions and answers here. Report any bugs or ask a question not listed here on the [z88dk mailing list](start#support).
-
 

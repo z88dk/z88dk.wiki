@@ -1,15 +1,8 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: D
-  verified-date: 2026-07-30
-  truth: lib/config/z80.cfg; target tree under libsrc
--->
+<!-- draft:verified -->
 
 # Platform — Z80 embedded
 
 `+z80` — configuration file `lib/config/z80.cfg`.
-
 
 ## Purpose
 
@@ -51,7 +44,6 @@ Also see [NewLib--Platform--Embedded](NewLib--Platform--Embedded).
 
 - `lib/config/z80.cfg`, `lib/config/embedded.cfg`
 - Newlib: `libsrc/newlib/target/z80/`
-
 
 ## Always verify
 

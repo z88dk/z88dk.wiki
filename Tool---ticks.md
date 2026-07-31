@@ -1,13 +1,5 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: B
-  verified-date: 2026-07-30
-  truth: bin/z88dk-ticks bare usage (NOT -h)
--->
+<!-- draft:verified | prev:Tool---ticks.original.md -->
 
-
-> **Preservation:** The previous live-wiki text for this page is kept in [Tool---ticks.original.md](Tool---ticks.original.md) and in `_archive/`. Nothing from the old page was deleted.
 # Tool — ticks (`z88dk-ticks`)
 
 Ticks is a command-line CPU emulator used to **run** small binaries and **count cycles**. It includes a debugger and can use map/symbol files.
@@ -96,6 +88,12 @@ z88dk-ticks is derived from a silent Z80 emulator by Antonio Villena (v0.14c bet
   Default values for -pc, -start and -end are 0000 if omitted.
   When the program exits, it'll show the number of cycles between start and end trigger in decimal
 ```
+
+## Source notes
+
+`src/ticks/ticks.txt`: entering the tool with no arguments prints help. That matches live behaviour. Do not use `-h` as a help flag.
+
+Changelog: Rabbit **5k/6k** support in ticks (v2.4); r800 multiply and r4k/kc160 earlier (v2.3). Live CPU list is in the usage dump below.
 
 ## Timing notes
 

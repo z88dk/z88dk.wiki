@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Creating Z88 Packages
 
 ### Introduction
@@ -22,7 +24,6 @@ to create an application DOR you would do the following:
 	
 	#include `<application.h>`
 
-
 In a similar vein, to build the package DOR you do the following:
 
 	#include `<dor.h>`
@@ -36,26 +37,21 @@ In a similar vein, to build the package DOR you do the following:
 	
 	#include `<application.h>`
 
-
 The package parameters are as follows:
 
 	#define MAKE_PACKAGE 1
-
 
 Say that you do want to create a package(!
 
 	#define PACK_VERSION    $MMmm
 
-
 The version of the package you are creating - MM=major, mm=minor
 
 	#define PACK_NAME       "[name]"
 
-
 The name of the package (without the [] of course!)
 
 	#define PACK_BOOT
-
 
 This should be set to either 0 or 1 depending on whether the package
 should autoboot or not (This is of course bypassed by holding down 'P'
@@ -63,11 +59,9 @@ on reset)
 
 	#define PACKAGE_ID      $xx
 
-
 The package number as allocated by Garry Lancaster
 
 	#define MAX_CALL_NUM $nn
-
 
 The maximum LSB of a call to your package.
 
@@ -82,12 +76,9 @@ The jump table can be easily defined using the following construct:
 	        {FuncN}
 	};
 
-
 Remember to prototype as external to the file Func1....FuncN
 
 ### Finally
 
 You have to supply 3 functions yourself to fully define the package, these are the pack_ayt, pack_bye and pack_dat functions.  Due to the complex entry and exit parameters of these functions they are best written in assembler. For more details about these calls please see Garry's documentation. These functions must either be prototyped (to allow correct linking)
-
-
 

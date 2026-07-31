@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * 8080 @ 2 Mhz

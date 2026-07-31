@@ -1,10 +1,11 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * Z80 @ 4 Mhz
 * 64k RAM
 * Intel 8275 CRT controller
 * Boots to CP/M
-
 
 ## Classic library support
 

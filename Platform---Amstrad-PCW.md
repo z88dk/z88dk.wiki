@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  Amstrad PCW
 
 ## Classic library support (`+cpm -subtype=pcw40`, `+cpm -subtype=pcw80`)
@@ -30,7 +32,6 @@ The Amstrad PCW computers are CP/M compatible, so the [same base library](Platfo
 
 Library extras include the high resolution graphics support (720x256).
 
-
 ### Command Line
 
     zcc  +cpm -subtype=pcw40 -create-app program.c
@@ -38,7 +39,6 @@ Library extras include the high resolution graphics support (720x256).
     zcc  +cpm -subtype=pcw80 -create-app program.c
 
 A .dsk disc image (and a .COM file) will be created as a result.
-
 
 ### Emulator hints
 
@@ -58,9 +58,7 @@ Then, enter the disk menu and configure "a.dsk" for the second floppy drive.   "
 
 Now the system should identify the disk format properly, type:  "b:a.com"  to load and run your program.
 
-
 The file A.COM is built together with the packaged A.DSK for customized file transfer processes.
-
 
 #### JOYCE
 
@@ -73,6 +71,4 @@ Under some circumstance (mostly with the 40T format) the created disk will be re
 ### LINKS
 
 [Software resources](http://www.fvempel.nl/basic.html) (mostly BASIC)
-
-
 

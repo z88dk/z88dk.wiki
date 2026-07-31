@@ -1,70 +1,152 @@
-## Z80 macro assembler / linker / librarian (z80asm)
+<!-- draft:verified | prev:Tool---z80asm.original.md -->
 
-**z80asm** is part of the [z88dk](http://www.z88dk.org/) project and is used as
-the back-end of the z88dk C compilers. It is not to be confused with other 
-non-**z88dk** related projects with the same name.
+# Tool — z80asm (`z88dk-z80asm`)
 
-**z80asm** is a relocatable macro assembler, linker and librarian that can assemble 
-Intel 8080/8085 and Z80-family assembly files into a relocatable object format,
-can manage sets of object files in libraries and can build binary images by 
-linking these object files together. The binary images can be defined in 
-different sections, to match the target architecture.
+**z80asm** is the z88dk relocatable macro assembler, linker, and librarian. It is not the same project as other tools named “z80asm” on the internet.
 
-## Usage ...
+Normally you call it through **zcc**. Use the binary directly for pure asm projects, libraries, or debugging the link step.
 
-### ... as assembler
+## Quick start
 
-```
-z88dk-z80asm [options] file...
+```text
+z88dk-z80asm file.asm
+z88dk-z80asm -b file.o
+z88dk-z80asm -xlibname.lib file1.o file2.o
+z88dk-z80asm -h
 ```
 
-By default, i.e. without any options, **z80asm** assembles each of the listed 
-files into relocatable object files with a ```.o``` extension. It shows a 
-summary of all the options when called with the ```-h``` option.
+Via zcc, assembler flags pass through **`-Ca`**.
 
-### ... as linker
+## Capability summary
 
+| Area | Support (this tree) |
+|------|---------------------|
+| CPUs | 8080/8085, gbz80, z80/z80n, z180, ez80 modes, Rabbit r2ka–r6k, r800, kc160 (see `-m` list) |
+| Roles | assemble (`.asm`→`.o`), link (`-b`), library create (`-x`) / use (`-l`) |
+| Sections | multi-section binaries; `-split-bin` |
+| Floats in asm | `-float=` formats (genmath, ieee32, mbf*, …) |
+| Synthetic opcodes | on by default; `-no-synth` disables |
+
+## Subpages (detail)
+
+| Page | Topic |
+|------|--------|
+| [command line](Tool---z80asm---command-line) | CLI notes (may lag live `-h`; prefer help dump below) |
+| [directives](Tool---z80asm---directives) | Assembler directives |
+| [expressions](Tool---z80asm---expressions) | Expression syntax |
+| [environment](Tool---z80asm---environment) | Environment |
+| [input format](Tool---z80asm---input-format) | Source format |
+| [preprocessor](Tool---z80asm---preprocessor) | m4 / preprocess |
+| [old manual](Tool---z80asm---old-manual) | Historical |
+
+When a subpage disagrees with **`z88dk-z80asm -h`** or `src/z80asm/`, the tool and source win.
+
+## Changelog-backed features (verified)
+
+From `src/z80asm/CHANGES.md`, `changelog.txt`, and smoke tests on this tree:
+
+| Feature | Since (changelog) | Verify |
+|---------|-------------------|--------|
+| MACRO assembler | v2.2 | `src/z80asm` |
+| Synthetic opcodes (default on) | v2.2 | `-no-synth` to disable; live `-h` |
+| `FLOAT` directive / `-float=` formats | v2.2+ | live `-h` float list |
+| 8085 undocumented ops; Z80N | v2.2 | `-m8085`, `-mz80n` |
+| `#define` / `#undef` (no args) as `defc` alias | v2.5 / older CHANGES | smoke: `#define MYCONST 42` assembles |
+| Local labels | v2.4 | CHANGES 2024-08-15 |
+| CPU families ez80, r800, r4k–r6k, kc160 | v2.3–v2.4 | live `-m=` list |
+| Fat libraries (`-m*`) | v2.3 | live `-h` |
+| Process `file.asm.m4` via m4 | v2.4 | changelog |
+
+Binary name is **`z88dk-z80asm`**. Help: `z88dk-z80asm -h`.
+
+## Full help (live `z88dk-z80asm -h`)
+
+```text
+Z80 Macro Assembler 25141-6b30e0885e-20260716
+(c) InterLogic 1993-2009, Paulo Custodio 2011-2026
+
+Usage:
+  z80asm [options] { @<modulefile> | <filename> }
+
+  [] = optional, {} = may be repeated, | = OR clause.
+
+  To assemble 'fred.asm' use 'fred' or 'fred.asm'
+
+  <modulefile> contains list of file names of all modules to be linked,
+  one module per line.
+
+  File types recognized or created by z80asm:
+    .asm   = source file
+    .o     = object file
+    .lis   = list file
+    .bin   = Z80 binary file
+    .sym   = symbols file
+    .map   = map file
+    .reloc = reloc file
+    .def   = global address definition file
+
+Help Options:
+  -h                    Show help options
+  -v                    Be verbose
+
+Preprocessor Options:
+  -IXIY                 Swap IX and IY registers
+  -I[=]DIR              Add directory to include search path
+  -D[=]SYMBOL[=VALUE]   Define a static symbol in decimal or hex
+  -ucase                Convert identifiers to upper case
+  -raw-strings          Double-quoted strings may include any character
+                        except double quotes
+  -m4[=]OPTIONS         Pass options to the m4 subprocess
+
+Code Generation Options:
+  -m[=]CPU              Assemble for the specified CPU, default z80, one of:
+                        *, 8080, 8080_strict, 8085, 8085_strict, 
+                        ez80, ez80_strict, ez80_z80, ez80_z80_strict, 
+                        gbz80, gbz80_strict, 
+                        kc160, kc160_strict, kc160_z80, kc160_z80_strict, 
+                        r2ka, r2ka_strict, r3k, r3k_strict, r4k, r4k_strict, 
+                        r5k, r5k_strict, r6k, r6k_strict, 
+                        r800, r800_strict, 
+                        z180, z180_strict, z80, z80_strict, z80n, z80n_strict
+  -no-synth             Do not assemble synthetic opcodes
+  -float[=]FORMAT       Set default float format, one of:
+                        genmath, math48, ieee16, ieee32, ieee64,
+                        z80, zx81, zx, z88, mbfs, mbf40, mbf64, am9511
+  -opt-speed            Optimize for speed
+  -debug                Add debug info to map file
+
+Libraries:
+  -L[=]DIR              Add directory to library search path
+  -x[=]FILE[.lib]       Create a library file.lib
+  -l[=]FILE[.lib]       Use library file.lib
+
+Binary Output:
+  -O[=]DIR              Output directory
+  -o[=]FILE             Output binary file
+  -b                    Assemble and link/relocate to file.bin
+  -split-bin            Create one binary file per section
+  -d                    Assemble only updated files
+  -R                    Create relocatable code
+  -reloc-info           Generate binary file relocation information
+  -r[=]ADDR             Relocate binary file to given address in decimal or hex
+  -f[=]BYTE             Default value to fill in DEFS in decimal or hex
+
+Output File Options:
+  -s                    Create symbol table file.sym
+  -l                    Create listing file.lis
+  -m                    Create address map file.map
+  -g                    Create global definition file.def
+
+Appmake Options:
+  +zx81                 Generate ZX81 .P file, origin at 16514
+  +zx                   Generate ZX Spectrum .tap file, origin defaults to
+                        23760 (in a REM), but can be set with -rORG >= 24000
+                        for above RAMTOP
 ```
-z88dk-z80asm -b [options] file...
-```
 
-When called with the ```-b``` option, **z80asm** links the object files 
-together into a set of binary files.
+## Related
 
-### ... as librarian
-
-```
-z88dk-z80asm -xlibrary.lib [options] file...
-```
-
-When called with the ```-x``` option, **z80asm** builds a library containing 
-all the object files passed as argument. That library can then be used during 
-linking by specifying it with the ```-l``` option.
-
-## Contents
-
-* [z80asm Environment](Tool---z80asm---environment)
-* [z80asm Command Line](Tool---z80asm---command-line)
-* [z80asm Input Format](Tool---z80asm---input-format)
-* [z80asm Preprocessor](Tool---z80asm---preprocessor)
-* [z80asm Expressions](Tool---z80asm---expressions)
-* [z80asm Directives](Tool---z80asm---directives)
-* [z80asm Object File Format v18](https://raw.githubusercontent.com/z88dk/z88dk/master/src/z80nm/object-file-format/obj_v18.txt) (current version)
-* [z80asm Object File Format v19](https://raw.githubusercontent.com/z88dk/z88dk/master/src/z80nm/object-file-format/obj_v19.txt) (next version)
-* [z80asm Old Manual](Tool---z80asm---old-manual)
-* [z80asm Recognized Opcodes](https://raw.githubusercontent.com/z88dk/z88dk/master/src/z80asm/dev/cpu/opcodes.txt)
-
-## Copyright
-
-The original z80asm module assembler was written by Gunther Strube. 
-It was converted from QL SuperBASIC version 0.956, initially ported to 
-Lattice C, and then to C68 on QDOS.
-
-It has been maintained since 2011 by Paulo Custodio.
-
-Copyright (C) Gunther Strube, InterLogic 1993-1999  
-Copyright (C) Paulo Custodio, 2011-2026
-
-## License
-
-Artistic License 2.0 [http://www.perlfoundation.org/artisticlicense2_0](http://www.perlfoundation.org/artisticlicense2_0 "Artistic License 2.0")
+- [Tool — zcc](Tool---zcc)
+- [Tool — z80nm](Tool---z80nm)
+- [Tool — zobjcopy](Tool---zobjcopy)
+- Source: `src/z80asm/`

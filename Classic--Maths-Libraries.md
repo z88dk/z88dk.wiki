@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Fixed point maths (z80/z80n/z180/ez80_z80/kc160/Rabbit)
 
 The classic library provides a Q8.8 fixed point ( 1 sign bit, 7 bits integer, 8 bits fraction) maths library that is defined via `<math/math_fix16.h>`. A full range of mathematical functions are available, however due to the limited size of the data type accuracy may be limited.
@@ -42,13 +44,11 @@ The BBC maths library provides a 32 bit mantissa and 8 bit exponent. It's the sa
 
 __BBC Maths can only be used with the sccz80 compiler.__
 
-
 ### CPC Maths - (40 bit maths from Amstrad CPC) - z80/z180/z80n/ez80_z80
 
 The CPC maths library provides a 32 bit mantissa and 8 bit exponent. It's the same library as the native maths library on the CPC. It can be linked with the alias: `--math-cpc`. It utilises both index registers so care must be taken when using it.
 
 __CPC Maths can only be used with the sccz80 compiler.__
-
 
 ### MBF32 - (32 bit maths extracted from Microsoft BASIC) - 8080/8085/gbz80/z80/z180/z80n/ez80_z80/kc160/Rabbit
 
@@ -132,7 +132,6 @@ The following machines have maths libraries that utilise the ROM routines which 
 * Amstrad CPC
 
 Additionally, various machines that run Microsoft BASIC can use `--math-mbf32` and the ROM routines will be automatically used.
-
 
 __These libraries can only be used with the sccz80 compiler.__
 

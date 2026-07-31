@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: B
-  verified-date: 2026-07-30
-  truth: bin/z88dk-appmake bare usage; src/appmake
--->
+<!-- draft:verified -->
 
 # Tool — appmake (`z88dk-appmake`)
 
@@ -142,6 +136,20 @@ emulators or on the real hardware. Supported targets are:
 
 For more usage information use +[target] with no options
 ```
+
+## Changelog targets (recent)
+
+Present in live `z88dk-appmake` usage on this tree (also listed in `changelog.txt`):
+
+| `+target` | Notes |
+|-----------|--------|
+| `+hector` | Hector tape/k7 (v2.4) |
+| `+hdos` | HDOS disc writing (v2.5) |
+| `+alphatp2` | Alphatronic P2 (v2.4/v2.5) |
+| `+zxn` | Spectrum Next |
+| `+ncboot` | used via `zcc +nc -subtype=ncboot` (NC200 boot disc) |
+
+For per-target options: `z88dk-appmake +<target>` with no other args.
 
 ## Common patterns
 

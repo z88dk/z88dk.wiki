@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 > [!NOTE]  
 > The information here relates to the classic library. Equivalent information for newlib is over [here](CRT)
 
@@ -106,7 +108,6 @@ The following are only available in sccz80 (see [Issue #156](https://github.com/
 | `CLIB_EXIT_SCREEN_MODE=n` | Sets the exit screen mode, not available for all targets |
 | `CLIB_DISABLE_MODEx=1` | Disables code for screen mode x - may reduce the size of binary. Not available for all targets. |
 
-
 ## Generic console (VT52) behaviour
 
 | Option | Description |
@@ -136,7 +137,6 @@ On most targets the classic library will either call the firmware routines, or u
 | `-pragma-define:ansicolumns=nn` | On targets that support different numbers of columns, this option will allow compile time configuration of the number of columns to be shown on screen. Typical values are: 32, 42, 64 |
 | `-pragma-redirect:ansifont=lll` | |
 | `-pragma-define:ansifont_is_packed=0` | A font will be automatically configured, but if you wish to change it then you can use this pragma. Unless you have packed the font, then you should also supply the option `-pragma-define:ansifont_is_packed=0` |
-
 
 ## Configuring printf and scanf converters
 

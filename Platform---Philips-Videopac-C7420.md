@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ======= Philips Videopac C7420 =======
 
 The Philips C7420 was an expansion for the Philips Videopac gaming console.
@@ -19,7 +21,6 @@ The o2em emulator needs to be invoked with the proper parameter to enable the BA
 
     o2em -config=c7420
 
-
 To boot the cartridge, at the splash startup screen, press '0',  then use the "CLOAD" command as already explained.
 
 The programs must be put in the "/basic" subfolder.
@@ -30,8 +31,4 @@ The programs must be put in the "/basic" subfolder.
  ... hidden around here [O2EM 1.20 Beta 5](http://guttenbrunner.com/videopac/o2em120B5win.zip).
 
 [The C7420 migration tool](http://www.ifs.tuwien.ac.at/dp/hc_audio_migration/) by the Vienna University of Technology, also containing a pre-released [O2EM 1.21](http://ifs.tuwien.ac.at/dp/o2em/o2em-1.21.zip).
-
-
-
-
 

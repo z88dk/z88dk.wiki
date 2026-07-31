@@ -1,22 +1,17 @@
+<!-- draft:imported -->
+
 # Optimization hints
 
-
 (see also https://github.com/z88dk/z88dk/wiki/WritingOptimalCode)
-
-
-
-
 
 *  Use the extra optimization flag
 
     zcc -O3 ....  program.c
 
-
 *  When possible use global variables
 
     Access to local variables is slightly slower and the generated code
     gets slightly bigger.
-
 
 *  Use the same data type where possible
 
@@ -24,13 +19,11 @@
     The type conversion adds extra code, expecially when unsigned and 
     unsigned datatypes are mixed.
 
-
 *  Do not reinvent the wheel
 
     The z88dk function libraries are mostly written in assembly code; this
     helps saving a lot of memory and execution time; avoid using an equivalent
     C implementation of the existing functions, if any.
-
 
 *  Split your libraries in modules
 
@@ -39,12 +32,10 @@
     invoked already by the "header file" declarations or by the assembly
     code equivalents.
 
-
 *  Use the _ _FASTCALL_ _ calling mode in functions needing a single parameter
 
     Most of the z88dk library is based on it to save memory and execution time.
     It could be worth to use the same technique in your projects.
-
 
 *  Use the _ _CALLEE_ _ calling mode if possible
 
@@ -132,7 +123,6 @@
       has a second entry point associated with it using C linkage.  This second entry point does not get linked
       into the binary unless the program actually needs it.  Some cpp macro magic makes sure function pointer
       assignments like "f = strcpy" get the C linkage stub whereas stuff like "strcpy(d,s)" gets the CALLEE linkage.
-
 
 * Remove unused functionalities
 

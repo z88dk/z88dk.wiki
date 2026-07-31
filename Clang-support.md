@@ -1,8 +1,11 @@
-> [!WARNING]  
-> Clang support is experimental, your experience and satisfaction may vary.
+<!-- draft:verified | prev:Clang-support.original.md -->
 
-> [!WARNING]  
-> 80cc is still being built, miscompiles are possible.
+# Clang / ez80-clang support
+
+> **Experimental.** This tree’s `zcc` accepts `-compiler=ez80clang` and `-Cg` pass-through. The host must provide the `ez80-clang` binary (`EZ80CLANGEXE`). CPU support is limited (see table below). Do not treat this as equal to sccz80 or zsdcc for day-to-day work.
+
+Decision table for all compilers: [Compilers](Compilers).
+
 
 z88dk supports 3 different compilers as code generators. Each compiler has different strengths and features thus it's not trivial to say which compiler is recommended. The characteristics of sccz80 and sdcc have and are discussed elsewhere.
 
@@ -37,7 +40,6 @@ One factor in choosing which compiler to use, is what CPU is being targeted. Unf
 With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`.
 
 ## Clang
-
 
 ### Downloading and installing ez80-clang
 
@@ -85,9 +87,4 @@ Not all of classic has been exported to clang yet. However most applications jus
 ### Calling convention
 
 80cc supports the same calling conventions as sccz80 - it defaults to `__smallc` for compatibility with the classic library.
-
-
-
-
-
 

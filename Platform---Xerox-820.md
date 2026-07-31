@@ -1,9 +1,10 @@
+<!-- draft:imported -->
+
 # Xerox X820
 
 * Z80 @ 2.5 Mhz / @4Mhz (x820-ii)
 * 64k RAM
 * 80x24 character based display
-
 
 ## Classic library support (`+cpm -subtype=x820`)
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # PQUERY.C
 
 {{libnew:examples:pquery.png?317|pquery}}
@@ -71,7 +73,6 @@ The following scanf will cause the input terminal to first echo the pushed text 
 	      printf("\"%s\"\n", password);
 	   }
 	}
-
 
 The "fflush(stdin);" cause any pending chars in the input terminal to be dropped.  This is not guaranteed behaviour in all C implementations but it is defined behaviour in z88dk.  The first "fflush(stdin);" prior to setting the edit buffer is necessary to remove a potentially stored unget char. 
 

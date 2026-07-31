@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Machine Specifications
 
 * CPU: Z80 @ 3.579 Mhz
@@ -52,7 +54,6 @@ You can reduce RAM usage by making static data `const` where possible - this wil
 graphics/globe running in an emulator:
 
 ![](images/platform/pv2000_globe.png)
-
 
 # Links
 

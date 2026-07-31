@@ -1,11 +1,10 @@
+<!-- draft:imported -->
 
 ![](images/platform/zx81.jpg)
-
 
 The Sinclair ZX81 is one of the smallest (in terms of power) platforms supported by the Z88DK.
 
 Starting from z88dk v1.8 the actual port has been greatly improved.
-
 
 # Quick start
 
@@ -61,7 +60,6 @@ The following CLIB options (use "-clib=xxxx") are available:
 
 *  g007, g064, g064ansi, g007ansi: default subtype, G007 HRG mode 
 
-
 With 32K or 48K typing:
 
     POKE 16389,255
@@ -71,7 +69,6 @@ With 32K or 48K typing:
     LOAD ""
 
 ..will reserve more memory, this is particularly effective on the g007 modes.
-
 
 Target specific maths libraries are available:
 
@@ -89,7 +86,6 @@ Z88DK is capable of running in graphics mode with a small hardware modification 
 There are many ways to modify your memory circuitry to make the High Resolution work; see the hardware related information [below](Platform---Sinclair-ZX81#hrg-hardware-hints).
 
 ![ZX81_WRXi](https://github.com/user-attachments/assets/66b59fd1-221a-45d6-bd54-2a1c978d6474)
-
 
 The High Resolution can be activated at compile time with the proper "subtype" and "clib" options:
 
@@ -121,17 +117,12 @@ The High Resolution can be activated at compile time with the proper "subtype" a
 
 ..will enable the graphics in G007 mode with text support.
 
-
 **If you are testing your program with the EightyOne emulator please be aware that at the moment only the earlier versions do correctly emulate the G007 and the MemoTech HRG boards.**  Version 0.42 (TestZ) is a good option for the Memotech board; the 1.0 (Test a) can still support the G007 but could fail with Memotech.   On the recent versions of the emulator it is necessary to **disable the "Advanced Effects" flag in the "TV emulation" options set**.
 
 **Using the Memotech 'mt64' and 'mt64ansi' modes, it is advisable to invoke hrg_off() before exiting your program**, if your program was running in standard Memotech Memopak graphics mode you can force the text mode with hrg_off() or keep the graphics enabled, the "Memotech Hi-Res Reset" hardware switch will work as expected.
 
-
 See also the [HRG section](LIBRARY-ZX-81-(zx81.h)#high-resolution-library-related-functions) of the [ZX81 library description page](LIBRARY-ZX-81-(zx81.h)). 
 It contains important informations on how to manage the memory locations for the HRG page.
-
-
-
 
 ### Startup modes
 
@@ -165,11 +156,8 @@ by the way such reference list can be useful for advanced tricks.
  25.  256x64 WRX HRG + CHROMA81 ATTR (faster), when program ends press SPACE to go back to text mode.
  26.  256x64 WRX HRG + CHROMA81 ATTR (faster), text mode is restored immediately when progam ends.
 
-
 Depending on the selected mode the "gfx81hr192/gfx81arx192" or the "gfx81hr64/gfx81arx64" graphics library can be used in place of the standard "gfx81" one.
 If you desire to keep the standard text handling, you can use the "copytxt" function to mix the text with graphics.
-
-
 
 ### Speed measurements
 
@@ -186,16 +174,13 @@ The "bogomips" tool gives the following results, it is supposed the ZX81 in fast
  | blank()     | all WRX and ARX modes | 3100          | 
  | ZX Spectrum | (for comparison)      | 7700          | 
 
-
 ### HRG Hardware hints
 
 [ARX816 related article](https://web.archive.org/web/20150216222608/http://homepage.ntlworld.com/deborah.clayton1/zx81+2.html)
 
 The Alan's ARX816 HRG mode is based on a RAM expansion overlapping the ROM locations, in such a way to make the ROM accessible when the instructions have to be executed and the RAM when the data is being read/written.
 
-
 ![](images/platform/zx81-arx816.gif)
-
 
 The Wilf's WRX HRG mode uses a different trick.. the historical tweak is done with germanium diodes: *"The RAMPACK is modified to enable the data output at RFSH time by cutting the RD and RFSH lines at the edge connector and installing 2 only 1N34A Germanium diodes and a 4.7K pull-up resistor. Modify at your own risk!" - "This mod disables several chips in the 16K RAMPACK which could have been tossed out to save manufacturing cost."*
 
@@ -230,9 +215,7 @@ The way to define a different default value in a C program is to use a #pragma d
 
 Such predefined value can by the way be changed also by the user, after loading the program, by POKEing at address 16518.
 
-
 [More on the ZX81 character expansions](http://problemkaputt.de/zxdocs.htm#zx81videononstandardudgchrsexpansions)
-
 
 ### Repositioning SP in TEXT mode
 
@@ -247,7 +230,6 @@ Just add the following line in your C program:
 
     -pragma-define:REGISTER_SP=49151
 
-
 The original SP value will be restored on exit.
 
 Alternatively in BASIC, before loading the program, it is possible to:
@@ -258,7 +240,6 @@ Alternatively in BASIC, before loading the program, it is possible to:
 
     ... followed by NEW and LOAD ""
 
-
 ### The VT/ANSI console driver
 
 In High Resolution mode it is possible to have a full featured VT/ANSI emulator, with extra ASCII characters and visual attributes.
@@ -266,7 +247,6 @@ When the 256x192 mode is used it can have exactly the same resolution as the ZX 
 The conio.h variant provided by z88dk is tightly interconnected to this driver and provides useful extra features like cursor positioning and detection of the current txt resolution.
 
 ![](images/platform/zx81ansi.gif)
-
 
 #### How to change the font size in the VT/ANSI emulation library
 
@@ -277,7 +257,6 @@ The selection of columns is now a link time option, for example with ansi test y
 Valid columns in WRX and ARX mode are:
 
     24, 28, 32, 36, 40, 42, 51, 64, 80, 85, 128.
-
 
 When possible the library will be built with a "packed" font to save memory.
 
@@ -300,7 +279,6 @@ If not enough, define also:
     -pragma-define:ansifont=0
 
     -pragma-define:ansifont_is_packed=0
-
 
 # Character code translation
 
@@ -338,7 +316,6 @@ Appmake generates .P files that autorun by default, specify `-Cz--disable-autoru
 All the ZX81 clones are compatible to the z88dk generated code, including the Ringo R-470.
 
 The "Lambda 8300" family can achieve the ZX81 compatibility with a ROM retrofit.
-
 
 # Links
 

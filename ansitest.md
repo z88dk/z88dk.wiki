@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 # ANSI TEST example
 
 This program will produce VT/ANSI compatible ESCAPE sequences to test the emulation engine.
-
 
 ```
 #include "stdio.h"
@@ -24,7 +25,6 @@ int x;
     printf ("If you can read this, CSI is not working.\n");
     printf ("%c2J",155);
     printf ("If this is the first thing you can read, CSI is OK.\n");
-
 
 /*
         Set Graphic Rendition test
@@ -69,7 +69,6 @@ int x;
 
 ```
 
-
 ## Running on the ZX Spectrum
 
 Compile it with the following command:
@@ -78,9 +77,7 @@ Compile it with the following command:
 
 It will make a file named "ansitest.tap", producing the following output:
 
-
 {{examples:snippets:ansitest_zx.gif|}}
-
 
 ## Running on the Sharp MZ 700
 
@@ -92,7 +89,6 @@ It will make a file named "ansitest.m12", producing the following output:
 
 {{examples:snippets:ansitest_mz.gif|}}
 
-
 ## Running on the MicroBEE
 
 Compile it with the following command:
@@ -103,10 +99,6 @@ It will make the file "ANSITEST.BEE".   The display will be intialized to 80x25 
 
 {{:examples:snippets:ansitest-bee.gif|}}
 
-
-
-
-
 ## Running on the Amstrad CPC
 
 Compile it with the following command:
@@ -115,13 +107,11 @@ Compile it with the following command:
 
 It will make a file named "ansitest.cpc" and a pure binary version (ansitest.bin).
 
-
 Running in MODE 1: {{examples:snippets:ansitest_cpc_1.gif|ANSITEST running in MODE 1}}
 
 To show all the text colors, the program can be run in video mode 0:
 
 {{examples:snippets:ansitest_cpc_0.gif|ANSITEST running in MODE 0}}
-
 
 ## Running on the Luxor ABC 80
 
@@ -133,7 +123,6 @@ It will make a file named "ansitest.bac", containing a BASIC loader with the mac
 
 {{examples:snippets:ansitest_abc80.gif|}}
 
-
 ## Running on the Philips VG-5000
 
 Compile it with the following command:
@@ -144,9 +133,7 @@ It will make a .K7 file and its related .WAV file.
 
 To run it, just CLOAD it on your VG-5000 and run with "CALL 20480".
 
-
 {{:examples:snippets:ansitest-vg5k.gif|}}
-
 
 ## Running on the Robotron Z9001 (or KC87)
 
@@ -156,9 +143,7 @@ zcc +z9001 -clib=ansi -create-app ansitest.c
 
 It will make a .tap file.
 
-
 {{:examples:snippets:ansitest-z9001.gif|}}
-
 
 ## Running on the Commodore 128
 
@@ -177,8 +162,6 @@ Convert it to a disk compatible format, and put it in a disk image with the c154
 Use the Z80RUN loader to run it in z80mode; the following output is generated:
 
 {{examples:snippets:ansitest-c128.gif|}}
-
-
 
 # ANSI TEST example (version for small displays)
 
@@ -202,7 +185,6 @@ int x;
     printf ("%c2J",155);
     printf ("If this is the first thing you can read, CSI is OK.\n");
 
-
 /*
         Cursor Position test
         "Draw" an X
@@ -214,7 +196,6 @@ int x;
     printf ("%c[%u;%uH*\n",27,1+x,21+x);
     printf ("%c[%u;%uH*\n",27,5-x,21+x);
     }
-
 
 /*
         Set Graphic Rendition test
@@ -237,8 +218,6 @@ int x;
 
 ```
 
-
-
 ## Running on the TI82
 
 Compile it with the following command:
@@ -248,7 +227,6 @@ Compile it with the following command:
 It will create a file named "ansitest.82p"; the following picture shows its output when run in the "CRASH" shell:
 
 {{examples:snippets:ansitest_ti82.gif|}}
-
 
 ## Running on the TI83
 
@@ -260,7 +238,6 @@ It will create a file named "ansitest.83p"; the following picture shows its outp
 
 {{examples:snippets:ansitest_ti83.jpg|}}
 
-
 ## Running on the TI83 Plus
 
 Compile it with the following command:
@@ -270,7 +247,6 @@ Compile it with the following command:
 It will create a file named "ansitest.8xp"; the following picture shows its output when run in the "ION" shell:
 
 {{examples:snippets:ansitest_ti8x.jpg|}}
-
 
 ## Running on the TI85
 
@@ -282,7 +258,6 @@ It will create a file named "ansitest.85s"; the following picture shows its outp
 
 {{examples:snippets:ansitest_ti85.jpg|}}
 
-
 ## Running on the TI86
 
 Compile it with the following command:
@@ -292,8 +267,6 @@ Compile it with the following command:
 It will create a file named "ansitest.86p"; the following picture shows its output when run with the command "asm(ansitest)":
 
 {{examples:snippets:ansitest_ti86.jpg|}}
-
-
 
 ## Running on the Sharp OZ 7XX organizers
 

@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: A/C
-  verified-date: 2026-07-30
-  truth: lib/config/*.cfg Z88DK_NEWLIB, include/_DEVELOPMENT, libsrc/target
--->
+<!-- draft:verified -->
 
 # Newlib overview
 

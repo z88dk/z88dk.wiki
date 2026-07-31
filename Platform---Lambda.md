@@ -1,3 +1,4 @@
+<!-- draft:imported -->
 
 # Lambda 8300 / Power 3000
 
@@ -5,11 +6,7 @@
 
 The Lambda 8300 is an improved chinese clone of the [ZX81](platform/zx81).
 
-
 This same product was probably always made in Hong Kong and sold locally and around the world with several different names:
-
-
-
 
  - Lambda 8300  (Hong Kong, United Kingdom, Sweden, Norway, Denmark)
 
@@ -39,11 +36,7 @@ This same product was probably always made in Hong Kong and sold locally and aro
 
  - (*) NF300 jiaoXueDianNao (China)
 
-
-
-
 (*) = different ROM, use '-subtype=cac3'
-
 
 # Quick start
 
@@ -53,18 +46,15 @@ This same product was probably always made in Hong Kong and sold locally and aro
 
      zcc +lambda -lmlambda -create-app program.c
 
-
 Add -subtype=cac3 if you have a CAC-3 or NF300, or -subtype=mono if your lambda has an old ROM  (no INK, PAPER and BORDER commands) .
 
 The second example relies on the ROM for the Floating Point library, it will produce small but slower and less accurate code.   As for the subtypes, you will need the proper machine specific math library if you need such optimization (-lmcac3 or -lmlambdav1).
-
 
 # Compiler hints
 
 The programs will work in SLOW mode by default; to run your program in FAST mode, the "-subtype=fast" flag is required.  By default the compiler inserts new interrupt handlers, protecting the registers needed by the z88dk programs while the screen is being refreshed; the FAST mode does not require such handler, so the output program gets slightly smaller.
 
 ![](images/platform/lambda-example.gif)
-
 
 ### Uncommon ROM versions and subtype options
 
@@ -74,11 +64,9 @@ The programs will work in SLOW mode by default; to run your program in FAST mode
 
 - '-subtype=cac3/cac3fast' (-mlambdav3) this will create a program compatible with the CAC-3 and NF300 clones, the resulting program won't work on other models.
 
-
 ### Startup modes
 
 Using directly the startup modes is not normally necessary: the -subtype=____ and -clib=____ do it transparently; for advanced developers it may be useful to know that the same 'zx81_crt0.asm' is used also for the LAMBDA, when values > 100.
-
 
 ### Links
 

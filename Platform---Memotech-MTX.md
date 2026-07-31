@@ -1,4 +1,4 @@
-
+<!-- draft:imported -->
 
 ![](images/platform/mtx.jpg)
 
@@ -8,7 +8,6 @@
 * VDP: TMS9918/28, 16k VRAM
 * PSG: SN76489
 * RAM: 32k, 64 - 512k
-
 
 ## Classic library support (`+mtx`)
 
@@ -80,7 +79,6 @@ This is an example command sequence to build and run the ANSI demo in 64 columns
     LOAD "A"
     RUN
 
-
 ### Recent MESS versions (now grouped into MAME)
 
 (at the moment a bug in the loader in the MTX emulation prevents MAME from loading the WAV files, but the file was tested on the real hardware)
@@ -94,7 +92,6 @@ This is an example command sequence to build and run the ANSI demo in 64 columns
     LOAD ""
     (enable "play" on the virtual cassette recorder)
     RUN
-
 
 ### MEMU MTX emulator
 

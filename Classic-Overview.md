@@ -1,4 +1,19 @@
+<!-- draft:verified | prev:Classic-Overview.original.md -->
 
+# Classic library overview
+
+Classic is the **default** library world for most `+` targets. Headers live under `include/`. Examples live under `examples/`.
+
+| | Classic | Newlib |
+|--|---------|--------|
+| Select | default CLIB on most targets | `-clib=new` / `sdcc_ix` / `sdcc_iy` where cfg allows |
+| Headers | `include/` | `include/_DEVELOPMENT/common/` |
+| Compilers | sccz80 default; zsdcc via `-compiler=sdcc` or target recipes; objects can mix on classic | one compiler per link |
+| Maths | several libraries — [Classic Maths Libraries](Classic--Maths-Libraries), [math32](Math32), [math16](Math16) | target-dependent |
+
+**Start here:** [Getting started](Getting-Started) · [Compilers](Compilers) · [Headers: classic and newlib](Headers-Classic-vs-Newlib)
+
+---
 
 # Standard Library
 
@@ -23,7 +38,6 @@ By default, classic builds use sccz80 as the compiler, if you wish to compile wi
 
 The [generic console](Classic-GenericConsole) console driver provides a uniform set of escape codes to control text positioning, attributes etc. It is integrated into `<stdio.h>` and if not enabled as the default can be selected with the command line `--generic-console`.
 
-
 ## Floating Point Maths
 
 Multiple portable maths libraries are available in the classic library and all processors supported by z88dk can use floating point. See [Classic Maths Libraries](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) for details of their characteristics.
@@ -40,7 +54,6 @@ The classic library provides several memory allocators, the easiest way to get s
 
 The classic library additionally provides [named heap](Classic-allocation) and [block](Classic-allocation) allocators.
 
-
 # Sound Libraries
 
 The classic library supports both a 1 bit [`<sound.h>`](Classic-1-bit-sound) and a PSG [`<psg.h>`](Classic---PSG-Library) based sound interface. 
@@ -52,7 +65,6 @@ Certain targets with an AY chip additionally support [WYZ Player](Classic-WYZ-Pl
 Targets with a sn76489 have access to PSGLib.
 
 Targets with a SAA1099 (at the moment just the SAM Coupé) have access to etracker in addition to AY emulation code that allows use of [WYZ Player].
-
 
 # Input Library
 
@@ -77,8 +89,6 @@ There are the following effective levels of support:
 ## Mono Graphics
 
 A variety of drawing primitives and higher level functions are supplied by [`<graphics.h>`](Classic-Monochrome-Graphics). 
-
-
 
 ## X11 emulation
 
@@ -111,17 +121,13 @@ The library provides functionality to implement general purpose [interrupts](int
 A simple preemptive multitasking driver is available in `<threading/preempt.h>` this allows multiple tasks to concurrently execute (for example
 a game simulation and the user interaction) without the need to implement coroutines.
 
-
 # Serial (RS232)
-
-
 
 # Abstract Data Types (adt)
 
 The library provides ready-to-use [abstract data types](Classic-adt) that implement common data structures in an optimal manner.
 
 # Algorithm
-
 
 # Emulation Libraries
 

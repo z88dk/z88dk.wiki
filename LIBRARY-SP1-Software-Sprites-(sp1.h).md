@@ -1,5 +1,6 @@
+<!-- draft:imported -->
 
- |            |                                 |
+|            |                                 |
  | ---------- | ------------------------------- |                                                 
  | Header     | [{z88dk}/libsrc/sprites/software/sp1/spectrum/spectrum-sp1.h](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/sprites/software/sp1/spectrum/spectrum-sp1.h)  |                                                   
  | Source     | [{z88dk}/libsrc/sprites/software/sp1](https://github.com/z88dk/z88dk/tree/master/libsrc/sprites/software/sp1)  |                                                                                                             
@@ -10,7 +11,6 @@
  | Comments   | **1.** The location of SP1's variables and the display size to manage are specified by editing a customization file prior to library compilation.  |                                                                         
  | | **2.** Library compilation places sp1.lib into the C libs directory and sp1.h into the include directory.  Only one version of the SP1 library can exist at a time.  |                                                                  
  | | **3.** The SP1 library implicitly allocates memory through functions the user program must supply.  See [library memory allocation](library/memory_allocation#memory_allocation_implicitly_performed_by_z88dk_libraries) for details.  |
-
 
 ## Overview
 
@@ -23,7 +23,6 @@ SP1 also supports sprites.  Sprites are graphical objects that float over the ba
 There are several main varieties of sprites such as mask, or, xor and load, that determine how sprite graphics are mixed with the background and other underlying sprites.  Within each of these main varieties there are many more subtypes that further refine how background mixing is done and how quickly it is done.  SP1 also comes with an optional built-in software rotater that can quicky shift sprite graphics to get pixel-resolution placement of sprite graphics.  It is also possible to add user-defined sprite draw functions.
 
 Aside from these mainstream features, the SP1 engine also has some unique features:
-
 
 *  Flicker free operation without synchronizing with the raster.
 
@@ -43,7 +42,6 @@ Aside from these mainstream features, the SP1 engine also has some unique featur
 
 Because of its differential update nature (SP1 only redraws areas of the screen that change), SP1 is not designed for scrolling applications.  It is possible to scroll by character amounts, something that may be suitable for board-type games.
 
-
 ## Applications
 
 SP1's predecessor was used to make the following ZX Spectrum programs:
@@ -60,7 +58,6 @@ SP1's predecessor was used to make the following ZX Spectrum programs:
 SP1 is currently available for the [ ZX Spectrum](platform/zx ) and is being ported to the Amstrad CPC, MSX1, VZ-200 and Timex/SE computers.  If you would like to help with these ports or a port to any other platform, please introduce yourself on the z88dk mailing list.
 
 ## Tutorial & Documentation
-
 
 *  Under the Hood
     * An understanding of how the SP1 engine works will make it much easier to understand how to use it well
@@ -83,14 +80,11 @@ SP1 is currently available for the [ ZX Spectrum](platform/zx ) and is being por
     * Non-rectangular sprites
     * Statically creating sprites to avoid code baggage of sprite creation functions
 
-
 ## External links
-
 
 *  [splib2-chat-with-aa-2005-09.pdf: notes from the MojonTwins website](http://www.mojontwins.com/warehouse/splib2-chat-with-aa-2005-09.pdf)
 
 *  [splib2-tutorial.pdf from the MojonTwins website](http://www.mojontwins.com/warehouse/splib2-tutorial.pdf)
 
 (splib2 is an older version of the library but the underlying algorithms are the same.  Some of the issues touched on in the above tutorials have been more simply solved in sp1)
-
 

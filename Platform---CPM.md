@@ -1,5 +1,18 @@
+<!-- draft:verified -->
 
 ![](images/platform/cpm.jpg)
+
+## Verified CPU / maths variants (changelog / smoke)
+
+| Recipe | Result on this tree |
+|--------|---------------------|
+| `zcc +cpm -clib=8085` | **OK** (classic 8085 CP/M) |
+| `zcc +cpm -clib=z180` | **OK** |
+| `zcc +cpm -clib=8085 --math32` | **OK** links `math32_8085` (v2.5) |
+| `zcc +cpm -clib=8085 --math16` | **OK** links `math16_8085` (v2.5) |
+| `zcc +cpm -clib=sdcc_iy` | **OK** (newlib) |
+| Far heap | Documented for **Amstrad PCW** subtypes (`pcw40` / `pcw80` in cfg) — v2.4 |
+| Disc images | Large `-subtype=` list via appmake `+cpmdisk` (v2.1–v2.4 expansions). Run `zcc +cpm -h` for the full list on your install |
 
 ## Classic library support (`+cpm`)
 
@@ -30,7 +43,6 @@ such as sound, graphics etc
 
 The new library also has a CP/M target, which can be reached by supplying `-subtype=new` for sccz80, or `-subtype=sdcc_ix`, or `-subtype=sdcc_iy` for sdcc compiler, respectively.
 
-
 The CP/M platform is a surprisingly useful port when used in combination with [ZXCC](https://www.seasip.info/Unix/Zxcc/), the two together can easily test whether an algorithm works, or whether there's an issue in the compiled output code.
 
 ZXCC is trivial to extend, and you can easily permit access to serial ports, host system calls, advanced paging techniques etc testing out many areas of your code.
@@ -40,7 +52,6 @@ ZXCC is trivial to extend, and you can easily permit access to serial ports, hos
 	zcc +cpm -lm -lndos -o adventure.com adv_a.c
 
 	zcc +cpm -lm -o ddir.com ddir.c
-
 
 The ndos.lib library is useful to save memory when file support is not necessary. 
 
@@ -70,8 +81,6 @@ The supported formats are displayed by specifying the `-h` option:
 
      z88dk-appmake +cpmdisk -h
 
-
-
 ## Library Support
 
 Besides the standard library routines, the **''bdos(int func,int arg)''** and the the **''bios(int func,int arg,int arg2)''** function calls allows direct access to the bios of the system.
@@ -84,7 +93,6 @@ A hardware agnostic generic console that maps into ADM-3A control codes is avail
 
 Where X and Y are replaced with the size of the screen. The maximum supported screen size is 80x25.
 
-
 ## File access
 
 The classic CP/M target supports file access and distinguishes between text and binary files. A sector cache is implemented within the fcntl functions to speed up byte-orientated read and write operations.
@@ -94,10 +102,8 @@ The default configuration provides space for 3 FCBs, to configure more use the p
 'stdin' and 'stdout' redirection is also supported at startup, by passing the "<filein" or ">fileout" command arguments. This will have an impact on FCB usage.
 If not
 
-
 A fixed program name for argv[0] can be set with the following #pragma directive:
     #pragma string name <application name>
-
 
 ## Optimization
 
@@ -108,12 +114,9 @@ There are a couple of #pragma commands which might be used to cut down the size 
 * `-pragma-define:CRT_OPEN_MAX=0` - Disable file support, you will link with `-lndos`
 * `#pragma output noprotectmsdos` - strip the [MS-DOS protection header](platform/cpm#program_boot_protection)
 
-
-
 ## Relocating programs
 
 z88dk provides a couple of experimental options to help in relocating a program interactig with the CP/M system.
-
 
 ### Relocating programs for a CP/M system with a different base address (a.k.a. ALTCPM)
 
@@ -123,15 +126,11 @@ A recent implementation for the ZX Spectrum with BetaDisk and 640K floppy drives
 
 To relocate the programs for such systems add "-zorg=0x4300" or "-zorg=0x6100".
 
-
-
 ### Putting programs in ROM or in a non-volatile RAM position
 
 Using the "-zorg" parameter shift also the pointers to the CP/M system.
 In case of a relocated program also the desired CP/M base address needs to be manually specified, e.g.:
     -zorg=0xc000 -pragma-define:CPM_BASE_ADDRESS=0x0000
-
-
 
 ## Hardware specific extensions
 
@@ -226,7 +225,6 @@ common additions to early 8080 machines such as the Altair 8800, IMSAI.
 * `--vio` Support for generic console and lores graphics on the VIO graphics card.
 * `--vdm` Support for generic console and very lores graphics on the Altair 8800 VDM-1 graphics card.
 
-
 ## Program boot protection
 
 The code generated for CP/M based computers is protecting by default the MS-DOS environment.
@@ -235,9 +233,7 @@ In a similar way we can extend the protection to the 8080 based systems (which c
 
 Just add to your source program:
 
-
     #pragma output protect8080
-
 
 ## Disk image tricks
 The 'samdisk' tool by Andrew Owen provides powerful features to convert between the disk images or edit them.
@@ -247,7 +243,6 @@ A very useful option permits to copy the boot tracks from a valid system disk an
 In example, supposing we created a disk image for LNW-80, we can borrow the 3 boot sectors from another disk image:
 
     samdisk --cyls=3 --merge lnw80.imd a.imd
-
 
 ## CP/M related Links
 

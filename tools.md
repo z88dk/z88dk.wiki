@@ -1,13 +1,5 @@
-<!--
-  wiki-draft-status: verified
-  audience: experienced
-  phase: A
-  verified-date: 2026-07-30
-  truth: README.md tool list; live binaries
--->
+<!-- draft:verified | prev:tools.original.md -->
 
-
-> **Preservation:** The previous live-wiki text for this page is kept in [tools.original.md](tools.original.md) and in `_archive/`. Nothing from the old page was deleted.
 # Tools
 
 Map of host tools. New users: stay on **zcc** until you need a specialised page. Experienced users: jump to the tool page for full options.

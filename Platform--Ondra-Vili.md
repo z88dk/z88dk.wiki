@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * U880D @ 2Mhz
@@ -25,7 +27,6 @@
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
-
 
 # Compilation
 

@@ -1,15 +1,19 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: D
-  verified-date: 2026-07-30
-  truth: lib/config/zxn.cfg; target tree under libsrc
--->
+<!-- draft:verified -->
 
 # Platform — ZX Spectrum Next (`+zxn`)
 
-`+zxn` — configuration file `lib/config/zxn.cfg`.
+## Classic and newlib
 
+`lib/config/zxn.cfg` provides:
+
+| CLIB | World |
+|------|--------|
+| `classic` | classic + z80n CRT0 |
+| `new` / `sdcc_ix` / `sdcc_iy` | newlib |
+
+Appmake: `-Cz+zxn`. Arkos on +zxn noted in changelog v2.3. Prefer this page + `zcc +zxn -h` for flags; [Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) for narrative.
+
+`+zxn` — configuration file `lib/config/zxn.cfg`.
 
 ## Purpose
 
@@ -30,7 +34,6 @@ Read the printed `-clib` and `-subtype` list for your build. Newlib recipes exis
 - [Platform — Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) for classic Spectrum
 - [Platform — Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next)
 - Tree docs under `doc/` and Next-specific examples where present
-
 
 ## Always verify
 

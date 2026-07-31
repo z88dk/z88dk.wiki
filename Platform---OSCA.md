@@ -1,9 +1,10 @@
+<!-- draft:imported -->
+
 #  Old School Computer Architecture
 
 ![](images/platform/osca.jpg)
 
 ## Building applications
-
 
 ### Command Line
 
@@ -16,7 +17,6 @@
 -- or --
 
     zcc  +osca -subtype=ansi -lm -lflosdos -o program.exe program.c
-
 
 The resulting 'a.bin' program can then be renamed to 'application.exe'.
 Optionally the code can be relocated as specified in the more recent FLOS version by using the '-zorg' parameter.
@@ -33,7 +33,6 @@ Set the memory bank for locations > 32768 before loading program
 
     #pragma output osca_stack=`<value>` 
 Put the stack in a differen place, i.e. 32767
-
 
 ###  compiler command line options
 

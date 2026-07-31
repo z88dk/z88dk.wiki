@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Sorcerer Exidy
 
 Known clones:  Personal Systems Consulting PS-80,  Dynasty smart-ALEC II
@@ -20,9 +22,7 @@ Click the tape icon and select the .srr file. The program can then be loaded wit
 
 # Quick start (MESS)
 
-
     zcc +srr -lm -create-app dstar.c -Cz--audio
-
 
 The program can then be loaded by the 'monitor' with the following command (UPPERCASE):
 

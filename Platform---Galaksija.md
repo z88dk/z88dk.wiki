@@ -1,4 +1,4 @@
-
+<!-- draft:imported -->
 
 ![](images/platform/galaksija.jpg)
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Abstract data types
 
 A container library modelled on C++'s STL containers. Header files are in <adt/>

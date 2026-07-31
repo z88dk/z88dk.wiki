@@ -1,19 +1,18 @@
+<!-- draft:imported -->
+
 # Xircom REX 6000 / DataSlim  hints & tools
 
 ![](images/platform/xircom.jpg)
 
-
 ## Quick start
 
     zcc +rex -create-app -lm hello.c
-
 
 If we want to generate a library file, then:
 
     zcc +rex -subtype=lib -create-app -lm libcode.c
 
 Note that in this latter case the main program entry must be "LibMain()".
-
 
 The command optionally uses a file called game.res which contains resources for the addin - icon, application name and a comment, an example is below:
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Z88 Platform
 
 ![](images/platform/z88.jpg)
@@ -30,8 +32,6 @@
 * [x] Far heap
 * [ ] Interrupts
 * [x] RS232
-
-
 
 ## Introduction
 
@@ -79,7 +79,6 @@ A 512px wide graphics display can be created with the following code:
 
      gfx.graph = 2;
      window(&gfx);
-
 
 ## Maths Library
 
@@ -149,7 +148,6 @@ The above command line will create commands that run under the Forth shell writt
 
     zcc +z88 -subtype=z88shell5 -create-app cmd.c
 
-
 ## ZSock Devices
 
 ZSock devices can be compiled with z88dk, these are raw binary blobs that sit at address 8192 and cannot use a stdio resources.
@@ -157,7 +155,6 @@ ZSock devices can be compiled with z88dk, these are raw binary blobs that sit at
 ### Command Line
 
     zcc +z88 -subtype=zsockdev
-
 
 ## z88net library
 
@@ -187,7 +184,6 @@ https://www.mamedev.org/
 Attach the .epr file as Cartridge 1. From the command line, this can be done using the -cart1 option. Your program will show up in the "Applications" window at the bottom of the list.
 
 Currently (as of Release 0.282), in screen mode 2 the lower half of the screen is filled with characters, this is an emulator issue. Use OZvm for testing programs using screen mode 2.
-
 
 ## Links
 

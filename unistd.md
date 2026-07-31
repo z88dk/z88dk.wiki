@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # UNISTD.H
 
  | Include    | #include `<unistd.h>`                                                                                              |                                                  
@@ -6,7 +8,6 @@
  | | [{z88dk}/include/_DEVELOPMENT/sdcc/unistd.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/_DEVELOPMENT/sdcc/unistd.h?content-type=text%2Fplain) |               
 
 Other References:
-
 
 *  [ GNU libc Manual](http://www.gnu.org/software/libc/manual/html_node/Low_002dLevel-I_002fO.html#Low_002dLevel-I_002fO )
 
@@ -25,7 +26,6 @@ Other References:
  | STDOUT_FILENO   | 1                 | fd stdout is attached to  |                   
  | STDERR_FILENO   | 2                 | fd stderr is attached to  |                   
 
-
 ## TYPES
 
  | intptr_t        | int           | signed integer that can hold a pointer value  |
@@ -33,7 +33,6 @@ Other References:
  | off_t           | long          | file offset  |                                 
  | size_t          | unsigned int  | used for size of objects  |                    
  | ssize_t         | unsigned int  | used for count of bytes  |                     
-
 
 ## FUNCTIONS
 
@@ -43,7 +42,6 @@ Clear the file descriptor *fd* in the file table making the file descriptor avai
 
 If an error occurs, carry flag is set and errno is set to:
 
-
 *  [EBDFD] if *fd* is not an open file
 
 ### int dup(int fd)
@@ -51,7 +49,6 @@ If an error occurs, carry flag is set and errno is set to:
 Duplicate the file descriptor *fd* into the first available slot in the file table in numerical order.  Returns the duplicate fd on success and -1 on failure.
 
 If an error occurs, carry flag is set and errno is set to:
-
 
 *  [EBDFD] if *fd* is not an open file
 
@@ -62,7 +59,6 @@ If an error occurs, carry flag is set and errno is set to:
 Duplicate the file descriptor *fd* into *fd2*.  If *fd2* is associated with an open file, close it first.  Returns *fd2* on success or -1 on failure.
 
 If an error occurs, carry flag is set and errno is set to:
-
 
 *  [EBDFD] if *fd* is not an open file
 
@@ -86,7 +82,6 @@ Return the new file pointer position on success or -1 on error.
 
 If an error occurs, carry flag is set and errno is set to:
 
-
 *  [EBDFD] if *fd* is not an open file
 
 *  [EINVAL] if *whence* is invalid
@@ -99,7 +94,6 @@ Read a maximum of *nbyte* bytes from the stream and write them into buffer *buf*
 
 If an error occurs, carry flag is set and errno is set to:
 
-
 *  [EACCES] if *fd* is not open for reading
 
 *  [EBDFD] if *fd* is not an open file
@@ -111,7 +105,6 @@ The driver may return other errors.
 Attempt to write *nbyte* bytes from buffer *buf* to the stream.  Return the number of bytes actually written or -1 on error.
 
 If an error occurs, carry flag is set and errno is set to:
-
 
 *  [EACCES] if *fd* is not open for writing
 

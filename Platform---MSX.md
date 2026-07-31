@@ -1,3 +1,4 @@
+<!-- draft:imported -->
 
 ![](images/platform/msx.jpg)
 
@@ -8,8 +9,6 @@
 * ROM: 16k -> 4MB
 * Audio: AY and others
 * Video: TMS99x8, V9958, V9990
-
-
 
 ## Classic library support (`+msx`)
 
@@ -66,7 +65,6 @@ To create a ROM image:
 
 Will create a 16k or 32k ROM image (depending on program size) which can burned to ROM or used in an emulator. 
 
-
 ## BLOAD files
 
 The default output for mat is suitable for loading into BASIC using the `BLOAD` command.
@@ -89,12 +87,10 @@ The compilation line given above doesn't provide any file io for applications. T
 
 Note that when using the MSXDOS2 API, DOS can not access data within bank2 (0x4000-0x7fff). Although MSXDOS1 itself has the same restriction, z88dk's support removes this limitation.
 
-
 ### 16K model
 
 To run on a 16K machine, you need to move the code origin to the upper half.
 '-zorg=49200' should be a good option for you zcc command line.  Any working address for the 16k model will still work on the 32k models.
-
 
 ## ROM image
 
@@ -126,7 +122,6 @@ There is no default MegaROM mapper configured, to enable one, one of the followi
 From a C usage perspective there's no difference between the various mappers. Different mappers may be cheaper to build in hardware, or support more memory.
 
 A simple example project is contained within `z88dk/examples/banked` - this example also works on several other z88dk targets.
-
 
 ## MSXDOS support
 
@@ -175,7 +170,6 @@ Theoretically the `MU.COM` utility that implements an MSXDOS2 memory mapper for 
 
 ## Library support
 
-
 ### ASMLIB
 
 ASMLIB is a library created by Konamiman to access MSX BIOS routines, MSX-DOS functions and UNAPI implementations, but can be used to execute any arbitrary assembler code. More information is available at [ASMLIB](ASMLIB)
@@ -213,10 +207,7 @@ On the MSX you can switch to the ROM font by specifying the following options to
 
 z88dk relies on the firmware to implement keyboard reading, to disable the click emitted when a key is pressed add the following pragma: `-pragma-define:CLIB_FIRMWARE_KEYBOARD_CLICK=0`.
 
-
-
 ## External Links
-
 
 *  [Como programar para o MSX usando a linguagem C](http://fernando-aires.blogspot.it/2012/05/como-programar-para-o-msx-usando.html)
 

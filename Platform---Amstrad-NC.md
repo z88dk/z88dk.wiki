@@ -1,14 +1,25 @@
-### Amstrad NC family portable computers
+<!-- draft:verified -->
 
 ![](images/platform/nc200.jpg)
 
+## Verified subtypes (this tree)
+
+| Subtype | Role | Smoke |
+|---------|------|--------|
+| `default` / card sizes | ROM card images | cfg |
+| `ram` | RAM / COM style | cfg |
+| `floppy` | fat/msxdos style disc | cfg |
+| **`ncboot`** | NC200 bootable disc image (v2.4) | **OK** — `zcc +nc -subtype=ncboot -clib=nc200 -create-app` produced `*.img` |
+
+Also: generic console, inkey, graphics fixes per changelog v2.4 (see capability checklist below).
+
+### Amstrad NC family portable computers
 
 This port covers the Amstrad NC-100, NC-150, NC-200 models and the NTS  Dreamwriter 225.
 
 Other NTS-Dreamwriter models and clones are based on the NEC V20 CPU rather than on the Z80 and aren't supported.
 
 ## Hardware summary
-
 
 * Z80 @ 4.606MHz
 * 64/128k RAM
@@ -41,7 +52,6 @@ Other NTS-Dreamwriter models and clones are based on the NEC V20 CPU rather than
 * [x] File I/O
 * [ ] Interrupts
 * [ ] RS232
-
 
 ## Quick start - NC100
 
@@ -77,15 +87,11 @@ Loader example:
 
 Use Fn-R to boot the disc from the main menu
 
-
-
-
 ## Graphics
 
 The monochrome graphics library is present, by default the NC100 model is supported, use `-clib=nc200` to support the higher resolution of the nc200.
 
 In CP/M mode the "-lgfxzcn" option will permit a 480x64 resolution on the NC-100.
-
 
 ## Emulators - NC100 emulator
 
@@ -104,7 +110,6 @@ The tools will edit directly "nc100.card" (you eventually need to rename it to n
 To run the emulation you must pick "zcn.bin" from the ZCN package and use it to boot CP/M in RAM;  the PD ROM will make it easy:
 
     dnc100em -p zcn.bin
-
 
 ## Emulators - mame
 

@@ -1,8 +1,8 @@
+<!-- draft:imported -->
+
 # Complete projects
 
 There are several projects being developed with the Z88DK.
-
-
 
 ## The 'Adventure A - Planet of Death' game
 
@@ -10,13 +10,11 @@ It is a text adventure game, for its history look at [the Planet Of Death home p
 
 Because of its peculiarities (big size and little platform-specific code requirements) it is a good choice to test a new z88dk target.
 
-
 *  [Source code](https://raw.githubusercontent.com/z88dk/z88dk/masterexamples/console/adv_a.c)
 
 *  {{:examples:adv_at.wav.gz|ZX Spectrum version, built with turbo loading, pictures and 'save game' options}}
 
 ## The 'Campus LIsP' Language port
-
 
 *  [Current devel folder](https://raw.githubusercontent.com/z88dk/z88dk/master/examples/clisp/)
 
@@ -29,7 +27,6 @@ The original program was written by Andrew Von Dollen who in turn based it on a 
 
 Its last version is portable, and is able to support sound and different dimensions of the game board.
 Some old versions are still used as examples on how to access directly to machine's specific resources (such as the video memory).
-
 
 *  [The portable version of the 'Death Star' game](examples/projects/dstar)
 
@@ -46,7 +43,6 @@ Some old versions are still used as examples on how to access directly to machin
 *  Videos of the game running on [MSX](http://www.youtube.com/watch?v=uHvMlGFof2U), [Jupiter ACE](http://www.youtube.com/watch?v=pQUt7r5OMC8)
 
 ## External Links
-
 
 *  [A.I. Tic Tac Toe](http://www.marcellozaniboni.net/zxaittt/index.html)
 

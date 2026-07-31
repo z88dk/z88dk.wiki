@@ -1,11 +1,11 @@
+<!-- draft:imported -->
+
 # LIB3D DEMO IN LOW RESOLUTION
 
 This program shows two rotating cubes in low resolution.   
 You can zoom in/out pressing '1' and '2'.
 
-
 {{examples:snippets:zxspectrum:c3d.gif|}}
-
 
 ```
 
@@ -98,7 +98,6 @@ void main()
 		
 		cclgbuffer(0); // clear color buffer (no pattern: faster)
 
-
 		// top face
 		ddraw(10+p[0].y + MX, 5+p[0].x + MY, 10+p[1].y + MX, 5+p[1].x + MY, COLOR2);
 		ddraw(10+p[1].y + MX, 5+p[1].x + MY, 10+p[2].y + MX, 5+p[2].x + MY, COLOR2);
@@ -115,7 +114,6 @@ void main()
 		ddraw(10+p[2].y + MX, 5+p[2].x + MY, 10+p[6].y + MX, 5+p[6].x + MY, COLOR2);
 		ddraw(10+p[3].y + MX, 5+p[3].x + MY, 10+p[7].y + MX, 5+p[7].x + MY, COLOR2);
 
-
 		// top face
 		ddraw(p[0].x + MX, p[0].y + MY, p[1].x + MX, p[1].y + MY, COLOR1);
 		ddraw(p[1].x + MX, p[1].y + MY, p[2].x + MX, p[2].y + MY, COLOR1);
@@ -131,7 +129,6 @@ void main()
 		ddraw(p[1].x + MX, p[1].y + MY, p[5].x + MX, p[5].y + MY, COLOR1);
 		ddraw(p[2].x + MX, p[2].y + MY, p[6].x + MX, p[6].y + MY, COLOR1);
 		ddraw(p[3].x + MX, p[3].y + MY, p[7].x + MX, p[7].y + MY, COLOR1);
-
 
 		ccopybuffer(); // display new frame
 	}

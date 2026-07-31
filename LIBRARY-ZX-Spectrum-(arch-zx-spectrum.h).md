@@ -1,4 +1,6 @@
- |            |                                                                                                                     | 
+<!-- draft:imported -->
+
+|            |                                                                                                                     | 
  | ---------- | ------------------------------------------------------------------------------------------------------------------- | 
  | Header     | [{z88dk}/arch/zx/spectrum.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/arch/zx/spectrum.h)               | 
  | Source     | [{z88dk}/libsrc/target/zx](https://github.com/z88dk/z88dk/tree/master/libsrc/target/zx/)                              | 
@@ -37,8 +39,6 @@ The ZX Spectrum library contains functions specific to the Sinclair Spectrum fam
  | BRIGHT | 0x40 | 
  | ------ | ---- | 
  | FLASH  | 0x80 | 
-
-
 
 ## BASIC language keyword tokens
 
@@ -163,7 +163,6 @@ Identifies your Spectrum type
  | 1 | 128K   | 
  | 2 | TS2068 | 
 
-
 ## int zx_model()
 
 Identifies your Spectrum model:
@@ -209,7 +208,6 @@ Returns TRUE if an ISS Joystick interface is connected.
 
 ## int zx_multiface()
 
-
 ## int zx_disciple()
 
 Returns TRUE if a Disciple /  D interface is connected
@@ -231,7 +229,6 @@ Returns TRUE if if some sort of system extension has moved the BASIC program.
 Gives the size of the base memory (normally 16K or 48K).
 
 # Interfacing to the ZX Spectrum BASIC
-
 
 ## int zx_goto(int line)
 
@@ -266,7 +263,6 @@ Copies "value" (double type format) to the specified BASIC variable, creating it
 
 *variable must be set with the BASIC variable name.
 
-
 #  Tape I/O 
 
 ## Standard tape header structure
@@ -279,21 +275,17 @@ Copies "value" (double type format) to the specified BASIC variable, creating it
              size_t offset;
     };
 
-
 ## int tape_save(char *name, size_t loadstart,void *start, size_t len)
 
 ## int tape_save_block(void *addr, size_t len, unsigned char type)
 
 ## int tape_load_block(void *addr, size_t len, unsigned char type)
 
-
 # Input Devices: Keyboard, Joystick and Mice
 
 Reading input is organized by the [ input library](library/input ).  Subroutines specific to the spectrum and consistent with the input library are found here.
 
 ## Joystick Functions
-
-
 
 ### uint in_JoyFuller(void)
 
@@ -306,7 +298,6 @@ Reading input is organized by the [ input library](library/input ).  Subroutines
 ### uint in_JoyTimex1(void)
 
 ### uint in_JoyTimex2(void)
-
 
 ## Mouse Functions
 
@@ -330,7 +321,6 @@ The call to *in_MouseAMXInit()* initializes these variables to sensible values.
 
 #### void in_MouseAMXSetPos(uint xcoord, uint ycoord)
 
-
 ### Kempston Mouse
 
 The library requires that the program declare a few global variables in RAM to hold position data:
@@ -346,7 +336,6 @@ These variables are initialized when *in_MouseKempInit()* is called.
 #### void in_MouseKemp(uchar *buttons, uint *xcoord, uint *ycoord)
 
 #### void in_MouseKempSetPos(uint xcoord, uint ycoord)
-
 
 # Display Functions
 
@@ -386,7 +375,6 @@ cyx   = character (y,x) coordinate - ordering borrowed from Sinclair Basic
 ```
 
 So for example:
-
 
 *  **zx_saddr2cy(saddr)** will return the character y coordinate corresponding to the given screen address
 

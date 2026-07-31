@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ![p 1986-06 000](https://github.com/user-attachments/assets/de13b5b0-d658-4c6c-99c5-b0acef907bb0)
 
 # Hardware summary
@@ -28,7 +30,6 @@
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
-
 
 # Compilation
 

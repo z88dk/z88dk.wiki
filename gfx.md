@@ -1,5 +1,6 @@
-# MSX GFX library
+<!-- draft:imported -->
 
+# MSX GFX library
 
  | Version    | all                                                                                                             |                                                                                                                                                                                                                                                                                                                       
  | ------------------------------------------------------------------------------------------------------------------------------                                                                                                                                                                                                                                                                                                                       
@@ -11,13 +12,10 @@
  | Supported  | [MSX](platform/msx), [Spectravideo](platform/spectravideo), [SC-3000](platform/sc3000), [EINSTEIN](platform/einstein)  |                                                                                                                                                                                                                                                                                                                
  | Comments   | n/a                                                                                                             |                                                                                                                                                                                                                                                                                                                       
 
-
 NOTE: not all the functions are fully supported on all the listed targets
-
 
 The GFX library by Rafael de Oliveira Jannone is almost fully included.
 A relevant extension is the "native" assembly implementation of the "stencils" (codename adopted in z88dk for this rendering technique), permitting to quickly display complex, sizable, filled shapes.
 
 Note that Rafael's work is meant to run with the Hitech C compiler, don't bother him for z88dk related issues !
-
 

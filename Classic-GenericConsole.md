@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 The classic library supports multiple target machines and each target may have its own idiosyncratic method of controlling print position and other limitations such as reserving areas of the screen for status lines etc
 
 To simplify cross-platform porting, classic provides the following terminal emulation libraries:
@@ -127,7 +129,6 @@ console_ioctl(IOCTL_GENCON_SET_FONT_H, &height);
 ```
 
 Regardless of height selection, the font configuration is as above and based on an 8x8 matrix - in 6px font height mode, only the first 6 rows of the character definition are used.
-
 
 ## Text attributes
 

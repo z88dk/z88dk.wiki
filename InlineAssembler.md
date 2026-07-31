@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 If so desired assembly language can be inlined into functions. On the whole, doing so isn't recommended due to the following reasons:
 
 * The C function prologue varies between compilers and calling conventions

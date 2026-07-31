@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 # MicroBEE
 
 The MicroBEE is a CP/M compatible platform, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.
-
 
 ## Classic library support (+con -subtype=microbee)
 
@@ -39,7 +40,6 @@ The MicroBEE is a CP/M compatible platform, so the [same base library](Platform-
 
 CP/M mode, VT-ANSI color terminal emulation:
 
-
 CP/M mode, 40 columns VT-ANSI color terminal emulation:
 
     zcc  +cpm -clib=ansi40 -lm -create-app  -subtype=microbee -oPROGRAM program.c
@@ -47,7 +47,6 @@ CP/M mode, 40 columns VT-ANSI color terminal emulation:
 CP/M mode, generic console, switchable between 40,64,80 columns:
 
     zcc  +cpm -lm -create-app -subtype=microbee -oPROGRAM program.c --generic-console
-
 
 ## LOADM mode:
 
@@ -84,7 +83,6 @@ All modes support a custom font and UDG support when supported by the hardware. 
 By default, colours are mapped for the Premium models, to map for the standard models add the option `-pragma-define:CLIB_BEE_PREMIUM=0`.
 
 ## Graphics Library
-
 
 The MicroBee port supports three graphics variants. Low-resolution (up-to 160x48) is built in by default. This form cooperates with the generic console and allows the use of custom fonts and UDGs.
 
@@ -136,9 +134,7 @@ For the CP/M format we suggest to use the [CPMTOOLS](http://www.moria.de/~michae
 
 An already built and configured version is available in the [Microbee Software Preservation Project](http://http://www.microbee-mspp.org.au/repository)
 
-
 First of all edit its "diskdefs" file and add a section:
-
 
 	# Microbee 3.5" PJB DS84 (3.5" DS DD 80T 10x512 s/t)
 	diskdef ds84
@@ -185,7 +181,6 @@ Many other formats are avaiable, in the mentioned pre-configured cpmtools varian
 	  boottrk 2
 	  os 2.2
 	end
-
 
 ### Links
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # CHESS.C
 
 {{libnew:examples:uchess.png?314|uchess}}
@@ -157,7 +159,6 @@ Changes made to the source:
 	  k^=D(k,-I,I,Q,O,8,2)-I?0:24;
 	 }
 	}
-
 
 Following compilation a single binary is produced that should be loaded at address 32768 and executed.
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ![](images/platform/sc3000.jpg)
 
 # Machine Specifications

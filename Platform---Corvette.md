@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Hardware Summary
 
 * 8080

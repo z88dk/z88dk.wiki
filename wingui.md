@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # GUI (gui.h)
 
  | Header     | [{z88dk}/include/gui.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/gui.h)    |                       
@@ -11,7 +13,6 @@
 Very basic but portable windowing functions, based on the monochrome graphics library.
 
 It is now part of the X11 emulation library.
-
 
 # Windowing API
 
@@ -37,10 +38,6 @@ The flags describe the graphical appearance and can combine the following featur
 
 There is a further possibility: defining the "ALTGUI" flag at compile time the "round corners" mode is activated.
 
-
-
-
-
 ## win_open(struct gui_win win)
 
 Allocates a memory space for storing the background area (see malloc) and paints a clean box.
@@ -61,7 +58,6 @@ main()
 }
 
 ```
-
 
 ## win_close(struct gui_win win)
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  Sharp PC-G8xx, PC-E2xx..
 
 The Sharp PC-Gxxx and PC-E2xx (not PC-E5xx, PC-E6xx) are programmable calculators featuring C and assembly low level programming features.
@@ -24,8 +26,6 @@ PC-G850, PC-G850S, PC-G850V, PC-G850VS (select "g850b" and "g850")
 
 Sound mod is supported.
 -->
-
-
 
 ### Command Line
 
@@ -57,8 +57,6 @@ PC-G850 series: 12 rows text (progam must first initialize the screen by clearin
 
     zcc +g800 -create-app -clib=g850c program.c
 
-
-
 ### Emulator hints
 
 The 'G800' emulator is a japanese SHARP PC-G850/G815/E200 emulator for Linux, MacOSX and Windows.
@@ -68,7 +66,6 @@ The z88dk compiled programs are automatically converted into Intel HEX files, wh
     g800 -machine=e200 a.ihx
 
 At the emulated calculator's prompt, enter  'mon'  to switch from run mode to the machine language monitor, and then  'g100'  to run the program.
-
 
 ### Web links
 
@@ -81,5 +78,4 @@ http://ver0.sakura.ne.jp/doc/
 http://wwwhomes.uni-bielefeld.de/achim/pc-e220.html
 
 https://ashitani.jp/g850/docs/04_z88dk.html
-
 

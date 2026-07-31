@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware Summary
 
 It's complicated, see https://en.wikipedia.org/wiki/PC-8800_series for details
@@ -29,7 +31,6 @@ It's complicated, see https://en.wikipedia.org/wiki/PC-8800_series for details
 * [ ] File I/O
 * [x] Interrupts
 * [ ] RS232
-
 
 # Quick start
 
@@ -86,7 +87,6 @@ To run an appmake created program, first start N88 BASIC (on the M88 emulator th
     G8A00
 
 (CTRL-b would return to BASIC from monitor)
-
 
 ## M88 emulator
 

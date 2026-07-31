@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 For a given program, compilation speed depends on several factors:
 
 * Compiler used and flags
@@ -5,7 +7,6 @@ For a given program, compilation speed depends on several factors:
 * Target library size
 
 Taking the classic `adv_a.c` example (over 3000 lines) and compiling using the classic `+zxn` and `+primo` libraries. The `+zxn` library file is about 1.5MB, the `+primo` is about 1MB.
-
 
 | Operating System | CPU | Compiler | Wall clock time | Compile line |
 |---|---|---|---|---|

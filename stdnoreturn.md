@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # STDNORETURN.H
 
  | Include    | #include `<stdnoreturn.h>`                                                                                              |                                                       
@@ -8,7 +10,5 @@
 
 Some text taken from these references:
 
-
 *  [The C11 Draft Standard](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/_DEVELOPMENT/c11_n1570.pdf)
-
 

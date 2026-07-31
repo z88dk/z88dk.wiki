@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ![](images/platform/pc6001c.gif)
 
 # Hardware Summary
@@ -82,7 +84,6 @@ If your program terminates and you wish to run it again, you can change the BASI
 
 This wil bypass the loader and enter in the program directly.
 
-
 # Creating a ROM
 
 The machines support a 16k ROM slot. Particularly when targeting the 16k models, creating a ROM cartridge can allow use of a high resolution screen.
@@ -124,8 +125,6 @@ Of course, supported multiple screen modes does have an overhead, as a result if
 # Input
 
 The keyboard doesn’t support simultaneous keypresses and can sometimes lag. As a result if you’re writing games then it’s best to use the joystick() function call. 
-
-
 
 # Emulator Hints
 

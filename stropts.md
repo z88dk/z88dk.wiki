@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # STROPTS.H
 
  | Include    | #include `<stropts.h>`                                                                                              |                                                   

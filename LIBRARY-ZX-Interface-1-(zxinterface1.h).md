@@ -1,4 +1,6 @@
- |            |                                                                                                                     | 
+<!-- draft:imported -->
+
+|            |                                                                                                                     | 
  | ---------- | ------------------------------------------------------------------------------------------------------------------- | 
  | Header     | [{z88dk}/zxinterface1.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/zxinterface1.h)               | 
  | Source     | [{z88dk}/libsrc/target/zx/if1](https://github.com/z88dk/z88dk/tree/master/libsrc/target/zx/if1/)                    | 
@@ -35,8 +37,6 @@ The buffers aren't stored before the BASIC program area anymore (they are part o
 The sectors can be identified both as a unique block in the whole tape and as a specific record in a file.  They can be loaded, created or modified an then saved on the same or on a different sector.
 
 The core element to access to a sector is the "channel definition", which include the stream properties and the sector buffer and some trailing data permitting advanced file operations (lseek, etc):
-
-
 
 ```c
     // M_CHAN is 603 bytes long

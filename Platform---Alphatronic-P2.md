@@ -1,4 +1,13 @@
+<!-- draft:verified -->
+
 # Hardware summary
+
+## Smoke test (this tree)
+
+| Recipe | Result |
+|--------|--------|
+| `zcc +alphatp2 -create-app` | **OK** — `.dsk` produced (changelog v2.5 “working”) |
+| `zcc +cpm -subtype=alphatp2` | listed in `+cpm` subtypes |
 
 * 8085 @ 6? MHz
 * 48k RAM
@@ -32,7 +41,6 @@
 * [ ] Far heap
 * [ ] Interrupts
 * [ ] RS232
-
 
 # Compilation
 

@@ -1,31 +1,32 @@
-_z88dk-gdb is currently under development_
+<!-- draft:verified | prev:Tool-z88dk-gdb.original.md -->
 
-## Usage
+# Tool — gdb (`z88dk-gdb`)
 
-Compile your application with the -debug option:
+GDB client for z88dk. Connects to a gdbserver (emulator or hardware) for source-level style debugging with symbol files.
 
-    zcc +zx -debug main.c -create-app -m
+## Live usage text
 
-## Run On Mame emulator
+```text
+----------------------------------
+z88dk-gdb, a gdb client for z88dk.
+----------------------------------
 
-    ./mame spectrum -window -nomaximize -resolution0 768x576 -debug -debugger gdbstub -debugger_port 1337
+See the following for a list of compatible gdb servers: https://github.com/z88dk/z88dk/wiki/Tool-z88dk-gdb
 
-## Run on [Fuse fork for Windows](https://github.com/speccytools/fuse/releases)
+Usage: z88dk-gdb -h <connect host> -p <connect port> -x <debug symbols> [-x <debug symbols>] [-v]
+   or: z88dk-gdb -d <device> -x <debug symbols> [-x <debug symbols>] [-v]
+```
 
-Start Fuse, select "GDBServer...", select "Enabled"
+## Quick forms
 
-## Run on [Fuse fork for Mac](https://github.com/speccytools/fuse-for-macosx/releases)
+```text
+z88dk-gdb -h <host> -p <port> -x <symbols>
+z88dk-gdb -d <device> -x <symbols>
+```
 
-Start Fuse, select "Preferences", select "Debugger", select "Enable GDBServer"
+`-v` increases verbosity. You may pass more than one `-x` symbol file.
 
-## Run on physical hardware
+## Related
 
-Install [spectranet-gdbserver](https://github.com/speccytools/spectranet-gdbserver) (requires Spectranet), connect to port 1667
-
-## Debugging with Visual Studio Code or CLion
-
-See [z88dk-gdb-ide-test example](https://github.com/speccytools/z88dk-gdb-ide-test)
-
-## Debugging from command line
-
-    z88dk-gdb -h <connect host> -p <connect port> -x <debug symbols> 
+- [Tool — ticks](Tool---ticks) (local cycle emu / debugger)
+- Compatible servers: see project issues/docs for current list; confirm against your emulator version.

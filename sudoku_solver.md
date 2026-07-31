@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # SUDOKU.C
 
 {{libnew:examples:sudoku1.png?312|sudoku_solver_1}}
@@ -113,18 +115,15 @@ The line "fflush(stdin);" clears the input buffer so that any pending keypresses
 	    return 0;
 	}
 
-
 ## Solver #2: Logic Applied to the Solution
 
 For this solver puzzle state is expanded to track two items:
-
 
 *  Each cell has "pencil marks" associated with it that keeps track of which numbers 1..9 can be placed in the cell.
 
 *  Cells are kept in one of ten linked lists according to how many numbers are currently valid for the cells.  So, for example, if a particular cell can only allow two numbers in it according to pencil marks, that cell would be held in list[2].  If any cell ends up in list[0], indicating it cannot take any number, the puzzle is unsolvable.
 
 With this information available, the program follows a few simple strategies:
-
 
 *  First, it traverses list[1] which holds cells which can only be one number.  These cells are played in turn and the pencil marks for all affected cells are updated, maybe moving them to new lists.
 
@@ -478,7 +477,6 @@ The source uses some special features of the library including p_list_t (a doubl
 	   }
 	}
 
-
 **File: "block.asm"**
 
 	
@@ -488,7 +486,6 @@ The source uses some special features of the library including p_list_t (a doubl
 	PUBLIC _stack_space
 	
 	_stack_space:  defs 15786      ; 30*sizeof(struct sudoku)+6
-
 
 ### p_list_t: Doubly Linked List Container
 
@@ -503,7 +500,6 @@ In the sudoku solver, individual sudoku cells can be added to lists so their def
 	   void *prev;
 	   int16_t state;                // bits 15 = flag (do not change), 8:0 set indicates number possible
 	};
-
 
 contains space for a "next" and "prev" pointer required by p_list_t to maintain lists.  When adding or retrieving items from a list, it is the address of the "next" pointer that is communicated so having these links at the top of the struct means the address of the cell struct itself is communicated with the p_list_t functions.
 
@@ -526,7 +522,6 @@ To make this easy, the entire puzzle state is held in a single global variable -
 	   p_list_t remain[10];          // remain[N] holds list of cells with N possible numbers
 	};
 
-
 Every sudoku cell is represented by a "struct sudoku_cell" which holds information about list membership and the cell's pencil marks (the set of numbers that can legally be played).  The ten lists holding the cells are also included, with "remain[n]" enumerating all cells with "n" remaining legal number choices.
 
 So saving state is a simple matter of copying the data of this structure someplace and then restoring state is a matter of copying into this data structure from a stored copy.
@@ -541,7 +536,6 @@ In this program, memory is set aside for one obstack.  The array set aside is an
 
 	:::c
 	extern char stack_space[30*sizeof(struct sudoku)+6];
-
 
 You can think of this as a block of memory of the indicated size.
 
@@ -558,7 +552,6 @@ An obstack pointer is declared and initialized to point into that block:
 	   ...
 	}
 
-
 obstack_init() prepares the block to hold an initially empty obstack.  Allocations will be allowed up to the maximum size of the block and memory can be freed down to the minimum address inside the block.
 
 The code to copy sudoku state into the obstack is simple:
@@ -572,7 +565,6 @@ The code to copy sudoku state into the obstack is simple:
 	            return 0;
 	         }
 
-
 obstack_copy() will attempt to allocate "sizoef(struct sudoku)" bytes and copy the puzzle into it.  Like malloc(), the obstack functions return 0 if there isn't sufficient memory available.  The return value is otherwise the address of the allocated memory.
 
 If backtracking is necessary, the puzzle state is restored from the copy in the obstack and then that allocation is freed:
@@ -580,7 +572,6 @@ If backtracking is necessary, the puzzle state is restored from the copy in the 
 	:::c
 	         memcpy(&puzzle, sc2, sizeof(struct sudoku));
 	         obstack_free(stack, sc2);
-
 
 Trial and Error + Backtracking always frees its allocations in the reverse order they are made so this fits fine with how obstack free works.
 
@@ -592,7 +583,6 @@ The first step in doing that was to inform the compiler that a memory block is c
 
 	:::c
 	extern char stack_space[30*sizeof(struct sudoku)+6];
-
 
 and then using assembler, that block is reserved in memory at a specific address in a separate asm file:
 
@@ -606,7 +596,6 @@ and then using assembler, that block is reserved in memory at a specific address
 	
 	_stack_space:  defs 15786      ; 30*sizeof(struct sudoku)+6
 
-
 On the zx target this address (23296) immediately follows the display file and the reserved chunk of memory (15786 bytes) clobbers the basic o/s's running program and system variables.  The basic o/s's interrupt service routine also writes data into this area so one of the first steps taken in main() is to disable interrupts.
 
 The memory reservation occupies addresses 23296 through 39081.  The sudoku code is ORGd at address 45000 to get out of that space by using the "CRT_ORG_CODE" pragma in the source.
@@ -615,7 +604,6 @@ When the program is compiled using one of the suggested compiler invocations:
 
 	
 	zcc +zx -vn -startup=1 -clib=sdcc_ix -SO3 --max-allocs-per-node200000 --reserve-regs-iy sudoku.c block.asm -o sudoku
-
 
 both "sudoku.c" and "block.asm" are listed.  Because the "_stack_space" block of memory is placed in an unknown (to the crt) section named "OBSTACK" with its own org address, the compiler will output two files:  one is the executable to be loaded at address 45000 and named "sudoku_CODE.bin" and the other will be "sudoku_OBSTACK.bin" representing the unknown section at address 23296.  We can throw away "sudoku_OBSTACK.bin" and simply load and execute "sudoku_CODE.bin" from address 45000.  It's fine to throw away this file because it does not need to be loaded into memory -- the program intializes that area of memory in the obstack_init() call.  Note that these sorts of external sections are unknown to the crt so the crt will not initialize them prior to calling main().
 
@@ -637,13 +625,8 @@ Real Sudoku players frown on trial-and-error as evidence of lack of strategy.  R
 
 Two additional strategies being considered were:
 
-
 *  **Investigate Triples.**  Like the investigation of pairs, three cells with the same three pencil marks in the same row, column or block must take on those three values so all other cells in the same row, column or block can have those cells stricken from their pencil marks.
 
 *  **Hidden Singles.**  The program already does Naked Singles, which is simply playing cells that can only take on one number.  Hidden Singles are cells that are the only ones able to take on a specific number within a row, column or block.
-
-
-
-
 
  

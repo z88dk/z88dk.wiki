@@ -1,12 +1,12 @@
+<!-- draft:imported -->
+
 # Pac-Man Hardware
 
 ![](images/platform/dstar-pacman.png)
 
-
 # Quick start
 
 Use the Makefile provided in the {z88dk}/examples/pacman folder.
-
 
 # Emulator Hints
 

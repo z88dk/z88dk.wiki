@@ -1,15 +1,8 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: D
-  verified-date: 2026-07-30
-  truth: lib/config/scz180.cfg; target tree under libsrc
--->
+<!-- draft:verified -->
 
 # Platform — SCZ180
 
 `+scz180` — configuration file `lib/config/scz180.cfg`.
-
 
 ## Purpose
 
@@ -42,7 +35,6 @@ zcc +scz180 -subtype=cpm -clib=new -vn hi.c -o hi -create-app
 
 - `lib/config/scz180.cfg`
 - `libsrc/target/scz180/` (cfg also references `libsrc/target/hbios` on newlib lines)
-
 
 ## Always verify
 

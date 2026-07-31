@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Вектор-06Ц - Vector-06C Hardware summary
 
 * MHB 8080A  @ ~3Mhz
@@ -26,7 +28,6 @@
 * [ ] File I/O
 * [x] Interrupts
 * [ ] RS232
-
 
 # Compilation
 

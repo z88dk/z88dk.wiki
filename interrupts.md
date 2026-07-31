@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # INTERRUPTS (im2.h)
 
 | | |
@@ -52,7 +54,6 @@ The first method is for creating a raw C interrupt service routine.  The C funct
 	   ...
 	}
 
-
 The examples above create two C functions with signatures "void myisr(void)" and "void myotherisr(void)".  The macros attach all the preamble and postamble code necessary for a z80 interrupt service routine.  The BEGIN block saves registers on the stack and the END block restores them and terminates the function with "EI; RETI".  The LIGHT version only saves and restores the "af,bc,de,hl" registers.  This makes the LIGHT version faster but you must be careful to ensure the enclosed C code does not use any unsaved registers otherwise the program will crash.  If you are unsure, stick with the safe option.
 
 With the functions defined, they can be installed directly to service any interrupt with the im2_InstallISR() call as shown.
@@ -102,14 +103,12 @@ Maskable interrupts must be disabled while any of these functions are called.  D
 	di
 	#endasm
 
-
 When finished reenable interrupts with another assembler fragment:
 
 	
 	#asm
 	ei
 	#endasm
-
 
 **1. im2_Init()**
 
@@ -118,7 +117,6 @@ Places the z80 in im2 mode and points the z80's I register to the interrupt vect
 	:::c
 	void im2_Init(void *tableaddr);
 	//   tableaddr = 16-bit address of the interrupt vector table, LSB ignored
-
 
 **2. im2_InstallISR()**
 
@@ -133,14 +131,12 @@ Returns the ISR formerly registered on the vector.
 	//            interrupt service routine to be installed on the given vector
 	//            interrupts on the given vector will be serviced by this function
 
-
 **3. im2_EmptyISR()**
 
 An interrupt service routine that simply reenables interrupts and returns.  A candidate as default isr while filling the im2 vector table during initialization.
 
 	:::c
 	void im2_EmptyISR(void);
-
 
 **4. im2_CreateGenericISR()**
 
@@ -157,7 +153,6 @@ Returns the next address following the generic isr created in RAM.
 	// numhooks = maximum number of hooks that will be registered with this function; must be at least one
 	//     addr = destination address to which the generic interrupt service routine will be written; occupies (15+2*numhooks) bytes
 
-
 **5. im2_CreateGenericISRLight()**
 
 As im2_CreateGenericISR() but only saves the AF,BC,DE,HL registers.
@@ -166,7 +161,6 @@ As im2_CreateGenericISR() but only saves the AF,BC,DE,HL registers.
 	void *im2_CreateGenericISRLight(unsigned char numhooks, void *addr);
 	// numhooks = maximum number of hooks that will be registered with this function; must be at least one
 	//     addr = destination address to which the light generic interrupt service routine will be written; occupies (15+2*numhooks) bytes
-
 
 **6. im2_RegHookFirst()**
 
@@ -180,7 +174,6 @@ Adds a function to the beginning of a generic isr's hook list.  This function wi
 	//           all hooks registered on a particular vector are called in sequence; if any return with the carry flag set the following hooks will not be run
 	//           if a hook is a C function, use the special z88dk keywords return_c() and return_nc() to return from the function with known carry flag state
 
-
 **7. im2_RegHookLast()**
 
 Adds a function to the end of a generic isr's hook list.  This function will be the last function run on interrupt.
@@ -193,7 +186,6 @@ Adds a function to the end of a generic isr's hook list.  This function will be 
 	//           all hooks registered on a particular vector are called in sequence; if any return with the carry flag set the following hooks will not be run
 	//           if a hook is a C function, use the special z88dk keywords return_c() and return_nc() to return from the function with known carry flag state
 
-
 **8. im2_RemoveHook()**
 
 Removes the function from the generic isr's hook list.  The function will no longer be run on interrupt.  Returns 0 and carry flag reset if the function is not found in the generic isr's hook list.
@@ -203,8 +195,6 @@ Removes the function from the generic isr's hook list.  The function will no lon
 	// vector = peripheral id on which a generic interrupt service routine is installed (0-255, even by convention)
 	//   hook = void (*hook)(void)
 	//           function to be removed from the generic isr's hook list
-
-
 
 ## Code Example 1
 
@@ -256,8 +246,6 @@ Since the identifier byte read by the z80 is unknown and may be even or odd, the
 	   ...
 	
 	}
-
-
 
 ## Code Example 2
 
@@ -352,7 +340,6 @@ In this scenario we have a system implementing im2 mode properly, however some i
 	   ...
 	
 	}
-
 
 # Questions & Answers
 

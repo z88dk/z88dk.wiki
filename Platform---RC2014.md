@@ -1,15 +1,17 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: D
-  verified-date: 2026-07-30
-  truth: lib/config/rc2014.cfg; target tree under libsrc
--->
+<!-- draft:verified -->
 
 # Platform — RC2014
 
-`+rc2014` — configuration file `lib/config/rc2014.cfg`.
+## Changelog notes
 
+| Item | Version | Notes |
+|------|---------|--------|
+| Target migration under `libsrc/target/rc2014` | v2.5 | Classic/newlib CRT paths in cfg |
+| 8085 subtypes `acia85` / `uart85` / `basic85` | v2.2+ | **OK** smoke: `+rc2014 -subtype=acia85 -create-app` → `.ihx` |
+| Newlib `new` / `sdcc_*` | ongoing | CLIB lines in `rc2014.cfg` |
+| APU / Am9511 | v2.1 newlib | see hardware docs / examples |
+
+`+rc2014` — configuration file `lib/config/rc2014.cfg`.
 
 ## Purpose
 
@@ -55,7 +57,6 @@ Local draft copy: `wiki/external/RC2014-Using-Z88DK.md`.
 
 - Config: `lib/config/rc2014.cfg`
 - Target sources: `libsrc/target/rc2014/` (CRT m4 path is in the cfg)
-
 
 ## Always verify
 

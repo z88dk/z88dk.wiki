@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Hardware summary
 
 * Z80 @ 3.579Mhz
@@ -51,7 +53,6 @@ The PV1000 port has the following features:
 * joystick() from `<games.h>`. Controller 0 is joystick 1, Controller 1 is joystick 2
 * Lores graphics
 
-
 ![PV1000 Lores Graphics](images/platform/pv1000_lores.png)
 
 ## Tileset configuration
@@ -89,11 +90,6 @@ First of all convert a font using `font2pv1000`, to replicate the default font t
 Note the addition of the `-s` option to write a section header. You can then include mytiles.asm with the rest of the files in your project. Add `-pragma-define:PV1000_CUSTOM_TILESET=2` to stop the default tileset from being included.
 
 The default section that `font2pv1000` writes the tiles into  `pv1000_tileset`. To define the lores set specify `-s pv1000_lores`.  Add `-pragma-define:PV1000_CUSTOM_TILESET=2` to stop the default lores tiles from being included.
-
-
-
-
-
 
 ## Links
 

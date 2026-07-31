@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 ======= Importing object code from the CP/M REL format =======
 
 **Note: this is a topic for advanced users.  The tools are still at an experimental stage, and the conversion might not be successful**
-
 
 The REL format is an ultra-compact object code format widely used in the CP/M environment introduced by Microsoft, most probably inspired by the DEC world, where a REL format existed.
 
@@ -10,12 +11,10 @@ The scope of the Z88DK REL tools is to permit the developers to import cross-dev
 
 In the future a direct support of this format might be added to z80asm.
 
-
 # The rel2z80 library conversion tool
 
 This is the main support tool.
 It extracts from a single .REL file every object module creating separate Z80ASM compliant files.
-
 
 # The rel2bin debugging tool
 
@@ -35,5 +34,4 @@ for %%x in (*.) do ..\dz80 %%x
 del *.
 del *.bin
 ```
-
 

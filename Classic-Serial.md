@@ -1,8 +1,8 @@
+<!-- draft:imported -->
+
 # Classic: RS232 Serial Interfaces API (<rs232.h>)
 
 Classic provides a generalised interface for a single serial port. It's implemented for a number of targets including +z88, +zx, +cpc and +svi
-
-
 
 # RS232 API
 
@@ -13,7 +13,6 @@ Classic provides a generalised interface for a single serial port. It's implemen
 	#define RS_ERR_BAUD_NOT_AVAIL           0x03    /* Baud rate not available */
 	#define RS_ERR_NO_DATA                  0x04    /* Nothing to read */
 	#define RS_ERR_OVERFLOW                 0x05    /* No room in send buffer */
-
 
 ## rs232_params(params, parity)
 
@@ -54,8 +53,6 @@ Set up the parameters for the serial interface use | of parameters above
 	#define RS_PAR_MARK                     0xA0
 	#define RS_PAR_SPACE                    0xE0
 
-
-
 ## rs232_init()
 
 Initialise the serial interface 
@@ -75,7 +72,6 @@ Read a byte from the serial, returns RS_ERR_NO_DATA if an error, places data in 
 # API test program
 
 The following program requires a serial terminal connected to the serial port to test.
-
 
 	
 	

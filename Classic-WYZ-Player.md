@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Introduction
 
 WYZPlayer is a cross-platform music and sound effects player for targets containing an AY-891x.
@@ -47,13 +49,11 @@ At the top of the file paste the following:
 
         PUBLIC  _mysong
 
-
 _mysong:
         defw    TABLA_SONIDOS
         defw    TABLA_PAUTAS
         defw    DATOS_NOTAS
         defw    SONG_TABLE
-
 
 SONG_TABLE:
         defw    SONG_01
@@ -87,5 +87,4 @@ The playing of effects is handled by the `wyz_play()` function introduced above.
 # Example
 
 An example showing both playing music and effects is available in the [examples/sound/wyz](https://github.com/z88dk/z88dk/tree/master/examples/sound/wyz) directory.
-
 

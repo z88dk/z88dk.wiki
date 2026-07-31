@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 All the compiled procedural languages need a way to pass parameters to the functions.
 
 The z88dk parameter passing mechanism normally relies on the stack: local variables declared in a C program are allocated on the stack as a function is entered and are popped off the stack as functions are exited. z88dk supports [multiple calling conventions](CallingConventions) so care should be taken when writing assembler that interfaces with C.
@@ -52,7 +54,6 @@ At the call location the sp is manipulated as follows:
     push af
     inc  sp
 
-
 A "long" parameter takes 4 bytes on the stack; the following example could be used in case of a single long parameter being passed to a function, loading it in the **DE-HL** word pair :
 
     my_function:
@@ -83,11 +84,7 @@ In that case, the parameter is passed in the HL register pair instead of being a
       #endasm
     }
 
-
 #### Floating Point numbers
-
-
-
 
 ### Calling C functions from within an assembly program
 
@@ -100,9 +97,6 @@ An assembly written function needs to get the parameters from the stack; in exam
 		ld	h,(ix+4)    ; X coordinate
 		...
 		...
-
-
-
 
 ### Including other language's functions
 
@@ -119,7 +113,6 @@ The BDS C compiler, in example, uses a static frame, pointing to maximum 7 diffe
 	GLOBAL	arg5
 	GLOBAL	arg6
 	GLOBAL	arg7
-
 
     ;
     ; This routine takes the first 7 args on the stack
@@ -160,7 +153,4 @@ The BDS C compiler, in example, uses a static frame, pointing to maximum 7 diffe
 		defw	0
     arg7:
 		defw	0
-
-
-
 

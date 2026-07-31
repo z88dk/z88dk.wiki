@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Hardware summary
 
 * CPU: z180 @ 12.288MHz

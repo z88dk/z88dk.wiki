@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Mandelbrot demo in Low Resolution
 
 This program will draw the madelbrot function in low resolution mode, then will color-cycle the picture.
@@ -35,7 +37,6 @@ float l,m,n,o,p;
 
 	cclg(1);  // Blue background
 
-
 #ifdef ALTLOWGFX
 
 	xmax=64;
@@ -57,8 +58,6 @@ float l,m,n,o,p;
 
 	g=(b-a)/(float)xmax;
 	h=(d-c)/(float)ymax;
-
-
 
 	for(y=ymax/2; y>=0; y--)
 	{
@@ -87,7 +86,6 @@ l110:	     k++;
 	ccopybuffer();
 	}
 
-
 // color cycling
 for(k=100; k>=0; k--) {
 	for(y=ymax; y>=0; y--)
@@ -98,18 +96,13 @@ for(k=100; k>=0; k--) {
 
 }
 
-
-
 	ccopybuffer();
 }
 
-
 ```
-
 
 {{examples:snippets:zxspectrum:cmandel1.gif|}}
 
 color cycling....    {{examples:snippets:zxspectrum:cmandel2.gif|}}
-
 
 Recompiled with the -DALTLOWGFX parameter:  {{examples:snippets:zxspectrum:cmandel3.gif|}}

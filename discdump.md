@@ -1,4 +1,6 @@
-	/*
+<!-- draft:imported -->
+
+/*
 		Disciple Disk backup tool
 		By Stefano Bodrato, (c) 2014
 		
@@ -46,7 +48,6 @@
 	#endasm
 	}
 
-
 	int main()
 	{
 		printf ("%cPress 'b' to backup\n",12);
@@ -80,5 +81,4 @@
 		printf ("\n\nDisk backup complete !\n");
 
 	}
-
 

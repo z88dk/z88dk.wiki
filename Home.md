@@ -1,13 +1,5 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: A
-  verified-date: 2026-07-30
-  truth: README.md, lib/config newlib list, smoke tests, tool binaries
--->
+<!-- draft:verified | prev:Home.original.md -->
 
-
-> **Preservation:** The previous live-wiki text for this page is kept in [Home.original.md](Home.original.md) and in `_archive/`. Nothing from the old page was deleted.
 ![](https://raw.githubusercontent.com/wiki/z88dk/z88dk/images/logo.gif)
 
 # z88dk

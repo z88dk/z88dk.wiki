@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # STRING FUNCTIONS (string.h)
 
  |            |                                                                                                                  |                        
@@ -33,8 +35,6 @@ Copy *n* characters from *src* to *dst* and return *dst*.  Overlapped copy not g
 
 Same as *memcpy()* except that it works even if the objects overlap.
 
-
-
 ## uchar *memopi(uchar *dst, uchar *src, uint n, uint op)
 
 *** Uses IX ***
@@ -68,7 +68,6 @@ If *op* is outside this range it is taken as the address of a C function that sh
 	:::C
 	uchar func(uchar dst_byte, uchar src_byte);
 
-
 The C function should return the result of the operation applied to the source and destination bytes.
 
 ## uchar *memopd(uchar *dst, uchar *src, uint n, uint op)
@@ -96,8 +95,6 @@ Return pointer to first occurrence of *c* in *s* or 0 if not present.
 ## char *strchrnul(char *s, uchar c)
 
 Return pointer to first occurrence of *c* in *s* or a pointer to a null string if not present.
-
-
 
 ## int strcmp(char *s1, char *s2)
 
@@ -150,7 +147,6 @@ Concatenate at most *n* characters of string *src* to string *dst* and terminate
 ## int strncmp(char *s1, char *s2, uint n)
 
 Compare at most *n* characters of string *s1* to string *s2*; if *s1`<s2* return <0, if *s1==s2* return 0, if *s1>`s2* return >0.
-
 
 ## char *strncpy(char *dst, char *src, uint n)
 
@@ -224,7 +220,6 @@ Place character *c* repeated in all *s* and return *s*.
 
 A caseless *strcmp()*, alias of stricmp.
 
-
 ## int strncmpi(char *s1, char *s2, uint n)
 
 A caseless *strncmp()*, alias of strnicmp.
@@ -233,7 +228,6 @@ A caseless *strncmp()*, alias of strnicmp.
 
 Return a pointer to the first occurrence of character *c* in *s*.
 Occurence must exist.
-
 
 # BSD compatibility stuff
 

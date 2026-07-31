@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Gray Library (gray.h)
 
  | Header     | [{z88dk}/include/gray.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/gray.h)      | 
@@ -8,7 +10,6 @@
  | Compile    | n/a                                                                                                 |
  | Supported  | [ZX81](platform/zx81), [TI calculators](platform/ticalc), [Amstrad CPC](platform/amstradcpc)     |   
  | Comments   | n/a                                                                                                 |
-
 
 The gray library is based on advanced IRQ handlers which quickly swap two display memory pages, thus it is subject to many limitations:
 
@@ -30,21 +31,17 @@ The gray library is based on advanced IRQ handlers which quickly swap two displa
 
 # Functions
 
-
 ## g_page(int page)
 
 Select actual gray page for the standard gfx funtions
-
 
 ## g_plot(int x, int y, int GrayLevel)
 
 Plot a pixel on screen
 
-
 ## g_point(int x, int y)
 
 Get pixel status
-
 
 ## g_draw(int x1, int y1, int x2, int y2, int GrayLevel)
 
@@ -62,11 +59,9 @@ Draw a box
 
 Draw a circle
 
-
 ## g_clg(int GrayLevel)
 
 Clear map
-
 
 # Notes
 
@@ -78,5 +73,4 @@ Recent changes integrate che gray functions in the core library file, so the fol
     tigray83p.lib
     tigray85.lib
     tigray86.lib
-
 

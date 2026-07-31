@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Compiler (sccz80)
 
 ### Designated initialisers
@@ -28,7 +30,6 @@ It's a good coding practice to explicitly cast types where type conversion is re
 ### Expression Folding
 
 Expressions are evaluated left to right, and no folding is applied, as a result ''(1 + j + 3)'' will generate bulkier code than ''( j + 1 + 3 )''.
-
 
 ### stdarg.h
 
@@ -64,6 +65,5 @@ This issue has been fixed at the -SO2 optimization level.  sdcc's inlined code t
 ### Clumsy access of static variables
 
 Code generated to access globals and static variables can often be sub-optimal.  Peephole rules have been added at -SO3 level to help mitigate this.
-
 
 ## Assembler (z80asm)

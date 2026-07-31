@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Machine Specifications
 
 * CPU: Z80 @ 3.579545 Mhz
@@ -5,7 +7,6 @@
 * PSG: AY-3-8910
 * RAM: 16k...64k?
 * ROM: 16k
-
 
 ## Classic library support (`+mc1000`)
 
@@ -35,8 +36,6 @@
 * [ ] Interrupts
 * [ ] RS232
 
-
-
 # Quick start
 
     zcc +mc1000 -create-app -Cz--audio program.c
@@ -45,14 +44,11 @@
 
     zcc +mc1000 -clib=ansi -create-app -Cz--audio program.c
 
-
 This will generate three files, **a.bin** (a pure binary block), **a.cas** (an intermediate file), and **a.wav**, ready to be loaded on the real hardware.
 
 The example above is meant to be loaded with the "LOAD" command.  The GAMING mode is supported too:
 
-
     zcc +mc1000 -subtype=gaming -create-app -Cz--audio program.c
-
 
 # Emulator notes
 
@@ -93,7 +89,6 @@ or text mode in red/white:
 # Screenshots
 
 ![](images/platform/mc1000-adva.jpg) ![](images/platform/mc1000_rabbits.jpg)
-
 
 # External Links
 

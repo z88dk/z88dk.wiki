@@ -1,10 +1,9 @@
-
+<!-- draft:imported -->
 
 ## Snake game (Turbo C port)
 
 This simple console program shows the porting capabilities of the C language.
 The z88dk `<conio.h>` emulation layer provides many conversion facilities, expecially when combined with the ANSI VT libraries.
-
 
 {{:examples:snippets:snake2068.gif|}}
 
@@ -25,7 +24,6 @@ The z88dk `<conio.h>` emulation layer provides many conversion facilities, expec
  * 
  */
 
-
 #include `<stdlib.h>`
 
 #include `<stdio.h>`
@@ -43,8 +41,6 @@ The z88dk `<conio.h>` emulation layer provides many conversion facilities, expec
 
 // 32 colums
 #define maxcol 30
-
-
 
 /* Uncomment this to force native ZX81 / ZX Spectrum / TS2068 console driver */
 #define gotoxy(a,b)		zx_setcursorpos(b-1,a-1)
@@ -79,7 +75,6 @@ The z88dk `<conio.h>` emulation layer provides many conversion facilities, expec
 
 /* This happens in 'conio.h' already */
 //#define cprintf printf
-
 
 /* prototypes */
 
@@ -133,7 +128,6 @@ const int pause_length=60;
 
 int high_score=0;
 
-
 /* global variables */
 
 int score, snake_length, speed, obstacles, level, firstpress;
@@ -148,7 +142,6 @@ struct snake_segment {
     int row;
     int col;
 } snake[100];
-
 
 int main()
 {
@@ -198,7 +191,6 @@ int main()
       /* Add a segment to the end of the snake */
       add_segment();
 
-
       /* Blank last segment of snake */
       gotoxy(snake[0].col,snake[0].row);
       cprintf(" ");
@@ -209,7 +201,6 @@ int main()
 			snake[i-1].row=snake[i].row;
 			snake[i-1].col=snake[i].col;
 		}
-
 
       /* Display snake in yellow */
 
@@ -231,12 +222,9 @@ int main()
       gotoxy(1,1);
 #endif
 
-
       /* If first press on each level, pause until a key is pressed */
 
       if (firstpress) { while(!kbhit()); firstpress = 0; }
-
-
 
       /* Collision detection - walls (bad!) */
 
@@ -281,8 +269,6 @@ int main()
 
     } while (keypress!='x');
 
-
-
     /* game over message */
 
     if (score > high_score) high_score = score;
@@ -298,16 +284,12 @@ int main()
 
 }
 
-
-
 void setup_level()
 {
-
 
  /* variables local to setup_level() */
 
  int row,col;
-
 
     /* Set up global variables for new level */
 
@@ -320,8 +302,6 @@ void setup_level()
     for(row=0;row<maxrow;row++)
     for(col=0;col<maxcol;col++)
      screen_grid[row+maxrow*col]= ' ';
-
-
 
     /* Fill grid with Xs and food */
 
@@ -338,8 +318,6 @@ void setup_level()
 
     }
 
-
-
     /* Create snake array of length snake_length */
 
     for(i=0;i<snake_length;i++)
@@ -350,8 +328,6 @@ void setup_level()
     snake[i].col=snake_start_col+i;
 
     }
-
-
 
     /* Draw playing board */
 
@@ -388,8 +364,6 @@ void setup_level()
 
 }
 
-
-
 void draw_line(int col, int row)
 {
 
@@ -397,8 +371,6 @@ void draw_line(int col, int row)
     for (col=0;col<maxcol+2;col++) cprintf("=");
 
 }
-
-
 
 void show_score()
 {
@@ -416,7 +388,6 @@ void show_score()
     cprintf("High:%05d",high_score);
 
 }
-
 
 void add_segment()
 {
@@ -440,6 +411,5 @@ void add_segment()
     }
 
 }
-
 
 ```

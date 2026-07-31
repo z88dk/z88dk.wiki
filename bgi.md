@@ -1,5 +1,6 @@
-# Turbo C BGI emulation macros (bgi.h)
+<!-- draft:imported -->
 
+# Turbo C BGI emulation macros (bgi.h)
 
 | Header     | [{z88dk}/include/bgi.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/bgi.h)    |
 | -----------|-------------------------------------------------------------------------------------------------|
@@ -11,8 +12,5 @@
 | | -DGFXSCALEX=4/5 -DGFXSCALEY=2/5 (512x192)    |
 | Comments   |                                              |
 
-
 Minimal implementation of the Turbo C BGI graphics functions plus few more Borland C peculiarities.
-
-
 

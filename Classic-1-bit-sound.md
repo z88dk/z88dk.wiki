@@ -1,8 +1,8 @@
+<!-- draft:imported -->
+
 # Sound `<sound.h>`
 
 Many targets supported by z88dk support a 1 bit speaker, toggling this bit can result in sound effects. The classic library provides portable routines to create sound FX and play music.
-
-
 
 ## Precanned sound effects
 
@@ -48,8 +48,6 @@ bit_fx4(7)	Very quick duck squeak
 
 ## Playing notes
 
-
-
 `void bit_synth(int duration, int frequency1, int frequency2, int frequency3, int frequency4)`
 
 Polyphony and multitimbric effects
@@ -57,8 +55,6 @@ Polyphony and multitimbric effects
 `void bit_beep(int duration, int period)`
 
 Standard beeper: the pitch is defined with the "period" parameter, but is influenced by the CPU speed; the higher the value, the lower the tone.
-
-
 
 `void bit_frequency(double_t duration, double_t frequency)`
 

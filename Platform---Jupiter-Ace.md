@@ -1,11 +1,11 @@
+<!-- draft:imported -->
+
 # Jupiter Ace Hardware summary
 
 * z80 @ 3.25 Mhz
 * 3k base memory, 16k 48k RAM packs available
 
-
 ![](images/platform/ace.jpg)
-
 
 ## Classic library support (`+ace`)
 
@@ -29,7 +29,6 @@
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
-
 
 # Quick start
 
@@ -64,7 +63,6 @@ Two graphics libraries are provided:
 
 Both graphic modes coexist with the generic console with some reduction in the available UDGs 64x48 uses UDGs/character codes 17 to 23. The 64x72 mode uses UDGs/character codes 0-31.
 
-
 Experimental support for the ZX Printer is provided, we supposed it could be attached to the Jupiter ACE via a 3rd party adapter:
 
 https://k1.spdns.de/Vintage/Sinclair/80/Jupiter%20Ace/Peripherals/Trumpcard%20(Innovonics)/
@@ -80,14 +78,11 @@ The appmake tool can be run in "dumb" mode to generate the corresponding audio t
     
 The optional "--fast" flag will produce a non-standard audio track which, even if faster, should be still loadable by the real computer.
 
-
-
 # FORTH command syntax to LOAD/SAVE bytes
 
     s l bsave `<name>` saves l bytes from the memory starting at address s as `<name>` 
     s l bload `<name>` loades l bytes to the memory starting at address s as `<name>`. If s or l is zero will their value be taken from the file. 
     addr call will call Z80 machine code at addr, should be terminated with a jp (iy) Z80 instruction. 
-
 
 The newer TAP format features an autorun mode, so che 'call' is given automatically.
 
@@ -96,6 +91,4 @@ The newer TAP format features an autorun mode, so che 'call' is given automatica
 This target has mostly been tested using the EightyOne emulator, however Mame is also supported. To increase the amount of RAM available, launch with, for example:
 
     mame jupace -ramsize 16K 
-
-
 

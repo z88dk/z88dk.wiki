@@ -1,3 +1,54 @@
+<!-- draft:verified | prev:Platform.original.md -->
+
+# Platform index
+
+Pick a machine page from the table below. Compile lines use `zcc +name` where `name` matches `lib/config/<name>.cfg`.
+
+## Newlib platforms (this tree)
+
+These targets define `__Z88DK_NEWLIB` recipes. Prefer the dedicated pages when present:
+
+| Target | Page |
+|--------|------|
+| `+cpm` | [Platform — CPM](Platform---CPM) |
+| `+rc2014` | [Platform — RC2014](Platform---RC2014) |
+| `+yaz180` | [Platform — YAZ180](Platform---YAZ180) |
+| `+scz180` | [Platform — SCZ180](Platform---SCZ180) |
+| `+hbios` | [Platform — HBIOS](Platform---HBIOS) |
+| `+z180` | [Platform — Z180](Platform---Z180) |
+| `+z80` / `+embedded` | [Platform — Z80 embedded](Platform---Z80-Embedded) |
+| `+zx` | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) |
+| `+zxn` | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) |
+| `+sms` | [Platform — SMS](Platform---SMS) |
+
+Always confirm flags with:
+
+```text
+zcc +<target> -h
+```
+
+## Recent target capabilities (changelog v2.3–v2.5)
+
+Cross-check before relying on a claim. Smoke-tested where noted.
+
+| Capability | Platforms / notes | Verified here |
+|------------|-------------------|---------------|
+| Far heap (classic) | +zx, +sam, +msx (MSXDOS), +aquarius `-clib=aqplus`, +cpm PCW | Pages document; PCW/sam/zx/msx/aqplus checklists |
+| New targets | +agon (v2.3), +hector (v2.4), +nabu (v2.3), +zxn classic (v2.1) | agon/hector smoke OK |
+| +alphatp2 | v2.5 working | smoke OK (.dsk) |
+| +nc `-subtype=ncboot` | v2.4 NC200 boot disc | smoke OK (.img) |
+| +sms newlib CLIB | v2.5 | CLIB yes; minimal printf link failed — see SMS page |
+| +rc2014 8085 | v2.2+ | smoke OK (acia85) |
+| math32/math16 on 8085 | v2.5 | `+cpm -clib=8085 --math32/--math16` OK |
+| Migrated CRTs | +hbios, +scz180, +yaz180, +rc2014 under `libsrc/target/` (v2.5) | cfg paths |
+| Appmake +hdos | v2.5 | listed in appmake help |
+| CP/M disc subtypes | many formats v2.1–v2.4 | `zcc +cpm -h` |
+| z80asm local labels, Rabbit 5k/6k | v2.4 | tool pages |
+
+Full release notes: tree `changelog.txt` (incomplete by its own admission).
+
+---
+
 The following table shows the machines supported by the **_classic_** library.
 
 Many features can be tested programmatically using `<features.h>` which is generated from the spreadsheet: [features.csv](https://github.com/z88dk/z88dk/blob/master/doc/features/features.csv)
@@ -133,3 +184,4 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Xircom Rex 6000](Platform---Xircom-REX6000) | No  | No | No | No | No | Graham Cobb's stdio library was due to be integrated into z88dk v1.6. The Rex supplies has its own library mostly divergent from the standard z88dk library | 
 [Z80 TV Game](Platform--Z80TVGame) | No  | 21x26 | 168x208 | no | 1bit | |
 ZXVGS| -| No | - | Yes | -| Not entirely integrated since we're not sure how to classify it!| 
+

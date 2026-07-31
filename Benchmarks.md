@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Benchmark Strategy
 
 In all cases a simple compile is done to verify the programs generate correct results. Then the programs are compiled for a minimal target `+test` that eliminates as much unnecessary code as possible; this includes elimination of stdio and as many device drivers as possible. Total program size is recorded (this includes the `CODE`, `DATA` and `BSS` sections but does not include the stack) and the execution time is measured by ticks. `z88dk-ticks` is a command line z80 emulator that comes with z88dk and can measure execution time of program fragments exactly.
@@ -239,7 +241,6 @@ Notes:
 Whetstone is a synthetic floating point benchmark. The benchmark package is available for download.
 
 Floating point performance depends strongly on the number of mantissa bits in the float type.
-
 
 |                     |Float Size|Mantissa| Bytes| Z80 Cycles | Wall Clock @4MHz | KWIPS |
 |---------------------|----------|--------|------|------------|------------------|-------|

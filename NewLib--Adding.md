@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Adding content to NewLib
 
 Please read some [previous guidelines](Adding-new-software) on adding new software to NewLib.

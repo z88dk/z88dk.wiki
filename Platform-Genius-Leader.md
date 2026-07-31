@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 Genius Leader 2000/4000
@@ -14,7 +16,6 @@ Genius Leader 6000sl
 * 8k RAM
 * 16k cartridge slot (other sizes are supported by hardware)
 * 240x100px LCD
-
 
 ## Classic library support (`+gl -clib=gl2000`, `+gl -clib=gl4000`) (2000/4000)
 

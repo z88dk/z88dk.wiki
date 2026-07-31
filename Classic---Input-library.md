@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # INPUT LIBRARY (input.h)
 
 | | |
@@ -34,7 +36,6 @@ Resets in_GetKey()'s state machine.  If in_GetKey() is used in your program call
 	:::c
 	void in_GetKeyReset(void);
 
-
 **2. in_GetKey()**
 
 Returns the ascii code of a keypress.  If either no key is pressed or more than one key is simultaneously pressed, 0 is returned.  This function implements key debouncing and key repeat and is meant for typing applications.  To use this function your program must declare the following variables:
@@ -45,12 +46,10 @@ Returns the ascii code of a keypress.  If either no key is pressed or more than 
 	uchar in_KeyRepeatPeriod;    // Repeat key rate measured in ticks.
 	uint in_KbdState;            // Reserved variable holds in_GetKey() state
 
-
 Initialize these variables to adjust the typing response desired.  The time measurement "ticks" refers to the number of times the in_GetKey() function is called.  If, for example, in_GetKey() is called from within a 50Hz interrupt service routine, one tick would be equal to 1/50 of a second.
 
 	:::c
 	unsigned int in_GetKey(void);
-
 
 **3. in_Inkey()**
 
@@ -58,7 +57,6 @@ Tests the instantaneous state of the keyboard and returns the ascii code of a ke
 
 	:::c
 	unsigned int in_Inkey(void);
-
 
 **4. in_LookupKey()**
 
@@ -68,7 +66,6 @@ Returns a 16-bit keyboard scancode corresponding to the ascii character passed i
 	unsigned int in_LookupKey(unsigned char c);
 	// c = ascii character to generate from keyboard
 
-
 **5. in_KeyPressed()**
 
 Tests whether the key combination indicated by scancode is currently pressed on the keyboard.  This function is designed to work properly when many keys may be simultaneously pressed.
@@ -77,7 +74,6 @@ Tests whether the key combination indicated by scancode is currently pressed on 
 	unsigned int in_KeyPressed(uint scancode);
 	// scancode = word returned by in_LookupKey() that encodes keypresses required to generate a specific ascii character
 
-
 **6. in_WaitForKey()**
 
 Waits for a keypress before returning.
@@ -85,14 +81,12 @@ Waits for a keypress before returning.
 	:::c
 	void in_WaitForKey(void);
 
-
 **7. in_WaitForNoKey()**
 
 Waits until no keys are pressed before returning.
 
 	:::c
 	void in_WaitForNoKey(void);
-
 
 **8. in_Pause()**
 
@@ -102,7 +96,6 @@ Pause for a period of time measured in milliseconds.  Returns early with time re
 	unsigned int in_Pause(unsigned int msec);
 	// msec = time to pause measured in milliseconds, if 0 waits until key is pressed
 
-
 **9. in_Wait()**
 
 Wait for a period of time measured in milliseconds.  This function is implemented as a busy-wait and is guaranteed to work even with interrupts disabled.
@@ -110,7 +103,6 @@ Wait for a period of time measured in milliseconds.  This function is implemente
 	:::c
 	void in_Wait(uint msec);
 	// msec = time to wait measured in milliseconds
-
 
 ## Code Example
 
@@ -163,7 +155,6 @@ Since z88dk's stdio library for the ZX Spectrum reads the system variable LAST_K
 	
 	}
 
-
 # Joystick
 
 These functions directly access joystick hardware and do not delegate to any existing native operating system.  All joystick functions return a commonly formatted byte that indicates the state of four directions and up to two fire buttons.  In addition all joystick functions have the same signature, namely "unsigned int in_JoyName(void)" with the exception of the keyboard joystick "unsigned int in_JoyKeyboard(struct in_UDK *)".  The common function signature allows a function pointer to refer to one of many user-selectable joystick devices.
@@ -179,7 +170,6 @@ The return value of all joystick functions is the byte FG00RLDU active high, wit
 	
 	#define in_FIRE1 0x80
 	#define in_FIRE2 0x40
-
 
 Because joysticks may be emulated by devices other than a real joystick (the keyboard for example) do not make the assumption that certain direction combinations are mutually exclusive.  For example it is impossible to have both left and right asserted at the same time on a real joystick, but not on a joystick simulated by keypresses.
 
@@ -200,13 +190,11 @@ Simulates a joystick using the keyboard.  Returns the state of the keyboard joys
 	   uint up;
 	};
 
-
 This structure should be filled in by calls to in_LookupKey().
 
 	:::c
 	unsigned int in_JoyKeyboard(struct in_UDK *u);
 	// u = struct containing keyboard scancodes for four joystick directions and a single fire button
-
 
 ## Code Example
 
@@ -258,7 +246,6 @@ Notice that the function pointer is called with the parameter expected by in_Joy
 	
 	...
 
-
 # Mouse
 
 These functions directly access mouse hardware and do not delegate to any existing native operating system.  All supported mice implement three functions:
@@ -277,7 +264,6 @@ To better support the cross-platform nature of the mouse functions, mouse coordi
 	#define in_BUT1    0x01
 	#define in_BUT2    0x02
 	#define in_BUT3    0x04
-
 
 As with the joystick functions, all mouse functions conform to the function signatures listed above.  The common function signature allows a single function pointer to refer to one of many user-selectable mouse devices. 
 
@@ -298,7 +284,6 @@ The joystick mouse attempts to simulate a real mouse using a joystick by acceler
 	   uint           x;
 	};
 
-
 The joyfunc member is the address of a joystick input subroutine like in_JoyKeyboard().  If in_JoyKeyboard() is used, the keys member must point at the struct_in_UDK used by in_JoyKeyboard().  delta holds the acceleration profile to use in an array of mouse deltas.
 
 	:::c
@@ -307,7 +292,6 @@ The joyfunc member is the address of a joystick input subroutine like in_JoyKeyb
 	   uint  dx;                 // x += dx if mouse moved in horizontal dir, fixed point
 	   uint  dy;                 // y += dy if mouse moved in vertical dir, fixed point
 	};
-
 
 Each mouse delta holds a displacement added to the current mouse coordinate and indicates how long it is used before moving to the next one.  In this way you can customize the acceleration of the pointer by beginning with small changes to the mouse coordinate and moving on to larger changes the longer a direction is asserted.  The last mouse delta in the array must have a maxcount of 255.
 
@@ -318,7 +302,6 @@ Initializes simulated joystick mouse state machine and initial coordinates to (0
 	:::c
 	void in_MouseSimInit(struct in_UDM *u);
 	// u = user defined mouse struct
-
 
 **2. in_MouseSim()** ; *Uses IX*
 
@@ -331,7 +314,6 @@ Read the simulated mouse's current coordinate and button state.
 	//  xcoord = return 16-bit x coordinate
 	//  ycoord = return 16-bit y coordinate
 
-
 **3. in_MouseSimSetPos()**
 
 Sets the simulated mouse's current coordinates.
@@ -341,7 +323,6 @@ Sets the simulated mouse's current coordinates.
 	//      u = user defined mouse struct
 	// xcoord = 16-bit x coordinate set value
 	// ycoord = 16-bit y coordinate set value
-
 
 ## Code Example
 
@@ -446,7 +427,6 @@ Notice that the function pointers are called with the parameters expected by the
 	   ...
 	
 	}
-
 
 # Questions & Answers
 

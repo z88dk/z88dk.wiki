@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Microdrive Seek Test
 
 This program looks for all the microdrives and performs a "seek test".
@@ -103,5 +105,4 @@ char a_mask[] = { 6, 6, 0x30 , 0x78 , 0xFC , 0xFC , 0xFC , 0xFC  };
  }
 
 ```
-
 

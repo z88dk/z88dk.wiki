@@ -1,8 +1,9 @@
+<!-- draft:imported -->
+
 # (Re)building the z88dk libraries
 
 > [!WARNING]  
 > Rebuilding the libraries can take a very long time, especially on Windows and older hardware. The nightly source tarballs and kits contains pre-built libraries which you can extract to save time.
-
 
 The z88dk libraries are placed in the `{z88dk}/libsrc` folder.
 

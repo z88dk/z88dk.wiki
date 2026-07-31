@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware Summary
 
 * z80 @ 3.57950 MHz (VZ200),  3.546894 (VZ300)
@@ -29,7 +31,6 @@
 -or-
 
     zcc +vz -clib=ansi -lm -o adventure.vz adv_a.c
-
 
 Using The "-subtype=basic" option a BASIC loader block is embedded in the CRT0 stub, so that the resulting binary file is ready for the "RUN" command.  By default an auto-run binary block is created.
 
@@ -63,7 +64,6 @@ The screenmode can be changed using either `console_ioctl()` as with other targe
 # Appmake extras
 
 Appmake is able to convert the compiled program from VZ to the newer CAS format; optionally a wav can be created for loading onto the original hardware, even in a slightly 'faster' mode.
-
 
 To compile a program and generate a CAS and a WAV file:
 

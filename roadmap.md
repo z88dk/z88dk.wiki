@@ -1,16 +1,10 @@
+<!-- draft:imported -->
+
 ## Release Schedule
 
 z88dk will be released on the Sunday of the second week of July and January, thus the next release dates is:
 
    * v1.10   - 10/1/2010
-
-
-
-
-
-
-
-
 
 ## Roadmap
 
@@ -63,7 +57,6 @@ New implementation of stdio available for testing on selected target(s).  The ma
    * Rabbit Control Module
       * add flash handling
 
-
 #### v1.10 - January 2010
 
    * crt0 (C startup code)
@@ -80,11 +73,9 @@ New implementation of stdio available for testing on selected target(s).  The ma
       * Perhaps standardize how each floating point package is called by the compiler
       * Make it easier and clearer as to how a new floating point package can be added to the compiler
 
-
 #### Future
 
 Features on the to-do list that may or may not be promoted to a release above.
-
 
 *  z88dk package
      * CVS snapshots available on a frequent basis

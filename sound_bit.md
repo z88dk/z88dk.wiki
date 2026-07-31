@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # SOUND/BIT.H
 
  | Include    | #include `<sound/bit.h>`                                                                                              |                                                     
@@ -16,7 +18,6 @@
 
 ## void bit_fx_di(void *bfx)
 
-
 # TONE GENERATORS
 
 ## void bit_beep(uint16_t dur_ms, uint16_t freq_hz)
@@ -31,7 +32,6 @@
 
 ## void bit_synth_di(uint16_t dur, uint16_t freq_1, uint16_t freq_2, uint16_t freq_3, uint16_t freq_4)
 
-
 # MUSIC PLAYERS
 
 ## char *bit_play(char *melody)
@@ -42,11 +42,9 @@
 
 ## void *bit_play_tritone_di(void *song)
 
-
 # MISCELLANEOUS
 
 ## void bit_click(void)
 
 ## void bit_click_di(void)
-
 

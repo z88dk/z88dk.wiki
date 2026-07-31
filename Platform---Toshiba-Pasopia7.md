@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 * Z80 @ 4 Mhz
@@ -50,11 +52,9 @@ A .dsk file will be created that can be inserted into an emulator and will auto 
 
 The system runs in all RAM mode, meaning that a full 64k is available to your application. This operational mode causes problems with the Takeda emulator and the reset menu option doesn't work as expected.
 
-
     zcc +cpm -subtype=pasopia -create-app app.c
 
 A .imd file will be created that can be inserted into an emulator.  A CP/M disk image must be loaded first, the Toshiba T100 boot disk c.
-
 
 ## Emulators
 

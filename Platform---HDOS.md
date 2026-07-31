@@ -1,3 +1,4 @@
+<!-- draft:imported -->
 
 ## Hardware summary
 
@@ -42,8 +43,6 @@ Alternatively, add "-Cz--container=h17raw" or "-Cz--container=h17" to use hard-s
 
 This command will build a naked binary file "adva.abs".
 
-
-
 ## Advanced options
 
 #### Generic console
@@ -51,12 +50,9 @@ For a full 80x25 text resolution use "-clib=h19", part of the HDOS filters will 
 The new terminal implementation is closer to the z88dk way to emulate the VT52 than to the original H19 terminal.
 The graphics symbols are transparently remapped as follows:
 
-
 <img width="603" height="719" alt="HDOS_GENCON_1" src="https://github.com/user-attachments/assets/a538d3ce-676f-4e96-9b07-575af0e52c3d" />
 
 <img width="462" height="708" alt="HDOS_GENCON_2" src="https://github.com/user-attachments/assets/2694b935-2b59-4b14-9067-abcf508965a6" />
-
-
 
 #### Low resolution graphics
 
@@ -79,7 +75,6 @@ By default an interactive "ARG>" prompt will be presented at program startup, it
 #### Cursor
 The software cursor is probably useless if the standard hardware cursor is enabled.
 For console applications it is advisable to use "-pragma-define:CLIB_DISABLE_FGETS_CURSOR=1", or in the source code with '#pragma output CLIB_DISABLE_FGETS_CURSOR=1'
-
 
 ## Hints for emulators
 
@@ -110,7 +105,6 @@ Note that the CP/M disc image file cpm22041.IMD from [Don Maslin's archive](http
 #### Virtual Magnolia Microsystems Z89 computer
 
 http://mms89.durgadas.com/
-
 
 ## Links
 

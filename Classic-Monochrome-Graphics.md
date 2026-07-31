@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Classic Graphics `<graphics.h>`
 
 The graphics API provides a portable abstraction for drawing graphics primitives onto the displays of target platforms.
@@ -5,7 +7,6 @@ The graphics API provides a portable abstraction for drawing graphics primitives
 Classic graphics supports targets with screen sizes ranging from 64x64 to 1024x768 and beyond. As such when writing code that is meant to run on many targets, it is important that these difference are held in mind.
 
 Traditionally, the graphics subsystem has been monochrome, and as such all functions do not take a colour parameter. However, on many targets the colour of a plotted pixel can be chosen by calling the `textcolor()` function with the appropriate colour defined in `<conio.h>`. This is a result of many targets supporting graphics based on hardware semi-graphics modes.
-
 
 ## Plotting primitives `<graphics.h>`
 
@@ -66,7 +67,6 @@ Some targets support graphics resolutions such as 640x200 or 512x192 which resul
 *This function might not work correctly on all the platforms*
 
 Get horizontal or vertical pixel bar, up to 16 pixel long, for a quick pattern recognition in graphics applications or games.
-
 
 ## Line drawing
 
@@ -160,21 +160,17 @@ First of all the programmer must initialize the 'stencil', object, then various 
 As soon as the object is finished it can be drawn on the screen with the "stencil_render()" function.
 The resulting shape covers the previous picture.
 
-
 ### `void stencil_init(unsigned char *stencil)`
 
 Set/Reset the couple of vectors being part of a "stencil".
-
 
 ### `void stencil_add_point(int x, int y, unsigned char *stencil)`
 
 Add a single dot to a figure defined inside a stencil object, init the vector pointers.
 
-
 ### `void stencil_add_liner(int dx, int dy, unsigned char *stencil)`
 
 Trace a relative line into a stencil object (extend shape).
-
 
 ### `void stencil_add_lineto(int x2, int y2, unsigned char *stencil)`
 
@@ -184,17 +180,13 @@ Trace a line into a stencil object up to a given coordinate (extend shape).
 
 Add a side to a figure defined inside a stencil object
 
-
 ### `void stencil_add_circle(int x, int y, int radius, int skip, unsigned char *stencil)`
 
 Add a circular shape to a figure defined inside a stencil object
 
-
 ### `void stencil_stencil_render(unsigned char *stencil, unsigned char intensity)`
 
 Render an area delimited by a stencil object, with the specified dither intensity (0..11)
-
-
 
 # Monochrome raster pictures
 
@@ -243,8 +235,6 @@ Restores the background area.
 bkrestore(background);
 ```
 
-
-
 # Monochrome vector pictures
 
 *Not available on 8080 targets*
@@ -268,11 +258,9 @@ This [example source program](https://raw.githubusercontent.com/z88dk/z88dk/mast
 The window background is saved and the window title, and the XPM icon are managed as expected.
 The font loading is cleverly simulated, and the size is adapted by choosing between two base fonts.
 
-
 ### Support tools
 
 An [AWK script](https://raw.githubusercontent.com/z88dk/z88dk/master/support/X11/bdf2c.awk?view=markup) is provided to easily convert the X font in a form suitable for the library.
-
 
 # Links for external tools
 

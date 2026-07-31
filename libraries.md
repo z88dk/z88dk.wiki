@@ -1,15 +1,41 @@
-# Using CP/M libraries in REL format with z88dk
+<!-- draft:verified -->
 
-To import CP/M binary code in your application a bit of manuality is necessary.
+# Libraries
 
-First of all you need to extract the single object modules from the REL library:
+z88dk has two library worlds. Start with the overview for your world, then open a topic page.
 
-    rel2z80 `<library.REL>`
+## Classic
 
-We suggest to launch it in a separate folder because it could create many '.O' files.
-Then you can put them all together in a single library with the command:
+| Page | Topic |
+|------|--------|
+| [Classic-Overview](Classic-Overview) | Entry |
+| [Classic Maths Libraries](Classic--Maths-Libraries) | Float libraries |
+| [math32](Math32) / [math16](Math16) | IEEE single / half adjuncts |
+| [Classic-GenericConsole](Classic-GenericConsole) | Text console |
+| [Classic-conio](Classic-conio) | conio |
+| [Classic-allocation](Classic-allocation) | malloc / heaps |
+| [Classic--Pragmas](Classic--Pragmas) | Pragmas |
 
-    z80asm -d -ns -nm -Mo -xlibrary FILE.O FILE2.O FILE3.O   ....
+Headers: `include/` — see [Headers: classic and newlib](Headers-Classic-vs-Newlib).
 
-The current version of the converter might introduce errors, and there is not an easy way to know the parameter passing mechanism needed by the functions you are going to link.
+## Newlib
 
+| Page | Topic |
+|------|--------|
+| [Newlib overview](Newlib-Overview) | Entry |
+| [Introduction](Introduction) | Longer newlib intro |
+| [Newlib File I/O and FatFs](Newlib_File_IO_and_FatFs) | Filesystems |
+| [NewLib--Platform--Embedded](NewLib--Platform--Embedded) | Bare metal |
+| [NewLib--Adding](NewLib--Adding) | Porting notes |
+
+Headers: `include/_DEVELOPMENT/common/`.
+
+## Third-party install
+
+[Tool — z88dk-lib](Tool---z88dk-lib)
+
+## Related
+
+- [Home](Home)
+- [Getting started](Getting-Started)
+- [Benchmarks](Benchmarks)

@@ -1,12 +1,9 @@
+<!-- draft:imported -->
+
 # Linking Basic, Fortran, Pascal Programs with z88dk
 
 The 'rel2z80' tool permits to convert any kind of object code being generated in REL format.
 This means that it is possible to work in a reverse-way and provide a new library set to a CP/M program, making it comatible with the z88dk targets.
-
-
-
-
-
 
 ## Microsoft Basic
 
@@ -29,19 +26,14 @@ At least the "main" entry needs to be written in C.   It is included in the exam
         SSMAIN();
     }
 
-
 Compile it referring to SSMAIN as a library to be included.
 In example a working command line for the Spectrum could be:
 
     zcc +zxansi -lndos -lssmain -lm -lmalloc -create-app baslib.c
 
-
 The provided example library is able to work in "DEBUG" mode, you just need to specify the -DDEBUG flag when compiling.    It will verbosely describe any function call:
-
 
 ![](images/advanced/cpmlink/rel_msbasic_debug.gif)
 
-
 Note that the example library is not complete: only small BASIC programs can be run with it.
-
 

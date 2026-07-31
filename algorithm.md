@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # ALGORITHM (algorithm.h)
 
  | Header     | [{z88dk}/include/algorithm.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/algorithm.h)        | 
@@ -22,14 +24,12 @@ The nodes of the problem are represented by 16-bit unsigned integers.  To use A*
 	uint astar_startNode;   // start node
 	uint astar_destNode;    // end node
 
-
 This implementation keeps track of all paths being investigated in a priority queue, which is implemented by the heap data type from the [Abstract Data Types](library/adt) library.  The heap data type requires an array to be supplied in which to maintain the queue of size equal to the maximum number of pending paths that can be investigated.  It also requires an unsigned integer variable to hold the number of paths currently in the queue and another to indicate the maximum size of the queue.  All of these variables must be declared globally in the program.  *astar_queue* must be initialized to point at the array and *astar_queueSize* must be initialized to hold the size of the array in words.
 
 	:::c
 	void **astar_queue;     // address of an array of void* that will hold the queue
 	uint astar_queueSize;   // maximum number of pending paths in the queue
 	uint astar_queueN;      // current number of pending paths in the queue
-
 
 Before the problem begins, all nodes should be marked as "open".  A* will request that nodes be "closed" as they are visited by the search algorithm.  This prevents the algorithm from going in circles while searching for the solution path.
 
@@ -75,14 +75,12 @@ A* will call functions supplied by the program that provide information on the c
 	//    If astar_EstimateBestPath() is not used, this function need
 	//    not be defined.
 
-
 Do not use the function names listed above.  Instead the following function pointers should be globally declared and initialized to point at the relevant functions:
 
 	:::c
 	void *astar_TestAndClose;   // void (*astar_TestAndClose)(uint node)
 	void *astar_Successor;      // void (*astar_Successor)(uint *node, uint *cost)
 	void *astar_DestCost;       // uint (*astar_DestCost)(uint node)
-
 
 With the above initialization completed, a call to *astar_Search()* is made to determine the path of least cost between the start and end nodes.  There are three possible outcomes:
 
@@ -96,7 +94,6 @@ With the above initialization completed, a call to *astar_Search()* is made to d
 
 Find the path of lowest cost between the start node and the end node.  There are three possible outcomes:
 
-
 *  No path can be found.  0 is returned and the carry flag is reset.
 
 *  The lowest cost path is found and returned.  The carry flag is set.  The path returned and pending paths in the queue must still be deallocated with a call to *astar_CleanUp()*.
@@ -105,7 +102,6 @@ Find the path of lowest cost between the start node and the end node.  There are
 
 	:::c
 	struct astar_path *astar_Search(void);
-
 
 **2. astar_SearchResume()** *Uses IX*
 
@@ -116,7 +112,6 @@ Resume a search previously initiated by a call to *astar_Search()* or *astar_Sea
 	// p = path to begin investigation with; returned by a previous call to astar_Search() or astar_SearchResume()
 	//     if 0, further paths to investigate are retrieved from the priority queue.
 
-
 **3. astar_EstimateBestPath()**
 
 not implemented yet
@@ -125,7 +120,6 @@ not implemented yet
 	struct astar_path *astar_EstimateBestPath(struct astar_path *p);
 	// p =
 
-
 **4. astar_PathLength()**
 
 Return the number of nodes in the path.
@@ -133,7 +127,6 @@ Return the number of nodes in the path.
 	:::c
 	uint astar_PathLength(struct astar_path *p);
 	// p = a path as returned by astar_Search()
-
 
 **5. astar_WalkPath()**
 
@@ -145,7 +138,6 @@ Write at most *n* nodes from the path *p* into the supplied array *node_arr*.  R
 	// node_arr = an array of unsigned integers into which the nodes of the path will be written
 	//        n = maximum size of the array
 
-
 **6. astar_DeletePath()**
 
 Deallocate memory associated with the path.
@@ -154,7 +146,6 @@ Deallocate memory associated with the path.
 	void astar_DeletePath(struct astar_path *p);
 	// p = path to delete
 
-
 **7. astar_CleanUp**
 
 Delete the path *p* and all pending paths in the priority queue.  A call to this function completely deallocates all memory associated with A*.
@@ -162,7 +153,6 @@ Delete the path *p* and all pending paths in the priority queue.  A call to this
 	:::c
 	void astar_CleanUp(struct astar_path *p);
 	// p = path to delete, 0 if none
-
 
 ## Code Example
 

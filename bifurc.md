@@ -1,8 +1,8 @@
+<!-- draft:imported -->
+
 # Bifurcation of the logistic map
 
 [http://en.wikipedia.org/wiki/Bifurcation_diagram#Logistic_map](http://en.wikipedia.org/wiki/Bifurcation_diagram#Logistic_map)
-
-
 
 ```
 

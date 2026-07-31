@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  Introduction 
 
 Adding a new platform target to z88dk can be a fairly simple process depending on the commonality with existing targets. For example, to add a new TMS9918 target can be just a few hours work, with most of that time spent testing keyboard handling.
@@ -47,7 +49,6 @@ The library file will be built by `{z88dk}/libsrc/Makefile` so here you need to 
 TOCREATE += $(call check_target,[machineid],[machineid]_clib.lib)
 ```
 
-
 ```
 [machineid]_clib.lib:
         @echo ''
@@ -83,7 +84,6 @@ Should the hardware support detection of multiple simultaneous keypresses, you c
 
 ## Adding the generic console
 
-
 ...
 
 ## Adding PSG support
@@ -93,8 +93,6 @@ z88dk contains drivers for the AY-3-8910 and SN76489, for AY support take a look
 ...
 
 ## Adding one bit sound support
-
-
 
 ...
 
@@ -117,7 +115,6 @@ from fcntl.h (or unistd.h as it is sometimes known), alternatively, should file 
 	size_t read(int fd, void *ptr, size_t len);
 	size_t write(int fd, void *ptr, size_t len);
 	long lseek(int fd,long posn, int whence);
-
 
 	int __FASTCALL__ readbyte(int fd);
 

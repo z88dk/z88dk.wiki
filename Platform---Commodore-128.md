@@ -1,5 +1,6 @@
-![](images/platform/c128b.jpg)
+<!-- draft:imported -->
 
+![](images/platform/c128b.jpg)
 
 ## Classic library support (`+c128`)
 
@@ -24,7 +25,6 @@
 * [ ] Interrupts
 * [ ] RS232
 
-
 z88dk is able to generate code for the Commodore 128's Z80 CPU.
 Two versions of the library are provided for both "native" mode and CP/M.
 
@@ -36,7 +36,6 @@ Two versions of the library are provided for both "native" mode and CP/M.
 In addition to the z88dk "standard" functionalities the "SG Tools" library by Steve Goldsmith is included.
 
 Even if with the obvious limits of the lack of an Operating System, the developer now has the possibility to use it in "native mode", not needing to run CP/M and loading the program from tape or from a 1541 disk drive.
-
 
 # Tape file build
 
@@ -60,7 +59,6 @@ The code is built by default at $3000, different locations can be specified (e.g
 
 Specific audio conversion tools can be used to transfer the ".T64" file (e.g. [WAV-PRG](https://sourceforge.net/projects/wav-prg/)).
 
-
 # Disk file build
 
 Roadmap to compile a program and run it onto the VICE emulator.
@@ -80,11 +78,9 @@ Then do the following steps:
 		load "a.ldr",8 	-> load the BASIC loader
 		run
 
-
 The code is built by default at $3000, different locations can be specified (e.g. '-zorg=16384).
 
 A good alternative to c1541 is "DirMaster":  http://style64.org/dirmaster
-
 
 # Using CP/M
 
@@ -94,7 +90,5 @@ z88dk style graphics libraries can be including by adding "-lgfx128", "-lgfx128h
 
 The above options are also listed in the [CP/M section](Platform---CPM#hardware-specific-extensions) of this Wiki.
 
-
 A good option to transfer a CP/M program is the "[ctools04.zip](http://zimmers.net/anonftp/pub/cbm/crossplatform/converters/unix/ctools04.zip)" program by Jochen Metzinger.
-
 

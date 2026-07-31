@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Adding new software to the Z88DK library
 
 Here are some general guidelines to take into account if you want to add or integrate some new software into Z88DK. Some of them are generic (but worthy!) ones, and others are Z88DK specific.

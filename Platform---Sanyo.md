@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  Sanyo MBC-200, 225, 1200, 1250
 
 ## Classic library support (`+cpm -subtype=mbc200`)
@@ -84,7 +86,6 @@ ESC "t" 8 -> line on top of the the text
 
 [MAME](http://www.mamedev.org/) was recently updated and an issue related to the floppy disk access on drive B been solved, and the overall emulation status is better. 
 
-
 The command line options to boot CP/M and use the created disk image will be something like:
 
     mame mbc200 -flop1 smbc1200.td0
@@ -98,37 +99,29 @@ The file A.COM is built together with the packaged A.IMD
 
 The `<arch/mbc200.h>` header supplies a set of functions that perform non-portable MBC-200 specific behaviour.
 
-
 _Send a byte to the video section (faster than putc)_
 
 mbc_sendchar(int chr)
-
 
 _CLS effect (text characters shifted right)_
 
 mbc_fade()
 
-
 _Get a byte from the video section (untested)_
 
 mbc_getbyte()
-
 
 _Receive a little-endian word from the video section (untested)_
 
 mbc_getword()
 
-
 _Set console cursor position, top-left=(0;0)_
 
 mbc_setcursorpos(int x, int y)
 
-
 _Set a single register in the 6845 CRTC_
     
 set_crtc_reg(unsigned char register, unsigned char value)
-
-
 
 ## Different Sanyo MBC models and disk formats
 
@@ -139,7 +132,6 @@ zcc is configured to chain appmake for the following disk types:
 * mbc1100 :   DSDD 48 tpi 5.25"  (also readable as F: by the MBC200 series)
 
 * mbc2000 :   SSDD 96 tpi 5.25", 8085 CPU
-
 
 It is possible to use CPMTOOLS to edit existing disk images for the Sanyo MBC computers family
 
@@ -175,7 +167,6 @@ _#  tracks 160_
   _os 2.2_
 _end_
 
-
 _# Sanyo MBC-2000 - SSDD 96 tpi 5.25" - 256 x 16_
 _diskdef san3_
   _seclen 256_
@@ -187,7 +178,6 @@ _diskdef san3_
   _boottrk 4_
   _os 2.2_
 _end_
-
 
 _# Sanyo MBC-3000 - DSDD 8" - 256 x 26_
 _diskdef san4_
@@ -204,7 +194,6 @@ _diskdef san4_
 _end_
 
 </code>
-
 
 # Links
 

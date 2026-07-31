@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Calling conventions and Function decorators
 
 z88dk provides several different conventions for calling functions. Understanding these will help linking your program with assembler functions and also aid debugging problems.
@@ -69,5 +71,4 @@ Return values are held in a subset of DEHL depending on the return value's bit w
 sccz80's 48-bit float / double is treated differently with the classic library returning its value in the "primary floating point accumulator" which is six bytes of static memory at address "fa" and the new c library returning by registers BCDEHL' in the exx set.  Note the same rules apply as for fastcall linkage where a single parameter is passed to a function via DEHL.
 
 Return of the 64-bit long long type is handled specially.  The compiler will pass a pointer to memory for the return value as the first parameter in the function call.  This parameter is not listed in the function prototype.  The called function must use that pointer to store the 64-bit value returned.
-
 

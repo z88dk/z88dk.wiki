@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Headless graphics
 
 Not all targets supported by z88dk have a graphics card or attached display. The "obvious" example is the `+test` target which utilises `z88dk-ticks` as the emulator. This target connects stdin/stdout to the shells terminal window.
@@ -41,7 +43,6 @@ void __tek_outc(int c) __z88dk_fastcall
 * `xterm` when launched with `xterm -t` provides a Tektronix terminal
 * Teraterm on Windows can also be used
 
-
 ## ReGIS driver
 
 ReGIS was supported by VT125 and VT340 terminals. As a terminal, the drawing primitive support is more fully featured, providing circle, fills and unplotting. The supported resolution is lower than the Tektronix, providing a 768x480 display.
@@ -71,6 +72,4 @@ void __regis_outc(int c) __z88dk_fastcall
 ### Usage
 
 The only known program supporting ReGIS graphics is xterm when compiled configured with the `--enable-regis` option, as ReGIS is not enabled by default. Once compiled, you should launch it with `xterm -ti vt340`.
-
-
 

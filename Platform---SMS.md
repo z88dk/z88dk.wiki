@@ -1,4 +1,14 @@
+<!-- draft:verified -->
+
 ![](images/platform/sms.jpg)
+
+## Verified capabilities (changelog / smoke)
+
+| Claim | Source | This tree |
+|-------|--------|-----------|
+| Classic `+sms` builds `.sms` | examples / appmake | **OK** — `zcc +sms -create-app` produced `.sms` |
+| Newlib CLIBs `new` / `sdcc_ix` / `sdcc_iy` | `lib/config/sms.cfg`, changelog v2.5 “sms access to newlib libraries” | **CLIB present**. Simple `printf` link failed (`_stdout` undefined) on a minimal program — treat newlib SMS as available but not drop-in for every classic example; use target newlib examples under `libsrc/_DEVELOPMENT/EXAMPLES` or file an issue if broken for your CRT |
+| Game Gear | `-subtype=gamegear` in cfg | listed in cfg |
 
 ## Hardware specs
 
@@ -36,13 +46,11 @@
 * [x] Interrupts
 * [ ] RS232
 
-
 ## Quick Start
 
     zcc +sms -create-app -o program.bin program.c
 
     zcc +sms -create-app -lgamegear -o program.bin program.c
-
 
 The resulting file 'program.sms' can be loaded into an SMS emulator.
 
@@ -62,13 +70,11 @@ z88dk can also produce .gg files when the option `-subtype=gamegear` is supplied
 
 The following function `load_palette_gamegear()` can be used in Gamegear mode to set that palette using 12 bit BGR values.
 
-
 ## Emulators
 
 * [Emulicious](https://emulicious.net)
 * MAME/MESS
 * [MEDNAFEN](https://mednafen.github.io/)
-
 
 ### Example usage
 
@@ -76,9 +82,6 @@ The following function `load_palette_gamegear()` can be used in Gamegear mode to
     mednafen -force_module gg  program.sms
     mame sms1 program.sms
     mame gamegear program.sms
-
-
-
 
 ## Links
 

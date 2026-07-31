@@ -1,8 +1,9 @@
+<!-- draft:imported -->
+
 # +zx: Calling BASIC
 
 This example shows the capabilities of the functions to interface to the ZX Spectrum BASIC.
 It is possible to pass parameters and to call "subroutines".
-
 
 ```
 
@@ -76,7 +77,6 @@ int main()
 
 ```
 
-
 ## Running on the ZX Spectrum
 
 Compile it with the following command:
@@ -84,7 +84,6 @@ Compile it with the following command:
     zcc +zx -lndos -create-app -o zxbasic zxbasic.c
 
 It will make a file named "zxbasic.tap".
-
 
 Before running it you need to modify the BASIC portion:
 

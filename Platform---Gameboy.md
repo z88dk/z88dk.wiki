@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware
 
 * Sharp LR35902 at 4.19 MHz

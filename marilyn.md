@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Graphics Metafile Data engine Demonstration
 
 The original data come from an old Olivetti M20 BASIC program called marilyn_128K:
@@ -307,7 +309,6 @@ Compare the original picture (follow the link above) to this, considering that t
 			0x2B,	0x81,	0x2F,
 			0x2B,	0x81,	0x31,
 
-
 			0x1B,	0x4A,	0x4E,
 			0x2B,	0x4D,	0x4E,
 			0x2B,	0x4E,	0x4D,
@@ -443,7 +444,6 @@ Compare the original picture (follow the link above) to this, considering that t
 			0x2B,	0x77,	0x54,
 			0x2B,	0x76,	0x53,
 			0x2B,	0x77,	0x53,
-
 
 //Nose
 			0x9B,	0x61,	0x63,
@@ -790,7 +790,6 @@ Compare the original picture (follow the link above) to this, considering that t
 			0x2B,	0x94,	0x7A,
 			0x00
 		};
-
 
 int main ()
 {

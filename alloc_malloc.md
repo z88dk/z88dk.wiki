@@ -1,5 +1,6 @@
-# MALLOC.H
+<!-- draft:imported -->
 
+# MALLOC.H
 
 | | |
 |----|---|
@@ -8,7 +9,6 @@
 | | [{z88dk}/include/_DEVELOPMENT/sdcc/alloc/malloc.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/_DEVELOPMENT/sdcc/alloc/malloc.h?content-type=text%2Fplain) |
 
 Other References:
-
 
 *  [GNU libc Manual](http://www.gnu.org/software/libc/manual/html_node/Unconstrained-Allocation.html#Unconstrained-Allocation)
 
@@ -23,7 +23,6 @@ Dynamic memory is allocated out of the heap.  The heap is a single contiguous bl
 **THE** heap refers to the particular heap implied by the standard C library functions malloc, free, etc.  The library allows the creation of multiple heaps from which allocations can occur using the named heap API.  The only difference between the standard C library functions and the named heap API is that the named heap functions must be supplied the address of the heap to allocate from.  The address of the standard library's implied heap is **%%__malloc_heap%%** (C name "_malloc_heap") and if this is given to the named heap API, those functions will allocate out of the same heap as the standard C library functions.
 
 There are four purposes served by the named heap API:
-
 
 *  Available memory from disjoint areas of the memory map can be assigned to different heaps and used as a dynamic memory pool.
 
@@ -49,7 +48,6 @@ Attempts to allocate *size* bytes of memory with alignment *alignment* from the 
 
 If allocation fails, 0 is returned, the carry flag is set and errno is set to:
 
-
 *  [EINVAL] alignment is out of range
 
 *  [ENOMEM] sufficient memory unavailable
@@ -60,7 +58,6 @@ Attempts to allocate *nmemb* times *size* bytes of memory from the heap in first
 
 If allocation fails, 0 is returned, the carry flag is set and errno is set to:
 
-
 *  [ENOMEM] sufficient memory unavailable
 
 ### void *_falloc_(void *p, size_t size)
@@ -68,7 +65,6 @@ If allocation fails, 0 is returned, the carry flag is set and errno is set to:
 Attempts to allocate *size* bytes at address *p* from the heap.  If successful *p* is returned.
 
 If allocation fails, 0 is returned, the carry flag is set and errno is set to:
-
 
 *  [ENOMEM] memory unavailable
 
@@ -82,7 +78,6 @@ Attempts to allocate *size* bytes from the heap in first-fit order.  A pointer t
 
 If allocation fails, 0 is returned, the carry flag is set and errno is set to:
 
-
 *  [ENOMEM] sufficient memory unavailable
 
 ### void *memalign(size_t alignment, size_t size)
@@ -94,7 +89,6 @@ An alias for aligned_alloc().
 Attempts to allocate *size* bytes of memory with alignment *alignment* from the heap in first-fit order.  *alignment* must be an exact power of two and if it is not, the next higher power of two will be used instead.  A pointer to the allocated memory is written to *memptr*.
 
 If allocation fails, a non-zero errno is returned (below), the carry flag is set and errno is set to:
-
 
 *  [EINVAL] alignment is out of range
 
@@ -112,9 +106,7 @@ If unsuccessful, *p* is still valid and there are no other side effects.
 
 If allocation fails, 0 is returned, the carry flag is set and errno is set to:
 
-
 *  [ENOMEM] sufficient memory unavailable
-
 
 # NAMED HEAP - INITIALIZATION
 
@@ -127,11 +119,9 @@ Creates a heap of *size* bytes at address *heap*.  *size* must be at least 14 by
 	heap_init(myheap, 5000);      // initialize heap, 5000 bytes available
 	a = heap_alloc(myheap, 100);  // allocate 100-byte block
 
-
 ### void *heap_destroy(void *heap)
 
 Destroys the mutex associated with the heap.  When the library incorporates multithreading this may release any threads waiting on the heap.
-
 
 # NAMED HEAP - INFORMATION
 

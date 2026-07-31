@@ -1,5 +1,6 @@
-# NASCOM 1 & NASCOM 2
+<!-- draft:imported -->
 
+# NASCOM 1 & NASCOM 2
 
 ![](images/platform/nascom3.jpg)
 
@@ -41,8 +42,6 @@ The ANSI version of the library depends a bit less on the ROM because the video 
 
 You can also change the program location with the "-zorg=" option.  The default position is at address $1000.
 
-
-
 # Virtual Nascom
 
 Download and build from http://github.com/tommythorn/virtual-nascom
@@ -54,17 +53,13 @@ To run
 
 Once the monitor is running, enter "E 1000"
 
-
 # VNASCOM Emulator hint
-
 
 To run a compiled program:
 
 ```
 vnascom ROM=nassys1.nas RAM=adventure.nas KBD=E1000
 ```
-
-
 
 # NASCOM related WEB Links
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware Summary
 
 The PHC-25 target has been tested and validated on emulators for the Sanyo PHC-25 and the near clone Seiko MAP-1010. CEFUCOM-21 support has not been proven due to the lack of an emulator.
@@ -84,8 +86,6 @@ To convert a phc into a .wav for loading into a real machine, use castool from M
 
     castool convert phc [phc file] [wav output file]
 
-
-
 # Screen modes and graphics
 
 The console subsystem for the PHC-25 is completely decoupled from the ROM, this allows z88dk to transparently support multiple screen modes.
@@ -114,7 +114,6 @@ Of course, supporting multiple screen modes does have an overhead, as a result i
 # Notes
 
 * The firmware is completely bypassed by z88dk
-
 
 # Links
 

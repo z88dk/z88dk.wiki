@@ -1,3 +1,4 @@
+<!-- draft:imported -->
 
 ![](images/platform/s-os-mz1500.jpg)
 
@@ -20,16 +21,12 @@ Otherwise the "Sharp MZ tape format" can be chosen:
 
     zcc +sos -subtype=mz -lndos -oadva -create-app adv_a.c
 
-
 After the program being loaded (#L adva.obj), the user can pass the parameters in the "Jump" call (#J 3000 `<parm1>` `<parm2>`, etc).
-
 
 The program location can be changed with the "-zorg=" option
 
 A fixed program name for argv[0] can be set with the following #pragma directive:
     #pragma string name <application name>
-
-
 
 ### Existing S-OS versions
 
@@ -66,9 +63,6 @@ Casio FP-1000 / 1100
 Windows 32 bit (emulated Z80)
 
 Sharp calculators PC-G850/S/V/VS
-
-
-
 
 # S-OS quick guide
 
@@ -119,5 +113,4 @@ http://homepage2.nifty.com/akikawa/sword/index.html
 http://ja.wikipedia.org/wiki/Oh!X
 
 http://www16.ocn.ne.jp/~ver0/g800/#sos
-
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Breaking the 64k barrier
 
 The Z80 processor is an old processor, and it's based on an even older one - the Intel 8080. These two processors are 8 bit accumulator based and can access an address space of 65536 bytes (or 64k).
@@ -56,11 +58,9 @@ Memory can be allocated with `malloc_far`, `calloc_far`, `realloc_far` and freed
 
 To enable the farheap, supply the option `-pragma-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of pages to allocate to the heap. For most targets this is measured in 16k pages. The following pragmas are available to configure the behaviour of the heap:
 
-
 ## Implementing Far memory
 
 Implementing of support for far memory is of course machine specific and depends on the target machines memory model. Z88dk makes certain assumptions that routines are available, in order to have a functioning far memory system for your target the functions detailed in this file will need to be implemented.
-
 
 ```
 ; Get the initial banking setting
@@ -109,16 +109,12 @@ extern __banked char arr[];
 extern __banked int i;
 extern __banked char *cptr;
 
-
 int x = i + 2;
 
 char *__far ptr = &arr[2];
 
 char c = *cptr;
 ```
-
-
-
 
 #### Far pointer calling
 

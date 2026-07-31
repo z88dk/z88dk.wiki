@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Hardware summary
 
 The Philips VG-5000 was a computer marketed mostly in France, about 70000 machines were sold.
@@ -34,11 +36,9 @@ The Philips VG-5000 was a computer marketed mostly in France, about 70000 machin
 
 	zcc +vg5k -subtype=wav -create-app -lm program.c
 
-
 The "-subtype=wav" option creates an audio stream.   If omitted only a ".K7" file, suitable for emulators, will be created.
 
 "-subtype=fastwav" is a boosted variant, slightly speeding the generated audio stream.
-
 
 The program can be loaded via the "CLOAD" command.   It will run automatically.
 

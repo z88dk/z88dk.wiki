@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # MATHS LIBRARY (math.h, float.h, m.lib)
 
  | Header     | [{z88dk}/include/math.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/math.h), [{z88dk}/include/float.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/float.h)          |
@@ -26,7 +28,6 @@ The available options at the moment are:
  | Amstrad CPC 664 | -l664_math | |                       
  | Amstrad CPC 6128 | -l6128_math | |                     
 
-
 ========= Floating Point Precision =========
 The precision of an FP number is determined by the so called "EPSILON" value.    It is the smallest value which can be added to '1' still making a difference.
 
@@ -37,7 +38,6 @@ Compiler command line examples:
     zcc +`<target>` -lndos -create-app -lm epsilon.c
 
     zcc +zx -lndos -create-app -lmzx -DFASTMATH epsilon.c
-
 
 	
 	

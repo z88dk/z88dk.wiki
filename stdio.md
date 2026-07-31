@@ -1,4 +1,6 @@
- # STANDARD I/O (stdio.h)
+<!-- draft:imported -->
+
+# STANDARD I/O (stdio.h)
  |            |                                                                                                            | 
  | ---------- | ---------------------------------------------------------------------------------------------------------- | 
  | Header     | [{z88dk}/include/stdio.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/stdio.h)            |       
@@ -130,18 +132,14 @@ This function exists purely as a stub in z88dk.
 
 ## int ltoa_any(long in,unsigned  char *str, int sz, unsigned int radix, int signflag)
 
-
 ##  FILE *fdopen(int fildes, unsigned char *mode) 
 
 ## long fdtell(int fd)
 ## int fdgetpos(int fd, fpos_t *posn)
 
-
-
 ## void closeall()
 
 ## void fabandon(FILE *)
-
 
 # Internal Functions
 

@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 # Hello World example
 
 Note the character code **12** used to clear the screen.
-
 
 ```
 /*
@@ -17,7 +18,6 @@ main()
 }
 ```
 
-
 ## Running on the ZX Spectrum
 
 Compile it with the following command:
@@ -30,8 +30,6 @@ When run the progam will produce the following output:
 
 {{examples:snippets:hello.gif|}}
 
-
-
 ## Running on the ZX 81 in FAST mode
 
 Compile it with the following command:
@@ -42,8 +40,6 @@ It will produce a file named "hello.p", with the following output:
 
 {{examples:snippets:hello81.gif|}}
 
-
-
 ## Running on the MSX
 
 Compile it with the following command:
@@ -53,6 +49,4 @@ Compile it with the following command:
 It will produce a file named "a.msx", which can be transferred onto a disk image and run:
 
 {{examples:snippets:hello_msx.gif|}}
-
-
 

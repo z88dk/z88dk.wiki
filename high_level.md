@@ -1,3 +1,4 @@
+<!-- draft:imported -->
 
 # STANDARD I/O HIGH LEVEL API
 
@@ -19,7 +20,6 @@ Opens the named file returning a stream or 0 if the open fails.
 
 Legal values for *mode* include:
 
-
 *  "r" open for reading, file must exist
 
 *  "w" open for writing, file created and/or truncated
@@ -36,7 +36,6 @@ In z88dk the filename contains a device driver selector in the first two charact
 
 If an error occurs, 0 will be returned with the carry flag set and *errno* will be set to one of:
 
-
 *  [EDEVNF] the indicated device driver was not found
 
 *  [EINVAL] the mode string is invalid
@@ -51,14 +50,11 @@ Closes *stream* and then opens a new file as in *fopen()*, reusing the same FILE
 
 If an error occurs, 0 will be returned with the carry flag set, *stream* will be closed and *errno* will be set to:
 
-
 *  [EDEVNF] the indicated device driver was not found
 
 *  [EINVAL] the mode string is invalid
 
 The device driver may set *errno* to other values.
-
-
 
 ## int fflush(FILE *stream)
 
@@ -84,7 +80,6 @@ Associate a stream with the low-level file descriptor.  Closing the returned FIL
 
 If an error occurs, 0 will be returned with the carry flag set and *errno* will be set to one of:
 
-
 *  [EBADF] fd is out of range or there is no open file with descriptor fd
 
 *  [EINVAL] the mode string is not understood or the underlying fd does not support the mode
@@ -97,18 +92,15 @@ Return the integer file descriptor associated with *stream*.
 
 If an error occurs, -1 will be returned with the carry flag set and *errno* will be set to one of:
 
-
 *  [EBADF] stream is not valid
 
 # Formatted Output
-
 
 ## int fprintf(FILE *stream, char *format, ...)
 
 Writes formatted output to *stream* under the control of the *format* string using data from arguments following *format*.  Returns the number of characters written or -1 if an error occurs.
 
 The format string contains two types of objects: ordinary characters, which are copied to the output stream, and conversion specifiers, each of which causes the next argument of *fprintf* to be output to the stream as specified.  Each conversion specifier begins with % and ends with a conversion character.  Between the % and the conversion character there may be optional modifiers, in order:
-
 
 *  flags (any order) which modify the conversion:
     * -, specifies left adjustment of the converted argument in its field
@@ -117,12 +109,9 @@ The format string contains two types of objects: ordinary characters, which are 
     * 0, for numbers specifies padding to the field width with leading zeroes
     * #, for numbers specifies that a base prefix should be added ('%' for binary, '0' for octal, '0x' for hexadecimal)
 
-
 *  width, a number specifying a minimum field width.  The conversion argument will be printed in a field at least this wide and wider if necessary.  If padding is necessary, spaces will be added unless the zero flag is present for numbers in which case 0s will be used.  z88dk limits the specified field width to 255 characters.
 
-
 *  a period which separates the field width from the precision
-
 
 *  precision, a number that specifies the maximum number of characters to be printed from a string or the minimum number of digits to be printed for a number (leading 0s will be added to make up the necessary width).  z88dk limits precision for numbers to 32 characters unless this is changed at library compile time.  z88dk limits the specified precision to 255 characters in all cases.
 
@@ -153,7 +142,6 @@ The conversion characters and their meanings are shown below.  If the character 
 
 If an error occurs, -1 is returned with the carry flag set and *errno* will be set to:
 
-
 *  [EACCES] the stream is not open for output
 
 The device driver may set errno to other values.
@@ -172,13 +160,11 @@ As *sprintf()* but limits the number of bytes written to the string *s* to *size
 
 With *size* set at zero the program can determine how long the resulting string will be without writing any characters to the buffer.
 
-
 ## int asprintf(char **s, char *format, ...)
 
 As *sprintf()* but dynamically allocates a buffer large enough to hold the resulting string using *malloc()*.  The allocated buffer is written to *s* prior to exit.  It is the program's responsibility to *free* the allocated buffer.
 
 If insufficient memory is available for the allocation *s* is set to 0, -1 is returned with carry flag set and *errno* will be set to:
-
 
 *  [ENOMEM] insufficient memory available to dynamically allocate a buffer
 
@@ -186,19 +172,13 @@ If insufficient memory is available for the allocation *s* is set to 0, -1 is re
 
 Also present: vfprintf(), vprintf(), vsprintf(), vsnprintf(), vasprintf()
 
-
 # Formatted Input
-
-
-
-
 
 ## int fscanf(FILE *stream, char *format, ...)
 
 Reads from *stream* under the control of the *format* string and assigns converted values to subsequent arguments, **each of which must be a pointer**.  It returns when *format* is exhausted or an error occurs.  *fscanf* returns -1 if no characters could be read from the stream.  Otherwise it returns the number of conversions performed *and* assigned.
 
 The *format* string usually contains conversion specifications which are used to direct interpretation of input.  The *format* string may contain:
-
 
 *  Blanks, tabs or other whitespace which cause any leading whitespace to be consumed from *stream*
 
@@ -246,7 +226,6 @@ The conversion character indicates how the input field is interpretted.  The con
 
 If an error occurs, the carry flag is set and *errno* will be set to:
 
-
 *  [EACCES] the stream is not open for input
 
 The device driver may set other errors.  *errno* is not set if there is a character mismatch or a conversion could not be performed because of invalid input on the stream.
@@ -262,7 +241,6 @@ As *scanf()* except input characters are read from string *s* rather than a stre
 ## Related Functions
 
 Also present: vfscanf(), vscanf(), vsscanf()
-
 
 # Character Input and Output
 
@@ -294,13 +272,11 @@ Equivalent to *getc(stdin)*.
 
 ## int getdelim(char **lineptr, int *n, int delim, FILE *stream)
 
-
 # Direct Input and Output
 
 ## int fread(void *ptr, int size, int nobj, FILE *stream)
 
 ## int fwrite(void *ptr, int size, int nobj, FILE *stream)
-
 
 # File Positioning
 
@@ -313,7 +289,6 @@ Equivalent to *getc(stdin)*.
 ## int fgetpos(FILE *stream, fpos_t *ptr)
 
 ## int fsetpos(FILE *stream, fpos_t *ptr)
-
 
 # Error Functions
 

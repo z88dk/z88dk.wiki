@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Machine Specifications
 
 * CPU: Z80 @ 3.579545 Mhz
@@ -5,7 +7,6 @@
 * PSG: SN76489
 * RAM: 64k 
 * ROM: 32k
-
 
 ## Classic library support (`+coleco -subtype=adam`)
 

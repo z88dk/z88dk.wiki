@@ -1,5 +1,6 @@
-### 2 dices simulation to test the rand() function
+<!-- draft:imported -->
 
+### 2 dices simulation to test the rand() function
 
 {{:examples:snippets:gauss.gif|}}
 
@@ -36,7 +37,6 @@
 				0x70,0x90,0x60,0x10,0xE0
 		};
 
-
 		int a[13];
 
 		int x,y;
@@ -67,5 +67,4 @@
 			while (getk() != 13) {};
 			}
 		}
-
 

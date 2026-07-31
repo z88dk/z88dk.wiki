@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Machine Specifications
 
 * CPU: Z80 @ 3.579 Mhz
@@ -34,11 +36,9 @@
 * [x] Interrupts
 * [ ] RS232
 
-
 Of the same family:
 * Chuang Zao Zhe (50, Dina, Professional Arcade)
 * Spectravideo SVI 603 - Coleco game adapter
-
 
 # Compilation
 

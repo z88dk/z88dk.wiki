@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: A
-  verified-date: 2026-07-30
-  truth: src/sccz80, src/zsdcc, src/80cc, bin/zcc -compiler help, README.md, lib/config CLIB lines
--->
+<!-- draft:verified -->
 
 # Which C compiler?
 

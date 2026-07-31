@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: experienced
-  phase: B
-  verified-date: 2026-07-30
-  truth: bin/z88dk-basck
--->
+<!-- draft:verified -->
 
 # Tool — z88dk-basck
 

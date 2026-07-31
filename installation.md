@@ -1,14 +1,5 @@
-<!--
-  wiki-draft-status: verified
-  audience: both (learning lead)
-  phase: A
-  verified-date: 2026-07-30
-  truth: README.md install section; build.sh -h; PATH and ZCCCFG required
-  note: full platform steps still largely imported; re-check host-specific sections before publish
--->
+<!-- draft:verified | prev:installation.original.md -->
 
-
-> **Preservation:** The previous live-wiki text for this page is kept in [installation.original.md](installation.original.md) and in `_archive/`. Nothing from the old page was deleted.
 # Installation
 
 After install, continue with [Getting started](Getting-Started).
@@ -32,7 +23,6 @@ Without both, `zcc` cannot find targets.
 4. Docker — [Docker-Usage](Docker-Usage)
 5. Build from git — `git clone --recursive https://github.com/z88dk/z88dk.git` then `./build.sh` (see `build.sh -h` for flags). Optional `BUILD_SDCC=1` when you need **zsdcc**.
 
-
 ## Docker usage
 
 See [Docker Usage](Docker-Usage) for details.
@@ -49,11 +39,9 @@ Download the latest nightly windows build and unzip it into the destination dire
 
 Some environment variables will have to be defined.  On Windows 8, this can be done from the Control Panel by selecting "User Accounts".  On the left side of the pop-up box you should find a link to "Change my environment variables".  Click that and add the following:
 
-
 | Variable | Value              |
 | -------- | -----              |
 | ZCCCFG   | {z88dk}\lib\config |
-
 
 Finally, add ";{z88dk}\bin" to Path for 64 bit windows, or ";{z88dk}\bin.x86" for 32 bit windows.
 
@@ -101,11 +89,7 @@ To update the install simply delete the old one, download a new nightly build an
 
 A snap file is available for certain Linux distributions. For more details see [Snap usage](Snap-usage).
 
-
-
 ## Building from sources
-
-
 
 ### Dependencies
 
@@ -144,7 +128,6 @@ The build environment and test tools use Perl and the following modules:
 | libregexp-common-perl        | Regexp::Common| 2017060201  | module with common regular expressions
 | libclone-perl                | Clone         | 0.43        | module for recursively copying Perl datatypes
 
-
 To be able to install Perl modules without sudo, the following line has to be added to your .bashrc or similar shell startup script, and must be run before the next step:
 ```
 eval "$(perl -I$HOME/perl5/lib/perl5 -Mlocal::lib)"
@@ -156,7 +139,6 @@ cpanm App::Prove File::Path CPU::Z80::Assembler Object::Tiny::RW List::Uniq
 ```
 
 The tools required for the CI environment are listed in https://github.com/z88dk/z88dk/blob/master/.github/workflows/build-on-ubuntu.yml
-
 
 ### Linux / Unix
 
@@ -230,7 +212,6 @@ export CPATH="$HOMEBREW_PREFIX/include:$CPATH"
 export LIBRARY_PATH="$HOMEBREW_PREFIX/lib:$LIBRARY_PATH"
 ```
 
-
 ### Building with Windows Subsystem for Linux (WSL) - Ubuntu
 
 The Windows Subsystem for Linux (WSL) allows Linux / Unix distributions to use the Windows host computer. This instruction is based on Ubuntu 22.04 LTS, but other distributions will be similar.
@@ -261,7 +242,6 @@ Open the Ubuntu 22.04 installation, and configure your installation according to
 
 Then follow the instructions for Linux / Unix below.
 
-
 ## Build errata
 
 Should you wish to time travel and use older versions of z88dk downloading either nightly kits or Docker builds are easiest. Should you need to build from source you may need to apply additional compiler options or other bodges to cope with compilers becoming better at identifying bugs and (by default) rejecting older C standards.
@@ -269,5 +249,4 @@ Should you wish to time travel and use older versions of z88dk downloading eithe
 #### 2.2
 
 With recent GNU compilers, Z88DK v2.2 may fail to compile due to an incorrect initialization in some Next-related Appmake code. If that's the case, please do `export CFLAGS=-Wno-int-conversion` and then retry the build.
-
 

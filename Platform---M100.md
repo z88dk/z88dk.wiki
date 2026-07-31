@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Tandy Radio Shack TRS-80 Model 100
 
 ## Hardware summary
@@ -25,7 +27,6 @@ The following unsupported machines are very similar in hardware and software to 
 
 - European version of Model 100 with different PCB revision
 
-
 ## Classic library support (`+m100`)
 
 * [x] Native console output
@@ -48,7 +49,6 @@ The following unsupported machines are very similar in hardware and software to 
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
-
 
 ## Compilation
 
@@ -107,7 +107,4 @@ workings - this area usually keeps the text of TELCOM's previous screen and can 
 * [Bitchin100 DocGarden](http://bitchin100.com/wiki/index.php?title=Bitchin100_DocGarden)
 * [VirtualT emulator](https://sourceforge.net/projects/virtualt/)
 * [CloudT online emulator](http://bitchin100.com/CloudT)
-
-
-
 

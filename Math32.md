@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: experienced
-  phase: C
-  verified-date: 2026-07-30
-  truth: lib/clibs/math32*.lib, libsrc math32 readme, zcc --math32 alias, include/math.h
--->
+<!-- draft:verified -->
 
 # math32 (IEEE single)
 
@@ -48,6 +42,14 @@ When `__MATH_MATH32` is defined, classic `include/math.h` pulls in `math/math_ma
 1. math32 is optimised for CPUs with useful multiply assists (z180/ez80 `mlt`, z80n `mul de`, Rabbit mul). Plain z80 uses a software path.
 2. For 8085, use the **8085** library product and an 8085 compile (`-m8085` / 8085 target CLIB).
 3. Benchmarks: report numbers only. See [Benchmarks](Benchmarks).
+
+## Smoke test (8085, this tree)
+
+```text
+zcc +cpm -clib=8085 --math32 -vn hi.c -o m32_85
+```
+
+Links `math32_8085` successfully (changelog **v2.5**).
 
 ## Related
 

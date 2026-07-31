@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Data Types
 
 The most common surprise to C programmers used to programming 32- and 64-bit machines is the reduced bit width of many types.  The z80 processor is only 8-bit with some 16-bit characteristics so the bit widths of the built in data types are correspondingly reduced for best performance.  Always keep this in mind while writing programs targetting small processors.
@@ -6,7 +8,6 @@ The most common surprise to C programmers used to programming 32- and 64-bit mac
 |--|--|--|--|--|--|--|--|--|
 | SCCZ80   |  8     |  16   |  32    |  64         |  16       | 32/48/64                   |  32/48/64                    |  16<sup>**(5)**</sup>  |
 | SDCC     |  8     |  16   |  32    |  64         |  n/a      | 32<sup>**(3)**</sup>       |  32<sup>**(3)**</sup>        |  16  |
-
 
 <sup>**1**</sup>`long long` is not supported on gbz80 or 8080/8085 targets.
 

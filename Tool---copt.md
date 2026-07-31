@@ -1,44 +1,37 @@
-# The COPT optimizer
+<!-- draft:verified | prev:Tool---copt.original.md -->
 
-The zcc command automatically involves the copt optimizer.   The level of optimization is defined by the "-O`<n>`" flag, in which `<n>` defines the number of passes and consequently the quantity of rules wich will be applied.
+# Tool — copt (`z88dk-copt`)
 
-The optimization level is '2', level '3' is optimised for size
+Peephole optimizer used on **compiler-generated** assembly (sccz80 and related flows). It is **not** a general formatter for hand-written library asm under `libsrc/`.
 
-        zcc -O3 [flags]  [files to be compiled/linked]
+## How zcc uses it
 
-Excluding the optimizer (-O0) is also possible and can be useful when tracing bugs.
+`zcc` runs `z88dk-copt` with rule files such as `lib/z80rules.1`, `lib/z80rules.2`, `lib/z80rules.9` (exact set depends on CPU and compiler path). Control strength with **`-O`** (sccz80 path) and custom rules with **`-custom-copt-rules`**.
 
+## Direct invocation
 
-## Optimizer rules
+```text
+z88dk-copt [-d] rulesfile < input.asm > output.asm
+```
 
-### Files
+| Flag | Meaning |
+|------|---------|
+| `-d` | Debug: print replacements to stderr |
 
-The ruleset files are located in:
+Without a rules file, the tool fails (it does not print a full CLI banner).
 
-        {z88dk}/lib/z80rules.2
-        {z88dk}/lib/z80rules.1
-        {z88dk}/lib/z80rules.0
+## Rule file shape (from man page)
 
-### Syntax
+Patterns are pairs of input lines and output lines separated by `=`, ended by a blank line. `%n` captures, `%%` is a literal `%`. Extended regex form `%"expr"n` is supported.
 
-Every rule is separated by a blank line.   Then a number of 'matching lines' is defined along with a 'transformed block, separated by the equal sign:
+Full detail: `src/copt/copt.1` and `doc/copt.man` in the tree.
 
-		ld	hl,%1	;const
-		ld	(%2),hl
-		ld	hl,%1	;const
-	=
-		ld	hl,%1	;const
-		ld	(%2),hl
+## Hard rule for library authors
 
-The compiler generated code includes comments which help the rules avoiding to be too aggressive.
+Do **not** run copt over hand-maintained `libsrc` assembly as a “clean up” step. Copt rules are tuned for compiler output. Reformatting library sources to copt’s tab style is harmful.
 
+## Related
 
-### Examples
-
-		jr	z,ASMPC+3
-		scf
-		call	c,%2
-	=
-		call	nz,%2
-
-
+- [Tool — zcc](Tool---zcc) (`-O`, `-Ch`, `-custom-copt-rules`)
+- [Tool — sccz80](Tool---sccz80)
+- Rule files: `lib/z80rules.*`

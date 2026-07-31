@@ -1,10 +1,4 @@
-<!--
-  wiki-draft-status: verified
-  audience: experienced
-  phase: C
-  verified-date: 2026-07-30
-  truth: lib/clibs/math16*.lib, include/math.h, zcc --math16 alias
--->
+<!-- draft:verified -->
 
 # math16 (half float)
 
@@ -52,6 +46,14 @@ math16_ixiy.lib
 1. Prefer the zcc **`--math16`** alias so CPU-specific library naming stays consistent with `ZCC_LIBCPU`.
 2. For performance work, measure with [ticks](Tool---ticks) and the recipes under `support/benchmarks` where present.
 3. Internal widened formats (for example f24-style work in some ports) are implementation detail. Public edge type is half / math16 API as declared in the headers.
+
+## Smoke test (8085, this tree)
+
+```text
+zcc +cpm -clib=8085 --math16 -vn hi.c -o m16_85
+```
+
+Links `math16_8085` successfully (changelog **v2.5**).
 
 ## Related
 

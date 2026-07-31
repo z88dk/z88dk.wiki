@@ -1,12 +1,11 @@
+<!-- draft:imported -->
+
 # Silly Tic-Tac-Toe game 
 
 This is a broken algorithm for the Tic Tac Toe game permitting the player to win.
 This program has been submitted to the "Minigame Compo 2003" for the 4K category, gaining the position just before the.. last place !
 
-
 In despite to its little success, it is still a nice example on how to take benefit of assembly language inserts in a C program, to add platform dependent features and squeeze some more power.
-
-
 
 ##  Portable version 
 
@@ -28,7 +27,6 @@ char board[] = {
 	'7','8','9'
 };
 
-
 char threes[] = {
 	0,1,2,
 	3,4,5,
@@ -39,7 +37,6 @@ char threes[] = {
 	1,4,7,
 	2,5,8
 };
-
 
 void printboard()
 {
@@ -53,7 +50,6 @@ void printboard()
 	printf("\n     *     *");
 	printf("\n\n");
 } 
-
 
 int domove(char player,char opponent)
 {
@@ -115,7 +111,6 @@ int domove(char player,char opponent)
 	return(2);
 }
 
-
 int human(char player,char opponent)
 {
 
@@ -136,7 +131,6 @@ char c;
 	}
 }
 
-
 int ckwin(char player)
 {
 	for (x=0 ; x!=8; x++)
@@ -147,7 +141,6 @@ int ckwin(char player)
 	}
 	return(0);
 }
-
 
 int ckfree (char player1 , char player2)
 {
@@ -161,7 +154,6 @@ int ckfree (char player1 , char player2)
 
 	return(0);
 }
-
 
 int ckgame (char player1 , char player2)
 {
@@ -183,7 +175,6 @@ int ckgame (char player1 , char player2)
 			}
 		return (0);
 }
-
 
 int main()
 {
@@ -239,7 +230,6 @@ char board[] = {
 	'7','8','9'
 };
 
-
 char threes[] = {
 	0,1,2,
 	3,4,5,
@@ -250,7 +240,6 @@ char threes[] = {
 	1,4,7,
 	2,5,8
 };
-
 
 void printboard()
 {
@@ -275,7 +264,6 @@ add	hl,de
 
 djnz	starloop
 
-
 ld	hl,$200B+40*3
 ld	d,h
 ld	e,l
@@ -283,7 +271,6 @@ inc	de
 ld	(hl),a
 ld	bc,16
 ldir
-
 
 ld	hl,$200B+40*7
 ld	d,h
@@ -376,7 +363,6 @@ ld	hl,$200B+54+40*8
 ld	(hl),a
 #endasm
 
-
 /*	printf("\n     *     *");
 	printf("\n  %c  *  %c  *  %c", board[0], board[1], board[2]);
 	printf("\n*****************");
@@ -389,7 +375,6 @@ ld	(hl),a
 */
 
 } 
-
 
 int domove(char player,char opponent)
 {
@@ -451,7 +436,6 @@ int domove(char player,char opponent)
 	return(2);
 }
 
-
 int human(char player,char opponent)
 {
 
@@ -472,7 +456,6 @@ char c;
 	}
 }
 
-
 int ckwin(char player)
 {
 	for (x=0 ; x!=8; x++)
@@ -483,7 +466,6 @@ int ckwin(char player)
 	}
 	return(0);
 }
-
 
 int ckfree (char player1 , char player2)
 {
@@ -497,7 +479,6 @@ int ckfree (char player1 , char player2)
 
 	return(0);
 }
-
 
 int ckgame (char player1 , char player2)
 {
@@ -550,7 +531,6 @@ int ckgame (char player1 , char player2)
 		return (0);
 }
 
-
 int main()
 {
 
@@ -578,7 +558,6 @@ ld	a,3
 ld	(hl),a
 ld	bc,40*12-1
 ldir
-
 
 	ld	hl,msg
 	ld	bc,$2000+40*22
@@ -616,7 +595,6 @@ ldir
 
 }
 
-
 int getk ()
 {
 	
@@ -630,7 +608,6 @@ out	(c),a
 in	a,(c)
 and	a
 jr	z,dsync
-
 
 ; now paint the grid
 ld	hl,$100B
@@ -662,7 +639,6 @@ ld	(hl),a
 ld	bc,16
 ldir
 
-
 ld	hl,$100B+40*7
 ld	d,h
 ld	e,l
@@ -670,7 +646,6 @@ inc	de
 ld	(hl),a
 ld	bc,16
 ldir
-
 
 ; Now read the keyboard
 	ld	hl,keytab
@@ -783,7 +758,6 @@ char a;
 
 char board[9];
 
-
 char threes[] = {
 	0,1,2,
 	3,4,5,
@@ -794,7 +768,6 @@ char threes[] = {
 	1,4,7,
 	2,5,8
 };
-
 
 void printline()
 {
@@ -824,7 +797,6 @@ void printspline()
 
 ld	a,$76	; NewLine
 rst	16
-
 
 ld	b,8
 sl1b:
@@ -1017,7 +989,6 @@ rst	16
 ret
 #endasm
 
-
 int domove(char player,char opponent)
 {
 	
@@ -1078,7 +1049,6 @@ int domove(char player,char opponent)
 	return(2);
 }
 
-
 int human(char player,char opponent)
 {
 
@@ -1099,7 +1069,6 @@ char c;
 	}
 }
 
-
 int ckwin(char player)
 {
 	for (x=0 ; x!=8; x++)
@@ -1110,7 +1079,6 @@ int ckwin(char player)
 	}
 	return(0);
 }
-
 
 int ckfree (char player1 , char player2)
 {
@@ -1124,7 +1092,6 @@ int ckfree (char player1 , char player2)
 
 	return(0);
 }
-
 
 int ckgame (char player1 , char player2)
 {
@@ -1172,7 +1139,6 @@ int ckgame (char player1 , char player2)
 		return (0);
 }
 
-
 int main()
 {
 
@@ -1217,7 +1183,6 @@ int main()
 
 }
 
-
 int getk()
 {
 #asm
@@ -1239,7 +1204,6 @@ int getk()
 
 }
 
-
 #asm
 
 printmsg:
@@ -1256,9 +1220,7 @@ jr	printmsg
 
 ```
 
-
 ## Links
 
 [Minigame Compo 2003 (see position 62)](http://starbase.globalpc.net/minigame/index.results.html)
-
 

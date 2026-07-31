@@ -1,13 +1,5 @@
-<!--
-  wiki-draft-status: verified
-  audience: both
-  phase: B
-  verified-date: 2026-07-30
-  truth: bin/zcc +zx -h (target-specific -clib/-subtype lists vary)
--->
+<!-- draft:verified | prev:Tool---zcc.original.md -->
 
-
-> **Preservation:** The previous live-wiki text for this page is kept in [Tool---zcc.original.md](Tool---zcc.original.md) and in `_archive/`. Nothing from the old page was deleted.
 # Tool — zcc
 
 `zcc` is the front end for compile, assemble, link, and optional appmake.

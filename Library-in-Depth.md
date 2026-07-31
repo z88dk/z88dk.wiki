@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ## Creating a Target
 
 There are two C libraries in z88dk that exist independently of each other.  This topic is concerned with creating a new target for the new C library only.
@@ -319,7 +321,6 @@ Applicable CRT options:
 
 Some hosts will set the stack pointer before starting a machine code program so it can make sense not to alter the stack pointer value.
 
-
 ```
    ; parse command line
    ; (optional)
@@ -565,7 +566,6 @@ ENDIF
 The include actually defining the memory map is found one directory above:
 [crt_memory_model](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/crt_memory_model_z80.inc)
 
-
 Three major sections are defined (CODE, DATA, BSS) with optional ORG addresses and many smaller sections are sequenced such that they merge into these bigger ones.
 
 This memory map is suitable for most targets and will work for programs destined for RAM or ROM.  You may need a different one if you do something non-trivial with bankswitched memory or if you have a target that defines non-traditional memory regions.
@@ -599,7 +599,6 @@ IFNDEF startup
    defc startup = 0
 
 ENDIF
-
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; user supplied crt ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -865,11 +864,6 @@ The library supplies code to implement character device drivers.  Character devi
 There are three character device drivers your driver can inherit from:  **character_00_input**, **character_00_input_bin**, and **character_00_output**.  If your driver will do both input and output on the same file descriptor, you can inherit from both an input driver and an output driver.  The difference between **character_00_input** and **character_00_input_bin** is that the former can have an option set that will do CRLF conversion whereas the latter cannot.  The latter driver corresponds to opening files in binary "b" mode.  On the output side, **character_00_output** can also be configured to do CRLF conversion but since the code for binary mode is not impacted by additional code for CRLF, a separate binary driver is unnecessary.
 
 #### Driver Inheritance -- How it Works
-
-
-
-
-
 
 ### The Terminal Device Driver
 

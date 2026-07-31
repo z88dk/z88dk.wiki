@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ### Introduction
 
 This port is an improvement of the ZX Spectrum one, which already includes some automatic fix to solve the compatibility problems on the TS2068.
@@ -5,8 +7,6 @@ This port is an improvement of the ZX Spectrum one, which already includes some 
 Most of the extra functionalities permit to take benefit of the extended video mode for text and graphics.
 
 Please refer to the [ZX Spectrum platform](Platform---Sinclair-ZX-Spectrum) docs for further information about most of the available features (appmake, etc).
-
-
 
 ### Command Line
 
@@ -62,7 +62,6 @@ The colours for the hires mode can modified by OR (|) the following values with 
 ## Graphics
 
 The graphics library is now integrated and supports all graphics modes, only change the screen mode using `console_ioctl()` - the `ts_vmod()` function cannot update the appropriate variable.
-
 
 ### Links
 

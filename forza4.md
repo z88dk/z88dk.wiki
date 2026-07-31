@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 {{:examples:snippets:connect4.gif|}}
 
 	

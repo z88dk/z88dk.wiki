@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Time, clock and date functions (time.h)
 
  | Header     | [{z88dk}/include/time.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/time.h)    |
@@ -9,7 +11,6 @@
  | Comments   |                              |                                                                    
 
 Time functions.  Not all the platforms are supported, and only few functions are supported on platforms other than the Cambridge Z88, for now.
-
 
 # API
 
@@ -29,7 +30,6 @@ Time functions.  Not all the platforms are supported, and only few functions are
     int tm_isdst;
     };
 
-
 ## struct tm *gmtime(time_t *t)
 
 ## struct tm *localtime(time_t *t)
@@ -37,5 +37,4 @@ Time functions.  Not all the platforms are supported, and only few functions are
 ## time_t mktime(struct tm *tp)
 
 ## clock_t clock(void)
-
 

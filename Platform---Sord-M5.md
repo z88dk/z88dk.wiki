@@ -1,7 +1,8 @@
+<!-- draft:imported -->
+
 ![](images/platform/m5b.jpg)
 
 AKA Gold Star Electronics FC-150 (Famicom-150).
-
 
 # Machine Specifications
 
@@ -91,5 +92,4 @@ To upload something on the emulator use the "inject utility" from the /support/g
 	- run the emulator
 	- press F4 to load the modified RAM dump
 	- type "call 29696" and enjoy !
-
 

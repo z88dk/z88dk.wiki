@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Hardware summary
 
 # Aquarius hardware
@@ -95,12 +97,10 @@
 
 The binary converter (appmake) will create two files: _adventure.caq and adventure.caq
 
-
 The first one is the BASIC loader, and the second one is the binary block.
 They should be loaded in sequence; type **CLOAD**, play the first file, then type **RUN** and play the second one.
 
 With the flag "-Cz--audio" and the related appmake options z88dk now creates a single WAV file with a short pause to permit typing "RUN" in the LOAD process.
-
 
 ### Building ROM images
 
@@ -114,14 +114,11 @@ The stack address chosen is at the top of unexpanded RAM. If your program requir
 
 The ROM printer doesn't appear to work correctly when used from cartridges. If you wish to print to console then you should use `--generic-console` to switch to the generic console.
 
-
 ## Graphics support
 
 Although the text display is 40x25, the top line also controls the border colour. As a result, z88dk deliberately doesn't use the top row of the screen reducing the resolution to 40x24.
 
 Lores graphics by default is 80x72, a more evenly sized 80x48 graphical mode is available by linking `-lgfxaq48`.
-
-
 
 ## Aquarius Plus library
 
@@ -152,7 +149,6 @@ By default when `-create-app` is supplied, a .caq file is produced, providing `-
 
     run a.aqx
 
-
 ### 512k memory support
 
 The extra memory of the Aquarius+ can be accessed in a number of ways:
@@ -167,8 +163,6 @@ By default, the far heap will start from RAM page 36, this can be configured wit
 Banking support is enabled by default and will automatically load banked code from the attached ESP32/sd card. With this option a `.bin` file will be generating along with a series of `.._BANK_nn.bin` files.
 
 To specify the filename of the banks loaded, use `-pragma-string:basename=xxxx` where `xxxx` is the filename which is then appended with `_BANK_00.bin` ... `_BANK_1f.bin`. For ease of sharing code with other banked systems, z88dk refers to the banks as `0 .. 31` which map into AQ+ RAM pages `32 .. 63`.
-
-
 
 ## Emulators
 

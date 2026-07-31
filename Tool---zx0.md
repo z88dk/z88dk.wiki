@@ -1,26 +1,29 @@
-<!--
-  wiki-draft-status: verified
-  audience: experienced
-  phase: B
-  verified-date: 2026-07-30
-  truth: bin/z88dk-zx0
--->
+<!-- draft:verified -->
 
 # Tool — z88dk-zx0
 
-Host-side **ZX0** compressor. Companion decompressors live in the z80 libraries.
+Host-side **ZX0** compressor (optimal LZ77/LZSS-style format for small machines). Companion **decompressors** live in the z80 libraries (classic and newlib since v2.2).
+
+## Host usage (live binary)
 
 ```text
-Usage: z88dk-zx0 [-f] [-b] [-q] input [output.zx0]
+z88dk-zx0 [-f] [-b] [-q] input [output.zx0]
   -f      Force overwrite of output file
   -b      Compress backwards
   -q      Quick non-optimal compression
-ZX0 v1.5: Optimal data compressor by Einar Saukas
 ```
 
-Related: `z88dk-dzx0` (decompress on the host), library decompressors in the target libs.
+Upstream-style default name is `input.zx0` when output is omitted (see `src/zx0/README.md`). The z88dk binary uses the flags above.
+
+Decompress on the host with **`z88dk-dzx0`**.
+
+## Target library
+
+Changelog v2.2: ZX0/1/2 decompression functions in classic; ZX0 in newlib. Appmake can use zx0 for compressed ROM data sections.
 
 ## Related
 
-- [compress_zx7](compress_zx7) (related wiki page name for zx7 library notes)
+- [Tool — zx7](Tool---zx7)
 - [Decompression](Decompression)
+- [compress_zx7](compress_zx7)
+- `src/zx0/README.md`

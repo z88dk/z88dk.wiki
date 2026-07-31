@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 ![](images/platform/amstrad_cpc.jpg)
 
 ## Classic library support (`+cpc`)
@@ -82,7 +84,6 @@ closeout
 load"mybin",&400
 call &400
 ```
-
 
 # Library support
 

@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 #  ZX Spectrum  Platform
 
 ![](images/platform/spectrum.jpg)
@@ -7,7 +9,6 @@
 * Z80 @ 3.54Mhz
 * 48/128k RAM
 * AY-3-891x (128k models only)
-
 
 ## Classic library support (`+zx`)
 
@@ -103,7 +104,6 @@ Due to technical reasons, the loader is always present within the crt0 (even whe
 By default, z88dk compiles programs to address 32768, a different address can be used with `-pragma-define:CRT_ORG_CODE=nnnn`. Should `nnnn` be below 32768 then a section named `CONTENDED` is made available.
 
 You can place data (for example level data) into these banks by using [pragmas](Classic--Pragmas#controlling-the-output-section-names) to adjust the sections that are populated by the compiler.
-
 
 # Library support
 
@@ -237,8 +237,6 @@ The zxmdv.lib library is particularly powerful as it permits true random file ac
 
 The files created with the **open** function are of the "PRINT" type, which means you can also use them with the BASIC OPEN command.
 
-
-
 ### rs232
 The serial interface is currently selected at linking time, the following library files are available:
 
@@ -250,7 +248,6 @@ rs232if1.lib -
 
 rs232morex.lib - (untested) 
   Morex Peripherals, B&V Interface, Indescomp
-
 
 ### ZX Basic I/O
 
@@ -310,7 +307,6 @@ The optional ”fast” flag will produce a non-standard audio track which, even
 An advanced feature can glue together binary blocks to get a ready made package; in example:
 
 	z88dk-appmake +zx -b program.bin --org 32752 --screen screen.scr --fast --extreme -o program.tap
-
 
 The screen can be passed in 'tap' or 'tzx' format too.
 

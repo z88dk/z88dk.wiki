@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 The TMS9918a/TMS9928a VDP chip is used by the following targets supported by z88dk:
 
 * [Casio PV-2000](Platform---Casio-PV2000)
@@ -14,7 +16,6 @@ The TMS9918a/TMS9928a VDP chip is used by the following targets supported by z88
 * [Sord M5](Platform---Sord-M5)
 * [Samsung SPC-1000](Platform-Samsung-SPC-1000)
 * [Tatung Einstein & Einstein 256](Platform---Tatung-Einstein)
-
 
 The classic library supplies a library, based on the Hitech-C library by Rafael de Oliveira Jannone. The library provides both high- and low-level access to the VDP chip using the header `<video/tms99x8.h>`. The following features are supported:
 
@@ -73,8 +74,6 @@ The current attributes are set for all characters. If you wish to change them yo
 
 In this mode, sprites are supported. When switching to this mode, the current conio ink/paper is applied to the entire character set. With the table addresses above it is possible for an application to change them.
 
-
-
 ### Mode 2 (Text 32x24, Graphics 256x192)
 
 Mode 2 is supported by the generic console and can be switched to using `int mode = 2; console_ioctl(IOCTL_GENCON_SET_MODE, &mode);`
@@ -82,7 +81,6 @@ Mode 2 is supported by the generic console and can be switched to using `int mod
 The font used is that defined by `-pragma-redirect:CRT_FONT=...`, it is possible to change the font programmatically using `console_ioctl(IOCTL_GENCON_SET_FONT32,...)` and have multiple fonts displayed on screen.
 
 In this mode, sprites are supported. Screen scrolling in this mode is notably slower than in the other modes.
-
 
 ### Mode 3 (Multicolour, graphics 64x48)
 
@@ -93,7 +91,6 @@ In this mode, sprites are supported.
 ### Mode 1_2 (mangled mode)
 
 Enter this mode using `vdp_set_mangled_mode()`.
-
 
 ## Removing code for unused screen modes
 

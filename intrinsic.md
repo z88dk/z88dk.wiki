@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # INTRINSIC.H
 
  | Include    | #include `<intrinsic.h>`                                                                                              |                                                     
@@ -37,7 +39,6 @@ sccz80 does not suffer the same peepholer issues as sdcc but these functions are
 
 ## void intrinsic_retn(void)
 
-
 # INTRINSICS - ATOMICS
 
 ## unsigned int intrinsic_load16(address)
@@ -47,7 +48,6 @@ A macro that inserts an atomic 16-bit load from the address "address".  Address 
 ## unsigned int intrinsic_store16(address,value)
 
 A macro that inserts an atomic 16-bit store of value "value" to address "address" with result equal to "value".  Both "address" and "value" can be a numerical constant or an assembly language label.  SDCC will generate warnings #84 and #112 both of which can be ignored when connected to use of this macro.
-
 
 # INTRINSICS - ENDIAN
 
@@ -62,7 +62,6 @@ Reverse the byte order of a 32-bit quantity.
 ## unsigned long intrinsic_swap_word_32(unsigned long n)
 
 Swap the upper and lower words of a 32-bit quantity.  Note that this results in an inlined "ex de,hl" instruction so it can be used as an **intrinsic_ex_de_hl()** that takes an argument.
-
 
 # INTRINSICS - FUNCTION RETURN VALUE
 
@@ -87,7 +86,6 @@ Change the return value of a function to what is held in the DE register.
 	   return (strcat(dst, src), intrinsic_return_de());
 	}
 
-
 strcat() normally returns pointer "dst" as its return value.  An investigation of the implementation of strcat() will reveal that the DE register will hold a pointer to the terminating '\0' in "dst" after the copy.  The intrinsic is used to change the return value to this pointer.  A function is used to wrap this behaviour and is aptly called strcatz() to indicate it functions like strcat but returns a pointer to the terminating 0 byte.  If sdcc is used as compiler, this function can be made inline.
 
 Intrinsics are non-standard so if the goal is to write portable code, something like this could be hidden behind a macro.  If the code is to run on a compiler other than z88dk, an equivalent implementation can be defined "#define strcatz(d,s) (d+strlen(strcat(d,s)))".
@@ -99,7 +97,6 @@ Note that sdcc inlines a handful of string functions so if you are writing assum
 ## void intrinsic_label(label_name)
 
 Inlines an assembly label "label_name" at a point in C code that can be looked up in the map file to find its location in memory.  The label name should be chosen with care so that it doesn't collide with other library, compiler, or user code labels.
-
 
 # INTRINSICS - DUMMY FUNCTION
 

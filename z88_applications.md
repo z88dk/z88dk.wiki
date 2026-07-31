@@ -1,3 +1,5 @@
+<!-- draft:imported -->
+
 # Creating Z88 Applications
 
 ## Introduction
@@ -17,31 +19,25 @@ The information is given courtesy of #define in between the including of dor.h a
 	#define HELP5   "..."
 	#define HELP6   "..."
 
-
 The information for the application help page, if HELP1 is not defined then the standard HELP page is used `<grin>`, if any of the others (HELP2 to HELP6) is not defined then "" is substituted
 
 	#define APP_NAME "..."
-
 
 The name of the application (as appears in the Index)
 
 	#define APP_KEY  '[KEY]'
 
-
 The hotkey for the application
 
 	#define APP_INFO "..."
-
 
 The equivalent of *name from BASIC
 
 	#define APP_TYPE [constants or'd together as from dor.def]
 
-
 The application type, if you don't define this then the default type is bad with OZ preserving the screen (i.e. very, very bad!)
 
 	#define APP_TYPE2 [constants]
-
 
 The application type byte 2 - specifies whether caps lock should be on or not.
 
@@ -51,13 +47,11 @@ All of the constants above are in z80asm format - not C style, so insert Z88 con
 
 As mentioned above, the default application type is bad and to let OZ redraw the screen, this isn't particularly friendly as you can imagine so you can turn off the redraw screen flag by ''#define APP_TYPE'' yourself, this does however leave you with a bit of a problem - you won't be able to redraw your screen, so, to this end, I've provided an facility for you to be able to do it - simply define a function as follows:
 
-
 	#pragma redirect redrawscreen = _my_redrawfunction 
 	void my_redrawfunction() 
 	{
 	        /* Put some code here */
 	}
-
 
 For an example of this see the examples/app/dstar.c demo.
 
@@ -75,7 +69,6 @@ In order to handle menu selections you should define a function thus:
 	
 	void my_handlecmds_func(int code)
 
-
 Where code is the command code that has been selected. If you don't do this then you can't react to your menus!.
 
 ## Application Types
@@ -87,7 +80,6 @@ Where code is the command code that has been selected. If you don't do this then
 	#pragma -expandz88     - Require an expanded z88
 	#pragma -no-expandz88  - Doesn't require an expanded z88
 	#pragma -zorg=X        - Set the origin of the application to X (default is 49152)
-
 
 ### Bad, but not so bad Applications
 
@@ -130,13 +122,11 @@ Using the far memory allocation words in your Z88 applications is quite straight
 
 	  #define FARDATA 1
 
-
 This line should be before any includes, as the standard library header files use it to determine whether to make far memory versions of the library functions available.
 
 Secondly, specify the size of the far heap your application requires with a line as follows:
 
 	  #pragma -farheap=65536
-
 
 The above line gives a heapsize of 64K. You can specify any size up to a maximum of 4194304 (4Mb). Bear in mind the following points:
 
@@ -151,16 +141,13 @@ Within your C application, you can now use the following functions:
 
 	far void *malloc(long size)
 
-
 Returns a far pointer to a region of memory "size" bytes in size
 
 	void free(far *ptr)
 
-
 Free the previously allocated region of memory at "ptr"
 
 	void freeall(void)
-
 
 Frees all allocated memory (this is done automatically when applications are terminated)
 
