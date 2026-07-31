@@ -11,8 +11,8 @@
 
 | Field | Value |
 |-------|--------|
-| **HEAD** | `448d081` — *Wiki: tool methodology from measurement workflows* |
-| Prior | `ddf9e32` full draft overlay; `fa87581` first spine push |
+| **HEAD** | `99ebf85` — *Wiki: default `-lndos` for classic ZX/ZXN/CPC (#3039)* |
+| Prior | `6903ba5` RC2014 Using-Z88DK; `448d081` methodology; earlier overlay/spine |
 | Publish mode | `OVERLAY_ALL=1` (every draft content page over archive base) |
 | Integrity | **295 / 295** original basenames retained; **0** missing |
 
