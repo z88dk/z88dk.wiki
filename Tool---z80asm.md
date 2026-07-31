@@ -59,6 +59,20 @@ From `src/z80asm/CHANGES.md`, `changelog.txt`, and smoke tests on this tree:
 
 Binary name is **`z88dk-z80asm`**. Help: `z88dk-z80asm -h`.
 
+
+## Methodology (listings and libraries)
+
+| Goal | Command pattern |
+|------|-----------------|
+| Expand synthetics / see opcodes | `z88dk-z80asm -m8085 -l file.asm` → read `.lis` |
+| Build a library | `z88dk-z80asm -xlibname.lib file1.o file2.o` (or `@list`) |
+| Incremental assemble | `-d` (only updated files) when used as in tree makefiles |
+| Prove install | [z80nm](Tool---z80nm) on `lib/clibs/…` after copy |
+
+Via zcc, pass assembler options with **`-Ca`**. Prefer matching **`-m`** CPU to the target CLIB.
+
+After editing a shared object used by several CPU products (for example math32 `asm/z80/` sources), rebuild **every** library product that lists that file, then delete suite/bench `.bin`/`.map` before remeasure.
+
 ## Full help (live `z88dk-z80asm -h`)
 
 ```text

@@ -26,6 +26,18 @@ z88dk-gdb -d <device> -x <symbols>
 
 `-v` increases verbosity. You may pass more than one `-x` symbol file.
 
+
+## Methodology
+
+Use **gdb** when you need source-level debug against a gdbserver (emulator or hardware). For pure cycle counts and PC histograms on a linked binary, prefer [ticks](Tool---ticks) (`-debug`, `hotspot on`) without a remote server.
+
+| Situation | Prefer |
+|-----------|--------|
+| TIMER / library cycles on `+test` | ticks |
+| Hotspot histogram | ticks `hotspot on` |
+| IDE + gdbserver (MAME, FUSE, …) | z88dk-gdb |
+| Confirm symbol linkage | [z80nm](Tool---z80nm) + map |
+
 ## Related
 
 - [Tool — ticks](Tool---ticks) (local cycle emu / debugger)

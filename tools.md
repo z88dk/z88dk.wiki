@@ -2,7 +2,22 @@
 
 # Tools
 
-Map of host tools. New users: stay on **zcc** until you need a specialised page. Experienced users: jump to the tool page for full options.
+Map of host tools. New users: stay on **zcc** until you need a specialised page. Experienced users: jump to the tool page for full options and **methodology**.
+
+## Goal → tool
+
+| Goal | Tools |
+|------|--------|
+| Compile / link / optional appmake | [zcc](Tool---zcc) |
+| Cycle count of a timed region | [ticks](Tool---ticks) + map / `TIMER_*` |
+| Where time goes (PC histogram) | ticks debugger + `hotspot on` → file `hotspots` |
+| Function enter/leave profile | ticks `profiler` (needs debug symbols) |
+| Confirm a symbol is linked | `.map` (`zcc -m`) + [z80nm](Tool---z80nm) |
+| See codegen / synthetics | [dis](Tool-z88dk-dis), assembler `-l` listing |
+| Peephole compiler output | [copt](Tool---copt) + `lib/z80rules.*` |
+| A/B “did this patch matter?” | Same `zcc` line, [ticks](Tool---ticks), `cmp` binaries, map proof |
+| Assemble / library | [z80asm](Tool---z80asm) |
+| Machine image | [appmake](Tool---appmake) (or `zcc -create-app`) |
 
 ## Always used
 
@@ -56,4 +71,5 @@ Map of host tools. New users: stay on **zcc** until you need a specialised page.
 ## Related
 
 - [Getting started](Getting-Started)
+- [Benchmarks](Benchmarks)
 - [Home](Home)

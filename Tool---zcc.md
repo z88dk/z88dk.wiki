@@ -27,6 +27,19 @@ Always pass a **target** (`+name` or `-target=name`). Full learning path: [Getti
 
 `-clib` and `-subtype` lists in help are **target-specific**. The dump below was taken with `zcc +zx -h` on this tree. Run the same command for your target.
 
+
+## Methodology notes
+
+| Need | zcc usage |
+|------|-----------|
+| Map for ticks / hotspots | Add **`-m`** (or `-gen-map-file`); pass the `.map` to ticks with `-x` |
+| See every tool step | **`-v`** (not `-vn`) |
+| Bound performance work | Classic `+test` + `-DTIMER` labels; see [ticks](Tool---ticks) |
+| Math adjunct | `--math32` / `--math16` aliases (CPU-specific `.lib` via `ZCC_LIBCPU`) |
+| Quiet day-to-day | `-vn` |
+
+Same compile line on both sides of an A/B library patch. Delete stale `.bin`/`.map` after installing a new library.
+
 ## Reference (from `zcc +zx -h`)
 
 ```text
