@@ -2,7 +2,7 @@
 
 # Knight 2000 (Aussie Byte)
 
-The Aussie Byte is a CP/M compatible platform, so the [same base library](platform/cpm) can be used, but extra functionalities are available.
+The Aussie Byte is a CP/M compatible platform, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.
 Library extras include the experimental (non working) high resolution graphics and the sound support for the 1-bit sound.
 
 ### Command Line

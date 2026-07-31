@@ -489,7 +489,7 @@ The source uses some special features of the library including p_list_t (a doubl
 
 ### p_list_t: Doubly Linked List Container
 
-The new C library supplies several container types modeled on C++'s STL containers.  [p_list_t](p_list_t) is a [doubly linked list](https://en.wikipedia.org/wiki/Doubly_linked_list) whose links are intrusive, ie space for them is reserved in the list items themselves.  The API for using p_list_t is similar to [C++'s list`<void*>`](http://www.cplusplus.com/reference/list/list/) but with several iterator- and list-specific- operations not implemented.  Consult the [p_list_t](p_list_t) documentation or the [p_list.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/_DEVELOPMENT/sdcc/adt/p_list.h?view=markup) header file for a list of available functions.
+The new C library supplies several container types modeled on C++'s STL containers.  [p_list_t](Classic-adt) is a [doubly linked list](https://en.wikipedia.org/wiki/Doubly_linked_list) whose links are intrusive, ie space for them is reserved in the list items themselves.  The API for using p_list_t is similar to [C++'s list`<void*>`](http://www.cplusplus.com/reference/list/list/) but with several iterator- and list-specific- operations not implemented.  Consult the [p_list_t](Classic-adt) documentation or the [p_list.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/_DEVELOPMENT/sdcc/adt/p_list.h?view=markup) header file for a list of available functions.
 
 In the sudoku solver, individual sudoku cells can be added to lists so their definition:
 

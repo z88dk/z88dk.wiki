@@ -325,29 +325,29 @@ Provides functionality to interact with ZX Basic as well as to detect or interac
 
 However, some more complex add-on devices have their own separate header files (see the sections below)
 
-Full details of this header are at [arch/zx/spectrum.h](LIBRARY-ZX-Spectrum-(arch-zx-spectrum.h))
+Full details of this header are at [arch/zx/spectrum.h](LIBRARY-ZX-Spectrum-%28arch-zx-spectrum.h%29)
 
 ### Interface 1 Support (`<zxinterface1.h>`)
 
 Provides functionality to interact with the capabilities of the Interface 1.
 
-Full details of this header are at [zxinterface1.h](LIBRARY-ZX-Interface-1-(zxinterface1.h))
+Full details of this header are at [zxinterface1.h](LIBRARY-ZX-Interface-1-%28zxinterface1.h%29)
 
 ### Opus Discovery Support (`<zxopus.h>`)
 
 Provides functionality to interact with the capabilities of the Opus discovery.
 
-Full details of this header are at [zxopus.h](LIBRARY-ZX-Opus-Discovery-(zxopus.h))
+Full details of this header are at [zxopus.h](LIBRARY-ZX-Opus-Discovery-%28zxopus.h%29)
 
 ### Currah uSpeech Support (`<zxcurrah.h>`)
 
 Provides functionality to interact with the Currah uSpeech.
   
-Full details of this header are at [zxcurrah.h](LIBRARY-ZX-Currah-uSpeech-(zxcurrah.h))
+Full details of this header are at [zxcurrah.h](LIBRARY-ZX-Currah-uSpeech-%28zxcurrah.h%29)
 
 ### Low resolution (32x48 or 64x48) Graphics (`<zxlowgfx.h>`)
 
-Provides low resolution (32x48 or 64x48) colour graphics capabilities in the header [zxlowgfx.h](LIBRARY-ZX-Low-Res-Colour-Graphics-(zxlowgfx.h)).
+Provides low resolution (32x48 or 64x48) colour graphics capabilities in the header [zxlowgfx.h](LIBRARY-ZX-Low-Res-Colour-Graphics-%28zxlowgfx.h%29).
   
 Unfortunately, this feature is implemented directly in the header file rather than as a linkable library.
 
@@ -355,7 +355,7 @@ Unfortunately, this feature is implemented directly in the header file rather th
 
 Provides facilities to use software sprites while using the classic library.
   
-Full details of this header are at [sp1.h](LIBRARY-SP1-Software-Sprites-(sp1.h))
+Full details of this header are at [sp1.h](LIBRARY-SP1-Software-Sprites-%28sp1.h%29)
 
 # 'appmake' Tool Extras
 

@@ -7,7 +7,7 @@
  | Include    | #include `<arch/zx.h>`                                                                                             |
  | Linking    | n/a                                                                                                                 |
  | Compile    | n/a                                                                                                                 |
- | Supported  | [ZX Spectrum](platform/zx), [TS 2068](platform/ts2068) (partially)                                                  |  
+ | Supported  | [ZX Spectrum](Platform---Sinclair-ZX-Spectrum), [TS 2068](Platform---Timex-TS2068) (partially)                                                  |  
  | Comments   | n/a                                                                                                                 |
 
 The ZX Spectrum library contains functions specific to the Sinclair Spectrum family machines.
@@ -283,7 +283,7 @@ Copies "value" (double type format) to the specified BASIC variable, creating it
 
 # Input Devices: Keyboard, Joystick and Mice
 
-Reading input is organized by the [ input library](library/input ).  Subroutines specific to the spectrum and consistent with the input library are found here.
+Reading input is organized by the [ input library](Classic---Input-library).  Subroutines specific to the spectrum and consistent with the input library are found here.
 
 ## Joystick Functions
 
@@ -303,7 +303,7 @@ Reading input is organized by the [ input library](library/input ).  Subroutines
 
 ### AMX Mouse
 
-The AMX mouse is designed to operate in the z80's interrupt mode 2.  To use the AMX Mouse you must set up im2 mode (see the [ im2 library](library/interrupts ) for details) and, with interrupts disabled, call *in_MouseAMXInit()* with two interrupt vectors upon which the two AMX interrupt service routines will be installed for you.  These interrupt vectors must be even since the AMX hardware contains a Z80-PIO chip which can only store even vectors.  Any two even vectors will do as long as they don't conflict with any other hardware.  On a Spectrum, vectors 0 and 2 are as good as any.
+The AMX mouse is designed to operate in the z80's interrupt mode 2.  To use the AMX Mouse you must set up im2 mode (see the [ im2 library](interrupts) for details) and, with interrupts disabled, call *in_MouseAMXInit()* with two interrupt vectors upon which the two AMX interrupt service routines will be installed for you.  These interrupt vectors must be even since the AMX hardware contains a Z80-PIO chip which can only store even vectors.  Any two even vectors will do as long as they don't conflict with any other hardware.  On a Spectrum, vectors 0 and 2 are as good as any.
 
 The library also requires that the program declares a few global variables in RAM to hold position data:
 

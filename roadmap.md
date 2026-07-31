@@ -117,5 +117,5 @@ Features on the to-do list that may or may not be promoted to a release above.
       * grow device driver library
 
 *  stdlib
-      * evaluate quality and speed of prng described in this [http://www.jstatsoft.org/v08/i14/paper](paper) and use it in rand()
+      * evaluate quality and speed of prng described in this [http://www.jstatsoft.org/v08/i14/paper](roadmap) and use it in rand()
       * possibly provide rand() for different distributions

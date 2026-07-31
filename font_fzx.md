@@ -9,7 +9,7 @@
 | | [{z88dk}/include/_DEVELOPMENT/sdcc/font/fzx.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/_DEVELOPMENT/sdcc/font/fzx.h?content-type=text%2Fplain) |
 | Source     | [{z88dk}/libsrc/_DEVELOPMENT/font/fzx](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/_DEVELOPMENT/font/fzx/)                     |
 
-[fonts list](fonts list)
+[fonts list](font_fzx)
 
 # EXTENT
 

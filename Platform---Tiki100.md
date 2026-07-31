@@ -2,7 +2,7 @@
 
 #  TIKI-100
 
-The Tiki-100 is a CP/M compatible platform, so the [same base library](platform/cpm) can be used, but extra functionalities are available.
+The Tiki-100 is a CP/M compatible platform, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.
 
 Library extras include the sound support for the Yamaha PSG chip and the BW graphics, at the incredible resolution of 1024x256.
 

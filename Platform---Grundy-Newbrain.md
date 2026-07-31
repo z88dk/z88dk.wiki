@@ -128,7 +128,7 @@ Then you can use the LOAD command as usual.
 ### Using CP/M
 
 The [CP/M](Platform---CPM) target environment can be extended with Newbrain specific functions simply linking the "nbcpm" library.
-Refer to the [library documentation](library/newbrain) for details.
+Refer to the [library documentation](Platform---Grundy-Newbrain) for details.
 
 To create a system disk image the NewBrain emulator (v.2.64) can be used:
 

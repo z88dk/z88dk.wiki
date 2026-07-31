@@ -9,7 +9,7 @@
  | Include    | #include `<ti.h>`                                                                                                 |
  | Linking    | -                                                                                                               |
  | Compile    | n/a                                                                                                             |
- | Supported  | [TI Calculators](platform/ticalc)                                                                              | 
+ | Supported  | [TI Calculators](Platform---TI-Calculators)                                                                              | 
  | Comments   | n/a                                                                                                             |
 
 At the moment most of the TI Calculators functions are designed to run on all the TI ports.  This include file is for future developments.

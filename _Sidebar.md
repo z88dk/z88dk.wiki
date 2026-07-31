@@ -76,7 +76,7 @@
 
 * [Calling Conventions](CallingConventions)
 * [The Stack frame (Parameter passing)](The-Stack-Frame)
-* [Sharing Code by Creating Libraries](creating_libraries)
+* [Sharing Code by Creating Libraries](Classic-Building-the-libraries)
 * [Inline Assembler](InlineAssembler)
 
 ## Tools

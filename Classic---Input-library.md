@@ -430,5 +430,5 @@ Notice that the function pointers are called with the parameters expected by the
 
 # Questions & Answers
 
-Post common questions and answers here.  Report any bugs or ask a question not listed here on the [z88dk mailing list](root/support).
+Post common questions and answers here.  Report any bugs or ask a question not listed here on the [z88dk mailing list](Classic---Input-library).
 

@@ -121,7 +121,7 @@ The High Resolution can be activated at compile time with the proper "subtype" a
 
 **Using the Memotech 'mt64' and 'mt64ansi' modes, it is advisable to invoke hrg_off() before exiting your program**, if your program was running in standard Memotech Memopak graphics mode you can force the text mode with hrg_off() or keep the graphics enabled, the "Memotech Hi-Res Reset" hardware switch will work as expected.
 
-See also the [HRG section](LIBRARY-ZX-81-(zx81.h)#high-resolution-library-related-functions) of the [ZX81 library description page](LIBRARY-ZX-81-(zx81.h)). 
+See also the [HRG section](LIBRARY-ZX-81-%28zx81.h%29#high-resolution-library-related-functions) of the [ZX81 library description page](LIBRARY-ZX-81-%28zx81.h%29). 
 It contains important informations on how to manage the memory locations for the HRG page.
 
 ### Startup modes
@@ -135,7 +135,7 @@ by the way such reference list can be useful for advanced tricks.
  4.  256x192 WRX HRG, text mode is restored immediately when progam ends.
  5.  256x64 WRX HRG (faster), when program ends press SPACE to go back to text mode.
  6.  256x64 WRX HRG (faster), text mode is restored immediately when progam ends.
- 7.  256x64 Grayscale HRG, (see the [gray lib](library/graylib) section), this trick has heavy limits.
+ 7.  256x64 Grayscale HRG, (see the [gray lib](graylib) section), this trick has heavy limits.
  8.  ..
  9.  ..
  10.  ..

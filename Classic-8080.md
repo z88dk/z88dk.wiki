@@ -14,12 +14,12 @@ The z88dk classic library also supports compiler intrinsic (`l_`) functions opti
 * [Vector06c](Platform-Vector06c)
 * [Corvette](Platform---Corvette)
 * [Mikro 80](Platform--Mikro80)
-* [Specialist](Platform-Special)
+* [Specialist](Platform--Special)
 * [DAI](Platform---Dai)
 * [Radio 86](Platform--Radio86)
 * [Altair 8800](Platform--Altair8800)
 * [LVIV](Platform---Lviv)
-* [Krokha](Platform--Kroka)
+* [Krokha](Platform--Krokha)
 * [Sol20](Platform---Sol20)
 
 Additionally, the CP/M target can generate 8080 binaries. To do so, add the option `-clib=8080` to the command line. For example:

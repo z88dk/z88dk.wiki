@@ -11,7 +11,7 @@
 | Compile    |                                                        |
 | Comments   | none                                                                                                      |
 
-The interrupts library provides functions supporting the im2 interrupt mode on the z80.  Although specifically designed with im2 in mind, im0 and im1 are also supported with appropriate [C startup](C startup) code that contains JPs to either C ISRs or Generic ISRs as described below.
+The interrupts library provides functions supporting the im2 interrupt mode on the z80.  Although specifically designed with im2 in mind, im0 and im1 are also supported with appropriate [C startup](interrupts) code that contains JPs to either C ISRs or Generic ISRs as described below.
 
 **Technical Overview of Interrupts on the z80**
 
@@ -62,15 +62,15 @@ The second method is to register a C function with a Generic Interrupt Service R
 
 # NMI
 
-Response to a non-maskable interrupt is always a jump to a fixed ISR at address 0x66 that must terminate with a "RETN" instruction.  There is no direct support for the NMI in z88dk; the best way to accommodate this mode is to include the NMI interrupt routine in the [ C startup](startup ) code.
+Response to a non-maskable interrupt is always a jump to a fixed ISR at address 0x66 that must terminate with a "RETN" instruction.  There is no direct support for the NMI in z88dk; the best way to accommodate this mode is to include the NMI interrupt routine in the [ C startup](interrupts) code.
 
 # IM 0
 
-Response to a maskable interrupt is to execute the instruction supplied by the interrupting peripheral.  This instruction is typically a single-byte "RSTn" instruction which causes a subroutine call to one of eight fixed entry points in the first 256 bytes of memory.  Any ISRs servicing these interrupts must terminate with "EI;RET" or "EI;RETI" (latter preferred).  The best way to accommodate this mode is to include ISRs at the relevant fixed entry points in the [ C startup](startup ) code.  The generic ISR supplied in this library can be used to field these interrupts by placing a JP instruction to the relevant generic ISR in the startup at each fixed entry point.
+Response to a maskable interrupt is to execute the instruction supplied by the interrupting peripheral.  This instruction is typically a single-byte "RSTn" instruction which causes a subroutine call to one of eight fixed entry points in the first 256 bytes of memory.  Any ISRs servicing these interrupts must terminate with "EI;RET" or "EI;RETI" (latter preferred).  The best way to accommodate this mode is to include ISRs at the relevant fixed entry points in the [ C startup](interrupts) code.  The generic ISR supplied in this library can be used to field these interrupts by placing a JP instruction to the relevant generic ISR in the startup at each fixed entry point.
 
 # IM 1
 
-Response to a maskable interrupt is to jump to a fixed ISR at address 0x38 that must terminate in "EI;RET" or "EI;RETI" (latter preferred).  The best way to accommodate this mode is to include an ISR at address 0x38 in the [ C startup](startup ) code.  The generic ISR supplied in this library can be used to field this interrupt by placing a JP instruction to the generic ISR at 0x38 in the startup.
+Response to a maskable interrupt is to jump to a fixed ISR at address 0x38 that must terminate in "EI;RET" or "EI;RETI" (latter preferred).  The best way to accommodate this mode is to include an ISR at address 0x38 in the [ C startup](interrupts) code.  The generic ISR supplied in this library can be used to field this interrupt by placing a JP instruction to the generic ISR at 0x38 in the startup.
 
 # IM 2
 
@@ -343,5 +343,5 @@ In this scenario we have a system implementing im2 mode properly, however some i
 
 # Questions & Answers
 
-Post common questions and answers here.  Report any bugs or ask a question not listed here on the [z88dk mailing list](/support).
+Post common questions and answers here.  Report any bugs or ask a question not listed here on the [z88dk mailing list](https://www.z88dk.org/forum/).
 

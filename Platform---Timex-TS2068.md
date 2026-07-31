@@ -26,7 +26,7 @@ Omitting the -subtype option causes CRT_ORG_CODE to assigned the value 40000
 
 ### Extended functions
 
-Extra functionalities are available for such platform, notably the [Sprite Pack 1 library](library/sprites/sp1) supporting the 512x192 graphics resolution.
+Extra functionalities are available for such platform, notably the [Sprite Pack 1 library](LIBRARY-SP1-Software-Sprites-%28sp1.h%29) supporting the 512x192 graphics resolution.
 
 ## Math Libraries
 

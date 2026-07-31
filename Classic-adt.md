@@ -8,7 +8,7 @@
  | Include    | #include `<adt.h>`                                                                                                |     
  | Comments   | **1.** Some of the data structures in this library need to allocate memory implicitly in the course of          |     
  | | performing their functions.  All z88dk libraries that need to perform this implicit memory allocation           |                
- | | do so through user-supplied functions as documented on the [memory allocation](library/memory allocation) page.  |               
+ | | do so through user-supplied functions as documented on the [memory allocation](Classic-allocation) page.  |               
  | | **2.** Some of the data structures in this library make use of the IX and IY register pairs which can           |                
  | | be a problem for some z80 targets.                                                                              |                
 
@@ -22,23 +22,23 @@ Data structures included in this library:
 
 *  Word Circular Buffer (not implemented yet, static, a word-indexed array)
 
-*  [ Doubly Linked List](adt#doubly_linked_list_dynamic ) (dynamic)
+*  [ Doubly Linked List](Classic-adt#doubly_linked_list_dynamic) (dynamic)
 
 *  Singly Linked List (not implemented yet, static, a single pointer buried in user structs)
 
 *  Static Hash Table (not implemented yet, static, an array)
 
-*  [ Heap](adt#heap_static ) (static)
+*  [ Heap](Classic-adt#heap_static) (static)
 
 *  Map (not implemented yet, dynamic, using AVL tree)
 
-*  [ Stack](adt#stack_dynamic ) (dynamic)
+*  [ Stack](Classic-adt#stack_dynamic) (dynamic)
 
-*  [ Queue](adt#queue_dynamic ) (dynamic)
+*  [ Queue](Classic-adt#queue_dynamic) (dynamic)
 
 # Doubly Linked List (dynamic)
 
-A [linked list](http://en.wikipedia.org/wiki/Linked_list) is an ordered list of items.  This linked list implementation is a doubly-linked list that dynamically allocates nodes to hold each item.  The fact that it is doubly-linked means each item in the list has a pointer to the item following it and to the item preceeding it which allows O(1) addition and removal of items from anywhere in the list.  Because this type dynamically allocates nodes to store items, your program must supply u_malloc() and u_free() functions that the library can call to perform these memory allocations implicitly.  This is explained on the [memory allocation](library/memory allocation) page.
+A [linked list](http://en.wikipedia.org/wiki/Linked_list) is an ordered list of items.  This linked list implementation is a doubly-linked list that dynamically allocates nodes to hold each item.  The fact that it is doubly-linked means each item in the list has a pointer to the item following it and to the item preceeding it which allows O(1) addition and removal of items from anywhere in the list.  Because this type dynamically allocates nodes to store items, your program must supply u_malloc() and u_free() functions that the library can call to perform these memory allocations implicitly.  This is explained on the [memory allocation](Classic-allocation) page.
 
 This linked list type maintains a single internal pointer called the 'current pointer' that can point at one of the following: an item in the list, before the start of the list or after the end of the list.  List operations can utilize this 'current pointer' or can reference the start and end of the list directly.  This will be clear on review of the API functions below.
 
@@ -352,7 +352,7 @@ This subroutine example shuffles a list into random order.  As with the previous
 
 # Heap (static)
 
-A [ heap](http://en.wikipedia.org/wiki/Heap_%28data_structure%29 ) maintains a collection of items in a special order that allows insertion of a new item and extraction of either the largest or the smallest item quickly.  Because of this property a heap is also sometimes called a priority queue, a queue which allows random items to be added to it but items are removed from the queue in either increasing or decreasing order.
+A [ heap](http://en.wikipedia.org/wiki/Heap_%28data_structure%29) maintains a collection of items in a special order that allows insertion of a new item and extraction of either the largest or the smallest item quickly.  Because of this property a heap is also sometimes called a priority queue, a queue which allows random items to be added to it but items are removed from the queue in either increasing or decreasing order.
 
 This heap implementation maintains the heap as an array of void*.  Each entry in the array is two bytes in size and can be treated as an integer or as a pointer to an object.  The user must supply an array of void* large enough to hold the maximum number of items that will be placed in the heap and must supply an integer variable to keep track of the number of items in the heap.  The heap functions will modify the integer variable directly as items are added and removed.  The user must also supply a compare function that allows comparison of items in the heap.  The sense of the compare function determines if the heap is a min-heap (items are extracted from the heap in increasing order) or a max-heap (items are extracted from the heap in decreasing order).
 
@@ -396,8 +396,8 @@ item in the heap).
 This function also writes the extracted item into the end of the heap array where a vacant slot is created by the removal of one
 item from the heap.  A side effect of this operation is that if the heap is emptied by extracting all items one after the other,
 the array left behind will be sorted either in descending order for a min heap or in ascending order for a max heap.  This is an
-implementation of [ heapsort](http://en.wikipedia.org/wiki/Heapsort ) whose application is demonstrated in the code example at
-the end of this section.  Heapsort has an important space advantage over [ quicksort](library/stdlib#void_l_qsort_void_base_size_t_n_char_cmp_const_void_keyval_const_void_datum ), especially on small 8-bit
+implementation of [ heapsort](http://en.wikipedia.org/wiki/Heapsort) whose application is demonstrated in the code example at
+the end of this section.  Heapsort has an important space advantage over [ quicksort](stdlib#void_l_qsort_void_base_size_t_n_char_cmp_const_void_keyval_const_void_datum), especially on small 8-bit
 processors, since it requires no extra memory or stack space to perform the sort whereas, in worst case, stack usage by quicksort
 is proportional to the number of items being sorted.
 
@@ -461,9 +461,9 @@ is proportional to the number of items being sorted.
 
 # Stack (dynamic)
 
-A [ stack](http://en.wikipedia.org/wiki/Stack_%28data_structure%29 ) is a container that holds a collection of items accessed in LIFO order.  That is, items are stored in Last-In-First-Out order: the last item pushed onto the stack is also the first item popped off it.  A common analogy of stack operation is a stack of plates in a cafeteria.  You can only put plates on top of the stack and you can only remove plates from the top.  Each plate you take off the top was also the last one added to the stack.
+A [ stack](http://en.wikipedia.org/wiki/Stack_%28data_structure%29) is a container that holds a collection of items accessed in LIFO order.  That is, items are stored in Last-In-First-Out order: the last item pushed onto the stack is also the first item popped off it.  A common analogy of stack operation is a stack of plates in a cafeteria.  You can only put plates on top of the stack and you can only remove plates from the top.  Each plate you take off the top was also the last one added to the stack.
 
-This stack implementation is a linked list of items with nodes holding each item dynamically allocated.  The library gets memory for nodes implicitly using user supplied functions u_malloc() and u_free() as described on the [memory allocation](library/memory allocation) page.  To use stack you must supply these memory allocation functions.
+This stack implementation is a linked list of items with nodes holding each item dynamically allocated.  The library gets memory for nodes implicitly using user supplied functions u_malloc() and u_free() as described on the [memory allocation](Classic-allocation) page.  To use stack you must supply these memory allocation functions.
 
 ## Stack API
 
@@ -543,7 +543,7 @@ Returns the number of items in the stack.
 
 ## Code Example
 
-This example uses the standard malloc() and free() functions for memory allocations.  It is usually a better idea to use the block memory allocator, especially for programs that allocate and free fixed-size memory blocks over and over again.  Visit the [memory allocation](library/memory allocation) page for a discussion on this topic.
+This example uses the standard malloc() and free() functions for memory allocations.  It is usually a better idea to use the block memory allocator, especially for programs that allocate and free fixed-size memory blocks over and over again.  Visit the [memory allocation](Classic-allocation) page for a discussion on this topic.
 
 	:::c
 	#include `<stdio.h>`
@@ -609,9 +609,9 @@ This example uses the standard malloc() and free() functions for memory allocati
 
 # Queue (dynamic)
 
-A [ queue](http://en.wikipedia.org/wiki/Queue ) is a container that holds a collection of items accessed in FIFO order.  That is, items are stored in First-In-First-Out order: the first item placed in the queue is the first item retrieved from it.
+A [ queue](http://en.wikipedia.org/wiki/Queue) is a container that holds a collection of items accessed in FIFO order.  That is, items are stored in First-In-First-Out order: the first item placed in the queue is the first item retrieved from it.
 
-This queue implementation is a linked list of items with nodes holding each item dynamically allocated.  The library gets memory for nodes implicitly using user supplied functions u_malloc() and u_free() as described on the [memory allocation](library/memory allocation) page.  To use queue you must supply these memory allocation functions.
+This queue implementation is a linked list of items with nodes holding each item dynamically allocated.  The library gets memory for nodes implicitly using user supplied functions u_malloc() and u_free() as described on the [memory allocation](Classic-allocation) page.  To use queue you must supply these memory allocation functions.
 
 ## Queue API
 
@@ -714,9 +714,9 @@ Removes the item at the end of the queue and returns it.  If the queue is empty,
 
 ## Code Example
 
-This example uses the standard malloc() and free() functions for memory allocations.  It is usually a better idea to use the block memory allocator, especially for programs that allocate and free fixed-size memory blocks over and over again.  Visit the [memory allocation](library/memory allocation) page for a discussion on this topic.
+This example uses the standard malloc() and free() functions for memory allocations.  It is usually a better idea to use the block memory allocator, especially for programs that allocate and free fixed-size memory blocks over and over again.  Visit the [memory allocation](Classic-allocation) page for a discussion on this topic.
 
 # Questions & Answers
 
-Post common questions and answers here. Report any bugs or ask a question not listed here on the [z88dk mailing list](start#support).
+Post common questions and answers here. Report any bugs or ask a question not listed here on the [z88dk mailing list](Classic-adt#support).
 

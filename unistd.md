@@ -9,9 +9,9 @@
 
 Other References:
 
-*  [ GNU libc Manual](http://www.gnu.org/software/libc/manual/html_node/Low_002dLevel-I_002fO.html#Low_002dLevel-I_002fO )
+*  [ GNU libc Manual](http://www.gnu.org/software/libc/manual/html_node/Low_002dLevel-I_002fO.html#Low_002dLevel-I_002fO)
 
-*  [ The Open Group](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/unistd.h.html )
+*  [ The Open Group](http://pubs.opengroup.org/onlinepubs/009695399/basedefs/unistd.h.html)
 
 ## MACROS
 

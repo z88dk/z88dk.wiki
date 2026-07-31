@@ -16,7 +16,7 @@ A collection of algorithms of general interest across z80 platforms.
 
 The [A* search algorithm](http://en.wikipedia.org/wiki/A%2A_search_algorithm) is a pathfinding algorithm that searches for the lowest cost path between the start node and the end node.  It is a best-first search algorithm, meaning it pursues paths of lowest cost first.  Although designed with pathfinding problems in mind, the A* algorithm can be used as a search-based solver for other types of problems cast as a pathfinding exercise.
 
-This implementation of A* uses the [heap](library/adt#heap_static) from the Abstract Data Types library as a priority queue.  This means your program must also be linked with *-ladt* during compilation.  Each path is described by a single *struct astar_path*, a 7-byte block which contains a node, a pointer to a prefix path and a cost.  These blocks are dynamically allocated by the library functions by calling the user-supplied functions u_malloc() and u_free() as usual.  See the [library dynamic memory allocation](library/memory_allocation#memory_allocation_implicitly_performed_by_z88dk_libraries) discussion for details.
+This implementation of A* uses the [heap](Classic-adt#heap_static) from the Abstract Data Types library as a priority queue.  This means your program must also be linked with *-ladt* during compilation.  Each path is described by a single *struct astar_path*, a 7-byte block which contains a node, a pointer to a prefix path and a cost.  These blocks are dynamically allocated by the library functions by calling the user-supplied functions u_malloc() and u_free() as usual.  See the [library dynamic memory allocation](Classic-allocation#memory_allocation_implicitly_performed_by_z88dk_libraries) discussion for details.
 
 The nodes of the problem are represented by 16-bit unsigned integers.  To use A* you must first specify the start and end nodes by initializing two global variables:
 
@@ -24,7 +24,7 @@ The nodes of the problem are represented by 16-bit unsigned integers.  To use A*
 	uint astar_startNode;   // start node
 	uint astar_destNode;    // end node
 
-This implementation keeps track of all paths being investigated in a priority queue, which is implemented by the heap data type from the [Abstract Data Types](library/adt) library.  The heap data type requires an array to be supplied in which to maintain the queue of size equal to the maximum number of pending paths that can be investigated.  It also requires an unsigned integer variable to hold the number of paths currently in the queue and another to indicate the maximum size of the queue.  All of these variables must be declared globally in the program.  *astar_queue* must be initialized to point at the array and *astar_queueSize* must be initialized to hold the size of the array in words.
+This implementation keeps track of all paths being investigated in a priority queue, which is implemented by the heap data type from the [Abstract Data Types](Classic-adt) library.  The heap data type requires an array to be supplied in which to maintain the queue of size equal to the maximum number of pending paths that can be investigated.  It also requires an unsigned integer variable to hold the number of paths currently in the queue and another to indicate the maximum size of the queue.  All of these variables must be declared globally in the program.  *astar_queue* must be initialized to point at the array and *astar_queueSize* must be initialized to hold the size of the array in words.
 
 	:::c
 	void **astar_queue;     // address of an array of void* that will hold the queue
@@ -36,7 +36,7 @@ Before the problem begins, all nodes should be marked as "open".  A* will reques
 A* will call functions supplied by the program that provide information on the connectivity of nodes and the cost of moving between pairs of nodes.  The functions should have the following prototypes:
 
 	:::c
-	void [[__FASTCALL__]] astar_TestAndClose(uint node);
+	void [[algorithm]] astar_TestAndClose(uint node);
 	
 	//    Mark the node as 'closed' and return carry flag set
 	//    if the node was already closed previously.  C functions
@@ -65,7 +65,7 @@ A* will call functions supplied by the program that provide information on the c
 	//    should use the z88dk keywords return_c() and return_c()
 	//    to exit with known carry flag state.
 	
-	uint [[__FASTCALL__]] astar_DestCost(uint node)
+	uint [[algorithm]] astar_DestCost(uint node)
 	
 	//    (optional) Estimate the cost from the node indicated to
 	//    the destination node.  These nodes may be widely separated

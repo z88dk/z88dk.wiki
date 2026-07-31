@@ -82,7 +82,7 @@ Many features can be tested programmatically using `<features.h>` which is gener
 
 _Not all columns are visible. Horizontal scroll to see them._
 
- | Machine | Native Console I/O | [Portable Console](Classic-GenericConsole) | ["Monochrome" Graphics](library/monographics) | [File I/O](library/stdio) | [Sound](library/sound) | Other features / notes | 
+ | Machine | Native Console I/O | [Portable Console](Classic-GenericConsole) | ["Monochrome" Graphics](Classic-Monochrome-Graphics) | [File I/O](stdio) | [Sound](Classic-1-bit-sound) | Other features / notes | 
  |------------|------------|------------|------------|------------|------------|------------|
 [ABC80](Platform---Luxor-ABC80) | Yes | 40x24 | 78x72 | No | No | 
 [ABC800](Platform---Luxor-ABC800)| Yes | No | No | No | No | Untested |
@@ -90,7 +90,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [MITS Altair 8800](Platform--Altair8800) | Yes | No | No | No | No | |
 [Alphatronic P2](Platform---Alphatronic-P2)| No | 80x24 |160x72 lores | No | No | gencon + lores; +cpm subtype |
 [Alphatronic PC](Platform---Alphatronic-PC)| No | 40x24 80x24 | 80x72 160x72 | No | No |
-[Amstrad CPC](Platform---Amstrad-CPC)| Yes |  Yes | 640x200[+graylib](library/graylib)| Yes | PSG | CPCRSlib partially imported (no tiles) |
+[Amstrad CPC](Platform---Amstrad-CPC)| Yes |  Yes | 640x200[+graylib](graylib)| Yes | PSG | CPCRSlib partially imported (no tiles) |
 [Amstrad NC100/NC150](Platform---Amstrad-NC) | Yes | Yes | 480x64| No | No | | 
 [Amstrad NC200](Platform---Amstrad-NC) | Yes |  Yes | 480x128 | No | No | | 
 [Amstrad PCW](Platform---Amstrad-PCW) | Yes |  No | 720x256 | CP/M | No |Extension library to the CP/M base |
@@ -109,7 +109,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Camputers Lynx](Platform---Camputers-Lynx)| Yes | 32x32 | 64x64 | No | 1 bit, 4 bit | Support is at an initial stage| 
 [Colecovision](Platform--Colecovision)| No | 32x24 | 256x192 | No | PSG |
 [Colecovision Adam](Platform--Colecovision-Adam)| No | 32x24 | 256x192 | CP/M only | PSG | CP/M extension
-[Commodore 128 (z80)](Platform--Commodore-c128)| No | 40x25 | 80x50, 80x75, 640x200, 640x480 | CP/M only | SID + PSG + 1 bit + 4 bit | [Steve Goldsmith tools](library/c128/sgtools) are supported | 
+[Commodore 128 (z80)](Platform--Commodore-c128)| No | 40x25 | 80x50, 80x75, 640x200, 640x480 | CP/M only | SID + PSG + 1 bit + 4 bit | [Steve Goldsmith tools](sgtools) are supported | 
 [CCE MC-1000](Platform---CCE-MC1000) | Yes | 24..85x24, (hires)/32x16 | 256×192| No | 1 bit | | 
 [CP/M](Platform---CPM) | OS calls | ADM-3a / H19 / VT52 + Target specific | Target specific | Yes | No | | 
 [Corvette](Platform---Corvette) | CP/M | 64x16 | Not yet | CP/M | No | | 
@@ -165,7 +165,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Robotron Z1013](Platform---Robotron-Z1013)| 32x32| 32x32 - default|  64x64,256x256 | No | No | | 
 [Robotron Z9001, KC85/1, KC87](Platform---Robotron-Z9001)| 40x24| 40x24 | 80x48, 320x192| No | 1 bit| Model variants: KC85/1, KC87| 
 [(Robotron) VEB Mikroelektronik HC-900, KC85/2..KC85/5](Platform---KC) | 40x32| 40x32 | 320x256 | No | No | Model variants: HC-900 KC85/2..KC85/5 | 
-[SAM Coupé](Platform--Sam-Coupe.md)| 32x24| [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) |  256x192 512x192  | No | PSG (SA1099 eTracker)+1 bit| Sprite Pack. Music might play at a higher pitch due to CPU frequency. | 
+[SAM Coupé](Platform--Sam-Coupe)| 32x24| [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) |  256x192 512x192  | No | PSG (SA1099 eTracker)+1 bit| Sprite Pack. Music might play at a higher pitch due to CPU frequency. | 
 [Samsung SPC-1000](Platform-Samsung-SPC-1000)| 32x16 | 32x16 + 32x24 | 64x32 + 256x192 | No | Yes | VDP extension is supported
 [Sanyo MBC-200/1200](Platform---Sanyo) | 80x33 | 80x33, 80x40 | 640x400 | CP/M | 1 bit | Extension library to the CP/M base |
 [Sanyo PHC-25](Platform---Sanyo-PHC-25)| 32x16, 32x24| 32x16 | 64x48, 128x192, 256x192 | No | PSG only | | 
@@ -177,7 +177,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Sharp MZ2500](Platform---Sharp-MZ2500) | 40(80)x25 | 40x24, 80x24 | No | No | No  | Initial support, max 24kb | 
 [Sharp X1](Platform---Sharp-X1)| No | 40(80)x25|  320(640)x200  | No | PSG only | | 
 [S1MP3](Platform---S1MP3)| No | Yes | No | No | No | | 
-[Sinclair ZX80](Platform---Sinclair-ZX80) | 32x24| 32x24 (TXT)| 32x24 - default| 64x48[+graylib](library/graylib) | as for ZX81| Good compatibility with ZX81, tricks to try keeping the display stable| 
+[Sinclair ZX80](Platform---Sinclair-ZX80) | 32x24| 32x24 (TXT)| 32x24 - default| 64x48[+graylib](graylib) | as for ZX81| Good compatibility with ZX81, tricks to try keeping the display stable| 
 [Sinclair ZX81](Platform---Sinclair-ZX81) | 32x24| 32x24 (TXT), [24..85x24](Platform---Sinclair-ZX81#the-vtansi-console-driver) (HRG), 42x32 (WRXI) | 64x48, 64x72 (UDG), +HRG, 256x384 (WRXI)| No | PSG only | |
 [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | [32x24 and 64x24](Platform---Sinclair-ZX-Spectrum#the-standard-zx-spectrum-console-driver) | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 | Yes | 1 bit + PSG| Sprite Pack. Native file IO available for +3 and Microdrive; BASIC driver supports many other disc types. | 
 [Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) | [32x24,64x24] | [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) | 256x192 ULA + Timex hires + **Layer2** | Yes | 1 bit + PSG| Multi-mode gencon/graphics; see page | 
@@ -191,9 +191,9 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Sprinter](Platform---Peters-Plus-Sprinter)| 80x35 | 80x35 (Colour)| 80x35 -default | Yes | No | Experimental port. Developed under the SPRINT emulator| 
 [Tatung Einstein](Platform---Tatung-Einstein)| 40x24| [24..85x24](Platform---MSX#the-vtansi-console-driver) (Colour), 80x25 (TK-02)  | 256x192 | Yes | No | Extension library to CP/M.Most of GFXLIB by Rafael de Oliveira Jannone|
 [Tesla Ondra](Platform--Ondra-Vili) | 40x32 | 40x32 | 320x256 | No | No | |[TI82](Platform---TI-Calculators)| 16x8 | 32x8 (B&W) | No | 
-[TI82](Platform---TI-Calculators)| 16x8 | 32x8 (B&W) | 96x64[+graylib](library/graylib)| No | 1 bit| Grey graphics run on the VTI emulator but problems have been reported with the real hardware| 
-[TI83](Platform---TI-Calculators)| 16x8 | 32x8 (B&W)  | 96x64[+graylib](library/graylib)| No | 1 bit| Sound output via infrared port| 
-[TI83+](Platform---TI-Calculators)| 16x8 | 32x8 (B&W)  | 128x64 [+graylib](library/graylib)| No | 1 bit| Sound output via infrared port|
+[TI82](Platform---TI-Calculators)| 16x8 | 32x8 (B&W) | 96x64[+graylib](graylib)| No | 1 bit| Grey graphics run on the VTI emulator but problems have been reported with the real hardware| 
+[TI83](Platform---TI-Calculators)| 16x8 | 32x8 (B&W)  | 96x64[+graylib](graylib)| No | 1 bit| Sound output via infrared port| 
+[TI83+](Platform---TI-Calculators)| 16x8 | 32x8 (B&W)  | 128x64 [+graylib](graylib)| No | 1 bit| Sound output via infrared port|
 [TI85](Platform---TI-Calculators)| 21x8 | 32x8 (B&W)  | 128x64| No | 1 bit| Sound output via infrared port| 
 [TI86](Platform---TI-Calculators)| 21x8 | 32x8 (B&W)  | 128x64| No | 1 bit| Sound output via infrared port| 
 [TIM-011](Platform---TIM011) | 80x24| 64x32 | 512x256 | CP/M | No  | CP/M base libraries| 

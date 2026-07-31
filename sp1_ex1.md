@@ -5,7 +5,7 @@
  | {{libnew:examples:sp1_ex1.png?316 | sp1_ex1}} | {{libnew:examples:sp1_ex1_2.png?316 | sp1_ex1_2}} | {{libnew:examples:sp1_ex1_bonus.png?315 | sp1_ex1_bonus}} | 
  | --------------------------------- | --------- | ----------------------------------- | ----------- | --------------------------------------- | --------------- | 
 
-[SP1](SP1) is a software sprite engine for targets with bitmapped displays.  It is intended to be portable but at the moment it is only available on a limited number of targets, one of them being the zx spectrum.
+[SP1](LIBRARY-SP1-Software-Sprites-%28sp1.h%29) is a software sprite engine for targets with bitmapped displays.  It is intended to be portable but at the moment it is only available on a limited number of targets, one of them being the zx spectrum.
 
 This example is a simple one that creates six sprites on screen and moves them around at different speeds, changing direction when they hit the sides of the screen.  It is meant to show how to initialize and set up the sp1 library as well as how to customize it and reduce binary size.  We concentrate on compilation using sdcc as support for sdcc is new but the same source code can be compiled using sccz80 and the necessary compile line is listed as a comment at the top of the source code.
 
@@ -13,7 +13,7 @@ The original source code that follows should be enough to understand how to comp
 
 ## Original Source Code
 
-The source code is split between two files.  One contains the C source code while the other contains assembly code defining the sprite graphics.  The complete separation of asm code and C code is the preferred way to organize source code for both practical and [technical reasons](technical reasons).
+The source code is split between two files.  One contains the C source code while the other contains assembly code defining the sprite graphics.  The complete separation of asm code and C code is the preferred way to organize source code for both practical and [technical reasons](sp1_ex1).
 
 **File: "sp1_ex1.c"**
 
@@ -177,11 +177,11 @@ The output is a tap file "sp1_ex1.tap".
 
 *  **-clib=sdcc_iy** selects sdcc as compiler and chooses the IY version of the library which grants ownership of IX to sdcc for its frame pointer and ownership of IY to the C library.  Selection of sdcc_iy also automatically adds "--reserve-regs-iy" to the compile line so that sdcc is not allowed to use IY.  In this arrangement the library does not have to preserve the IX register in library calls (it uses IY) and this leads to smaller code in sdcc compiles.  On the zx target, the penalty for using IY is that the ROM's interrupt routine must not be run.  The ROM isr uses IY to index into the system variables area so if it runs it will be poking around in random memory locations eventually causing a mysterious crash.  So the first thing main() does is disable interrupts.  This penalty is not really a penalty at all for a couple of reasons: (1) The ROM isr does not do anything useful for a C program so having it run only wastes CPU cycles and (2) the sp1 library has some functions using both IX and IY so it's not compatible with the ROM isr anyway.
 
-*  [-SO3](temp/front#sdcc2) enables some aggressive peephole optimizer rules.  In this short program it manages to save around 40 bytes in comparison to sdcc's built-in rules.
+*  [-SO3](Home#sdcc2) enables some aggressive peephole optimizer rules.  In this short program it manages to save around 40 bytes in comparison to sdcc's built-in rules.
 
-*  **-startup=31** selects a bare-bones crt that does not instantiate any drivers on stdin, stdout, stderr.  This means there will be no terminals available and printf/scanf cannot be used.  The sprintf/sscanf families can still be used to operate on memory buffers if needed; the stdio size will be much smaller since none of the terminal code will be attached to the binary.  Smaller alternatives to sprintf/sscanf may be found among the [stdlib functions](libnew/stdlib).  If the program does need terminal i/o, another [suitable startup](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/zx/zx_crt.asm.m4) can be chosen.
+*  **-startup=31** selects a bare-bones crt that does not instantiate any drivers on stdin, stdout, stderr.  This means there will be no terminals available and printf/scanf cannot be used.  The sprintf/sscanf families can still be used to operate on memory buffers if needed; the stdio size will be much smaller since none of the terminal code will be attached to the binary.  Smaller alternatives to sprintf/sscanf may be found among the [stdlib functions](stdlib).  If the program does need terminal i/o, another [suitable startup](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/target/zx/zx_crt.asm.m4) can be chosen.
 
-Both files are listed on the compile line.  [zcc will compile both files to object files](temp/front#sdcc3) and then link them together with z80asm resolving any external labels.  In the C source, there is one external label in "extern unsigned char gr_window[];" which will be translated to "EXTERN _gr_window" by the compiler (note the name mangling with leading underscore) and this will be resolved to the same memory address as the publicly exported symbol "_gr_window" defined in the asm file.  This is how the [C source grabs an address in the asm source](https://www.z88dk.org/wiki/doku.php?id=libnew/target_embedded#mixing_c_and_assembly_language).
+Both files are listed on the compile line.  [zcc will compile both files to object files](Home#sdcc3) and then link them together with z80asm resolving any external labels.  In the C source, there is one external label in "extern unsigned char gr_window[];" which will be translated to "EXTERN _gr_window" by the compiler (note the name mangling with leading underscore) and this will be resolved to the same memory address as the publicly exported symbol "_gr_window" defined in the asm file.  This is how the [C source grabs an address in the asm source](https://www.z88dk.org/wiki/doku.php?id=libnew/target_embedded#mixing_c_and_assembly_language).
 
 Some [CRT configuration](https://www.z88dk.org/wiki/doku.php?id=libnew/target_embedded#crt_configuration) is specified via pragmas in the source code.  The CRT (**C** **R**un**t**ime) is the short bit of code that sets up the C environment prior to calling main().  The CRT defaults specified for any target are intended to define a program environment expected by the C standard.  However not all programs require a standard conforming environment so the pragmas allow a program to eliminate unneeded elements to reduce program size further.
 
@@ -383,7 +383,7 @@ The next question is how big does the heap actually need to be?  5000-bytes was 
 
 *  Reduce the heap size until the program cannot allocate memory.  If allocation failures are not tested for in the program (this means a return of 0 from malloc or the sprite create functions) the program will crash or show abberant behaviour.
 
-*  Use [heap_info()](libnew/alloc_malloc#named_heap_-_information) to find out what the largest available memory block is.  That would indicate the amount of slack in the heap.
+*  Use [heap_info()](alloc_malloc#named_heap_-_information) to find out what the largest available memory block is.  That would indicate the amount of slack in the heap.
 
 *  Calculate the amount of memory needed.
 

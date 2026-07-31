@@ -11,8 +11,8 @@
 
 | Field | Value |
 |-------|--------|
-| **HEAD** | **`c4a9a27`** — *Wiki: ZX page — math32 full main, math16 adjunct wording* |
-| Prior (this session) | `9c9d2df` math32/math16 roles; `a321d8b` Classic-8080 8085 maths; `1197e95` Examples/Troubleshoot/Disk/Load-run; `a647013` newlib ref cards; `405c451` z80asm; `f6f44fb` install/glossary |
+| **HEAD** | **`df9ae47`** — *Wiki: STATUS/PLAN snapshot after mid-user and maths handoff* |
+| Content tip | **`c4a9a27`** maths wording; prior: `9c9d2df` roles, `1197e95` hubs, `a647013` ref cards, `405c451` z80asm, #3039 ndos |
 | Publish mode | `OVERLAY_ALL=1` (every draft content page over archive base) |
 | Integrity | **295 / 295** original basenames retained; **0** missing |
 | Tool smoke id | `25141-6b30e0885e-20260716` |
@@ -97,7 +97,7 @@ Design / meta (not always published as user content): `STRUCTURE`, `PLAN`, `STAT
 4. `changelog.txt` (incomplete checklist)  
 5. Skills: `ste-writing`, `z88dk-tooling`, `z88dk` (8085-skills)  
 
-Detail: [PLAN.md](PLAN.md) · [VERIFICATION.md](VERIFICATION.md) · [PUBLISH.md](PUBLISH.md) · local [wiki_docs_handoff.md](../wiki_docs_handoff.md)
+Detail: PLAN.md · VERIFICATION.md · PUBLISH.md · local `wiki_docs_handoff.md` (local only)
 
 ---
 

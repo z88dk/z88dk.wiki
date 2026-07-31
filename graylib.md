@@ -8,7 +8,7 @@
  | Include    | #include `<gray.h>`                                                                                   |
  | Linking    | n/a                                                                                                 |
  | Compile    | n/a                                                                                                 |
- | Supported  | [ZX81](platform/zx81), [TI calculators](platform/ticalc), [Amstrad CPC](platform/amstradcpc)     |   
+ | Supported  | [ZX81](Platform---Sinclair-ZX81), [TI calculators](Platform---TI-Calculators), [Amstrad CPC](Platform---Amstrad-CPC)     |   
  | Comments   | n/a                                                                                                 |
 
 The gray library is based on advanced IRQ handlers which quickly swap two display memory pages, thus it is subject to many limitations:

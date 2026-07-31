@@ -7,7 +7,7 @@
 | Include    | #include <zx81.h>                                                                               |
 | Linking    | n/a                                                                                             |
 | Compile    | n/a                                                                                             |
-| Supported  | [[platform:zx81|zx 81]]                                                                         |
+| Supported  | [[Platform---Sinclair-ZX81|zx 81]]                                                                         |
 | Comments   | n/a                                                                                             |
 
 The ZX 81 library contains functions specific to the Sinclair ZX81 / Timex 1000 family machines.

@@ -69,19 +69,19 @@ As itoa() above but the number *n* is an unsigned long.
 
 ## void *calloc(int nobj, int size)
 
-*calloc* returns a pointer to space for an array of *nobj* objects, each of size *size*, or 0 if the request cannot be satisfied.  The space is initialized to zero bytes.  z88dk requires the program to initialize the heap prior to its use.  See the [malloc](library/memory_allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](FarMemory).
+*calloc* returns a pointer to space for an array of *nobj* objects, each of size *size*, or 0 if the request cannot be satisfied.  The space is initialized to zero bytes.  z88dk requires the program to initialize the heap prior to its use.  See the [malloc](Classic-allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](Classic-allocation).
 
 ## void *malloc(int size)
 
-*malloc* returns a pointer to space for an object of size *size*, or 0 if the request cannot be satisfied.  The space is uninitialized.  z88dk requires the program to initialize the heap prior to its use.  See the [malloc](library/memory_allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](FarMemory).
+*malloc* returns a pointer to space for an object of size *size*, or 0 if the request cannot be satisfied.  The space is uninitialized.  z88dk requires the program to initialize the heap prior to its use.  See the [malloc](Classic-allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](Classic-allocation).
 
 ## void *realloc(void *p, int size)
 
-*realloc* changes the size of the object pointed to by *p*; it does nothing if *p* is 0.  *p* must be a pointer to space previously allocated by *calloc*, *malloc* or *realloc*.  z88dk requires the program to initialize the heap prior to its use. See the [malloc](library/memory_allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](FarMemory). 
+*realloc* changes the size of the object pointed to by *p*; it does nothing if *p* is 0.  *p* must be a pointer to space previously allocated by *calloc*, *malloc* or *realloc*.  z88dk requires the program to initialize the heap prior to its use. See the [malloc](Classic-allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](Classic-allocation). 
 
 ## void free(void *p)
 
-*free* deallocates the space pointed to by *p*; it does nothing if *p* is 0.  *p* must be a pointer to space previously allocated by *calloc*, *malloc* or *realloc*.  See the [malloc](library/memory_allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](FarMemory).
+*free* deallocates the space pointed to by *p*; it does nothing if *p* is 0.  *p* must be a pointer to space previously allocated by *calloc*, *malloc* or *realloc*.  See the [malloc](Classic-allocation#standard_c_malloc_library_malloc.h) library description for more details.  In addition some targets (currently the z88) can support a larger than 64k memory model using the [far memory model](Classic-allocation).
 
 ## void abort(void)
 
@@ -131,7 +131,7 @@ Not ROMable.
 
 *l_qsort* differs from the standard library's *qsort* in the assumption that all items in the *base* array are two bytes in size.  This means you can sort an array of integers, two-byte chars or pointers to objects.  The general case specified by the library would negatively impact on z80 performance.
 
-Although this implementation of [quicksort](http://en.wikipedia.org/wiki/Quicksort) is the so-called iterative version, it can still require stack space proportional to the number of elements being sorted in degenerative cases.  For this reason, on small 8-bit machines like the z80, it is usually preferable to use a heapsort which is similarly quick but does not require any additional memory to perform the sort.  You can find a heapsort implementation in the [abstract data types](library/adt#heap_api) library described under the *adt_HeapExtract()* function.
+Although this implementation of [quicksort](http://en.wikipedia.org/wiki/Quicksort) is the so-called iterative version, it can still require stack space proportional to the number of elements being sorted in degenerative cases.  For this reason, on small 8-bit machines like the z80, it is usually preferable to use a heapsort which is similarly quick but does not require any additional memory to perform the sort.  You can find a heapsort implementation in the [abstract data types](Classic-adt#heap_api) library described under the *adt_HeapExtract()* function.
 
 ## int abs(int n)
 

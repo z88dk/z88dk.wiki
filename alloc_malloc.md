@@ -16,9 +16,9 @@ Other References:
 
 *  [The C11 Draft Standard](https://raw.githubusercontent.com/z88dk/z88dk/master/libsrc/_DEVELOPMENT/c11_n1570.pdf)
 
-The C11 standard requires that the malloc-related functions be protected by a lock against simultaneous access from multiple threads.  The library implements these locks but they are deactivated by default in the [library configuration](temp/front#library_configuration).  These locks should remain deactivated until the library has incorporated multithreading.
+The C11 standard requires that the malloc-related functions be protected by a lock against simultaneous access from multiple threads.  The library implements these locks but they are deactivated by default in the [library configuration](Home#library_configuration).  These locks should remain deactivated until the library has incorporated multithreading.
 
-Dynamic memory is allocated out of the heap.  The heap is a single contiguous block of memory whose size is set at either compile-time or runtime depending on the [crt configuration](temp/front#crt).  The actual memory space used by the heap will either be reserved in the BSS section or it will lie between the end of the BSS section and the stack.
+Dynamic memory is allocated out of the heap.  The heap is a single contiguous block of memory whose size is set at either compile-time or runtime depending on the [crt configuration](Home#crt).  The actual memory space used by the heap will either be reserved in the BSS section or it will lie between the end of the BSS section and the stack.
 
 **THE** heap refers to the particular heap implied by the standard C library functions malloc, free, etc.  The library allows the creation of multiple heaps from which allocations can occur using the named heap API.  The only difference between the standard C library functions and the named heap API is that the named heap functions must be supplied the address of the heap to allocate from.  The address of the standard library's implied heap is **%%__malloc_heap%%** (C name "_malloc_heap") and if this is given to the named heap API, those functions will allocate out of the same heap as the standard C library functions.
 

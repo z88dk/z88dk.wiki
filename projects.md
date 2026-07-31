@@ -28,7 +28,7 @@ The original program was written by Andrew Von Dollen who in turn based it on a 
 Its last version is portable, and is able to support sound and different dimensions of the game board.
 Some old versions are still used as examples on how to access directly to machine's specific resources (such as the video memory).
 
-*  [The portable version of the 'Death Star' game](examples/projects/dstar)
+*  [The portable version of the 'Death Star' game](dstar)
 
 *  [ZX Spectrum Interface II cartridge version](http://www.fruitcake.plus.com/Sinclair/Interface2/Cartridges/Interface2_RC_New_3rdParty_DeathStar.htm)
 

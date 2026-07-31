@@ -13,7 +13,7 @@ This library features a very low resolution, but permits to get full color suppo
 
 It is able to support picture buffering and can be pre-set to run in 32x48 or 64x24 pixels resolution mode.
 
-See also the [mandelbrot](examples/snippets/zxspectrum/lr_mandel) and the [rotating cubes](examples/snippets/zxspectrum/lr_rotate) examples.
+See also the [mandelbrot](lr_mandel) and the [rotating cubes](lr_rotate) examples.
 
 # Initialization
 

@@ -178,7 +178,7 @@ There are a couple of #pragma commands which might be used to cut down the size 
 * `-pragma-define:CRT_ENABLE_COMMANDLINE=0` - Disable command line argument parsing
 * `-pragma-define:CRT_COMMANDLINE_REDIRECTION=0` - Disable command line argument redirection ('<', '>')
 * `-pragma-define:CRT_OPEN_MAX=0` - Disable file support, you will link with `-lndos`
-* `#pragma output noprotectmsdos` - strip the [MS-DOS protection header](platform/cpm#program_boot_protection)
+* `#pragma output noprotectmsdos` - strip the [MS-DOS protection header](Platform---CPM#program_boot_protection)
 
 ## Relocating programs
 

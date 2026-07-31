@@ -104,5 +104,5 @@ Inlines an assembly label "label_name" at a point in C code that can be looked u
 
 To the compiler this function appears like any other function call, however the backend removes the call from the compiler output before the peephole step.
 
-Mainly it is used to circumvent an sdcc bug concerning programs with 64-bit integers.  See [sdcc known issues](temp/front#sdcc2).
+Mainly it is used to circumvent an sdcc bug concerning programs with 64-bit integers.  See [sdcc known issues](Home#sdcc2).
 

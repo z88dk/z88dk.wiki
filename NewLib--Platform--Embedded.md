@@ -18,9 +18,9 @@ There are three flavours of compile selectable on the compile line with the "sta
 
 You must decide which of two C compilers to use (sccz80 or sdcc) and which of the three compile models to use.  Note that in order to use sdcc, a [patched version of sdcc (zsdcc)](http://www.z88dk.org/wiki/doku.php?id=temp:front#sdcc1) must be installed.  If you are using windows or osx, you don't have to take any extra steps as zsdcc is included in the download.  If you want to quickly check if you have it installed, running "zsdcc -v" should come up with version information.
 
-The new C library supports both compilers equally.  The [documented list of headers and functions](temp/front#header_listing) in the library is only partially complete but a complete list of functions can be seen in the [header files](https///github.com/z88dk/z88dk/tree/master/include/_DEVELOPMENT/sdcc) themselves.
+The new C library supports both compilers equally.  The [documented list of headers and functions](Home#header_listing) in the library is only partially complete but a complete list of functions can be seen in the [header files](https://github.com/z88dk/z88dk/tree/master/include/_DEVELOPMENT/sdcc) themselves.
 
-[The C compiler characteristics](temp/front#c_compiler_characteristics) section gives some details about the two compilers.  **sdcc provides better standards compliance and generates faster code.**  sccz80 has tended to generate smaller code in the past but that is not necessarily the case anymore when sdcc compiles use the aggressive peephole rules (-SO3) and optionally (--opt-code-size).  **If the program contains many longs or floats, sccz80 will generate smaller code unless (--opt-code-size) is selected for sdcc compiles.**
+[The C compiler characteristics](Home#c_compiler_characteristics) section gives some details about the two compilers.  **sdcc provides better standards compliance and generates faster code.**  sccz80 has tended to generate smaller code in the past but that is not necessarily the case anymore when sdcc compiles use the aggressive peephole rules (-SO3) and optionally (--opt-code-size).  **If the program contains many longs or floats, sccz80 will generate smaller code unless (--opt-code-size) is selected for sdcc compiles.**
 
 Below you will notice **there are two compile lines listed for sdcc.  The sdcc_iy version is preferred.**  In sdcc_iy compiles, the library uses one index register iy, leaves ix alone for sdcc to use as its frame pointer, and forbids sdcc from using iy.  Forbidding the use of iy leads to smaller code as it opens up many more opportunities for optimization in the peephole optimization step.  In sdcc_ix compiles, the library uses one index register ix which it must share with sdcc.  The sharing means the library must add code to push and pop ix around library functions which adds to program size.  The choice makes most sense for other targets where one index register is reserved by hardware or system software so is unavailable to the compiler.  Occasionally sdcc can produce better code for sdcc_ix in isolated fragments so if you'd like to try it you can, but we have not seen a single instance where a complete program was smaller using sdcc_ix (sdcc_iy tends to be smaller by a notable margin in fact).
 
@@ -50,9 +50,9 @@ Other default settings have ram starting at address 0x8000 (rom models only) and
 
 *  **-create-app** Generates a complete rom image from the output binaries.  Described in an [upcoming section](#automatic_rom_generation) and recommended for all compiles.
 
-*  **optimization is set to maximum** in the above compile lines.  The default setting for sccz80 is **-O2** and for sdcc is **-SO2 --max-allocs-per-node3000**.  For sdcc in particular, the large max-allocs-per-node setting can lead to much longer compile times.  Perhaps a more suitable development number is 30000.  The [optimization level](temp/front#optimization_level) section describes optimization in more detail and in particular note the comments on SO3 for sdcc optimization.  To emphasize smaller code **--opt-code-size** can be added for sdcc and **-O3** can be used for sccz80.
+*  **optimization is set to maximum** in the above compile lines.  The default setting for sccz80 is **-O2** and for sdcc is **-SO2 --max-allocs-per-node3000**.  For sdcc in particular, the large max-allocs-per-node setting can lead to much longer compile times.  Perhaps a more suitable development number is 30000.  The [optimization level](Home#optimization_level) section describes optimization in more detail and in particular note the comments on SO3 for sdcc optimization.  To emphasize smaller code **--opt-code-size** can be added for sdcc and **-O3** can be used for sccz80.
 
-*  the **list of source files** on the compile line can consist of any number of .c, .s, .asm, .o, .m4 or .lst files.  zcc will generate a single binary executable out of all of them.  If the list of individual source files is lengthy, that list can be replaced by a .lst file, which is a file naming one source file per line.  .lst files are indicated to zcc by a leading '@' in their names as in "@src.lst".  The [compile sequence](temp/front#compile_sequence) section describes the mechanics of compilation in more detail.
+*  the **list of source files** on the compile line can consist of any number of .c, .s, .asm, .o, .m4 or .lst files.  zcc will generate a single binary executable out of all of them.  If the list of individual source files is lengthy, that list can be replaced by a .lst file, which is a file naming one source file per line.  .lst files are indicated to zcc by a leading '@' in their names as in "@src.lst".  The [compile sequence](Home#compile_sequence) section describes the mechanics of compilation in more detail.
 
 **zcc uses a file's extension** to determine what to do with a particular source file.  These are some of the public file types understood by zcc:
 
@@ -64,7 +64,7 @@ Other default settings have ram starting at address 0x8000 (rom models only) and
 
 *  **.o** object file generated by z80asm
 
-**zcc will also pre-process input files ending in .m4** using the [m4 macro processor](https///www.gnu.org/software/m4/manual/m4-1.4.14/m4.html):
+**zcc will also pre-process input files ending in .m4** using the [m4 macro processor](https://www.gnu.org/software/m4/manual/m4-1.4.14/m4.html):
 
 *  **.h.m4** m4 macro expanding to a .h file
 
@@ -80,7 +80,7 @@ The results of macro processing are copied immediately to the original source di
 
 **IMPORTANT:  Note that this means files of the form "foo.ext.m4" also reserve filenames "foo.ext" for macro expansion in the source directory.  Do not use "foo.ext" for unrelated source files as they will be overwritten during m4 expansion!**
 
-There is a growing list of m4 macros that can be used in your .asm.m4 source files in [z88dk.m4](https///github.com/z88dk/z88dk/blob/master/src/m4/z88dk.m4).  Simply "include(`z88dk.m4')" at the top of your file to gain access to them.  At the time of writing Z88DK_FOR (repeat structure), Z88DK_FOREACH, Z88DK_FOREACHQ, Z88DK_FORARG (iteration over a list in a repeat structure), [Z88DK_ULBL, Z88DK_CLBL](https///github.com/z88dk/z88dk/issues/61) (creation of unique labels, eg as locals inside a macro) are defined.
+There is a growing list of m4 macros that can be used in your .asm.m4 source files in [z88dk.m4](https://github.com/z88dk/z88dk/blob/master/src/m4/z88dk.m4).  Simply "include(`z88dk.m4')" at the top of your file to gain access to them.  At the time of writing Z88DK_FOR (repeat structure), Z88DK_FOREACH, Z88DK_FOREACHQ, Z88DK_FORARG (iteration over a list in a repeat structure), [Z88DK_ULBL, Z88DK_CLBL](https://github.com/z88dk/z88dk/issues/61) (creation of unique labels, eg as locals inside a macro) are defined.
 
 An example compile line involving multiple source files:
 
@@ -96,7 +96,7 @@ res/graphics/asm.m4
 
 *(A .lst file can contain a complete list of source files in the project so naming individual source files in addition to the .lst file only clutters up the compile line and is only done here to serve as illustration.  A leading semicolon character can be used to comment out an individual source file listed in a list file.)*
 
-ASM code and data must be assigned to appropriate sections defined by the memory map to be made part of the main executable.  The [mixing c and assembly language](libnew/target_embedded#mixing_c_and_assembly_language) section has more information.
+ASM code and data must be assigned to appropriate sections defined by the memory map to be made part of the main executable.  The [mixing c and assembly language](NewLib--Platform--Embedded#mixing_c_and_assembly_language) section has more information.
 
 # Understanding the Output Files Generated by the Compiler
 
@@ -218,7 +218,7 @@ Here is a complete listing along with the default settings used for each compile
 | CRT_INITIALIZE_BSS               | 0         | 1         | 1                    | Non-zero indicates that the crt should zero the bss section at startup.                                                                                                                                                                                                          |
 | CRT_INCLUDE_PREAMBLE             | 0         | 0         | 0                    | Non-zero indicates that the crt should include user-supplied code "crt_preamble.asm" before anything else.  That code can fall through to the C compiled code or jump to "__Start" to start the C compiled code.                                                             |
 | CRT_INCLUDE_DRIVER_INSTANTIATION | 0         | 0         | 0                    | Non-zero indicates that the crt should include user-supplied file "crt_driver_instantiation.asm.m4" in the driver instantiation section.  This allows the user to define what drivers are present on file descriptors at startup.  The +z80 target has no drivers available. |
-| CRT_ORG_VECTOR_TABLE             | 0         | 0         | 0                    | Non-zero chooses options for generating an im2 vector table.  See [Interrupt Service Routines](https///www.z88dk.org/wiki/doku.php?id=libnew/target_embedded#interrupt_service_routines).                                                                                        |
+| CRT_ORG_VECTOR_TABLE             | 0         | 0         | 0                    | Non-zero chooses options for generating an im2 vector table.  See [Interrupt Service Routines](https://www.z88dk.org/wiki/doku.php?id=libnew/target_embedded#interrupt_service_routines).                                                                                        |
 | CRT_INTERRUPT_MODE               | -1        | -1        | -1                   | For 0, 1, 2 the crt will set the corresponding interrupt mode.                                                                                                                                                                                                                   |
 | CRT_ENABLE_COMMANDLINE           | 0         | 0         | 0                    | 0 = command line not present, 1 = generate empty command line, 2 = command line supplied by caller (hl = char **argv, bc = int argc), 3 = parse target-specific command line (same as 1 for embedded)                                                                        |
 | CRT_ENABLE_RESTART               | 0         | 0         | 0                    | Non-zero has the crt restart the program on exit; otherwise CRT_ON_EXIT determines exit behaviour.  (on restart any command line will be empty)                                                                                                                                  |
@@ -308,11 +308,11 @@ Printf and scanf can also be customized at compile time using the same method.  
 |                            | %llo      | 0x 0000 0010 | sdcc only                           |           |              |                                  |
 |                            |           | 0x 0000 0020 | ignored                             |           |              |                                  |
 |                            | %lli      | 0x 0000 0040 | sdcc only                           |           |              |                                  |
-> If you are unfamiliar with C's standard converters they are documented [here.](libnew/stdio)
+> If you are unfamiliar with C's standard converters they are documented [here.](stdio)
 
 > Because the library does not currently support scanf of floats, it is recommended a float string be read using %[ or %s followed by conversion to float using atof() or strtod().`</sup>`
 
-These options can be defined using the same three methods mentioned for the [crt configuration options](libnew/target_embedded#crt_configuration) in the last section.
+These options can be defined using the same three methods mentioned for the [crt configuration options](NewLib--Platform--Embedded#crt_configuration) in the last section.
 
 **This example compile activates %csd only for printf:**
 
@@ -322,7 +322,7 @@ If only one of CLIB_OPT_PRINTF or CLIB_OPT_PRINTF_2 is defined, the other will b
 
 **Use of either CLIB_OPT_PRINTF or CLIB_OPT_PRINTF_2 generates a reference to the printf core.**  Similarly **use of either CLIB_OPT_SCANF or CLIB_OPT_SCANF_2 generates a reference to the scanf core.**  What this means is if these configurations are used, the printf and/or scanf core will be attached to the output binary regardless of whether your program uses the printf or scanf cores.  Specifying which converters are activated would imply that the programmer has looked through the source and discovered uses of printf/scanf so this should not normally be a problem.
 
-When these printf/scanf options are not used, the program links against the printf/scanf cores in the library which have a set of activated converters baked in when the embedded library was built.  Normally this will exclude any floating point converters to avoid having fp code attach to the output binary for casual use of printf/scanf.  **The user can also determine what converters are active in the library** by changing the library configuration as described in the [next topic](libnew/target_embedded#library_configuration).
+When these printf/scanf options are not used, the program links against the printf/scanf cores in the library which have a set of activated converters baked in when the embedded library was built.  Normally this will exclude any floating point converters to avoid having fp code attach to the output binary for casual use of printf/scanf.  **The user can also determine what converters are active in the library** by changing the library configuration as described in the [next topic](NewLib--Platform--Embedded#library_configuration).
 
 ##  Printf and Scanf Configuration the Easy Way 
 
@@ -344,7 +344,7 @@ The converter string content is flexible.  You can insert spaces, do away with q
 
 The c library can also be configured for each target individually.  Options for configuration include choosing between fast and small code for things like ascii`<->`number conversion, choosing sorting algorithm used for qsort and selecting between the fast and small integer math library.
 
-The configuration files for the embedded_z80 target are located in [z88dk/libsrc/_DEVELOPMENT/target/z80](https///github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/target/z80) and the specific one used for c library configuration is "config_clib.m4".  While investigating the configuration options listed there you may want to investigate some of the other configuration files in the same directory, all named "config_*.m4".  At minimum, you will want to select whether you will be targeting a cmos or nmos cpu (choose nmos if this is unknown) and you will want to set the clock rate so that the library can accurately measure time.  These settings can be found in "config_cpu.m4".
+The configuration files for the embedded_z80 target are located in [z88dk/libsrc/_DEVELOPMENT/target/z80](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/target/z80) and the specific one used for c library configuration is "config_clib.m4".  While investigating the configuration options listed there you may want to investigate some of the other configuration files in the same directory, all named "config_*.m4".  At minimum, you will want to select whether you will be targeting a cmos or nmos cpu (choose nmos if this is unknown) and you will want to set the clock rate so that the library can accurately measure time.  These settings can be found in "config_cpu.m4".
 
 After editing any of the config files, the library must be re-built for the changes to take effect.  This is done from the z88dk/libsrc/_DEVELOPMENT directory by executing "Winmake z80" (windows) or "make TARGET=z80" (unix-like) from the command line.  The process takes about 5 minutes.
 
@@ -418,7 +418,7 @@ This section will highlight the most commonly used ones.
 
 *  **--reloc-info** Generate a companion .reloc file for each output .bin that contains details on how to [relocate the binary to a new address](#user-content-generating-runtime-relocatable-binaries) (experimental and untested).
 
-*  **--reserve-regs-iy** (sdcc) Sdcc is not allowed to use the iy register.  This flag is automatically invoked in clib=sdcc_iy compiles.  See [known issues](temp/front#sdcc2) concerning this flag.
+*  **--reserve-regs-iy** (sdcc) Sdcc is not allowed to use the iy register.  This flag is automatically invoked in clib=sdcc_iy compiles.  See [known issues](Home#sdcc2) concerning this flag.
 
 *  **-SOn** (sdcc) Set the peephole optimization level.  1 = native sdcc rules, 2 = native sdcc rules + bugfixes, 3 = aggressive z88dk rules + bugfixes.  SO2 is the default.
 
@@ -506,7 +506,7 @@ The following files are produced:
 
 From this directory listing it can be seen that the total program size is 2548 bytes (that is the CODE + DATA + BSS sizes and does not include the stack, heap or a stored data section).
 
-Of that the compiler generated just 100 (hw2_bss_compiler.bin) + 63 (hw2_code_compiler.bin) = 163 bytes.  The largest contributor was stdio.  It might be surprising to see code space attributed to string, math and stdlib for such a program but this compile used the library printf core which supports many converters including %d, %x, %ld, etc and these use library functions from those areas to carry out the conversions.  Since those converters were not needed they could have been eliminated with an [appropriate pragma](libnew/target_embedded#printf_and_scanf_configuration) and program size could have been reduced.
+Of that the compiler generated just 100 (hw2_bss_compiler.bin) + 63 (hw2_code_compiler.bin) = 163 bytes.  The largest contributor was stdio.  It might be surprising to see code space attributed to string, math and stdlib for such a program but this compile used the library printf core which supports many converters including %d, %x, %ld, etc and these use library functions from those areas to carry out the conversions.  Since those converters were not needed they could have been eliminated with an [appropriate pragma](NewLib--Platform--Embedded#printf_and_scanf_configuration) and program size could have been reduced.
 
 The crt startup code consists of "hw2_CODE.bin" (mainly page zero code with restarts and nmi isr), "hw2_code_crt_init.bin" (mainly the automatic malloc's runtime heap size calculation), "hw2_code_crt_main.bin" and "hw2_code_crt_return.bin".
 
@@ -516,7 +516,7 @@ Other non-obvious sections are "hw2_code_l.bin" (library primitives) and "hw2_ro
 
 ## Mixing C and Assembly Language
 
-C and assembly language are treated equally within z88dk.  In particular, the C library provides entry points for both C and assembly language.  The former is normally done via entry points implementing the [standard/fastcall/callee linkage](temp/front#c_translation_to_assembly) contract specified in header files while the latter is normally done via an entry point using a register interface.  Assembly language can also choose to use the C interface but that would be less efficient than using the register interface.  The register interface for library functions is documented in the library source code rooted in [z88dk/libsrc/_DEVELOPMENT](https///github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT).  As an example, the sdcc_iy C interface for stdlib function utoa() has two entry points:  [standard linkage](https///github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/stdlib/c/sdcc_iy/utoa.asm) and [callee linkage](https///github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/stdlib/c/sdcc_iy/utoa_callee.asm).  The compiler will automatically select which entry point it uses with callee being the preference.  Both of these gather parameters from the stack and then jump into the [asm implementation](https///github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/stdlib/z80/asm_utoa.asm), which also acts as the register interface for assembly language. 
+C and assembly language are treated equally within z88dk.  In particular, the C library provides entry points for both C and assembly language.  The former is normally done via entry points implementing the [standard/fastcall/callee linkage](Home#c_translation_to_assembly) contract specified in header files while the latter is normally done via an entry point using a register interface.  Assembly language can also choose to use the C interface but that would be less efficient than using the register interface.  The register interface for library functions is documented in the library source code rooted in [z88dk/libsrc/_DEVELOPMENT](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT).  As an example, the sdcc_iy C interface for stdlib function utoa() has two entry points:  [standard linkage](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/stdlib/c/sdcc_iy/utoa.asm) and [callee linkage](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/stdlib/c/sdcc_iy/utoa_callee.asm).  The compiler will automatically select which entry point it uses with callee being the preference.  Both of these gather parameters from the stack and then jump into the [asm implementation](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/stdlib/z80/asm_utoa.asm), which also acts as the register interface for assembly language. 
 
 Mixing C and assembly is made very simple by z88dk's front end zcc.  zcc can have any number of source files of various types given to it and it will properly combine them all into a single output binary.  It does this by creating an object file for each listed source file and then combining all the object files together using the linker.  The steps taken to form an object file from a source file depends on the source file's file extension.  So zcc will call the C compiler if a file ends in ".c", the assembler if a file ends in ".asm" and do nothing if a file is already an object file ".o".  Adding asm code to a project is then a simple matter of placing it in an .asm file and adding the asm file to the compile line.
 
@@ -544,11 +544,11 @@ User code can also invent its own sections.  By creating a section with name not
 
 You will find small examples of each case described above in the source code snippets elsewhere on this page.
 
-So far the discussion has been about adding assembly code to a separate .asm file and how C can interact with it.  This is the preferred way to incorporate assembly language into a project because the programmer has complete control over section assignment and there is a clear separation between C and asm that keeps the C portion portable and clean.  (Many details have been left out in this brief overview such as how C communicates function parameters and return values to asm subroutines and these are discussed in the [main discussion](temp/front#mixing_c_and_assembly_language) elsewhere).
+So far the discussion has been about adding assembly code to a separate .asm file and how C can interact with it.  This is the preferred way to incorporate assembly language into a project because the programmer has complete control over section assignment and there is a clear separation between C and asm that keeps the C portion portable and clean.  (Many details have been left out in this brief overview such as how C communicates function parameters and return values to asm subroutines and these are discussed in the [main discussion](Home#mixing_c_and_assembly_language) elsewhere).
 
 **It should be pointed out here that there is no requirement that C be present at all in a project.  The entire project can be written in assembly language if the starting point of the assembly program is named "_main".  The assembly program optionally has full access to the C library which is itself written in assembly language.**
 
-It's also possible to inline asm code into C source.  This is quite common among z88dk programs in the wild and is recommended by [sdcc's manual](temp/front#sdcc1).  This is deprecated in z88dk for reasons mentioned in the second to last paragraph as well as for technical reasons discussed below.
+It's also possible to inline asm code into C source.  This is quite common among z88dk programs in the wild and is recommended by [sdcc's manual](Home#sdcc1).  This is deprecated in z88dk for reasons mentioned in the second to last paragraph as well as for technical reasons discussed below.
 
 Inlining asm in C source is done by surrounding the asm code with "__asm" and "__endasm;" tags.  People familiar with past versions of z88dk will be thinking "#asm" and "#endasm" but these tags will not work with sdcc whereas the former will work with both sdcc and sccz80 compilers.  The example below inlines a "di" instruction to disable interrupts.
 
@@ -563,7 +563,7 @@ Inlining asm in C source is done by surrounding the asm code with "__asm" and "_
 
 Now let's list all the problems with this:
 
- 1.  **Inlined asm interferes with sdcc's peephole optimization step.**  Because the peephole optimizer is normally unable to look into inlined asm, it must assume all register values entering the inlined block are live.  This means it will not be able to apply peephole rules leading up to the inlined asm and code surrounding inlined asm blocks will be sub-optimal.  (See [intrinsics](libnew/intrinsic) for a means to inline simple asm instructions like "di" without impacting optimization.)
+ 1.  **Inlined asm interferes with sdcc's peephole optimization step.**  Because the peephole optimizer is normally unable to look into inlined asm, it must assume all register values entering the inlined block are live.  This means it will not be able to apply peephole rules leading up to the inlined asm and code surrounding inlined asm blocks will be sub-optimal.  (See [intrinsics](intrinsic) for a means to inline simple asm instructions like "di" without impacting optimization.)
  2.  **Inlined asm is ignored by the compiler's code generator.**  In other words, the compiler will generate code around the inlined asm as if it wasn't there.  In particular if the compiler has loaded an important value into a register before the inlined asm block, it expects that register to hold the same value after the inlined asm block.  So, in general, inlined asm must not modify register values.  This issue does not affect sccz80 as sccz80 generates code in a local manner, picking up values and storing them back as code is generated for individual statements.  sdcc, on the other hand, can assign values to registers that are propagated across many statements.
  3.  **There is no reliable way for inlined asm to interact with local variables or function parameters.**  Again this is because it can't be known if local variables or parameter values are currently held in registers or in spill locations on the stack.  This affects sdcc only.
 
@@ -582,7 +582,7 @@ These problems can be circumvented if the entire function is written in assembly
 	   __endasm;
 	}
 
-Now the inlined asm can access function parameters reliably and do as it wishes.  This is the method for incorporating asm code recommended in the [sdcc manual](temp/front#sdcc1).  As mentioned earlier this is deprecated in z88dk.  The reasons are (1) loss of C source portability and (2) any asm incorporated in this way has no control over its section assignment (the C compiler will assign the code to its code section).  Loss of control over section assignment also means you cannot declare ram variables; a rom model compile will place such variables in the rom.  
+Now the inlined asm can access function parameters reliably and do as it wishes.  This is the method for incorporating asm code recommended in the [sdcc manual](Home#sdcc1).  As mentioned earlier this is deprecated in z88dk.  The reasons are (1) loss of C source portability and (2) any asm incorporated in this way has no control over its section assignment (the C compiler will assign the code to its code section).  Loss of control over section assignment also means you cannot declare ram variables; a rom model compile will place such variables in the rom.  
 
 ##  The Importance of CONST 
 
@@ -642,7 +642,7 @@ ld a,200 ; ld bc,_IO16 ; out (c),a
 
 __**METHOD 2: The Clib Supplies Library Functions to Perform I/O**__
 
-I/O can be done through calls to library functions defined in [z80.h](libnew/z80).  Port i/o is always 16-bit through these functions.
+I/O can be done through calls to library functions defined in [z80.h](NewLib--Platform--Embedded).  Port i/o is always 16-bit through these functions.
 
 C Source code:
 ```   
@@ -690,7 +690,7 @@ The default behaviour is to make all of these routines effectively nops.  So the
 |                   |                           |                        |              |                                                                                                                                        |
 | CRT_ENABLE_NMI    | 1                         | void z80_nmi(void)     | _z80_nmi     | User implements the nmi isr.  The user routine must preserve register values and exit with "retn"                                      |
 
-These **restarts and isrs can be implemented in either C or asm using the function names shown** in the table.  See the [mixing c and assembly](libnew/target_embedded#mixing_c_and_assembly_language) topic for direction on how to incorporate assembly language into a project.
+These **restarts and isrs can be implemented in either C or asm using the function names shown** in the table.  See the [mixing c and assembly](NewLib--Platform--Embedded#mixing_c_and_assembly_language) topic for direction on how to incorporate assembly language into a project.
 
 **Sdcc implements a C extension that allows C subroutines to be declared as interrupt service routines.**  The three examples below show how to implement the im1 and nmi isrs along with the generated code using this extension.
                                  
@@ -700,9 +700,9 @@ These **restarts and isrs can be implemented in either C or asm using the functi
 | `void z80_rst_38h(void) __interrupt   {   ...   }`               | _z80_rst_38h:  \\ ei  \\ push used-registers  \\ ...  \\ pop used-registers  \\ reti | im2 with prioritized daisy chain |
 | `void z80_nmi(void) __critical __interrupt   {   ...   } `       | _z80_nmi:  \\ push used-registers  \\ ...  \\ pop used-registers  \\ retn            | nmi                              |
 
-**IMPORTANT NOTE:  sdcc** is mainly an enhanced 8080 compiler so it **is unaware of the z80's exx set.**  However the library takes full advantage of the z80 architecture, including the exx set, so if the isr calls a library function that modifies the exx set, sdcc will not preserve those registers.  The library only uses the exx set when something complicated is being done so most uses of the library will not be altering the exx set but if you need to know, verify that by examining the [library source code](https///github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT).  It may be tempting to inline some asm that will push and pop the exx set registers inside the function but this will not work if there are local variables present because this will alter their offsets on the stack without sdcc's knowledge.
+**IMPORTANT NOTE:  sdcc** is mainly an enhanced 8080 compiler so it **is unaware of the z80's exx set.**  However the library takes full advantage of the z80 architecture, including the exx set, so if the isr calls a library function that modifies the exx set, sdcc will not preserve those registers.  The library only uses the exx set when something complicated is being done so most uses of the library will not be altering the exx set but if you need to know, verify that by examining the [library source code](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT).  It may be tempting to inline some asm that will push and pop the exx set registers inside the function but this will not work if there are local variables present because this will alter their offsets on the stack without sdcc's knowledge.
 
-**Another option for implementing isrs in "C"** (quotation marks required as the function will actually be implemented in asm) **is to replace a function body with inlined asm.**  This is quite commonly done in the wild by z88dk users and is recommended in the [sdcc manual](temp/front#sdcc1) but this method of incorporating asm functions **is deprecated** in favour of simply **implementing the function in a separate asm file**.  This **returns to the programmer control over section placement and helps to keep C code clean and portable.**
+**Another option for implementing isrs in "C"** (quotation marks required as the function will actually be implemented in asm) **is to replace a function body with inlined asm.**  This is quite commonly done in the wild by z88dk users and is recommended in the [sdcc manual](Home#sdcc1) but this method of incorporating asm functions **is deprecated** in favour of simply **implementing the function in a separate asm file**.  This **returns to the programmer control over section placement and helps to keep C code clean and portable.**
 
 An example nevertheless using the deprecated method where the C compiler places the code into the code_compiler section.
 
@@ -777,7 +777,7 @@ A simple example will illustrate.  Suppose in a project a separate file "interru
 
 The individual isr addresses are listed in vector identifier order.  A compile adding "interrupt.asm" to the list of source files will automatically generate the interrupt vector table.
 
-The location of the interrupt vector table in memory is determined by the crt variable **CRT_ORG_VECTOR_TABLE** which is 0 by default and can be modified via [pragma](libnew/target_embedded#compile_time_customization).  When non-zero, the crt will initialize the **I** register to **CRT_ORG_VECTOR_TABLE**/256.  Setting of the interrupt mode is handled by crt variable **CRT_INTERRUPT_MODE** and whether interrupts are enabled by the crt is controlled by crt variable **CRT_ENABLE_EIDI**.
+The location of the interrupt vector table in memory is determined by the crt variable **CRT_ORG_VECTOR_TABLE** which is 0 by default and can be modified via [pragma](NewLib--Platform--Embedded#compile_time_customization).  When non-zero, the crt will initialize the **I** register to **CRT_ORG_VECTOR_TABLE**/256.  Setting of the interrupt mode is handled by crt variable **CRT_INTERRUPT_MODE** and whether interrupts are enabled by the crt is controlled by crt variable **CRT_ENABLE_EIDI**.
 
 **Special values of -1, -0x80 and -0x100** for **CRT_ORG_VECTOR_TABLE** will create the table inside the crt if z88dk is providing the page zero code (this happens if **CRT_ORG_CODE = 0** and **CRT_INCLUDE_PREAMBLE = 0**).  Values of -1 or -0x100 will create a full size vector table at address 0x100.  A value of -0x80 will create a partial vector table at address 0x80.  In order for this partial table to work, vector identifiers must be at least 0x80 and the vector table defined in "section code_vector" must begin at identifier 0x80.  In these cases, the output binary will be complete and im2 mode will be completely set up during a regular compile.
 
@@ -829,7 +829,7 @@ Before compiling make sure an initially zeroed dummy file "foo_code_vector.bin" 
 
 The first compile is used to create a properly filled in "foo_code_vector.bin".  The second compile picks up this filled in vector table, includes it as binary data into the rodata section, and adds code at startup to copy this stored table to its final destination address in ram.  (Note sdcc compiles can be non-deterministic.  In order to guarantee that the addresses of the isrs stored in the vector table do not change, the two binaries should be produced from the same object files.)
 
-Usually the special **CRT_ORG_VECTOR_TABLE** cases will be preferred and that will generate the output binary easily and without complication.  If you need assistance with this latter option, be sure to [ask in the forum](https///www.z88dk.org/forum/forums.php) or create an issue at [github](https///github.com/z88dk/z88dk/issues).
+Usually the special **CRT_ORG_VECTOR_TABLE** cases will be preferred and that will generate the output binary easily and without complication.  If you need assistance with this latter option, be sure to [ask in the forum](https://www.z88dk.org/forum/forums.php) or create an issue at [github](https://github.com/z88dk/z88dk/issues).
 
 ### Generating the Interrupt Vector Table Programmatically at Runtime
 
@@ -839,7 +839,7 @@ See [z80.h](http://www.z88dk.org/wiki/doku.php?id=libnew:z80#interrupt_service_r
 
 The library's startup code uses an optimal lz77 compressor, zx7, to compress its stored data section when using the compressed rom model.  The compressor, run on the PC, is fast and produces good compression ratios.  The companion z80 decompressor in the library is also fast and weighs in at just 70 bytes.  This makes it practical for general use in programs.  The apparent size of a 64k memory space can be effectively extended if the program decompresses portions of its code and data as needed.
 
-The [zx7 documentation](https///github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/compress/zx7/readme.txt) explains its use in some detail.  The zx7 decompression routines in the z80 library are found in [compress/zx7.h](libnew/compress_zx7).  The library uses **dzx7_standard()** to decompress the stored data section, which is the smallest implementation of the decompressor, but if you are willing to pay more in code size for faster decompression, you can use **dzx7_turbo()** and (faster yet) **dzx7_mega()**.  Realistically **dzx7_standard()** is fast to start with, especially given the small compressed block sizes likely to be found in 64k of memory.
+The [zx7 documentation](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/compress/zx7/readme.txt) explains its use in some detail.  The zx7 decompression routines in the z80 library are found in [compress/zx7.h](Newlib-Overview).  The library uses **dzx7_standard()** to decompress the stored data section, which is the smallest implementation of the decompressor, but if you are willing to pay more in code size for faster decompression, you can use **dzx7_turbo()** and (faster yet) **dzx7_mega()**.  Realistically **dzx7_standard()** is fast to start with, especially given the small compressed block sizes likely to be found in 64k of memory.
 
 Compressed data is easy to bring into a project using the assembler's **BINARY** directive which will include binary data into an asm file.  A short example composed of one .c file and one .asm file will illustrate its use.
 
@@ -925,7 +925,7 @@ It's highly recommended to use the first method above since it can accommodate a
 
 **2. The compiler must place code or data at specific memory addresses and this must be emitted as part of the output binary.**
 
-Some discussion on [github](https///github.com/z88dk/z88dk/issues/58).
+Some discussion on [github](https://github.com/z88dk/z88dk/issues/58).
 
 ## Bankswitched Memory & Overlays
 
@@ -990,7 +990,7 @@ With the heap and stack now located in the BSS section, the output binaries will
 
 The default compiles set crt variable **CLIB_MALLOC_HEAP_SIZE** to -1 which has the crt create the heap in the space between the end of the BSS section and the bottom of the stack.  By setting **CLIB_MALLOC_HEAP_SIZE** to a positive value > 14, the crt will instead create a heap of that many bytes in the BSS section.
 
-In situations where there may be [overlays](#overlays), bankswitched memory or even available holes in the memory map, there may be reasons to place the heap at a specific location in memory.  In the two former cases, if the heap is kept in a common area of memory that is never banked out, memory allocated from the heap can be accessed at any time no matter what the current banking configuration is.  (Take note that z88dk also implements a [named heap api](libnew/alloc_malloc) in addition to the standard C malloc api that allows many heaps to be created in different memory banks; here only the standard malloc api is discussed).
+In situations where there may be [overlays](#overlays), bankswitched memory or even available holes in the memory map, there may be reasons to place the heap at a specific location in memory.  In the two former cases, if the heap is kept in a common area of memory that is never banked out, memory allocated from the heap can be accessed at any time no matter what the current banking configuration is.  (Take note that z88dk also implements a [named heap api](alloc_malloc) in addition to the standard C malloc api that allows many heaps to be created in different memory banks; here only the standard malloc api is discussed).
 
 In order to place the heap at a specific location in memory, we will first reserve space for it at that memory location and then we will ensure C's malloc pointers point to that location.  We will do all of this in one asm file "heap.asm"
 
@@ -1050,7 +1050,7 @@ This can be done by setting "**CRT_BSS_ORG = -1**" and "**CRT_INITIALIZE_BSS = 1
 
 With the above crt variables set, the output will consist of two binaries rather than one:  "name_CODE.bin" and "name_BSS.bin".  The CODE file is the output executable and the BSS file can be ignored (its size plus the CODE size still indicates total memory use).  "-create-app" will output a final binary "name.bin" containing CODE only.
 
-Size can be further reduced by compressing the output binary and at runtime decompressing before starting execution.  See the [ram resident compressed executables](libnew/target_embedded#ram_resident_compressed_executables) application note below.
+Size can be further reduced by compressing the output binary and at runtime decompressing before starting execution.  See the [ram resident compressed executables](NewLib--Platform--Embedded#ram_resident_compressed_executables) application note below.
 
 ## Compressed Executables
 

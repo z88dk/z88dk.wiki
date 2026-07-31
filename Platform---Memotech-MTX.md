@@ -57,7 +57,7 @@ To produce a binary that only works on the MTX-512, add the option `-startup=2`.
 Other options for appmake include a 'turboload' mode (-Cz ––fast) and the MacTX MTB binary format (-subtype=mtb).
 # Supported libraries
 
-Most of the [monochrome graphics](Library---monographics) lib and most of the [MSX](Platform---MSX) stuff are supported, but still experimental.
+Most of the [monochrome graphics](Classic-Monochrome-Graphics) lib and most of the [MSX](Platform---MSX) stuff are supported, but still experimental.
 
 ## Serial Port
 

@@ -4,7 +4,7 @@
 
 ![](images/platform/lambda.jpg)
 
-The Lambda 8300 is an improved chinese clone of the [ZX81](platform/zx81).
+The Lambda 8300 is an improved chinese clone of the [ZX81](Platform---Sinclair-ZX81).
 
 This same product was probably always made in Hong Kong and sold locally and around the world with several different names:
 

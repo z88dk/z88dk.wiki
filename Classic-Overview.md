@@ -105,7 +105,7 @@ A variety of drawing primitives and higher level functions are supplied by [`<gr
 
 ## X11 emulation
 
-This is an experimental library to emulate some basic behaviour fo the [Xlib](xlib) functions.
+This is an experimental library to emulate some basic behaviour fo the [Xlib](Classic-Monochrome-Graphics) functions.
 It isn't based on the network layer as the original library, and it implements only a tiny subset of the original functions but, being based on the "monochrome graphics" library, it is portable to many of the supported targets.
 
 ## lib3d
@@ -119,11 +119,11 @@ The [TMS9918a/TMS9928a](Classic-TMS9918) VDP is used by a number of targets supp
 
 ## Tektronix 4010 support
 
-Classic provides a library to provide graphical support for headless targets using a [Tektronix 4010](Classic--Tektronix401x) terminal or emulation.
+Classic provides a library to provide graphical support for headless targets using a [Tektronix 4010](Classic--Headless-graphics) terminal or emulation.
 
 ## SP1 Sprite Library
 
-The ZX Spectrum and clones support the [sp1](sp1) sprite library that provides advanced features ideal for writing performant games.
+The ZX Spectrum and clones support the [sp1](LIBRARY-SP1-Software-Sprites-%28sp1.h%29) sprite library that provides advanced features ideal for writing performant games.
 
 # Interrupt Handling
 
