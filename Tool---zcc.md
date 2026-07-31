@@ -35,7 +35,7 @@ Always pass a **target** (`+name` or `-target=name`). Full learning path: [Getti
 | Map for ticks / hotspots | Add **`-m`** (or `-gen-map-file`); pass the `.map` to ticks with `-x` |
 | See every tool step | **`-v`** (not `-vn`) |
 | Bound performance work | Classic `+test` + `-DTIMER` labels; see [ticks](Tool---ticks) |
-| Math adjunct | `--math32` / `--math16` aliases (CPU-specific `.lib` via `ZCC_LIBCPU`) |
+| Float libraries | `--math32` (full IEEE main) / `--math16` (half **adjunct**; pair with a main lib for stdio); CPU-specific `.lib` via `ZCC_LIBCPU` |
 | Quiet day-to-day | `-vn` |
 
 Same compile line on both sides of an A/B library patch. Delete stale `.bin`/`.map` after installing a new library.

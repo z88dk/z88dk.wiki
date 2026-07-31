@@ -10,7 +10,8 @@ z88dk has two library worlds. Start with the overview for your world, then open 
 |------|--------|
 | [Classic-Overview](Classic-Overview) | Entry |
 | [Classic Maths Libraries](Classic--Maths-Libraries) | Float libraries |
-| [math32](Math32) / [math16](Math16) | IEEE single / half adjuncts |
+| [math32](Math32) / [math16](Math16) | Full IEEE single main lib / half **adjunct** |
+
 | [Classic-GenericConsole](Classic-GenericConsole) | Text console |
 | [Classic-conio](Classic-conio) | conio |
 | [Classic-allocation](Classic-allocation) | malloc / heaps |

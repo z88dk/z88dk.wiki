@@ -79,17 +79,17 @@ Classic float support for 8080/8085 is **library-specific**. Prefer the zcc **al
 | **mbf32** | `--math-mbf32` | Microsoft BASIC 32-bit FP; products include **`mbf32_8080`** and **`mbf32_8085`** |
 | **dai32** | `--math-dai32` | From the [DAI](Platform---Dai) ROM; classic product naming via `daimath32@{ZCC_LIBCPU}` |
 
-#### 8085 only (IEEE adjunct packages)
+#### 8085 only — math32 (full IEEE) and math16 (adjunct)
 
-| Library | Alias | Product in this tree | 8080? |
-|---------|-------|----------------------|-------|
-| **math32** | **`--math32`** | **`math32_8085.lib`** | **No** — there is no `math32_8080` product |
-| **math16** | **`--math16`** | **`math16_8085.lib`** | **No** — there is no `math16_8080` product |
+| Library | Role | Alias | Product in this tree | 8080? |
+|---------|------|-------|----------------------|-------|
+| **math32** | **Full** IEEE-754 single main library | **`--math32`** | **`math32_8085.lib`** | **No** — no `math32_8080` |
+| **math16** | **Adjunct** half-float (needs a full lib for stdio) | **`--math16`** | **`math16_8085.lib`** | **No** — no `math16_8080` |
 
-- Link math32/math16 on 8085 with **sccz80** or **80cc** and **`-clib=8085`** (or another 8085 classic recipe). **zsdcc is Z80-class only** — do not expect zsdcc 8085 float builds.
+- Link on 8085 with **sccz80** or **80cc** and **`-clib=8085`** (or another 8085 classic recipe). **zsdcc is Z80-class only**.
 - Aliases expand to `-lmath32@{ZCC_LIBCPU}` / `-lmath16@{ZCC_LIBCPU}` (plus defines). There is **no** separate `--math32_8085` flag; the CPU comes from the CLIB / `-m8085`.
-- math32 on 8085 is a stack-based IEEE-ish 32-bit core (no alternate register set / index registers; uses 8085 extended ops). Details: [math32](Math32), [Classic Maths Libraries](Classic--Maths-Libraries), tree `libsrc/math/float/math32/` (see `asm/8085/`).
-- math16 is the half-float **adjunct**; for printf/dtoa-style conversion you often still want a main float lib as well (for example `--math32 --math16`). Details: [math16](Math16).
+- **math32** is a full main float package (IEEE single; small exceptions on non-normals and minor rounding). On 8085 it is a stack-based core (no alternate register set / index registers; 8085 extended ops). Details: [math32](Math32), [Classic Maths Libraries](Classic--Maths-Libraries), tree `libsrc/math/float/math32/` (see `asm/8085/`).
+- **math16** is only an adjunct. For printf / format conversion link a full library as well, e.g. **`--math32 --math16`**. Details: [math16](Math16).
 
 Smoke-tested on this tree (changelog v2.5 / 2026-07):
 

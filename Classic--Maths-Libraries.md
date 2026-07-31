@@ -95,7 +95,7 @@ Link with **`--math-am9511`**. The classic alias expands to `-lam9511@{ZCC_LIBCP
 
 ### 32 bit maths using IEEE-754 format - 8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
 
-math32 provides a 32 bit floating point format that is mostly compliant with IEEE-754, which is also the native floating point format of zsdcc. The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On 8085, use sccz80 or 80cc with `-clib=8085` (zsdcc is Z80-only).
+**math32** is a **full** main maths library (not an adjunct). It provides IEEE-754 single-precision 32-bit floats — the same layout zsdcc uses natively. Compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding deviations). The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On 8085, use sccz80 or 80cc with `-clib=8085` (zsdcc is Z80-only). There is **no** `math32_8080` product.
 
 `math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through unrolled mantissa multiply routines which provide good performance. The 8085 build (`math32_8085.lib`) is a separate stack-based core set: no alternate register set, no index registers; it uses 8085 extended opcodes and synthetic post-increment addressing on HL/DE. Mantissa helpers include dedicated multiply and square kernels (`mulu_32h_24x24` / `sqr_32h_24x24`); IEEE compare is optimised for sign/magnitude and high-word-first paths (compare-heavy code such as fasta benefits most).
 
@@ -107,7 +107,9 @@ More details on the library can be found within the [repository](https://github.
 
 ### 16 bit maths using IEEE-754 format - 8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
 
-math16 provides a 16 bit floating point format that is mostly compliant with IEEE-754. The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On **8085**, use sccz80 or 80cc with `-clib=8085` (product **`math16_8085.lib`**; zsdcc is Z80-only).
+**math16** is an **adjunct** library (half / binary16-style floats). It is **not** a full main maths library. For **stdio** (printf / format conversion and related facilities) you must also link a **full** main library — typically **math32** (`--math32 --math16`) or genmath (`-lm --math16`).
+
+math16 can be used with both sccz80 and zsdcc on Z80-family CPUs. On **8085**, use sccz80 or 80cc with `-clib=8085` (product **`math16_8085.lib`**; zsdcc is Z80-only). There is **no** `math16_8080` product.
 
 Link with **`--math16`**. The alias expands to `-lmath16@{ZCC_LIBCPU}`, so with `-clib=8085` the linker selects **`math16_8085`**. There is no separate `--math16_8085` flag.
 
@@ -121,8 +123,6 @@ It is useful for graphics, as per this Cambridge Z88 example comparing the IEEE1
 The intrinsic functions are written in assembler. The intrinsic type is `_Float16` for sccz80, or `half_t` for both sccz80 or sdcc.
 
 The sccz80 compiler supports `_Float16` as a native type, and therefore arithmetic or comparison operations on variables defined as `_Float16` or `half_t` will be done without conversion. The sdcc compiler doesn't support intrinsic 16 bit floating point operations, but functions can still be called as needed.
-
-The `math16` library is considered an adjunct library. When printing format conversion and other facilities are required, it is linked together with a main maths library (which provides the conversion routines). The invocation command will typically include `--math32 --math16`, or `-lm --math16` to provide both main and adjunct maths libraries.
 
 More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math16).
 
@@ -156,7 +156,7 @@ Where `@{ZCC_LIBCPU}` is replaced with the appropriate library for the selected 
 
 ### classic + newlib
 
-The `--math16` and `--math32` aliases select the correct library for the active CPU via `@{ZCC_LIBCPU}` (z80, z180, z80n / Spectrum Next, and related targets; **math32 also includes 8085**), and automatically provide each target with the correct hardware multiply opcodes (or software mantissa kernels) for best performance.
+The `--math16` and `--math32` aliases select the correct library for the active CPU via `@{ZCC_LIBCPU}` (z80, z180, z80n / Spectrum Next, and related targets; **both also include 8085 products**). They select the correct hardware multiply opcodes (or software mantissa kernels) for best performance. **`--math32` is a full main library; `--math16` is an adjunct** and usually needs a main library as well for stdio.
 
 The `math16` library uses 16-bit (integer) memory moves extensively, and therefore optimising code by in-lining memory get and put subroutines has a positive impact on performance, without increasing program size substantially.
 
