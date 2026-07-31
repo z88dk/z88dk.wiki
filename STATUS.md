@@ -52,7 +52,8 @@ Design / meta (not published as wiki pages): `STRUCTURE`, `PLAN`, `STATUS`, `COM
 | Priority | Work |
 |----------|------|
 | Done 2026-07-31 | z80asm CLI/directives/preprocessor sync; Classic maths 8085 notes; Platform matrix graphics refresh |
-| Medium | FatFs install end-to-end dry-run |
+| Done 2026-07-31 | Examples hub, Troubleshooting, Disk-and-Files, Load-and-Run (recipes smoke-tested) |
+| Done 2026-07-31 | FatFs: `z88dk-lib +target` package list verified (link templates on Disk-and-Files / FatFs page) |
 | Medium | SMS newlib `_stdout` product/doc follow-up |
 | Low | Mass STE rewrite of remaining imported platforms/examples |
 | Done product (`cbab26d9e4`) | Classic `+zx` / `+zxn` classic / `+cpc`: default `-lndos` so `writebyte` links (#3039) |

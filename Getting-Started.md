@@ -139,26 +139,33 @@ See [Which C compiler?](Compilers). Short form:
 
 ## Common next steps
 
-1. Read [Classic-Overview](Classic-Overview) or newlib [Introduction](Introduction) / [Newlib overview](Newlib-Overview).
-2. Open your platform page under [Platform](Platform).
-3. Mix assembler: [Assembly Language](Assembly-Language), [InlineAssembler](InlineAssembler).
-4. Maths libraries: [Classic Maths Libraries](Classic--Maths-Libraries), [math32](Math32), [math16](Math16).
-5. Tool map: [tools](tools).
+1. Copy a verified line from [Examples](Examples).
+2. Package and load: [Load and run](Load-and-Run).
+3. Read [Classic-Overview](Classic-Overview) or [Newlib overview](Newlib-Overview).
+4. Open your platform page under [Platform](Platform).
+5. File I/O: [Disk and files](Disk-and-Files).
+6. Tool map: [tools](tools).
 
 ## Troubleshooting
+
+Short table here; full page: [Troubleshooting](Troubleshooting).
 
 | Symptom | Check |
 |---------|--------|
 | `zcc` not found | `PATH` includes `…/z88dk/bin` |
 | Config / target errors | `ZCCCFG` points at `…/z88dk/lib/config` |
-| `features.h` not found with `-clib=sdcc_*` or `-clib=new` | You used a classic example with newlib. Drop classic-only includes |
-| Undefined symbols at link | Wrong `-clib`, missing `-l` library, or incomplete library build. Rebuild libraries with `build.sh` / make |
+| `features.h` not found with `-clib=sdcc_*` or `-clib=new` | Classic example with newlib. Use classic CLIB or drop classic-only includes |
+| Undefined `writebyte` / fcntl | Need **ndos** or a real FS library — [Disk and files](Disk-and-Files) |
+| Undefined symbols at link | Wrong `-clib`, missing `-l`, or incomplete library build |
 | Need to see every tool step | Use `-v` instead of `-vn` |
 
 ## Related
 
 - [installation](installation)
+- [Examples](Examples)
 - [Glossary](Glossary)
+- [Load and run](Load-and-Run)
+- [Troubleshooting](Troubleshooting)
 - [Compilers](Compilers)
 - [Tool — zcc](Tool---zcc)
 - [Headers: classic and newlib](Headers-Classic-vs-Newlib)

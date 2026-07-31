@@ -14,12 +14,24 @@ You can write pure C, pure assembly, or any mix. C and asm call each other and s
 
 1. [Install](installation) — set `PATH` and `ZCCCFG`
 2. [Getting started](Getting-Started) — first `zcc` command
-3. [Glossary](Glossary) — target, CLIB, classic, newlib, appmake, …
-4. [Which C compiler?](Compilers) — sccz80, zsdcc, 80cc, clang path
-5. [Classic overview](Classic-Overview) **or** [Newlib overview](Newlib-Overview) (pick one library world)
-6. [Headers: classic and newlib](Headers-Classic-vs-Newlib)
-7. Your [platform](Platform) page (common machines listed at the top)
-8. [Tools map](tools) when you need a flag or utility
+3. [Examples](Examples) — verified recipes from the tree
+4. [Glossary](Glossary) — target, CLIB, classic, newlib, appmake, …
+5. [Which C compiler?](Compilers) — sccz80, zsdcc, 80cc, clang path
+6. [Classic overview](Classic-Overview) **or** [Newlib overview](Newlib-Overview) (pick one library world)
+7. [Headers: classic and newlib](Headers-Classic-vs-Newlib)
+8. Your [platform](Platform) page (common machines listed at the top)
+9. [Load and run](Load-and-Run) — after `-create-app`, what file to load
+10. [Tools map](tools) when you need a flag or utility
+
+## I want to…
+
+| Task | Start here |
+|------|------------|
+| Copy a known-good build line | [Examples](Examples) |
+| Fix a link or config error | [Troubleshooting](Troubleshooting) |
+| Program file I/O / FatFs | [Disk and files](Disk-and-Files) |
+| Understand `.tap` / `.com` / `.nex` / `.ihx` | [Load and run](Load-and-Run) |
+| Measure cycles | [Tool — ticks](Tool---ticks) |
 
 ## Experienced user entry points
 
@@ -27,13 +39,14 @@ You can write pure C, pure assembly, or any mix. C and asm call each other and s
 |------|------|
 | Full `zcc` options | [Tool — zcc](Tool---zcc) |
 | Assembler / linker | [Tool — z80asm](Tool---z80asm) |
-| Tape / disk / ROM / hex | [Tool — appmake](Tool---appmake) |
+| Tape / disk / ROM / hex | [Tool — appmake](Tool---appmake), [Load and run](Load-and-Run) |
 | Cycle timing / CPU emu | [Tool — ticks](Tool---ticks) |
 | Classic libraries | [Classic-Overview](Classic-Overview) |
-| Newlib / FatFs | [Newlib overview](Newlib-Overview), [File I/O and FatFs](Newlib_File_IO_and_FatFs) |
+| Newlib / FatFs | [Newlib overview](Newlib-Overview), [Disk and files](Disk-and-Files), [File I/O and FatFs](Newlib_File_IO_and_FatFs) |
 | Maths | [Classic Maths Libraries](Classic--Maths-Libraries), [math32](Math32), [math16](Math16) |
 | Benchmarks | [Benchmarks](Benchmarks) |
 | Platform list | [Platform](Platform) |
+| Link / build failures | [Troubleshooting](Troubleshooting) |
 
 ## Libraries (two worlds)
 

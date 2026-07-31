@@ -1,8 +1,10 @@
-<!-- draft:imported -->
+<!-- draft:verified | prev:imported body kept -->
 
 # Newlib File I/O and FatFs
 
-This page expands the short **File I/O** summary on [Home](Home).  It covers dual-stack CP/M applications, the external **FatFs** stack, hardware **diskio** backends, and install / link recipes.
+This page expands the short **File I/O** summary on [Home](Home). It covers dual-stack CP/M applications, the external **FatFs** stack, hardware **diskio** backends, and install / link recipes.
+
+**Shorter entry:** [Disk and files](Disk-and-Files). **Install check (this tree, 2026-07-31):** `z88dk-lib +rc2014|+yaz180|+scz180|+hbios` lists `ff` / diskio / `time` packages as installed. Re-run `z88dk-lib +<target>` on your machine before linking.
 
 Related:
 

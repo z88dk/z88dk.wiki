@@ -17,7 +17,9 @@ Map of host tools. New users: stay on **zcc** until you need a specialised page.
 | Peephole compiler output | [copt](Tool---copt) + `lib/z80rules.*` |
 | A/B “did this patch matter?” | Same `zcc` line, [ticks](Tool---ticks), `cmp` binaries, map proof |
 | Assemble / library | [z80asm](Tool---z80asm) (+ [CLI](Tool---z80asm---command-line), [directives](Tool---z80asm---directives), [input format](Tool---z80asm---input-format), [expressions](Tool---z80asm---expressions), [environment](Tool---z80asm---environment)) |
-| Machine image | [appmake](Tool---appmake) (or `zcc -create-app`) |
+| Machine image | [appmake](Tool---appmake) (or `zcc -create-app`) → [Load and run](Load-and-Run) |
+| Known-good recipes | [Examples](Examples) |
+| Link / config failures | [Troubleshooting](Troubleshooting) |
 
 ## Always used
 
