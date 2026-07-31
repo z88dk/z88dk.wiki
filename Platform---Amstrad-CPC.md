@@ -40,7 +40,7 @@ To create a disk image:
 
 To create a tape file:
 
-    zcc +cpc -lndos -lm -subtype=wav -create-app -o program program.c
+    zcc +cpc -lm -subtype=wav -create-app -o program program.c
 
 Adding `-subtype=fastwav` can shorten the loading time by producing a non standard audio format.
 
@@ -160,9 +160,7 @@ getwd()
 
 Moreover, open() only supports the O_RDONLY and O_WRONLY flags.
 
-To link in the library supply the -lcpcfs flag to the compiler. If you do
-not require file IO in your program then supply the -lndos flag which 
-links in a dummy stub library that simply returns errors.
+To link in the real CPC filesystem library supply **`-lcpcfs`**. Classic **`default`** / **`ansi`** already link **`-lndos`** (dummy fcntl stubs) via `lib/config/cpc.cfg`, so console-only programs do not need an explicit `-lndos`. Put **`-lcpcfs`** on the command line for real file I/O; do not place **`-lndos` before** `-lcpcfs` if you want the real driver.
 
 ## Calling the firmware
 

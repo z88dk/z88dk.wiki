@@ -43,17 +43,17 @@ The classic `+zxn` port merges ideas from `+zx` and `+ts2068` with Next-specific
 # Compilation (RAM programs)
 
 ```text
-zcc +zxn -clib=classic -lndos -create-app -subtype=nex program.c
+zcc +zxn -clib=classic -create-app -subtype=nex program.c
 ```
 
-A `.nex` file is created for real hardware or emulators.
+A `.nex` file is created for real hardware or emulators. Classic **`-clib=classic`** links **`-lndos`** by default (`lib/config/zxn.cfg`); an explicit `-lndos` is optional.
 
 Other useful **subtypes** (from `zxn.cfg`): `default` / `zxn` / `tap`, `sna`, `snx`, `bin`, and DOT variants (`dot`, `dot-n`, `dotx`, `dotx-n`, `dotn`, `dotn-n`). Prefer `zcc +zxn -h` for the live list.
 
 # Compilation (DOT commands)
 
 ```text
-zcc +zxn -clib=classic -lndos -create-app -subtype=dot -o program program.c
+zcc +zxn -clib=classic -create-app -subtype=dot -o program program.c
 ```
 
 Produces a DOT command for the NextOS command line. DOT images are size-limited (historically ~8k for basic DOT). For DOT commands the ROM printer is often useful:
@@ -74,7 +74,7 @@ Newlib CRT: `libsrc/newlib/target/zxn/`. See [Newlib overview](Newlib-Overview) 
 
 # File IO
 
-With classic, file operations via `<stdio.h>` / `<fcntl.h>` typically need **`-lesxdos`** (not only `-lndos`). Newlib file I/O follows the CRT and optional third-party packages.
+With classic, default **`-lndos`** only supplies fcntl stubs. Real file operations via `<stdio.h>` / `<fcntl.h>` need **`-lesxdos`** (or another FS library) on the command line; put that library **before** any explicit `-lndos`. Newlib file I/O follows the CRT and optional third-party packages.
 
 # Generic console screen modes
 

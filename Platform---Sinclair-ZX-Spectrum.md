@@ -21,7 +21,7 @@ Config: `lib/config/zx.cfg`. Target: **`+zx`**. Related: [Timex TS2068](Platform
 | Classic no clib | `-clib=noclib` | No default C library |
 | **Newlib** | `-clib=new`, `sdcc_ix`, or `sdcc_iy` | CRT under `libsrc/newlib/target/zx/`; headers under `include/_DEVELOPMENT/common/` |
 
-Classic apps that only need the console (no disk) should link **`-lndos`** (no-DOS stubs). Without `-lndos` or a real filesystem library (`-lesxdos`, `-lp3`, `-lzxmdv`, …), a simple `printf` program can fail to link (`writebyte` undefined). Prefer **one** disk backend, not ndos plus esxdos together unless you know the link order.
+Classic **`default`** and **`ansi`** CLIBs link **`-lndos`** automatically (`lib/config/zx.cfg`): dummy fcntl stubs so console-only programs (for example `printf`) link without a disk driver. Real file I/O needs a filesystem library on the command line — **`-lesxdos`**, **`-lp3`**, **`-lzxmdv`**, **`-lzxbasdrv`**, and so on. User `-l…` libraries are searched before the default `-lndos`, so a normal `zcc +zx -lp3 …` build uses the real driver. Do not put **`-lndos` before** a real FS library on the command line if you want disk I/O; prefer **one** backend.
 
 ### Subtypes (classic / shared appmake)
 
@@ -79,9 +79,9 @@ From `zx.cfg` (see also `zcc +zx -h`):
 
 # Compilation
 
-    zcc +zx -lndos -create-app adv_a.c
+    zcc +zx -create-app adv_a.c
 
-A `.tap` file is produced (suitable for emulators). **`-lndos` is important** for classic builds without a real disk library.
+A `.tap` file is produced (suitable for emulators). Classic `default` / `ansi` already supply **`-lndos`**; an explicit `-lndos` is optional. For disk I/O, add a real FS library (see below) instead of relying on the stubs.
 
 Newlib example (zsdcc, preferred iy model when using zsdcc):
 
@@ -97,13 +97,13 @@ Same as above but in turbo tape mode:
 
 ## Creating a bootable +3 disc
 
-    zcc +zx -lndos -create-app adv_a.c -subtype=plus3
+    zcc +zx -create-app adv_a.c -subtype=plus3
 
-This command will create a bootable +3 disc suitable for autoloading from the main menu.
+This command will create a bootable +3 disc suitable for autoloading from the main menu. For +3DOS file I/O in the program itself, also link **`-lp3`**.
 
 ## Making a ROM
 
-    zcc  +zx -subtype=rom -lndos -lm -create-app program.c
+    zcc  +zx -subtype=rom -lm -create-app program.c
 
 This command will compile the program at location '0', inserting a simplified interrupt handler (for the timer) and putting the system and the global variables just after the screen memory, appmake will be invoked to provide a 16K data block, fixed size. The image is suitable for burning onto an cartridge for use with Interface2.
 
@@ -254,7 +254,7 @@ or for Residos support define RESIDOS as well:
 
 ### Esxdos Support
 
-Link with the esxdos library instead of ndos like so:
+Link the esxdos library for real esxDOS file I/O (overrides the default ndos stubs):
 
     zcc +zx -lesxdos file.c
 

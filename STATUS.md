@@ -55,7 +55,7 @@ Design / meta (not published as wiki pages): `STRUCTURE`, `PLAN`, `STATUS`, `COM
 | Medium | FatFs install end-to-end dry-run |
 | Medium | SMS newlib `_stdout` product/doc follow-up |
 | Low | Mass STE rewrite of remaining imported platforms/examples |
-| Product | Classic `+zx` `writebyte` link failure in this checkout |
+| Done product (`cbab26d9e4`) | Classic `+zx` / `+zxn` classic / `+cpc`: default `-lndos` so `writebyte` links (#3039) |
 
 Detail: [PLAN.md](PLAN.md) · [VERIFICATION.md](VERIFICATION.md) · [_meta/CHANGELOG-AUDIT.md](_meta/CHANGELOG-AUDIT.md).
 

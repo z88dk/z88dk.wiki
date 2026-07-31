@@ -22,9 +22,9 @@ main()
 
 Compile it with the following command:
 
-    zcc +zx -lndos -create-app -o hello hello.c
+    zcc +zx -create-app -o hello hello.c
 
-It will make a file named "hello.tap".
+It will make a file named "hello.tap". Classic `+zx` already links the ndos fcntl stubs; no extra `-lndos` is required for this example.
 
 When run the progam will produce the following output:
 

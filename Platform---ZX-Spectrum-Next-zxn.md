@@ -20,7 +20,7 @@ So a bare `zcc +zxn …` build is **newlib**, not classic. For classic Next work
 
 | CLIB | World | Compiler |
 |------|--------|----------|
-| `classic` | classic (`zxn_clib`, z80n crt0) | sccz80 (default for that clib) |
+| `classic` | classic (`zxn_clib`, z80n crt0, **`-lndos`** default) | sccz80 (default for that clib) |
 | `new` | newlib | sccz80 |
 | `sdcc_ix` | newlib | zsdcc |
 | `sdcc_iy` | newlib | zsdcc + `--reserve-regs-iy` (**cfg default**) |
@@ -47,10 +47,10 @@ zcc +zxn -h
 
 ## Example recipes
 
-Classic NEX (matches the narrative page):
+Classic NEX (matches the narrative page; `-lndos` is default for classic):
 
 ```text
-zcc +zxn -clib=classic -lndos -create-app -subtype=nex prog.c
+zcc +zxn -clib=classic -create-app -subtype=nex prog.c
 ```
 
 Newlib NEX (cfg default compiler model):
@@ -62,7 +62,7 @@ zcc +zxn -subtype=nex -create-app prog.c
 DOT command (classic):
 
 ```text
-zcc +zxn -clib=classic -lndos -create-app -subtype=dot -o prog prog.c
+zcc +zxn -clib=classic -create-app -subtype=dot -o prog prog.c
 ```
 
 ## Related
