@@ -3,7 +3,8 @@
 ## Command Line
 [[Top](Tool---z80asm)]
 
-> Live binary: **`z88dk-z80asm`**. Prefer `z88dk-z80asm -h` for the current flag list. This page was checked against that help (tree build around mid‑2026).
+> Live binary: **`z88dk-z80asm`**. Prefer `z88dk-z80asm -h` for the current flag list.  
+> Last full pass against this tree’s help banner: **`Z80 Macro Assembler 25141-6b30e0885e-20260716`**. Re-run `-h` after upgrades.
 
 *z80asm* is invoked with:
 
@@ -81,9 +82,13 @@ Define a symbol with the given optional value, or 1 if value is not supplied.
 
 Convert all identifiers to upper case, useful to assemble files intended for case-insensitive assemblers.
   
-#### -float=FORMAT
+#### -float[=]FORMAT
 
-Set the default floating point format to be used by the `FLOAT` directive, see [SETFLOAT](https://github.com/z88dk/z88dk/wiki/Tool---z80asm---directives#setfloat-type)
+Set the default floating point format used by the `FLOAT` directive. Live help lists:
+
+`genmath`, `math48`, `ieee16`, `ieee32`, `ieee64`, `z80`, `zx81`, `zx`, `z88`, `mbfs`, `mbf40`, `mbf64`, `am9511`
+
+See also [SETFLOAT](Tool---z80asm---directives#setfloat-type) on the directives page.
 
 #### -raw-strings
 

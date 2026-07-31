@@ -21,41 +21,54 @@ Via zcc, assembler flags pass through **`-Ca`**.
 
 | Area | Support (this tree) |
 |------|---------------------|
-| CPUs | 8080/8085, gbz80, z80/z80n, z180, ez80 modes, Rabbit r2ka–r6k, r800, kc160 (see `-m` list) |
-| Roles | assemble (`.asm`→`.o`), link (`-b`), library create (`-x`) / use (`-l`) |
-| Sections | multi-section binaries; `-split-bin` |
-| Floats in asm | `-float=` formats (genmath, ieee32, mbf*, …) |
+| CPUs | 8080/8085 (+ `_strict`), gbz80, z80/z80n, z180, ez80 / ez80_z80, Rabbit r2ka–r6k, r800, kc160 / kc160_z80 (see live `-m` list; `*` builds fat libraries) |
+| Roles | assemble (`.asm`→`.o`), link (`-b`), library create (`-x`) / use (`-l`), incremental (`-d`) |
+| Sections | multi-section binaries; `-split-bin`; section size symbols (historical changelog) |
+| Floats in asm | `-float=` / `SETFLOAT` / `FLOAT` — genmath, math48, ieee16/32/64, z80, zx81, zx, z88, mbfs, mbf40, mbf64, am9511 |
 | Synthetic opcodes | on by default; `-no-synth` disables |
+| Preprocessor | MACRO, `#define`/`#undef`, `#ifdef` family, `file.asm.m4` + `-m4=`, `-raw-strings` |
+| Labels | `.label` / `label:`; module-local `@label` (v2.4) |
+| Appmake (direct) | `+zx`, `+zx81` only from the assembler help (full packaging is usually `zcc` / `z88dk-appmake`) |
 
 ## Subpages (detail)
 
-| Page | Topic | Notes |
+| Page | Topic | Status |
 |------|--------|--------|
-| [command line](Tool---z80asm---command-line) | CLI flags | Verified vs live `-h` (includes `-no-synth`, `-m4`, Rabbit 6k) |
-| [directives](Tool---z80asm---directives) | ORG, SECTION, FLOAT, … | Includes module-local `@labels` |
-| [preprocessor](Tool---z80asm---preprocessor) | `#define`, MACRO, ASSERT, IF | MACRO/`LOCAL`, REPT |
-| [expressions](Tool---z80asm---expressions) | Expression syntax | |
-| [environment](Tool---z80asm---environment) | Environment | thin |
-| [input format](Tool---z80asm---input-format) | Source format | |
-| [old manual](Tool---z80asm---old-manual) | Historical | |
+| [command line](Tool---z80asm---command-line) | CLI flags | **verified** vs live `-h` |
+| [directives](Tool---z80asm---directives) | ORG, SECTION, FLOAT, … | **verified** (includes `@labels`) |
+| [preprocessor](Tool---z80asm---preprocessor) | `#define`, MACRO, ASSERT, IF | **verified** |
+| [expressions](Tool---z80asm---expressions) | Operators, numbers, ASMPC | **verified** (2026-07-31 pass) |
+| [environment](Tool---z80asm---environment) | `Z80ASM`, `ZCCCFG` | **verified** (2026-07-31 pass) |
+| [input format](Tool---z80asm---input-format) | Source lines, labels, numbers | **verified** (2026-07-31 pass) |
+| [old manual](Tool---z80asm---old-manual) | Historical prose | **imported** — keep for history; prefer verified pages |
 
 When a subpage disagrees with **`z88dk-z80asm -h`** or `src/z80asm/`, the tool and source win.
 
 ## Changelog-backed features (verified)
 
-From `src/z80asm/CHANGES.md`, `changelog.txt`, and smoke tests on this tree:
+From `src/z80asm/CHANGES.md`, product `changelog.txt`, live `-h`, and smoke tests on this tree:
 
-| Feature | Since (changelog) | Verify |
+| Feature | Since (changelog / CHANGES) | Verify |
 |---------|-------------------|--------|
-| MACRO assembler | v2.2 | `src/z80asm` |
-| Synthetic opcodes (default on) | v2.2 | `-no-synth` to disable; live `-h` |
-| `FLOAT` directive / `-float=` formats | v2.2+ | live `-h` float list |
-| 8085 undocumented ops; Z80N | v2.2 | `-m8085`, `-mz80n` |
-| `#define` / `#undef` (no args) as `defc` alias | v2.5 / older CHANGES | smoke: `#define MYCONST 42` assembles |
-| Local labels | v2.4 | CHANGES 2024-08-15 |
-| CPU families ez80, r800, r4k–r6k, kc160 | v2.3–v2.4 | live `-m=` list |
-| Fat libraries (`-m*`) | v2.3 | live `-h` |
-| Process `file.asm.m4` via m4 | v2.4 | changelog |
+| MACRO assembler | 2022-01 / v2.2 | `src/z80asm` |
+| Synthetic opcodes (default on) | v2.2 | `-no-synth`; live `-h` |
+| `FLOAT` / `-float=` formats | 2021-12 / v2.2+ | live `-h` float list |
+| 8085 ops; Z80N (`-mz80n`) | v2.2 / 2019 | `-m8085`, `-mz80n` |
+| `#define` / `#undef` (no args) | 2018-03 | smoke `#define MYCONST 42` |
+| `#ifdef` / `#endif` family | 2023-04 #2227 | preprocessor page |
+| Local labels `@name` | 2024-08-15 #2587 / v2.4 | smoke |
+| CPU ez80, r800, r4k–r6k, kc160 | 2023 | live `-m=` list |
+| Fat libraries (`-m*`) | 2023-08 #2373 | live `-h` |
+| `file.asm.m4` + `-m4=` | 2023-12 #2463 / v2.4 | changelog |
+| `-raw-strings` | 2023-07 #2338 | live `-h` |
+| `ASSERT` (+ string arg) | 2021-12; 2024-05 #2535 | directives |
+| Colon statement separator | 2023-05 #2251 | input format |
+| Condition codes `EQ`/`NE`/… | 2023-09 | `jp EQ,label` smoke |
+| Link order: libraries in CLI sequence | product changelog | link behaviour |
+| Removed env: `Z80_OZFILES`, `Z80_STDLIB` | product changelog | [environment](Tool---z80asm---environment) |
+| Deprecated CLI aliases removed (`-plus`, old `-IXIY` spellings, …) | product changelog | use live `-h` only |
+
+**Note:** `CHANGES.md` (2023-08) mentions **`-IXIY-soft`**. That name does **not** appear in current live `-h` on this build. Do not document it as available unless your binary lists it.
 
 Binary name is **`z88dk-z80asm`**. Help: `z88dk-z80asm -h`.
 

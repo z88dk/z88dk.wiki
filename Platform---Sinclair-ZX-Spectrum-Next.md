@@ -1,8 +1,14 @@
 <!-- draft:verified -->
 
-**Classic library page for the ZX Spectrum Next (`+zxn`).** Much third-party documentation assumes **newlib**. Classic remains strong for multi-machine portability and out-of-the-box consoles, graphics, and trackers. For flags and newlib defaults, also see [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) and `zcc +zxn -h`.
+**Classic library narrative for the ZX Spectrum Next only (`+zxn`).** This is **not** the 48/128 Spectrum target (`+zx` / `lib/config/zx.cfg`). Much third-party documentation assumes **newlib**. Classic remains strong for multi-machine portability and out-of-the-box consoles, graphics, and trackers.
 
-Config: `lib/config/zxn.cfg` (default **`-mz80n -clib=sdcc_iy`** — that is the **newlib** path). For the recipes on this page, pass **`-clib=classic`** explicitly.
+| Need | Page |
+|------|------|
+| **Flags, CLIB, subtypes, CRT paths** for Next | [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) |
+| **48/128 Spectrum** (`+zx`) | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) |
+| Live help | `zcc +zxn -h` |
+
+Config: **`lib/config/zxn.cfg`** only (default **`-mz80n -clib=sdcc_iy`** — newlib). For the classic recipes on this page, pass **`-clib=classic`** explicitly. Do not mix `+zx` libraries or appmake `+zx` subtypes into Next builds.
 
 # Hardware summary
 

@@ -1,10 +1,41 @@
 <!-- draft:verified -->
 
-# ZX Spectrum Platform
+# ZX Spectrum Platform (`+zx`)
 
 ![](images/platform/spectrum.jpg)
 
-Config: `lib/config/zx.cfg`. Target: **`+zx`**. Related: [Timex TS2068](Platform---Timex-TS2068) (`+ts2068`), [Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) (`+zxn`). Confirm flags with `zcc +zx -h`.
+## Not the Spectrum Next
+
+| | **This page: Spectrum 48/128** | **Spectrum Next** |
+|--|-------------------------------|-------------------|
+| `zcc` target | **`+zx`** only | **`+zxn`** only |
+| Config file | **`lib/config/zx.cfg`** | **`lib/config/zxn.cfg`** |
+| Default CPU | Z80 (classic recipes) | **`-mz80n`** in zxn OPTIONS |
+| Default CLIB | classic **`default`** | newlib **`sdcc_iy`** |
+| Appmake family | **`+zx`** / `-Cz+zx` | **`+zxn`** / `-Cz+zxn` |
+
+Do **not** copy `+zxn` subtypes (`nex`, `snx`, `dotn`, …) onto `+zx`. Do **not** assume Next defaults on this target. Next docs: [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) (flags) · [Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) (classic narrative). Also related: [Timex TS2068](Platform---Timex-TS2068) (`+ts2068` — third config).
+
+Confirm every flag with:
+
+```text
+zcc +zx -h
+```
+
+## Reference card (`lib/config/zx.cfg`)
+
+| Item | From `zx.cfg` |
+|------|----------------|
+| **Target** | `+zx` |
+| **Classic CRT0** | `lib/target/zx/classic/spec_crt0` |
+| **Default OPTIONS** | `-clib=default -subtype=default`; defines `__SPECTRUM` / `__Z80`; `-Ca-I…/lib/target/zx/def` |
+| **Classic CLIB** | `default` → `-lzx_clib -lndos`; `ansi` → same + ansiterminal; `noclib` → no clib / no ndos |
+| **Newlib CLIB** | `new` (sccz80), `sdcc_ix`, `sdcc_iy` → `-lzx`, CRT `libsrc/newlib/target/zx/zx_crt.asm.m4`, headers `include/_DEVELOPMENT/common/` |
+| **Math (classic native)** | `Z88MATHLIB=mzx` / `Z88MATHFLG` with `__MATH_ZX` |
+| **Key optional `-l` (disk)** | `-lesxdos`, `-lp3`, `-lzxmdv`, `-lzxbasdrv`, … (override default **ndos** stubs) |
+| **Appmake via subtype** | see subtypes table below (`-Cz+zx`, `+rom`, `+zxvgs`, …) |
+
+Tree paths for this target only: `libsrc/target/zx/`, `libsrc/newlib/target/zx/`, `include/arch/zx/`.
 
 ## Hardware
 

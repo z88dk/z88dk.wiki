@@ -8,16 +8,18 @@ Word list for new users: [Glossary](Glossary). First compile without a real mach
 
 ## I have this machine (start here)
 
-| You have… | Open this page | Typical `zcc` |
-|-----------|----------------|---------------|
-| CP/M system or generic first binary | [Platform — CPM](Platform---CPM) | `+cpm` |
-| ZX Spectrum 48/128 | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | `+zx` |
-| ZX Spectrum Next | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) · narrative [Next classic](Platform---Sinclair-ZX-Spectrum-Next) | `+zxn` |
-| RC2014 / modular Z80 | [Platform — RC2014](Platform---RC2014) · external [Using Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) | `+rc2014` |
-| RomWBW / HBIOS | [Platform — HBIOS](Platform---HBIOS) | `+hbios` |
-| Amstrad CPC | [Platform — Amstrad CPC](Platform---Amstrad-CPC) | `+cpc` |
-| MSX | [Platform — MSX](Platform---MSX) | `+msx` |
-| Bare Z80 / embedded | [Platform — Z80 embedded](Platform---Z80-Embedded) | `+z80` / `+embedded` |
+| You have… | Open this page | Typical `zcc` | Config (separate) |
+|-----------|----------------|---------------|-------------------|
+| CP/M system or generic first binary | [Platform — CPM](Platform---CPM) | `+cpm` | `cpm.cfg` |
+| ZX Spectrum **48/128** | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | **`+zx`** | **`zx.cfg`** |
+| ZX Spectrum **Next** | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) · classic narrative [Next](Platform---Sinclair-ZX-Spectrum-Next) | **`+zxn`** | **`zxn.cfg`** (not `zx.cfg`) |
+| RC2014 / modular Z80 | [Platform — RC2014](Platform---RC2014) · external [Using Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) | `+rc2014` | `rc2014.cfg` |
+| RomWBW / HBIOS | [Platform — HBIOS](Platform---HBIOS) | `+hbios` | `hbios.cfg` |
+| Amstrad CPC | [Platform — Amstrad CPC](Platform---Amstrad-CPC) | `+cpc` | `cpc.cfg` |
+| MSX | [Platform — MSX](Platform---MSX) | `+msx` | `msx.cfg` |
+| Bare Z80 / embedded | [Platform — Z80 embedded](Platform---Z80-Embedded) | `+z80` / `+embedded` | `z80.cfg` / `embedded.cfg` |
+
+**`+zx` and `+zxn` are different targets** (different cfg, defaults, appmake families, and library trees). Do not share recipes between them without reading both pages.
 
 Full classic matrix and changelog notes are **below**. Newlib-only targets are in the next section.
 
@@ -34,8 +36,8 @@ These targets define `__Z88DK_NEWLIB` recipes. Prefer the dedicated pages when p
 | `+hbios` | [Platform — HBIOS](Platform---HBIOS) |
 | `+z180` | [Platform — Z180](Platform---Z180) |
 | `+z80` / `+embedded` | [Platform — Z80 embedded](Platform---Z80-Embedded) |
-| `+zx` | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) |
-| `+zxn` | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) |
+| `+zx` | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) — **`zx.cfg`**, classic default |
+| `+zxn` | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) — **`zxn.cfg`**, newlib default (not `+zx`) |
 | `+sms` | [Platform — SMS](Platform---SMS) |
 
 Always confirm flags with:
