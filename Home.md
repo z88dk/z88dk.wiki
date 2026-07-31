@@ -102,3 +102,12 @@ Numbers and recipes live under `support/benchmarks` and on [Benchmarks](Benchmar
 - [installation](installation)
 - [Configuration](Configuration)
 - [license](license)
+
+---
+
+## Previous wiki version
+
+This wiki was restructured in 2026. For the **pre-rewrite** text of this page and other pages, use the page history (revisions from before the rewrite):
+
+- **[Home page history](https://github.com/z88dk/z88dk/wiki/Home/_history)** — open any revision from before the dual-audience rewrite (for example commits up to and including `286344e`, *Updated Classic Maths Libraries*)
+- On any other wiki page: use the **History** link in the page header for that page’s earlier text
