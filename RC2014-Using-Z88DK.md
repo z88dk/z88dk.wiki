@@ -1,8 +1,11 @@
-<!-- draft:imported-external -->
-
 [__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, gbz80, z80, z180 (ez80), z80n and Rabbit processors.
 
-The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for information relating to how to install and use the Z88DK generally. This wiki entry is specific to the RC2014.
+The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for general install and tool use. This page is **RC2014-specific**. Also see:
+
+* [Platform — RC2014](https://github.com/z88dk/z88dk/wiki/Platform---RC2014) (subtypes / clib summary)
+* [Platform — HBIOS](https://github.com/z88dk/z88dk/wiki/Platform---HBIOS) (`+hbios` / RomWBW)
+* [Platform — CPM](https://github.com/z88dk/z88dk/wiki/Platform---CPM) (classic `+cpm` under CP/M)
+* [Getting started](https://github.com/z88dk/z88dk/wiki/Getting-Started) · [Compilers](https://github.com/z88dk/z88dk/wiki/Compilers)
 
 The Z88DK contains three C compilers, an assembler / linker / librarian, data compression tools and a utility for processing the raw binaries into forms needed by specific targets (z88dk-appmake).
 
@@ -15,7 +18,7 @@ Development in assembly language or C is completely integrated; projects can be 
 > and
 > [`libsrc/target/hbios`](https://github.com/z88dk/z88dk/tree/master/libsrc/target/hbios)
 > (formerly under `libsrc/_DEVELOPMENT/target/…` / `libsrc/newlib/target/…`).
-> Newlib **library products** install under `lib/clibs/{sccz80,sdcc_ix}/` (third-party packages under `lib/clibs/…/lib/<target>/`).
+> Newlib **library products** install under `lib/clibs/{sccz80,sdcc_ix,sdcc_iy}/` (third-party packages under `lib/clibs/…/lib/<target>/`). Note: `sdcc_iy` compile mode often still links the **`sdcc_ix`** library product path on many targets — see `lib/config/rc2014.cfg`.
 > Examples and math docs under `libsrc/_DEVELOPMENT/EXAMPLES` and `libsrc/_DEVELOPMENT/math` are unchanged.
 
 ## Installation
@@ -29,7 +32,8 @@ Where you prefer (for **macOS** or **Windows** platforms), the [latest nightly b
 To clone the current Z88DK GitHub package:
 
 ```
-git clone https://github.com/z88dk/z88dk.git
+git clone --recursive https://github.com/z88dk/z88dk.git
+# or: git clone … && git submodule update --init --recursive
 sudo apt-get install expect texinfo libxml2-dev flex bison gputils libboost-dev
 ```
 
@@ -194,7 +198,7 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fve
 
 The [classic C library](https://github.com/z88dk/z88dk/wiki/Classic-Overview) is the C library that has always shipped with z88dk. It has many `crts` available for it that allow compiling for a lot of target machines out of the box. The level of library support varies by target with the best supported having sprite libraries, sound, graphics, etc. supplementing the standard C library. It is mostly written in machine code and has a small stdio implementation. However, at this time it cannot be used to generate ROM-able code as it mixes variables with code in the output binary.
 
-The [new C library](https://www.z88dk.org/wiki/doku.php?id=temp:front#c_library_reference_new) is a rewrite from scratch with the intention of meeting a subset of C11 compliance. It is 100% machine code, is written to be compatible with any C compiler, and can generate ROM-able code with separation of ROM and RAM data. The stdio model is object oriented and allows device drivers to be written using code inheritance from the library. Although it is unfinished and ongoing (disk I/O is target- and library-dependent; non-blocking I/O is limited), it is in an advanced state.
+The [new C library](https://github.com/z88dk/z88dk/wiki/Newlib-Overview) is a rewrite from scratch with the intention of meeting a subset of C11 compliance. It is 100% machine code, is written to be compatible with any C compiler, and can generate ROM-able code with separation of ROM and RAM data. The stdio model is object oriented and allows device drivers to be written using code inheritance from the library. Although it is unfinished and ongoing (disk I/O is target- and library-dependent; non-blocking I/O is limited), it is in an advanced state.
 
 The RC2014 is supported by the **new C library** for its `+rc2014` subtypes. The **classic** C library and the `+cpm` target can be used with the RC2014 when it is running any implementation of CP/M. The classic C library does not support bare-metal RC2014 ROM subtypes directly; use `+rc2014` for those.
 
@@ -209,6 +213,7 @@ The choice of C library is made on the compile line:
 | `-clib=sdcc_ix` | `z88dk-zsdcc` | new C library (IX register model) |
 | `-clib=sdcc_iy` | `z88dk-zsdcc` | new C library (**`--reserve-regs-iy`** model; **default** for `+rc2014`) |
 | other / classic targets such as `+cpm` defaults | classic tool chain | classic C library |
+| `+rc2014 -clib=default` | classic tool chain | classic `rc2014_clib` (limited; prefer newlib for ROM subtypes) |
 
 In order to generate ROM-able code, you must be using the new C library.
 
@@ -241,7 +246,7 @@ Use `sdcc_ix` only when you must (for example third-party asm that assumes the l
 
 ### Standard I/O
 
-The standard I/O library `#include <stdio.h>` provides console output for either one or two serial interfaces, depending on the hardware configuration. For the ACIA and BASIC subtypes `stdin`, `stdout`, and `stderr` are provided. For SIO and HBIOS subtypes `ttyin`, `ttyout`, and `ttyerr` are added on the second serial terminal. The CP/M subtype provides `stdrdr`, `stdpun`, `stdlst` to reference the CP/M reader, punch and list devices respectively.
+The standard I/O library `#include <stdio.h>` provides console output for either one or two serial interfaces, depending on the hardware configuration. For the ACIA and BASIC subtypes `stdin`, `stdout`, and `stderr` are provided. For SIO subtypes `ttyin`, `ttyout`, and `ttyerr` are added on the second serial terminal where dual UART wiring applies. For RomWBW, use the **`+hbios`** target (not a `+rc2014` subtype). The CP/M subtype provides `stdrdr`, `stdpun`, `stdlst` to reference the CP/M reader, punch and list devices respectively.
 
 Terminal attributes can be controlled by modifying the [`rc2014_rules.inc`](https://github.com/z88dk/z88dk/blob/master/libsrc/target/rc2014/rc2014_rules.inc) file, according to the instructions here.
 
@@ -350,7 +355,7 @@ On the **8085 hybrid** (`basic85`, `acia85`, `uart85`), prefer packages that hav
 
 The z88dk classic library provides some [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
 
-In addition to the two main floating point libraries, there is an adjunct IEEE-754 half precision floating point library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16). The `math16` library is approximately 4 times faster than `math32`, but results are limited in accuracy by the format.
+In addition to the two main floating point libraries, there is an adjunct IEEE-754 half precision floating point library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16) (link with `--math16`; 8085 product `math16_8085` via `-clib=8085` / hybrid subtypes). The `math16` library is approximately 4 times faster than `math32`, but results are limited in accuracy by the format.
 
 The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either the `math48` (`-lm`) or the `math32` (`--math32`) libraries must be used in conjunction with `math16` (`--math16`) to provide stdio input and output (`printf()`) capabilities.
 
@@ -406,7 +411,9 @@ The BASIC subtype is also used with the Small Computer Monitor [`SCM`](https://g
 
 The CPM subtype is a useful adjunct to the [Z88DK classic CP/M target](https://github.com/z88dk/z88dk/wiki/Platform---CPM). It can be used to get direct access to hardware, drivers, and libraries available for the RC2014 that do not exist in the classic target. For example, the IDE drivers and FatFs support available to the RC2014 new library are not found in the classic library CP/M target.
 
-The RomWBW HBIOS subtype is similarly an adjunct to the [Z88DK HBIOS target](https://github.com/z88dk/z88dk/tree/master/libsrc/target/hbios), and can be used to provide access to RC2014 specific hardware. However as HBIOS supports most hardware available to the RC2014 there is little to distinguish these two alternatives.
+For **RomWBW HBIOS**, use the separate target **`+hbios`** (not a `+rc2014` subtype — see [HBIOS target](#hbios-target-romwbw) below). Target sources: [`libsrc/target/hbios`](https://github.com/z88dk/z88dk/tree/master/libsrc/target/hbios). HBIOS covers most RC2014-class hardware, so `+hbios` is usually preferred over inventing RC2014-specific drivers when you already run RomWBW.
+
+**Current `+rc2014` subtypes** (from `lib/config/rc2014.cfg`): `acia`, `acia85`, `sio`, `uart`, `uart85`, `basic`, `basic85`, `cpm`, `none`. Defaults in that cfg: **`-clib=sdcc_iy -subtype=basic`**.
 
 Additionally, subtypes for the [8085 CPU Module](https://www.tindie.com/products/feilipu/8085-cpu-module-pcb/) have been developed: `basic85` for MS Basic on 8085, `acia85` for the ACIA serial module, and `uart85` for UART-based serial on 8085. These hybrid builds use classic-style console I/O with the 8085 tool chain; do not expect a full newlib fcntl stack on the hybrid clib.
 
@@ -563,23 +570,36 @@ The [ChaN FatFs library](https://github.com/feilipu/z88dk-libraries/tree/master/
 
 As noted above, to access the CP/M file system with classic FCB I/O use the [z88dk standard CP/M target](https://github.com/z88dk/z88dk/wiki/Platform---CPM): `zcc +cpm -subtype=default` (optionally `-clib=8085` on 8085 CP/M systems). That path is covered by in-tree `z88dk-ticks` tests for serial and disk I/O.
 
-### HBIOS Subtype
+### HBIOS target (RomWBW)
 
-The `zcc +rc2014 -subtype=hbios` subtype is designed for any RC2014 running RomWBW. The HBIOS subtype is intended to be loaded to RAM using the dbgmon provided by RomWBW.
-
-When RomWBW boots enter `M` to initialise the dbgmon. Within dbgmon use `L` to load Intel Hex (`mycode.ihx`) to RAM, and then use `R100` to run the program loaded at `0x0100`.
-
-As is traditional, programs are loaded at `0x0100` and rely on HBIOS calls for all access to hardware. The HBIOS API is defined in the [RomWBW Architecture](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf) document.
-
-The Z88DK default configuration table is located [here](https://github.com/z88dk/z88dk/blob/master/libsrc/target/rc2014/crt_config.inc). A warning has been added when your DATA section passes beyond `0x8000` and would collide with the BSS section. This is because BSS section is configured to start at `0x8000`, so that HBIOS buffering restrictions are respected. The BSS section can then be moved using a `#pragma` to remove the overlap (see below).
-
-To use this subtype for RC2014, this is the relevant command line for the program `Test.c`.
+There is **no** `-subtype=hbios` on `+rc2014`. Use the dedicated target:
 
 ```
-zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff Test.c -o Test -create-app
+zcc +hbios -clib=sdcc_iy …
 ```
 
-The `time`, `diskio_hbios`, and `ff` libraries must be installed for the HBIOS target (`z88dk-lib +hbios …`), and then used as shown.
+(or `-clib=new` for sccz80). Config: `lib/config/hbios.cfg`. CRT default code origin is **`0x0100`** (`libsrc/target/hbios/crt_config.inc`). Subtypes: `default`, `none`.
+
+Intended load path under RomWBW: enter **dbgmon** (`M`), load Intel Hex with **`L`**, run with **`R100`** (origin `0x0100`). Hardware access goes through the [HBIOS API](https://github.com/wwarthen/RomWBW/blob/master/Doc/RomWBW%20Architecture.pdf).
+
+BSS / bank notes for FatFs buffers often require BSS above `0x8000` — check the map and use `#pragma output CRT_ORG_BSS = …` if sections collide (see example program below).
+
+Install third-party packages for **this** target, not `+rc2014`:
+
+```
+z88dk-lib +hbios time
+z88dk-lib +hbios diskio_hbios
+z88dk-lib +hbios ff
+```
+
+Example:
+
+```
+zcc +hbios -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 \
+  -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff Test.c -o Test -create-app
+```
+
+See also [Platform — HBIOS](https://github.com/z88dk/z88dk/wiki/Platform---HBIOS).
 
 ## Host testing with z88dk-ticks
 
@@ -596,14 +616,14 @@ In-tree suite: `test/suites/target_io` (serial printf/scanf and file create/writ
 
 Many example programs are located in the [`EXAMPLES`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/EXAMPLES) directory of Z88DK, and further are located [here](https://github.com/z88dk/z88dk/tree/master/examples) and further external [examples here](https://github.com/z88dk/z88dk-ext). Target-oriented stdio notes may also appear under `libsrc/_DEVELOPMENT/EXAMPLES/z80/stdio_target/`.
 
-This is one example which demonstrates a file copy, which will work under either ACIA, SIO or CPM subtypes with the RC2014 IDE module or HBIOS subtype for any disk interface.
+This is one example which demonstrates a file copy. Use `+rc2014 -subtype=cpm` with the RC2014 FatFs package and IDE module, or **`+hbios`** with HBIOS diskio/FatFs packages for RomWBW disks.
 
 ```
 zcc +rc2014 -subtype=cpm -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 -llib/rc2014/ff fileCopyTest.c -o fileCopyTest -create-app
 ```
 
 ```
-zcc +rc2014 -subtype=hbios -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff fileCopyTest.c -o fileCopyTest -create-app
+zcc +hbios -clib=sdcc_iy -SO3 -v -m --list --max-allocs-per-node100000 -llib/hbios/time -llib/hbios/diskio_hbios -llib/hbios/ff fileCopyTest.c -o fileCopyTest -create-app
 ```
 
 ```C
@@ -725,3 +745,9 @@ int main (void)
     return 0;
 }
 ```
+
+---
+
+## Page accuracy
+
+Checked against z88dk tree `lib/config/rc2014.cfg`, `lib/config/hbios.cfg`, and live tools (2026-07). Prefer `zcc +rc2014 -h` / `zcc +hbios -h` if this page and the tree disagree.
