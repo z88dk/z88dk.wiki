@@ -1,38 +1,39 @@
 <!-- draft:verified -->
 
-# Platform — HBIOS
+# Platform — HBIOS (`+hbios`)
 
-`+hbios` — configuration file `lib/config/hbios.cfg`.
+Config: **`lib/config/hbios.cfg`**. RomWBW **HBIOS** API target (not the same as bare `+z80` / board-specific targets).
 
-## Purpose
+## Reference card (`lib/config/hbios.cfg`)
 
-RomWBW **HBIOS** API target. Useful when the firmware is HBIOS rather than a bare board CRT.
+| Item | From `hbios.cfg` |
+|------|------------------|
+| **Target** | `+hbios` |
+| **OPTIONS defaults** | **`-mz80`**, **`-clib=sdcc_iy`**, **`-subtype=default`**, defines `__HBIOS` / `__Z80` |
+| **Classic CRT0** | `lib/hbios_crt0` (cfg note: classic not the primary story) |
+| **Classic CLIB** | `default` → `-lhbios_clib -lndos` |
+| **Newlib CLIB** | `new` / `sdcc_ix` / `sdcc_iy` → `-lhbios`, CRT **`libsrc/target/hbios/hbios_crt.asm.m4`**, includes `include/_DEVELOPMENT/common/` |
+| **sdcc lib dir** | `sdcc_ix` and `sdcc_iy` both use **`lib/clibs/sdcc_ix`** |
+| **Subtypes** | `default` → startup=0, `-Cz"+rom --warn --ihex"`; `none` → startup=256, same appmake family |
+| **Appmake** | ROM / Intel hex via **`+rom`**, not Spectrum `+zx` / Next `+zxn` |
+| **Tree** | `libsrc/target/hbios/` |
 
-## CLIB recipes (from cfg)
+Bare `zcc +hbios …` is **newlib** (`sdcc_iy`). For classic pass **`-clib=default`**.
 
-| CLIB | Role |
-|------|------|
-| `default` | Classic `-lhbios_clib` |
-| `new` | Newlib + sccz80 |
-| `sdcc_ix` / `sdcc_iy` | Newlib + zsdcc |
+## Classic vs newlib
 
-## Subtypes (from cfg)
-
-| Subtype | Notes |
-|---------|--------|
-| `default` | startup=0, ROM/ihex |
-| `none` | startup=256 |
+| | Classic | Newlib |
+|--|---------|--------|
+| Select | `-clib=default` | default OPTIONS, or `-clib=new` / `sdcc_ix` / `sdcc_iy` |
+| Headers | classic `include/` path via classic clib | `include/_DEVELOPMENT/common/` |
+| Link | `-lhbios_clib` | `-lhbios` |
 
 ## Example
 
 ```text
 zcc +hbios -clib=sdcc_iy -vn hi.c -o hi -create-app
+zcc +hbios -clib=default -vn hi.c -o hi -create-app
 ```
-
-## Tree paths
-
-- `lib/config/hbios.cfg`
-- `libsrc/target/hbios/`
 
 ## Always verify
 
@@ -40,11 +41,10 @@ zcc +hbios -clib=sdcc_iy -vn hi.c -o hi -create-app
 zcc +hbios -h
 ```
 
-That prints the **current** `-clib` and `-subtype` lists for this install.
-
 ## Related
 
 - [Platform](Platform) index
 - [Newlib overview](Newlib-Overview)
+- [Platform — SCZ180](Platform---SCZ180) / [YAZ180](Platform---YAZ180) (other Z180/HBIOS-family boards; **separate** cfgs)
 - [Getting started](Getting-Started)
 - [Tool — zcc](Tool---zcc)

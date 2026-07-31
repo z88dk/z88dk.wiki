@@ -16,23 +16,23 @@ For a longer historical intro, see [Introduction](Introduction). This page is th
 
 ## Targets with newlib CLIB (this tree)
 
-These `lib/config/<name>.cfg` files define `__Z88DK_NEWLIB` recipes (verified by search):
+These `lib/config/<name>.cfg` files define `__Z88DK_NEWLIB` recipes. **Each target has its own cfg** — do not share subtypes or default CLIBs across rows. Platform pages now carry a **reference card** (CRT, CLIB, subtypes, tree paths).
 
-| Target | Typical `zcc` | Notes |
-|--------|---------------|--------|
-| `cpm` | `+cpm -clib=new` or `sdcc_iy` | Host CP/M filesystem via newlib CRT |
-| `zx` | `+zx -clib=new` / `sdcc_*` | Spectrum newlib CRT |
-| `zxn` | `+zxn -clib=…` | Spectrum Next |
-| `sms` | `+sms -clib=…` | Master System |
-| `rc2014` | `+rc2014 -clib=new` / `sdcc_*` | Subtypes: acia, sio, uart, cpm, basic, 8085 variants |
-| `yaz180` | `+yaz180 -clib=…` | Subtypes: rom, app, cpm |
-| `scz180` | `+scz180 -clib=…` | SCZ180 board family |
-| `hbios` | `+hbios -clib=…` | RomWBW HBIOS |
-| `z80` | `+z80 -clib=…` | Bare / embedded style |
-| `z180` | `+z180 -clib=…` | Bare Z180 |
-| `embedded` | `+embedded -clib=…` | Embedded recipe |
+| Target | Config | Default OPTIONS (approx.) | Select newlib | Platform page |
+|--------|--------|---------------------------|---------------|---------------|
+| `cpm` | `cpm.cfg` | classic `default` | **`-clib=new` / `sdcc_*`** (not subtype) | [CP/M](Platform---CPM) |
+| `zx` | `zx.cfg` | classic `default` | `-clib=new` / `sdcc_*` | [ZX Spectrum](Platform---Sinclair-ZX-Spectrum) |
+| `zxn` | `zxn.cfg` | **newlib `sdcc_iy`**, `-mz80n` | bare `+zxn` or `-clib=new` / `sdcc_*` | [ZXN flags](Platform---ZX-Spectrum-Next-zxn) |
+| `sms` | `sms.cfg` | classic `default` | `-clib=new` / `sdcc_*` | [SMS](Platform---SMS) |
+| `rc2014` | `rc2014.cfg` | **newlib `sdcc_iy`**, subtype `basic` | bare `+rc2014` or `-clib=new` / `sdcc_*` | [RC2014](Platform---RC2014) |
+| `yaz180` | `yaz180.cfg` | **newlib `sdcc_iy`**, subtype `app` | bare or `-clib=new` / `sdcc_*` | [YAZ180](Platform---YAZ180) |
+| `scz180` | `scz180.cfg` | **newlib `sdcc_iy`**, subtype `hbios` | bare or `-clib=new` / `sdcc_*` | [SCZ180](Platform---SCZ180) |
+| `hbios` | `hbios.cfg` | **newlib `sdcc_iy`** | bare or `-clib=new` / `sdcc_*` | [HBIOS](Platform---HBIOS) |
+| `z80` | `z80.cfg` | **newlib `sdcc_iy`** | bare or `-clib=new` / `sdcc_*` | [Z80 embedded](Platform---Z80-Embedded) |
+| `z180` | `z180.cfg` | **newlib `sdcc_iy`** | bare or `-clib=new` / `sdcc_*` | [Z180](Platform---Z180) |
+| `embedded` | `embedded.cfg` | classic `default` | `-clib=new` / `sdcc_*` | [Z80 embedded](Platform---Z80-Embedded) |
 
-Platform pages: [RC2014](Platform---RC2014), [YAZ180](Platform---YAZ180), [SCZ180](Platform---SCZ180), [HBIOS](Platform---HBIOS), [Z180](Platform---Z180), [Z80 embedded](Platform---Z80-Embedded).
+**`+zx` vs `+zxn`**, **`+cpm` vs board `cpm` subtypes**, and **`+z80` vs `+embedded`** are different configs — open the platform reference card for that target only.
 
 ## Compilers
 

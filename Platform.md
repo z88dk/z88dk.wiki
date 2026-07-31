@@ -29,16 +29,16 @@ These targets define `__Z88DK_NEWLIB` recipes. Prefer the dedicated pages when p
 
 | Target | Page |
 |--------|------|
-| `+cpm` | [Platform — CPM](Platform---CPM) |
-| `+rc2014` | [Platform — RC2014](Platform---RC2014) |
-| `+yaz180` | [Platform — YAZ180](Platform---YAZ180) |
-| `+scz180` | [Platform — SCZ180](Platform---SCZ180) |
-| `+hbios` | [Platform — HBIOS](Platform---HBIOS) |
-| `+z180` | [Platform — Z180](Platform---Z180) |
-| `+z80` / `+embedded` | [Platform — Z80 embedded](Platform---Z80-Embedded) |
+| `+cpm` | [Platform — CPM](Platform---CPM) — classic default; newlib via **`-clib=new`/`sdcc_*`**; many disc **subtypes** |
+| `+rc2014` | [Platform — RC2014](Platform---RC2014) — **`rc2014.cfg`**, default newlib `sdcc_iy` |
+| `+yaz180` | [Platform — YAZ180](Platform---YAZ180) — **`yaz180.cfg`** (not `+z180`) |
+| `+scz180` | [Platform — SCZ180](Platform---SCZ180) — **`scz180.cfg`** |
+| `+hbios` | [Platform — HBIOS](Platform---HBIOS) — **`hbios.cfg`**, RomWBW |
+| `+z180` | [Platform — Z180](Platform---Z180) — bare embedded Z180 |
+| `+z80` / `+embedded` | [Platform — Z80 embedded](Platform---Z80-Embedded) — **two** cfgs |
 | `+zx` | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) — **`zx.cfg`**, classic default |
 | `+zxn` | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) — **`zxn.cfg`**, newlib default (not `+zx`) |
-| `+sms` | [Platform — SMS](Platform---SMS) |
+| `+sms` | [Platform — SMS](Platform---SMS) — classic default; newlib optional |
 
 Always confirm flags with:
 

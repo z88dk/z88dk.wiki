@@ -2,6 +2,34 @@
 
 ![](images/platform/sms.jpg)
 
+# Platform — SMS / Game Gear (`+sms`)
+
+Config: **`lib/config/sms.cfg`**. Master System (and Game Gear subtype) — **not** `+zx` / `+zxn`.
+
+## Reference card (`lib/config/sms.cfg`)
+
+| Item | From `sms.cfg` |
+|------|----------------|
+| **Target** | `+sms` |
+| **OPTIONS defaults** | **`-clib=default`**, **`-subtype=default`**, defines `__SMS` / `__Z80` |
+| **Classic CRT0** | `lib/target/sms/classic/sms_crt0` |
+| **Classic CLIB** | `default` → `-lsms_clib -lndos`, include `include/arch/sms` |
+| **Newlib CLIB** | `new` / `sdcc_ix` / `sdcc_iy` → `-lsms`, CRT **`libsrc/newlib/target/sms/sms_crt.asm.m4`** |
+| **sdcc lib dir** | **`lib/clibs/sdcc_ix`** for both sdcc models |
+| **Subtypes** | **`default`** → `-Cz+sms`; **`gamegear`** → `-Cz+sms -Cz-e -Cz.gg` + `__GAMEGEAR__`; `none` |
+| **Tree** | classic `libsrc/target/sms/`; newlib `libsrc/newlib/target/sms/` |
+
+Bare `zcc +sms …` is **classic**. Newlib: **`-clib=new`** or **`sdcc_iy`**.
+
+## Classic vs newlib
+
+| | Classic | Newlib |
+|--|---------|--------|
+| Select | default OPTIONS / `-clib=default` | `-clib=new` / `sdcc_ix` / `sdcc_iy` |
+| Link | `-lsms_clib` | `-lsms` |
+| CRT | classic `sms_crt0` | `sms_crt.asm.m4` |
+| Notes | Mature console/graphics path | CLIBs exist; **minimal `printf` may fail** (`_stdout`) — see smoke table below |
+
 ## Verified capabilities (changelog / smoke)
 
 | Claim | Source | This tree |

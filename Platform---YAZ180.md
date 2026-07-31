@@ -1,40 +1,37 @@
 <!-- draft:verified -->
 
-# Platform — YAZ180
+# Platform — YAZ180 (`+yaz180`)
 
-`+yaz180` — configuration file `lib/config/yaz180.cfg`.
+Config: **`lib/config/yaz180.cfg`**. YAZ180 (Z180) board — **separate** from `+scz180`, bare `+z180`, and `+hbios`.
 
-## Purpose
+## Reference card (`lib/config/yaz180.cfg`)
 
-YAZ180 (Z180) board target with classic default CLIB and newlib recipes.
+| Item | From `yaz180.cfg` |
+|------|-------------------|
+| **Target** | `+yaz180` |
+| **OPTIONS defaults** | **`-mz180`**, **`-clib=sdcc_iy`**, **`-subtype=app`**, defines `__YAZ180` / `__Z180` |
+| **Classic CRT0** | `lib/yaz180_crt0` |
+| **Classic CLIB** | `default` → `-lyaz180_clib -lndos` |
+| **Newlib CLIB** | `new` / `sdcc_ix` / `sdcc_iy` → `-lyaz180`, CRT **`libsrc/target/yaz180/yaz180_crt.asm.m4`** |
+| **sdcc lib dir** | **`lib/clibs/sdcc_ix`** for both sdcc models |
+| **Subtypes** | `rom` (startup=0, code-fence in appmake), **`app`** (16, **default**), `cpm` (64), `none` (256); **`+rom`** / ihex |
+| **Tree** | `libsrc/target/yaz180/` |
 
-## CLIB recipes (from cfg)
+Bare `zcc +yaz180 …` is **newlib** + **subtype=app**. Classic: **`-clib=default`**.
 
-| CLIB | Role |
-|------|------|
-| `default` | Classic `-lyaz180_clib` |
-| `new` | Newlib + sccz80 |
-| `sdcc_ix` / `sdcc_iy` | Newlib + zsdcc |
+## Classic vs newlib
 
-## Subtypes (from cfg)
-
-| Subtype | Notes |
-|---------|--------|
-| `rom` | startup=0, ROM fence options in appmake line |
-| `app` | startup=16 |
-| `cpm` | startup=64 |
-| `none` | startup=256 |
+| | Classic | Newlib |
+|--|---------|--------|
+| Select | `-clib=default` | default OPTIONS / `-clib=new` / `sdcc_*` |
+| Link | `-lyaz180_clib` | `-lyaz180` |
 
 ## Example
 
 ```text
 zcc +yaz180 -subtype=cpm -clib=sdcc_iy -vn hi.c -o hi -create-app
+zcc +yaz180 -clib=default -vn hi.c -o hi -create-app
 ```
-
-## Tree paths
-
-- `lib/config/yaz180.cfg`
-- `libsrc/target/yaz180/`
 
 ## Always verify
 
@@ -42,11 +39,7 @@ zcc +yaz180 -subtype=cpm -clib=sdcc_iy -vn hi.c -o hi -create-app
 zcc +yaz180 -h
 ```
 
-That prints the **current** `-clib` and `-subtype` lists for this install.
-
 ## Related
 
-- [Platform](Platform) index
-- [Newlib overview](Newlib-Overview)
-- [Getting started](Getting-Started)
-- [Tool — zcc](Tool---zcc)
+- [SCZ180](Platform---SCZ180) · [HBIOS](Platform---HBIOS) · [Z180](Platform---Z180)
+- [Newlib overview](Newlib-Overview) · [Platform](Platform) · [Tool — zcc](Tool---zcc)

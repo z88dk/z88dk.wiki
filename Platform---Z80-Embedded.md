@@ -1,61 +1,68 @@
 <!-- draft:verified -->
 
-# Platform — Z80 embedded
+# Platform — Z80 embedded (`+z80` / `+embedded`)
 
-`+z80` — configuration file `lib/config/z80.cfg`.
+Two **separate** config files, both aimed at bare / custom boards (no full classic machine port):
 
-## Purpose
+| Target | Config |
+|--------|--------|
+| **`+z80`** | **`lib/config/z80.cfg`** |
+| **`+embedded`** | **`lib/config/embedded.cfg`** |
 
-Bare **Z80** and **embedded** recipes for machines without a full classic platform port. No host filesystem by default.
+Do not mix them with `+zx`, `+zxn`, or `+cpm`. Newlib CRT for both newlib recipes lives under **`libsrc/newlib/target/z80/`** (embedded reuses the z80 newlib CRT path in this tree).
 
-Use `+z80` or `+embedded`. Both expose newlib CLIB lines; `+z80` also has classic CPU variants (8080/8085/Rabbit/kc160) in its cfg.
+## Reference card — `+z80` (`lib/config/z80.cfg`)
 
-## `+z80` CLIB highlights (from cfg)
+| Item | From `z80.cfg` |
+|------|----------------|
+| **OPTIONS defaults** | **`-clib=sdcc_iy`**, **`-subtype=default`**, define `__EMBEDDED_Z80` |
+| **Classic CRT0** | `lib/target/z80/classic/z80_crt0` |
+| **Classic CLIB** | `classic` → `-lz80_clib -lndos`; also `ixiy`, `8080`, `8085`, `r2ka`, `r4k`, `kc160` |
+| **Newlib CLIB** | `new` / `sdcc_ix` / `sdcc_iy` → `-lz80`, CRT **`libsrc/newlib/target/z80/z80_crt.asm.m4`** |
+| **sdcc lib dir** | **`lib/clibs/sdcc_ix`** for both sdcc models |
+| **Subtypes** | `none`; **`default`** → `-Cz+rom` |
 
-| CLIB | Role |
-|------|------|
-| `classic` | `-lz80_clib` |
-| `ixiy` | IX/IY swapped classic |
-| `8080` / `8085` | Classic 8080/8085 |
-| `r2ka` / `r4k` / `kc160` | Classic alternate CPUs |
-| `new` / `sdcc_ix` / `sdcc_iy` | Newlib |
+Bare `zcc +z80 …` is **newlib**. Classic Z80: **`-clib=classic`**. Classic 8085: **`-clib=8085`**.
 
-## `+embedded` CLIB (from cfg)
+## Reference card — `+embedded` (`lib/config/embedded.cfg`)
 
-| CLIB | Role |
-|------|------|
-| `default` | Classic embedded clib |
-| `new` / `sdcc_ix` / `sdcc_iy` | Newlib (shares z80 newlib CRT path in this tree) |
+| Item | From `embedded.cfg` |
+|------|---------------------|
+| **OPTIONS defaults** | **`-clib=default`**, **`-subtype=default`**, defines `__EMBEDDED` / `__EMBEDDED_Z80` / `__Z80` |
+| **Classic CRT0** | `lib/target/embedded/classic/embedded_crt0` |
+| **Classic CLIB** | `default` → `-lembedded_clib -lndos` |
+| **Newlib CLIB** | `new` / `sdcc_ix` / `sdcc_iy` → **`-lz80`** + same **`z80_crt.asm.m4`** as `+z80` newlib |
+| **Subtypes** | `none`; **`default`** → `-Cz+rom` |
 
-## Subtypes
+Bare `zcc +embedded …` is **classic default**. Newlib: pass **`-clib=new`** or **`sdcc_iy`**.
 
-Both use `none` / `default` with ROM-oriented appmake on default.
+## Classic vs newlib (both targets)
+
+| | Classic | Newlib |
+|--|---------|--------|
+| `+z80` select | `-clib=classic` (or CPU-specific classic clib) | default OPTIONS / `-clib=new` / `sdcc_*` |
+| `+embedded` select | default OPTIONS / `-clib=default` | `-clib=new` / `sdcc_*` |
+| Headers | `include/` | `include/_DEVELOPMENT/common/` |
+| Host FS | none by default | none by default (wire drivers / FatFs yourself) |
 
 ## Example
 
 ```text
 zcc +z80 -clib=new -vn hi.c -o hi
+zcc +z80 -clib=classic -vn hi.c -o hi
 zcc +embedded -clib=sdcc_iy -vn hi.c -o hi
+zcc +embedded -vn hi.c -o hi
 ```
 
 Also see [NewLib--Platform--Embedded](NewLib--Platform--Embedded).
-
-## Tree paths
-
-- `lib/config/z80.cfg`, `lib/config/embedded.cfg`
-- Newlib: `libsrc/newlib/target/z80/`
 
 ## Always verify
 
 ```text
 zcc +z80 -h
+zcc +embedded -h
 ```
-
-That prints the **current** `-clib` and `-subtype` lists for this install.
 
 ## Related
 
-- [Platform](Platform) index
-- [Newlib overview](Newlib-Overview)
-- [Getting started](Getting-Started)
-- [Tool — zcc](Tool---zcc)
+- [Z180](Platform---Z180) · [Newlib overview](Newlib-Overview) · [Platform](Platform) · [Tool — zcc](Tool---zcc)
