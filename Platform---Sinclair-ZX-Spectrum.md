@@ -1,14 +1,43 @@
-<!-- draft:imported -->
+<!-- draft:verified -->
 
-#  ZX Spectrum  Platform
+# ZX Spectrum Platform
 
 ![](images/platform/spectrum.jpg)
 
+Config: `lib/config/zx.cfg`. Target: **`+zx`**. Related: [Timex TS2068](Platform---Timex-TS2068) (`+ts2068`), [Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) (`+zxn`). Confirm flags with `zcc +zx -h`.
+
 ## Hardware
 
-* Z80 @ 3.54Mhz
+* Z80 @ 3.54 MHz
 * 48/128k RAM
 * AY-3-891x (128k models only)
+
+## Classic and newlib
+
+| World | How | Notes |
+|-------|-----|--------|
+| **Classic** (default) | `-clib=default` (or omit) | Main Spectrum port; examples below |
+| Classic ANSI | `-clib=ansi` | VT100-style driver |
+| Classic no clib | `-clib=noclib` | No default C library |
+| **Newlib** | `-clib=new`, `sdcc_ix`, or `sdcc_iy` | CRT under `libsrc/newlib/target/zx/`; headers under `include/_DEVELOPMENT/common/` |
+
+Classic apps that only need the console (no disk) should link **`-lndos`** (no-DOS stubs). Without `-lndos` or a real filesystem library (`-lesxdos`, `-lp3`, `-lzxmdv`, …), a simple `printf` program can fail to link (`writebyte` undefined). Prefer **one** disk backend, not ndos plus esxdos together unless you know the link order.
+
+### Subtypes (classic / shared appmake)
+
+From `zx.cfg` (see also `zcc +zx -h`):
+
+| Subtype | Role |
+|---------|------|
+| `default` | `.tap` via `+zx` |
+| `wav` / `turbo` | Audio cassette images |
+| `rom` / `if2` | 16K ROM / Interface 2 style |
+| `sna` | Snapshot |
+| `bin` | Raw binary packaging |
+| `plus3` | Bootable +3 disc |
+| `dot` / `dotx` | esxDOS DOT commands |
+| `zxvgs` | ZXVGS packaging |
+| `none` | No appmake subtype |
 
 ## Classic library support (`+zx`)
 
@@ -23,7 +52,7 @@
     * [x] Inverse attribute
     * [x] Bold attribute
     * [x] Underline attribute
-* [ ] Lores graphics
+* [x] Lores graphics (optional colour lores via `<zxlowgfx.h>` / related)
 * [x] Hires graphics
 * [x] PSG sound
     * [ ] ETracker (SAA tracker)
@@ -34,10 +63,10 @@
 * [x] One bit sound
 * [x] Inkey driver
 * [x] Hardware joystick
-* [x] File I/O
+* [x] File I/O (with `-lesxdos`, `-lp3`, `-lzxmdv`, Basic driver, … — not ndos alone)
 * [x] Far heap
 * [x] Interrupts
-* [x] RS232
+* [x] RS232 (selected rs232*.lib at link)
 
 ## Additional libraries
 
@@ -52,7 +81,11 @@
 
     zcc +zx -lndos -create-app adv_a.c
 
-A .tap file will be produced suitable for use in emulator.
+A `.tap` file is produced (suitable for emulators). **`-lndos` is important** for classic builds without a real disk library.
+
+Newlib example (zsdcc, preferred iy model when using zsdcc):
+
+    zcc +zx -clib=sdcc_iy -create-app prog.c
 
 ## Audio file generation
 
@@ -187,7 +220,7 @@ The ANSI driver provides a VT100 emulation, accepting escape codes that are comp
 
 The conio.h variant provided by z88dk is tightly interconnected to this driver and provides useful extra features like cursor positioning and detection of the current txt resolution.
 
-The number of columns used by the ansi driver can be configured at completive using the option `-pragma-define:ansicolumns=XX`, where XX is one the following values:
+The number of columns used by the ansi driver can be configured at compile time using the option `-pragma-define:ansicolumns=XX`, where XX is one the following values:
 
      24, 28, 32, 36, 40, 42, 51, 64, 80, 85, 128, ROM24, ROM28, ROM32 and ROM36.
 
@@ -201,9 +234,9 @@ You can switch to using the ROM font by specifying the following options to the 
 
 ## Math Libraries
 
-The ROM calculator is supported by use of the `-lmzx` library. A more compact version of the library is available with `-lmzx_tiny` however this version lacks support for conversion to and from `long` variable types and parsing of scientific notation.
+The ROM calculator is supported by use of the `-lmzx` library (also selected via the target’s native math flags in `zx.cfg`: `Z88MATHLIB mzx`). A more compact version is available with `-lmzx_tiny`; that version lacks conversion to/from `long` and parsing of scientific notation.
 
-It should be noted that the ZX Maths libraries are of a lower precision than both genmath (`-lm`) and math48 (`-lmath48`) and are also less performant. As a trade off, the amount of memory used is much reduced.
+ZX ROM maths libraries use lower precision than genmath (`-lm`) and math48 (`-lmath48`) and are typically slower; they save memory. For IEEE single / half adjuncts see [Classic Maths Libraries](Classic--Maths-Libraries) (`--math32`, `--math16`, …).
 
 ## Generic File I/O
 
@@ -309,6 +342,15 @@ An advanced feature can glue together binary blocks to get a ready made package;
 	z88dk-appmake +zx -b program.bin --org 32752 --screen screen.scr --fast --extreme -o program.tap
 
 The screen can be passed in 'tap' or 'tzx' format too.
+
+# Related wiki
+
+* [Getting started](Getting-Started)
+* [Tool — zcc](Tool---zcc) · [Tool — appmake](Tool---appmake)
+* [Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) (`+zxn`)
+* [Timex TS2068](Platform---Timex-TS2068)
+* Newlib Spectrum guide in-tree: [`doc/ZXSpectrumZSDCCnewlib_GettingStartedGuide.md`](https://github.com/z88dk/z88dk/blob/master/doc/ZXSpectrumZSDCCnewlib_GettingStartedGuide.md)
+* Spectrum tutorials: [`doc/target/zx/`](https://github.com/z88dk/z88dk/tree/master/doc/target/zx)
 
 # Links
 

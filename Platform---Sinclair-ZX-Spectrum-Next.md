@@ -1,14 +1,16 @@
-<!-- draft:imported -->
+<!-- draft:verified -->
 
-**This page describes the ZX Next as used under the classic library. Most documentation on other sites is written for newlib. However, the classic library provides more out-of-the-box functionality and as such should be the first choice if you aim to create software that can be ported to many machines and should be considered for projects that only target the ZX Next.**
+**Classic library page for the ZX Spectrum Next (`+zxn`).** Much third-party documentation assumes **newlib**. Classic remains strong for multi-machine portability and out-of-the-box consoles, graphics, and trackers. For flags and newlib defaults, also see [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) and `zcc +zxn -h`.
+
+Config: `lib/config/zxn.cfg` (default **`-mz80n -clib=sdcc_iy`** — that is the **newlib** path). For the recipes on this page, pass **`-clib=classic`** explicitly.
 
 # Hardware summary
 
-* Z80n @ 3.54, 7, 14, 28Mhz
-* 1,2 Mb RAM
-* Audio: AY-3-8192 x3
+* Z80n @ 3.54, 7, 14, 28 MHz
+* 1–2 MB RAM (model dependent)
+* Audio: AY-3-8912 ×3
 
-## Classic library support (+zxn)
+## Classic library support (`+zxn -clib=classic`)
 
 * [x] Native console output
 * [x] Native console input
@@ -32,46 +34,66 @@
 * [x] One bit sound
 * [x] Inkey driver
 * [x] Hardware joystick
-* [x] File I/O
+* [x] File I/O (typically `-lesxdos` for esxDOS-style APIs)
 * [x] Interrupts
 * [ ] RS232
 
-The classic `+zxn` port is based on a merge of the `+zx` and `+ts2068` ports with some extensions to support the new hardware. It's still under development and more features will be added.
+The classic `+zxn` port merges ideas from `+zx` and `+ts2068` with Next-specific modes (layer 2, tilemap, etc.). Development continues.
 
 # Compilation (RAM programs)
 
-    zcc +zxn program.c -clib=classic -lndos -create-app -subtype=nex
+```text
+zcc +zxn -clib=classic -lndos -create-app -subtype=nex program.c
+```
 
-A .nex file will be created suitable for loading on the real hardware or in an emulator.
+A `.nex` file is created for real hardware or emulators.
+
+Other useful **subtypes** (from `zxn.cfg`): `default` / `zxn` / `tap`, `sna`, `snx`, `bin`, and DOT variants (`dot`, `dot-n`, `dotx`, `dotx-n`, `dotn`, `dotn-n`). Prefer `zcc +zxn -h` for the live list.
 
 # Compilation (DOT commands)
 
-    zcc +zxn program.c -clib=classic -lndos -create-app -subtype=dot -o program
+```text
+zcc +zxn -clib=classic -lndos -create-app -subtype=dot -o program program.c
+```
 
-The file PROGRAM will be created which is a dot command suitable for launching from the Command Line in NextOS. DOT commands are limited to 8k in size. For DOT commands it's recommended to use the ROM printer which can be enabled with the option `-pragma-redirect:fputc_cons=fputc_cons_rom_rst`
+Produces a DOT command for the NextOS command line. DOT images are size-limited (historically ~8k for basic DOT). For DOT commands the ROM printer is often useful:
+
+```text
+-pragma-redirect:fputc_cons=fputc_cons_rom_rst
+```
+
+# Newlib note
+
+Without `-clib=classic`, **`+zxn` defaults to newlib + zsdcc (`sdcc_iy`)**. Example:
+
+```text
+zcc +zxn -subtype=nex -create-app prog.c
+```
+
+Newlib CRT: `libsrc/newlib/target/zxn/`. See [Newlib overview](Newlib-Overview) and [Compilers](Compilers).
 
 # File IO
 
-File operations are available via `<stdio.h>` (so `fopen()` and friends) and `<fcntl.h>` (so `open()`) by linking with the `-lesxdos` library.
+With classic, file operations via `<stdio.h>` / `<fcntl.h>` typically need **`-lesxdos`** (not only `-lndos`). Newlib file I/O follows the CRT and optional third-party packages.
 
 # Generic console screen modes
 
-The generic console supports switching between the following screen modes:
+The generic console supports switching between:
 
-* Mode 0 = Standard ZX Screen mode (256x192)
-* Mode 1 = Uses Time Screen 1 (256x192)
-* Mode 2 = Timex High colour screen (256x192)
-* Mode 6 = Timex Hires screen (512x192)
-* Mode 64 = Tilemap mode 40x32
-* Mode 65 = Tilemap mode 40x32 (no attributes)
-* Mode 66 = Tilemap mode 80x32
-* Mode 67 = Tilemap mode 80x32 (no attributes)
-* Mode 128 = Layer2 256x192 8bpp
+* Mode 0 = Standard ZX screen (256×192)
+* Mode 1 = Timex screen 1 (256×192)
+* Mode 2 = Timex high colour (256×192)
+* Mode 6 = Timex hires (512×192)
+* Mode 64 = Tilemap 40×32
+* Mode 65 = Tilemap 40×32 (no attributes)
+* Mode 66 = Tilemap 80×32
+* Mode 67 = Tilemap 80×32 (no attributes)
+* Mode 128 = Layer2 256×192 8 bpp
 
-The colours for the hires Timex mode can modified by OR (|) the following values with the mode value:
+Colours for Timex hires can be modified by OR-ing the mode value:
 
 | Value | Colour |
-|-|-|
+|-------|--------|
 | 0x00 | Black on white |
 | 0x08 | Blue on yellow |
 | 0x10 | Red on cyan |
@@ -82,20 +104,25 @@ The colours for the hires Timex mode can modified by OR (|) the following values
 
 ## Tilemap mode
 
-z88dk supports the Next tilemap screen mode. When using this screen mode the entire display is taken over and the following tilemap addresses are used: Tile definitions = $4c00, tilemap = $6c00. On startup, the palette is redefined to support the screen colour defined in `<conio.h>`.
+When the tilemap is active the display is taken over. Default addresses used by the classic driver: tile definitions `$4c00`, tilemap `$6c00`. On startup the palette is set up for colours from `<conio.h>`.
 
-When the tilemap is configured with attributes (i.e mode 64, 66) then changing the ink colour, for example using  `textcolor()` will result in the character being printed in that colour.
+With attribute tilemap modes (64, 66), `textcolor()` and related calls affect printed characters.
 
-When using the `IOCTL_GENCON_SET_FONT32` and `IOCTL_GENCON_SET_UDGS` ioctl values, the 8x8 characters are copied to the tile definitions in monochrome using colour indices of 0 for background and `CLIB_TILES_PALETTE_SET_INDEX` (default value 1) as set pixels.
-
-The console driver supports your application changing the addresses for the tile definitions and tilemaps.
+`IOCTL_GENCON_SET_FONT32` and `IOCTL_GENCON_SET_UDGS` copy 8×8 glyphs into tile definitions (background index 0, foreground `CLIB_TILES_PALETTE_SET_INDEX`, default 1). The driver can use alternate tilemap addresses if reconfigured.
 
 ## Graphics
 
-The classic graphics operations are supported in all available screen modes. In tilemap mode you must call `zxn_create_tilemap_graphics()` from `<arch/zxn.h>` to setup the lores graphics set prior to plotting anything.
+Classic graphics operations work across the modes above. In tilemap mode call `zxn_create_tilemap_graphics()` from `<arch/zxn.h>` before plotting.
 
-It's possible to draw on level2 graphics whilst printing text on one of the ULA screens. The function `zxn_set_graphics_mode()` in `<arch/zxn.h>` can be used to select an alternate graphics mode. Note, unlike the ioctl method of changing modes the graphics screen isn't automatically cleared - use `clg()` for that.
+You can draw on layer 2 while printing text on a ULA screen via `zxn_set_graphics_mode()` in `<arch/zxn.h>`. Unlike the ioctl mode switch, that path does not clear the graphics screen automatically — use `clg()`.
 
 ### Sprites
 
-`<arch/zxn/sprites.h>` provides a wrapper around the sprite hardware. An example of using sprites is provided as an [example](https://github.com/z88dk/z88dk/tree/master/examples/zxn/classic/level2_sprites).
+`<arch/zxn/sprites.h>` wraps Next sprite hardware. Example: [examples/zxn/classic/level2_sprites](https://github.com/z88dk/z88dk/tree/master/examples/zxn/classic/level2_sprites).
+
+# Related
+
+* [Platform — ZX Spectrum Next (zxn) flags](Platform---ZX-Spectrum-Next-zxn)
+* [Platform — ZX Spectrum](Platform---Sinclair-ZX-Spectrum)
+* [Platform — Timex TS2068](Platform---Timex-TS2068)
+* [Tool — zcc](Tool---zcc) · [Tool — appmake](Tool---appmake)

@@ -2,50 +2,73 @@
 
 # Platform — ZX Spectrum Next (`+zxn`)
 
-## Classic and newlib
+Config: **`lib/config/zxn.cfg`**. This page is the **flag-oriented** summary. Narrative, gencon modes, and classic graphics: [Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next).
 
-`lib/config/zxn.cfg` provides:
+## Defaults (important)
 
-| CLIB | World |
-|------|--------|
-| `classic` | classic + z80n CRT0 |
-| `new` / `sdcc_ix` / `sdcc_iy` | newlib |
+From `zxn.cfg` **OPTIONS**:
 
-Appmake: `-Cz+zxn`. Arkos on +zxn noted in changelog v2.3. Prefer this page + `zcc +zxn -h` for flags; [Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) for narrative.
+| Option | Default |
+|--------|---------|
+| CPU | **`-mz80n`** |
+| CLIB | **`sdcc_iy`** (newlib + zsdcc, reserve IY) |
+| SUBTYPE | **`default`** → appmake `+zxn` |
 
-`+zxn` — configuration file `lib/config/zxn.cfg`.
+So a bare `zcc +zxn …` build is **newlib**, not classic. For classic Next work pass **`-clib=classic`**.
 
-## Purpose
+## CLIB choices
 
-**`+zxn`** is the Spectrum Next target name in `lib/config/zxn.cfg`.
+| CLIB | World | Compiler |
+|------|--------|----------|
+| `classic` | classic (`zxn_clib`, z80n crt0) | sccz80 (default for that clib) |
+| `new` | newlib | sccz80 |
+| `sdcc_ix` | newlib | zsdcc |
+| `sdcc_iy` | newlib | zsdcc + `--reserve-regs-iy` (**cfg default**) |
 
-There is also a historical / narrative page: [Platform — Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next). Prefer **cfg + this page** for compile flags; use the Sinclair page for machine background if it still matches.
+Library product path for both sdcc models is typically under `lib/clibs/sdcc_ix/` (same pattern as other newlib targets).
 
-## What to do first
+## Subtypes
+
+| Subtype | Role |
+|---------|------|
+| `default` / `zxn` / `tap` | Next packaging via `+zxn` (tap-oriented paths as configured) |
+| `bin` | Binary packaging |
+| `sna` / `snx` | Snapshots |
+| `nex` | `.nex` for NextOS / emulators |
+| `dot` / `dotx` | esxDOS DOT (`startupoffset` 0x100 / 0x200) |
+| `dot-n` / `dotx-n` / `dotn` / `dotn-n` | DOT / DOTN with NextOS defines |
+| `none` | No subtype packaging |
+
+Confirm with:
 
 ```text
 zcc +zxn -h
 ```
 
-Read the printed `-clib` and `-subtype` list for your build. Newlib recipes exist on `zxn` in this tree (cfg contains `__Z88DK_NEWLIB`).
+## Example recipes
 
-## Related
-
-- [Platform — Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) for classic Spectrum
-- [Platform — Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next)
-- Tree docs under `doc/` and Next-specific examples where present
-
-## Always verify
+Classic NEX (matches the narrative page):
 
 ```text
-zcc +zxn -h
+zcc +zxn -clib=classic -lndos -create-app -subtype=nex prog.c
 ```
 
-That prints the **current** `-clib` and `-subtype` lists for this install.
+Newlib NEX (cfg default compiler model):
+
+```text
+zcc +zxn -subtype=nex -create-app prog.c
+```
+
+DOT command (classic):
+
+```text
+zcc +zxn -clib=classic -lndos -create-app -subtype=dot -o prog prog.c
+```
 
 ## Related
 
-- [Platform](Platform) index
-- [Newlib overview](Newlib-Overview)
-- [Getting started](Getting-Started)
-- [Tool — zcc](Tool---zcc)
+* [Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) — classic features and screen modes
+* [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) — 48/128 classic `+zx`
+* [Newlib overview](Newlib-Overview) · [Compilers](Compilers)
+* [Tool — zcc](Tool---zcc) · [Tool — appmake](Tool---appmake)
+* Examples: `examples/zxn/` (classic layer2 sprites, etc.)
