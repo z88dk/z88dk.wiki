@@ -81,6 +81,7 @@ See [Headers: classic and newlib](Headers-Classic-vs-Newlib) and [Classic-Overvi
 ## Related
 
 - [Getting started](Getting-Started)
+- [Glossary](Glossary)
 - [Tool — zcc](Tool---zcc)
 - [Tool — sccz80](Tool---sccz80)
 - [Tool — 80cc](Tool---80cc)

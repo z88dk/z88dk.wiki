@@ -4,6 +4,8 @@
 
 * [Home](https://github.com/z88dk/z88dk/wiki)
 * [Installation](installation)
+* [Getting started](Getting-Started)
+* [Glossary](Glossary)
 * [Docker Usage](Docker-Usage)
 * [Snap usage](Snap-usage)
 * [Licence](license)
@@ -30,7 +32,8 @@
 
 ## New Library
 
-* [Introduction](https://github.com/z88dk/z88dk/wiki/Introduction)
+* [Newlib overview](Newlib-Overview)
+* [Introduction (newlib only)](Introduction)
 * [Library Configuration](Configuration)
   * [clib_cfg.asm](Configuration#clib_cfgasm)
   * [clib_target_cfg.asm](Configuration#clib_target_cfgasm)

@@ -158,6 +158,7 @@ See [Which C compiler?](Compilers). Short form:
 ## Related
 
 - [installation](installation)
+- [Glossary](Glossary)
 - [Compilers](Compilers)
 - [Tool — zcc](Tool---zcc)
 - [Headers: classic and newlib](Headers-Classic-vs-Newlib)

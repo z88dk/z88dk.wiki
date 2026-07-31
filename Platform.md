@@ -2,7 +2,24 @@
 
 # Platform index
 
-Pick a machine page from the table below. Compile lines use `zcc +name` where `name` matches `lib/config/<name>.cfg`.
+Compile lines use `zcc +name` where `name` matches `lib/config/<name>.cfg`. Always confirm flags with `zcc +<target> -h`.
+
+Word list for new users: [Glossary](Glossary). First compile without a real machine: [Getting started](Getting-Started) (`+cpm` / `+test`).
+
+## I have this machine (start here)
+
+| You have… | Open this page | Typical `zcc` |
+|-----------|----------------|---------------|
+| CP/M system or generic first binary | [Platform — CPM](Platform---CPM) | `+cpm` |
+| ZX Spectrum 48/128 | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | `+zx` |
+| ZX Spectrum Next | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) · narrative [Next classic](Platform---Sinclair-ZX-Spectrum-Next) | `+zxn` |
+| RC2014 / modular Z80 | [Platform — RC2014](Platform---RC2014) · external [Using Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) | `+rc2014` |
+| RomWBW / HBIOS | [Platform — HBIOS](Platform---HBIOS) | `+hbios` |
+| Amstrad CPC | [Platform — Amstrad CPC](Platform---Amstrad-CPC) | `+cpc` |
+| MSX | [Platform — MSX](Platform---MSX) | `+msx` |
+| Bare Z80 / embedded | [Platform — Z80 embedded](Platform---Z80-Embedded) | `+z80` / `+embedded` |
+
+Full classic matrix and changelog notes are **below**. Newlib-only targets are in the next section.
 
 ## Newlib platforms (this tree)
 

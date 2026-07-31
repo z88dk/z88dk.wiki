@@ -11,8 +11,8 @@
 
 | Field | Value |
 |-------|--------|
-| **HEAD** | `99ebf85` — *Wiki: default `-lndos` for classic ZX/ZXN/CPC (#3039)* |
-| Prior | `6903ba5` RC2014 Using-Z88DK; `448d081` methodology; earlier overlay/spine |
+| **HEAD** | `4ccaa29` — *Wiki: STATUS live tip after #3039 ndos doc publish* |
+| Prior | `99ebf85` classic ZX/ZXN/CPC `-lndos` docs; `6903ba5` RC2014 Using-Z88DK |
 | Publish mode | `OVERLAY_ALL=1` (every draft content page over archive base) |
 | Integrity | **295 / 295** original basenames retained; **0** missing |
 

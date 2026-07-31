@@ -14,11 +14,12 @@ You can write pure C, pure assembly, or any mix. C and asm call each other and s
 
 1. [Install](installation) — set `PATH` and `ZCCCFG`
 2. [Getting started](Getting-Started) — first `zcc` command
-3. [Which C compiler?](Compilers) — sccz80, zsdcc, 80cc, clang path
-4. [Classic overview](Classic-Overview) or [Newlib overview](Newlib-Overview)
-5. [Headers: classic and newlib](Headers-Classic-vs-Newlib)
-6. Your [platform](Platform) page
-7. [Tools map](tools) when you need a flag or utility
+3. [Glossary](Glossary) — target, CLIB, classic, newlib, appmake, …
+4. [Which C compiler?](Compilers) — sccz80, zsdcc, 80cc, clang path
+5. [Classic overview](Classic-Overview) **or** [Newlib overview](Newlib-Overview) (pick one library world)
+6. [Headers: classic and newlib](Headers-Classic-vs-Newlib)
+7. Your [platform](Platform) page (common machines listed at the top)
+8. [Tools map](tools) when you need a flag or utility
 
 ## Experienced user entry points
 
@@ -51,7 +52,8 @@ z88dk has two library worlds. Much of the standard C surface is shared, but head
 - Selected with `-clib=new`, `-clib=sdcc_ix`, or `-clib=sdcc_iy` where the target cfg defines them
 - Targets with newlib recipes in this tree include: `+cpm`, `+hbios`, `+rc2014`, `+scz180`, `+sms`, `+yaz180`, `+z80`, `+z180`, `+zx`, `+zxn`, `+embedded`
 - Headers: `include/_DEVELOPMENT/common/`
-- Start: [Newlib overview](Newlib-Overview), longer [Introduction](Introduction)
+- Start: [Newlib overview](Newlib-Overview)
+- Longer newlib intro only: [Introduction (newlib)](Introduction) — **not** an intro to classic z88dk
 - Examples: `libsrc/_DEVELOPMENT/EXAMPLES`
 
 ### File I/O (newlib / CP/M)
@@ -100,7 +102,9 @@ Numbers and recipes live under `support/benchmarks` and on [Benchmarks](Benchmar
 ## Related
 
 - [installation](installation)
-- [Configuration](Configuration)
+- [Glossary](Glossary)
+- [Getting started](Getting-Started)
+- [Configuration](Configuration) (newlib library build options — advanced)
 - [license](license)
 
 ---

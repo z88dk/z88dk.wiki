@@ -63,9 +63,10 @@ Both of these exist:
 
 ## Related
 
+- [Glossary](Glossary)
 - [Classic-Overview](Classic-Overview)
 - [Newlib overview](Newlib-Overview)
-- [Introduction](Introduction) (existing newlib intro)
+- [Introduction (newlib)](Introduction)
 - [Header-Files](Header-Files)
 - [Header-Listing](Header-Listing)
 - [Newlib File I/O and FatFs](Newlib_File_IO_and_FatFs)

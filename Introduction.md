@@ -2,7 +2,11 @@
 
 # Introduction (newlib)
 
-This is the **newlib** entry page. For the short cfg-backed map, see [Newlib overview](Newlib-Overview). For classic, see [Classic-Overview](Classic-Overview).
+**This page is only about newlib.** It is not the first page for classic users.
+
+- Classic users: [Classic-Overview](Classic-Overview) · [Getting started](Getting-Started)
+- Newlib short map: [Newlib overview](Newlib-Overview)
+- Word list: [Glossary](Glossary)
 
 ## What newlib is
 

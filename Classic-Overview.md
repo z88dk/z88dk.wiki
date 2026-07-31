@@ -2,16 +2,29 @@
 
 # Classic library overview
 
-Classic is the **default** library world for most `+` targets. Headers live under `include/`. Examples live under `examples/`.
+## Start here (new users)
+
+Classic is the **default** library world for most `+` targets.
 
 | | Classic | Newlib |
 |--|---------|--------|
 | Select | default CLIB on most targets | `-clib=new` / `sdcc_ix` / `sdcc_iy` where cfg allows |
 | Headers | `include/` | `include/_DEVELOPMENT/common/` |
+| Examples | `examples/` | `libsrc/_DEVELOPMENT/EXAMPLES` |
 | Compilers | sccz80 default; zsdcc via `-compiler=sdcc` or target recipes; objects can mix on classic | one compiler per link |
 | Maths | several libraries — [Classic Maths Libraries](Classic--Maths-Libraries), [math32](Math32), [math16](Math16) | target-dependent |
 
-**Start here:** [Getting started](Getting-Started) · [Compilers](Compilers) · [Headers: classic and newlib](Headers-Classic-vs-Newlib)
+**Do this next:**
+
+1. [Getting started](Getting-Started) — first compile
+2. [Compilers](Compilers) — sccz80 / zsdcc / 80cc
+3. [Headers: classic and newlib](Headers-Classic-vs-Newlib) — do not mix header trees
+4. Your machine page under [Platform](Platform)
+5. Words used on this wiki: [Glossary](Glossary)
+
+Classic uses sccz80 by default. To compile with zsdcc on classic, add `-compiler=sdcc`. You may link object files from both compilers in one classic program. Take care with calling conventions and floating point.
+
+**Scroll down** for the full classic library catalogue (console, sound, graphics, adt, …).
 
 ---
 
