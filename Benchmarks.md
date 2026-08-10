@@ -169,12 +169,12 @@ Useful symplectic integrators are freely available, for example the HNBody Sympl
 | Z88DK/SCCZ80_CLASSIC/MATH16| 4248 | 295,642,916 | 1 min 14 sec |
 | Z88DK/SCCZ80_CLASSIC/8085/MATH16| 4024 | 344,383,717 | 1 min 26 sec |
 | Z88DK/SCCZ80_NEW  |	__3363__	| 2,376,486,525	| 9 min 53 sec    |
-| Z88DK/SCCZ80_NEW/MATH32| 4834 | __521,067,955__ | __2 min 10 sec__ |
+| Z88DK/SCCZ80_NEW/MATH32| 4827 | __790,641,371__ | __3 min 18 sec__ |
 | Z88DK/SCCZ80_NEW/MATH16| 3431 | 295,697,456 | 1 min 14 sec |
 | Z88DK/SDCC_CLASSIC|   5246	| 2,253,709,929	| 9 min 23 sec    |
 | Z88DK/SDCC_CLASSIC/MATH32| 6597 | 843,047,242 | 3 min 31 sec |
 | Z88DK/SDCC_NEW    |   4332	| 2,247,889,896	| 9 min 22 sec    |
-| Z88DK/SDCC_NEW/MATH32| 6208 | 761,726,416 | 3 min 10 sec |
+| Z88DK/SDCC_NEW/MATH32| 6221 | 979,455,792 | 4 min  5 sec |
 
 Notes:
 
@@ -262,7 +262,7 @@ Floating point performance depends strongly on the number of mantissa bits in th
 | Z88DK/80CC_CLASSIC/8085/MBF32| 32 | 24 | 9670 | 561,486,320 | 140.3716 sec | 7.1240 |
 | Z88DK/SCCZ80_CLASSIC/MATH32| 32 | 24 | 9811 | 362,151,861 | 90.5380 sec | 11.0451 |
 | Z88DK/SCCZ80_CLASSIC/8085/MATH32| 32 | 24 | 11644 | 764,716,694 | 191.1792 sec | 5.2307 |
-| Z88DK/SCCZ80/MATH32| 32 | 24 | 9034 | __268,628,518__ | __67.1571 sec__ | __14.8905__ |
+| Z88DK/SCCZ80/MATH32| 32 | 24 | 8980 | __362,118,261__ | __90.5296 sec__ | __11.0461__ |
 | Z88DK/SDCC_CLASSIC  | 32(48) | 24(40) | 7588 | 920,781,972 | 230.1954 sec | 4.3441 |
 | Z88DK/SDCC_CLASSIC/MATH32| 32 | 24 | 10592 | 369,951,886 | 92.4880 sec | 10.8122 |
 | Z88DK/SDCC_NEW      | 32(48) | 24(40) | 6221 | 914,412,771 | 228.6031 sec | 4.3743 |
