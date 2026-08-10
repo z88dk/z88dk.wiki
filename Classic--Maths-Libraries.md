@@ -175,7 +175,7 @@ z88dk-ticks n-body.bin -x n-body.map -start TIMER_START -end TIMER_STOP -counter
 
 For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. Use `--math-mbf32` instead of `--math32` when measuring MBF32. For 80cc, add `-compiler=80cc` (and `-clib=8085` where labelled).
 
-In the tables below, rows marked **(Aug 2026)** or **(Jul 2026)** were remeasured with that TIMER method (math32/math16 classic rows: Aug 10, 2026). Other library rows are historical figures retained from earlier wiki revisions (some originally taken under a printf-inclusive compile) and are kept for cross-library context.
+In the tables below, rows marked **(Aug 2026)** or **(Jul 2026)** were remeasured with that TIMER method (math32/math16 classic rows: Aug 10, 2026; zsdcc **4.5.0 #15242** on remeasured zsdcc rows). Other library rows are historical figures retained from earlier wiki revisions (some originally taken under a printf-inclusive compile) and are kept for cross-library context.
 
 In each table the **lowest tick count** (or **highest KWIPS** for whetstone) is shown in **bold** separately for the **z80** and **8085** categories. **z180**, **z80n**, and **math16** rows are listed for comparison but are not bolded for speed.
 
