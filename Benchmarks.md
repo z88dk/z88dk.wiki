@@ -4,7 +4,7 @@ In all cases a simple compile is done to verify the programs generate correct re
 
 In the tables below, the best **speed** result (lowest cycle count / wall clock, or highest KWIPS for Whetstone) is shown in **bold** separately for the **z80** and **8085** categories when both are present. **math16**, **z180**, and **z80n** rows are listed for comparison but are not bolded for speed. Smallest **SIZE** remains a single overall figure where bolded.
 
-**math32 / math16 TIMER refresh (Aug 10, 2026):** classic and newlib math32 rows (and classic math16 where listed) remeasured from `support/benchmarks` TIMER recipes. Spectral math16 TIMER uses pure `--math16` (after `eval_A` `(DOUBLE)` cast).
+**math32 / math16 TIMER refresh (Aug 10, 2026):** classic and newlib math32 rows (and classic math16 where listed) remeasured from `support/benchmarks` TIMER recipes. Spectral math16 TIMER uses pure `--math16` (after `eval_A` `(DOUBLE)` cast). Remeasured zsdcc rows used **zsdcc 4.5.0 #15242** (tree build Jul 2026); older zsdcc `#NNNN` tags on non-math32/math16 RESULT rows are historical.
 
 # Compilers
 
@@ -274,6 +274,6 @@ Notes:
 * SDCC's performance is hurt by a floating point package implemented in C.
 * Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
 * Z88DK/SCCZ80_CLASSIC/MATH32 and /8085/MATH32 are classic `+test` TIMER results (Aug 10, 2026).
-* Z88DK/SCCZ80/MATH32, Z88DK/SDCC_CLASSIC/MATH32 and Z88DK/SDCC/MATH32 use math32 (newlib/classic; Aug 10, 2026).
+* Z88DK/SCCZ80/MATH32, Z88DK/SDCC_CLASSIC/MATH32 and Z88DK/SDCC/MATH32 use math32 (newlib/classic; Aug 10, 2026 TIMER; zsdcc **4.5.0 #15242**).
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
 * Z88DK/…/MBF32 uses the Microsoft 32-bit BASIC math package (Jul 2026 TIMER remeasures).
