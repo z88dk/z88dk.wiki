@@ -4,8 +4,6 @@ In all cases a simple compile is done to verify the programs generate correct re
 
 In the tables below, the best **speed** result (lowest cycle count / wall clock, or highest KWIPS for Whetstone) is shown in **bold** separately for the **z80** and **8085** categories when both are present. **z180** and **z80n** rows are listed for comparison but are not bolded for speed. Smallest **SIZE** remains a single overall figure where bolded.
 
-**math32 TIMER refresh (Aug 15, 2026):** classic and newlib math32 rows (sccz80/80cc) remeasured from `support/benchmarks` TIMER recipes. Remeasured zsdcc rows used **zsdcc 4.5.0 #15242** (tree build Jul 2026); older zsdcc `#NNNN` tags on non-math32 RESULT rows are historical.
-
 # Compilers
 
 To put the current compilers and libraries for z88dk into context, the benchmarks are conducted against common alternatives.
@@ -40,7 +38,7 @@ z88dk's experimental 80cc C compiler using the classic C library (Jul–Aug 2026
 
 ## Z88DK/SDCC_CLASSIC
 
-(Nightly build 10 March 2022) sdcc 4.2.0 r13131 is used to translate C code with z88dk supplying its (classic) C library and startup code for targets.<br>In these tests the traditional calling conventions `__sdcccall(0)`, with `__z88dk_callee` and `__z88dk_fastcall`, are enabled.
+zsdcc 4.6.0 #16639 is used to translate C code with z88dk supplying its (classic) C library and startup code for targets.<br>In these tests the traditional calling conventions `__sdcccall(0)`, with `__z88dk_callee` and `__z88dk_fastcall`, are enabled.
 
 ## Z88DK/SCCZ80_NEW
 
@@ -48,7 +46,7 @@ z88dk's experimental 80cc C compiler using the classic C library (Jul–Aug 2026
 
 ## Z88DK/SDCC_NEW
 
-(Nightly build 10 March 2022) sdcc 4.2.0 r13131 is used to translate C code with z88dk supplying its (new) C library and startup code for targets.<br>In these tests the traditional calling conventions `__sdcccall(0)`, with `__z88dk_callee` and `__z88dk_fastcall`, are enabled.
+zsdcc 4.6.0 #16639 is used to translate C code with z88dk supplying its (new) C library and startup code for targets.<br>In these tests the traditional calling conventions `__sdcccall(0)`, with `__z88dk_callee` and `__z88dk_fastcall`, are enabled.
 
 # Binary-Trees
 
@@ -65,8 +63,8 @@ The work is to create binary trees - composed only of tree nodes all the way dow
 | Z88DK/SCCZ80_CLASSIC/8085| 3609 | __127,055,600__ | __31.76 sec__ |
 | Z88DK/SCCZ80_CLASSIC|	3800    | __145,563,150__	| __36.39 sec__       |
 | Z88DK/SCCZ80_NEW  |	2711	| 6,582,763,903	| 27 min 25 sec   |
-| Z88DK/SDCC_CLASSIC|   3536	| 150,118,736	| 37.52 sec       |
-| Z88DK/SDCC_NEW    | __2689__	| 6,576,349,618	| 27 min 24 sec   |
+| Z88DK/SDCC_CLASSIC|   3538	| 149,280,700	| 37.32 sec       |
+| Z88DK/SDCC_NEW    | __2632__	| 6,570,984,020	| 27 min 23 sec   |
 
 Notes:
 
@@ -86,8 +84,8 @@ The benchmark package is available for download.
 |Hitech-C Z80 v7.80 | 7002	| 280,100,135	| 70.02 sec	| 285.61	| 0.1625 |
 |IAR Z80 V4.06A     | 7371	| 306,860,580	| 76.72 sec	| 260.70	| 0.1484 |
 |SDCC              | __6825__ | __225,522,684__ | __56.38 sec__ | __354.73__ | 0.2019 |							
-|Z88DK/SDCC_CLASSIC | 7882	| 251,880,052	| 62.97 sec	| 317.61	| 0.1808 |
-|Z88DK/SDCC_NEW     | 7072	| 254,720,052	| 63.68 sec	| 314.07	| 0.1787 |
+|Z88DK/SDCC_CLASSIC | 7852	| 246,162,688	| 61.54 sec	| 324.99	| 0.1850 |
+|Z88DK/SDCC_NEW     | 6982	| 242,442,688	| 60.61 sec	| 329.97	| 0.1878 |
 
 Notes:
 
@@ -109,8 +107,8 @@ The fannkuch benchmark is defined by programs in Performing Lisp Analysis of the
 | Z88DK/80CC_CLASSIC/8085| 1984 | 77,390,398 | 19.35 sec |
 | Z88DK/80CC_CLASSIC| 2345 | 88,892,408 | 22.22 sec |
 | Z88DK/SCCZ80_NEW  |	957	| 77,386,481	| 19.35 sec       |
-| Z88DK/SDCC_CLASSIC|   1304	| 59,756,269	| 14.94 sec       |
-| Z88DK/SDCC_NEW    |   1070	| 56,090,095	| 14.02 sec       |
+| Z88DK/SDCC_CLASSIC|   2028	| 62,181,357	| 15.55 sec       |
+| Z88DK/SDCC_NEW    |   1109	| 52,705,234	| 13.18 sec       |
 
 # Fasta
 
@@ -129,8 +127,8 @@ The program should:
 | SDCC               | 5835 | 373,202,979   | 93.30 sec       |
 | Z88DK/SCCZ80_CLASSIC| 3291 | 243,021,012  | 60.76 sec       |
 | Z88DK/SCCZ80_NEW  | __2998__ | 204,281,085 | 51.07 sec       |
-| Z88DK/SDCC_CLASSIC| 3583 | 248,331,410   | 62.08 sec       |
-| Z88DK/SDCC_NEW    | 3171 | 245,055,005   | 61.26 sec       |
+| Z88DK/SDCC_CLASSIC| 4022 | 241,418,675   | 60.35 sec       |
+| Z88DK/SDCC_NEW    | 3148 | 241,744,905   | 60.44 sec       |
 | Z88DK/SCCZ80_CLASSIC/8085/MBF32| 4811 | 194,305,817 | 48.58 sec |
 | Z88DK/SCCZ80_CLASSIC/MBF32| 4796 | 165,734,164 | 41.43 sec |
 | Z88DK/SCCZ80_CLASSIC/8085/MATH32| 5211 | __185,985,608__ | __46.50 sec__ |
@@ -138,8 +136,8 @@ The program should:
 | Z88DK/SCCZ80_CLASSIC/MATH32| 4305 | __122,937,964__ | __30.73 sec__ |
 | Z88DK/80CC_CLASSIC/MATH32| 5326 | 151,392,422 | 37.85 sec |
 | Z88DK/SCCZ80_NEW/MATH32| 3510 | 122,938,566 | 30.73 sec |
-| Z88DK/SDCC_CLASSIC/MATH32| 4890 | 159,271,449 | 39.82 sec |
-| Z88DK/SDCC_NEW/MATH32| 5167 | 244,074,595 | 1 min 1 sec |
+| Z88DK/SDCC_CLASSIC/MATH32| 5041 | 159,709,488 | 39.93 sec |
+| Z88DK/SDCC_NEW/MATH32| 4213 | 148,090,607 | 37.02 sec |
 
 Notes:
 
@@ -163,8 +161,8 @@ Useful symplectic integrators are freely available, for example the HNBody Sympl
 | SDCC	             |  7141	| 3,163,137,393	| 13 min 11 sec   |
 | Z88DK/SCCZ80_CLASSIC|	4493	| 3,658,052,111	| 15 min 14 sec   |
 | Z88DK/SCCZ80_NEW  |	__3363__	| 2,376,486,525	| 9 min 53 sec    |
-| Z88DK/SDCC_CLASSIC|   5246	| 2,253,709,929	| 9 min 23 sec    |
-| Z88DK/SDCC_NEW    |   4332	| 2,247,889,896	| 9 min 22 sec    |
+| Z88DK/SDCC_CLASSIC|   4962	| 2,243,368,504	| 9 min 21 sec    |
+| Z88DK/SDCC_NEW    |   4186	| 2,245,295,168	| 9 min 21 sec    |
 | Z88DK/SCCZ80_CLASSIC/8085/MBF32| 4729 | 1,849,800,062 | 7 min 42 sec |
 | Z88DK/SCCZ80_CLASSIC/MBF32| 4956 | 1,835,079,611 | 7 min 39 sec |
 | Z88DK/SCCZ80_CLASSIC/8085/MATH32| 6887 | 1,526,138,871 | 6 min 22 sec |
@@ -172,8 +170,8 @@ Useful symplectic integrators are freely available, for example the HNBody Sympl
 | Z88DK/SCCZ80_CLASSIC/MATH32| 5876 | __797,460,656__ | __3 min 19 sec__ |
 | Z88DK/80CC_CLASSIC/MATH32| 8039 | 809,194,132 | 3 min 22 sec |
 | Z88DK/SCCZ80_NEW/MATH32| 5017 | 804,375,285 | 3 min 21 sec |
-| Z88DK/SDCC_CLASSIC/MATH32| 6597 | 843,047,242 | 3 min 31 sec |
-| Z88DK/SDCC_NEW/MATH32| 6221 | 979,455,792 | 4 min  5 sec |
+| Z88DK/SDCC_CLASSIC/MATH32| 6800 | 849,403,541 | 3 min 32 sec |
+| Z88DK/SDCC_NEW/MATH32| 6036 | 859,857,345 | 3 min 35 sec |
 
 Notes:
 
@@ -203,11 +201,11 @@ The first set of numbers are without the use of __ldiv()__ and the second with u
 | Z88DK/SCCZ80_CLASSIC | 7154 | 4,028,061,102 | 16 min 47 sec  |      |               |               |
 | Z88DK/80CC_CLASSIC/8085 | 7745 | 7,569,463,213 | 31 min 32 sec |   |           |               |
 | Z88DK/80CC_CLASSIC   | 7575 | 4,197,516,586 | 17 min 29 sec  |      |               |               |
-| Z88DK/SCCZ80_NEW     | 6269 | 4,012,440,735 | 16 min 43 sec  | 6182 | 2,576,381,983 | 10 min 44 sec |
+| Z88DK/SCCZ80_NEW     | __6269__ | 4,012,440,735 | 16 min 43 sec  | 6182 | 2,576,381,983 | 10 min 44 sec |
 | Z88DK/SCCZ80_NEW_FAST| 8999 | __1,696,878,309__ | __7 min 04 sec__ | 9131 | __1,301,832,933__ | __5 min 25 sec__ |
-| Z88DK/SDCC_CLASSIC   | 6600 | 4,169,137,078 | 17 min 22 sec  |      |               |               |
-| Z88DK/SDCC_NEW       | __6246__ | 4,067,517,071 | 16 min 57 sec | 6388 | 2,609,489,119 | 10 min 52 sec |
-| Z88DK/SDCC_NEW_FAST  | 8997 | 1,756,864,232 | 7 min 19 sec   | 9097 | 1,339,849,656 | 5 min 35 sec  |
+| Z88DK/SDCC_CLASSIC   | 7175 | 4,012,863,322 | 16 min 43 sec  |      |               |               |
+| Z88DK/SDCC_NEW       | 6298 | 4,010,854,332 | 16 min 43 sec | 6395 | 2,563,247,380 | 10 min 41 sec |
+| Z88DK/SDCC_NEW_FAST  | 9021 | 1,740,634,644 | 7 min 15 sec   | 9109 | 1,312,921,068 | 5 min 28 sec  |
 
 Notes:
 
@@ -233,8 +231,8 @@ This is a popular benchmark for small machine compilers because just about every
 | Z88DK/80CC_CLASSIC/8085| 9221 | 5,607,379 | 1.4018 sec |
 | Z88DK/80CC_CLASSIC | 9295 | 6,560,973     | 1.6402 sec      |
 | Z88DK/SCCZ80_NEW  | 8362 | 4,957,733     | 1.2394 sec      |
-| Z88DK/SDCC_CLASSIC| 9177 | 4,110,873     | 1.0277 sec      |
-| Z88DK/SDCC_NEW    | 8315 | __3,665,494__ | __0.9163 sec__  |
+| Z88DK/SDCC_CLASSIC| 9184 | 4,111,225     | 1.0278 sec      |
+| Z88DK/SDCC_NEW    | 8316 | __3,679,114__ | __0.9198 sec__  |
 
 Notes:
 
@@ -254,8 +252,8 @@ Floating point performance depends strongly on the number of mantissa bits in th
 | SDCC                | 32 | 24 | 10935 | 1,491,668,242 | 372.9170 sec | 2.6816 |
 | Z88DK/SCCZ80_CLASSIC| 48 | 40 | 6359  | 1,283,271,893 | 320.8179 sec | 3.1170 |
 | Z88DK/SCCZ80_NEW    | 48 | 40 | __5362__ | 972,899,568 | 243.2248 sec | 4.1114 |
-| Z88DK/SDCC_CLASSIC  | 32(48) | 24(40) | 7588 | 920,781,972 | 230.1954 sec | 4.3441 |
-| Z88DK/SDCC_NEW      | 32(48) | 24(40) | 6221 | 914,412,771 | 228.6031 sec | 4.3743 |
+| Z88DK/SDCC_CLASSIC  | 32(48) | 24(40) | 7083 | 916,750,272 | 229.1876 sec | 4.3632 |
+| Z88DK/SDCC_NEW      | 32(48) | 24(40) | 6176 | 912,560,516 | 228.1401 sec | 4.3833 |
 | Z88DK/SCCZ80_CLASSIC/8085/MBF32| 32 | 24 | 5959 | 548,321,291 | 137.0803 sec | __7.2950__ |
 | Z88DK/80CC_CLASSIC/8085/MBF32| 32 | 24 | 9670 | 561,486,320 | 140.3716 sec | 7.1240 |
 | Z88DK/SCCZ80_CLASSIC/MBF32| 32 | 24 | 6206 | 544,395,320 | 136.0988 sec | 7.3476 |
@@ -265,8 +263,8 @@ Floating point performance depends strongly on the number of mantissa bits in th
 | Z88DK/SCCZ80_CLASSIC/MATH32| 32 | 24 | 9978 | __361,935,794__ | __90.4839 sec__ | __11.0517__ |
 | Z88DK/80CC_CLASSIC/MATH32| 32 | 24 | 12530 | 368,538,024 | 92.1345 sec | 10.8537 |
 | Z88DK/SCCZ80/MATH32| 32 | 24 | 9151 | 366,266,299 | 91.5666 sec | 10.9210 |
-| Z88DK/SDCC_CLASSIC/MATH32| 32 | 24 | 10592 | 369,951,886 | 92.4880 sec | 10.8122 |
-| Z88DK/SDCC/MATH32| 32 | 24 | 9963 | 520,667,516 | 130.1669 sec | 7.6824 |
+| Z88DK/SDCC_CLASSIC/MATH32| 32 | 24 | 10732 | 369,574,087 | 92.3935 sec | 10.8233 |
+| Z88DK/SDCC/MATH32| 32 | 24 | 9939 | 370,428,446 | 92.6071 sec | 10.7983 |
 
 Notes:
 
@@ -274,6 +272,6 @@ Notes:
 * SDCC's performance is hurt by a floating point package implemented in C.
 * Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
 * Z88DK/SCCZ80_CLASSIC/MATH32 and /8085/MATH32 are classic `+test` TIMER results (Aug 15, 2026).
-* Z88DK/SCCZ80/MATH32 is newlib math32 (Aug 15, 2026 TIMER). Z88DK/SDCC_CLASSIC/MATH32 and Z88DK/SDCC/MATH32 are unchanged (Aug 10, 2026; zsdcc **4.5.0 #15242**).
+* Z88DK/SCCZ80/MATH32 is newlib math32 (Aug 15, 2026 TIMER).
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
 * Z88DK/…/MBF32 uses the Microsoft 32-bit BASIC math package (Jul 2026 TIMER remeasures).
