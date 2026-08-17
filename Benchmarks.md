@@ -62,6 +62,8 @@ The work is to create binary trees - composed only of tree nodes all the way dow
 | SDCC	             |  7196	| 193,466,493	| 48.37 sec       |
 | Z88DK/SCCZ80_CLASSIC/8085| 3609 | __127,055,600__ | __31.76 sec__ |
 | Z88DK/SCCZ80_CLASSIC|	3800    | __145,563,150__	| __36.39 sec__       |
+| Z88DK/80CC_CLASSIC/8085| 3876 | 150,137,083 | 37.53 sec |
+| Z88DK/80CC_CLASSIC| 4036 | 151,405,574 | 37.85 sec |
 | Z88DK/SCCZ80_NEW  |	2711	| 6,582,763,903	| 27 min 25 sec   |
 | Z88DK/SDCC_CLASSIC|   3538	| 149,280,700	| 37.32 sec       |
 | Z88DK/SDCC_NEW    | __2632__	| 6,570,984,020	| 27 min 23 sec   |
@@ -71,6 +73,7 @@ Notes:
 * NEW library [Issue #113](https://github.com/z88dk/z88dk/issues/113) Library optimization for fast realloc causes slow free block search when a thousand blocks are allocated in this benchmark.
 * IAR is likely implementing a heap similar to z88dk's new c library where an emphasis is placed on the speed of realloc().
 * Z88DK/SCCZ80_CLASSIC/8085 uses classic mbf32 (Jul 2026).
+* Z88DK/80CC_CLASSIC and /8085 use classic mbf32 (Aug 17, 2026 TIMER). PRINTF output matches the N=8 reference.
 
 # Dhrystone 2.1
 
