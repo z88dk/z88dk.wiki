@@ -34,7 +34,7 @@ z88dk's native C compiler sccz80 using the classic C library in z88dk. sccz80 is
 
 ## Z88DK/80CC_CLASSIC
 
-z88dk's experimental 80cc C compiler using the classic C library (Jul–Aug 2026). Rows labelled `/8085` use `-clib=8085` and `z88dk-ticks -m8085`. Only TIMER-validated results with correct program output are listed.
+z88dk's experimental 80cc C compiler using the classic C library (Jul–Aug 2026). Rows labelled `/8085` use `-clib=8085` and `z88dk-ticks -m8085`. Z80 TIMER rows use `-fframe-pointer` (IX) except `--math-mbf32` (mbf32 clobbers IX). Only TIMER-validated results with correct program output are listed.
 
 ## Z88DK/SDCC_CLASSIC
 
@@ -73,7 +73,7 @@ Notes:
 * NEW library [Issue #113](https://github.com/z88dk/z88dk/issues/113) Library optimization for fast realloc causes slow free block search when a thousand blocks are allocated in this benchmark.
 * IAR is likely implementing a heap similar to z88dk's new c library where an emphasis is placed on the speed of realloc().
 * Z88DK/SCCZ80_CLASSIC/8085 uses classic mbf32 (Jul 2026).
-* Z88DK/80CC_CLASSIC and /8085 use classic mbf32 (Aug 17, 2026 TIMER). PRINTF output matches the N=8 reference.
+* Z88DK/80CC_CLASSIC and /8085 use classic mbf32 (Aug 17, 2026 TIMER). PRINTF output matches the N=8 reference. Do not add `-fframe-pointer` with mbf32 (mbf32 clobbers IX).
 
 # Dhrystone 2.1
 
@@ -108,7 +108,7 @@ The fannkuch benchmark is defined by programs in Performing Lisp Analysis of the
 | Z88DK/SCCZ80_CLASSIC/8085| 1719 | __67,749,895__ | __16.94 sec__ |
 | Z88DK/SCCZ80_CLASSIC|	1763	| 75,381,296	| 18.84 sec       |
 | Z88DK/80CC_CLASSIC/8085| 1984 | 77,390,398 | 19.35 sec |
-| Z88DK/80CC_CLASSIC| 2345 | 88,892,408 | 22.22 sec |
+| Z88DK/80CC_CLASSIC| 2008 | 74,090,072 | 18.52 sec |
 | Z88DK/SCCZ80_NEW  |	957	| 77,386,481	| 19.35 sec       |
 | Z88DK/SDCC_CLASSIC|   2028	| 62,181,357	| 15.55 sec       |
 | Z88DK/SDCC_NEW    |   1109	| 52,705,234	| 13.18 sec       |
@@ -137,7 +137,7 @@ The program should:
 | Z88DK/SCCZ80_CLASSIC/8085/MATH32| 5211 | __185,985,608__ | __46.50 sec__ |
 | Z88DK/80CC_CLASSIC/8085/MATH32| 6113 | 260,585,004 | 1 min 5 sec |
 | Z88DK/SCCZ80_CLASSIC/MATH32| 4305 | __122,937,964__ | __30.73 sec__ |
-| Z88DK/80CC_CLASSIC/MATH32| 5326 | 151,392,422 | 37.85 sec |
+| Z88DK/80CC_CLASSIC/MATH32| 5579 | 173,739,114 | 43.43 sec |
 | Z88DK/SCCZ80_NEW/MATH32| 3510 | 122,938,566 | 30.73 sec |
 | Z88DK/SDCC_CLASSIC/MATH32| 5041 | 159,709,488 | 39.93 sec |
 | Z88DK/SDCC_NEW/MATH32| 4213 | 148,090,607 | 37.02 sec |
@@ -171,7 +171,7 @@ Useful symplectic integrators are freely available, for example the HNBody Sympl
 | Z88DK/SCCZ80_CLASSIC/8085/MATH32| 6887 | 1,526,138,871 | 6 min 22 sec |
 | Z88DK/80CC_CLASSIC/8085/MATH32| 8871 | __1,519,413,292__ | __6 min 20 sec__ |
 | Z88DK/SCCZ80_CLASSIC/MATH32| 5876 | __797,460,656__ | __3 min 19 sec__ |
-| Z88DK/80CC_CLASSIC/MATH32| 8039 | 809,194,132 | 3 min 22 sec |
+| Z88DK/80CC_CLASSIC/MATH32| 9409 | 871,106,763 | 3 min 38 sec |
 | Z88DK/SCCZ80_NEW/MATH32| 5017 | 804,375,285 | 3 min 21 sec |
 | Z88DK/SDCC_CLASSIC/MATH32| 6800 | 849,403,541 | 3 min 32 sec |
 | Z88DK/SDCC_NEW/MATH32| 6036 | 859,857,345 | 3 min 35 sec |
@@ -203,7 +203,7 @@ The first set of numbers are without the use of __ldiv()__ and the second with u
 | Z88DK/SCCZ80_CLASSIC/8085 | 7295 | __7,380,146,447__ | __30 min 45 sec__ |  |           |               |
 | Z88DK/SCCZ80_CLASSIC | 7154 | 4,028,061,102 | 16 min 47 sec  |      |               |               |
 | Z88DK/80CC_CLASSIC/8085 | 7745 | 7,569,463,213 | 31 min 32 sec |   |           |               |
-| Z88DK/80CC_CLASSIC   | 7575 | 4,197,516,586 | 17 min 29 sec  |      |               |               |
+| Z88DK/80CC_CLASSIC   | 7633 | 4,272,344,605 | 17 min 48 sec  |      |               |               |
 | Z88DK/SCCZ80_NEW     | __6269__ | 4,012,440,735 | 16 min 43 sec  | 6182 | 2,576,381,983 | 10 min 44 sec |
 | Z88DK/SCCZ80_NEW_FAST| 8999 | __1,696,878,309__ | __7 min 04 sec__ | 9131 | __1,301,832,933__ | __5 min 25 sec__ |
 | Z88DK/SDCC_CLASSIC   | 7175 | 4,012,863,322 | 16 min 43 sec  |      |               |               |
@@ -232,7 +232,7 @@ This is a popular benchmark for small machine compilers because just about every
 | Z88DK/SCCZ80_CLASSIC/8085| 9151 | __4,674,469__ | __1.1686 sec__ |
 | Z88DK/SCCZ80_CLASSIC| 9185 | 4,769,143    | 1.1923 sec      |
 | Z88DK/80CC_CLASSIC/8085| 9221 | 5,607,379 | 1.4018 sec |
-| Z88DK/80CC_CLASSIC | 9295 | 6,560,973     | 1.6402 sec      |
+| Z88DK/80CC_CLASSIC | 9214 | 4,720,020     | 1.1800 sec      |
 | Z88DK/SCCZ80_NEW  | 8362 | 4,957,733     | 1.2394 sec      |
 | Z88DK/SDCC_CLASSIC| 9184 | 4,111,225     | 1.0278 sec      |
 | Z88DK/SDCC_NEW    | 8316 | __3,679,114__ | __0.9198 sec__  |
@@ -264,7 +264,7 @@ Floating point performance depends strongly on the number of mantissa bits in th
 | Z88DK/SCCZ80_CLASSIC/8085/MATH32| 32 | 24 | 11581 | 663,627,145 | 165.9068 sec | 6.0275 |
 | Z88DK/80CC_CLASSIC/8085/MATH32| 32 | 24 | 13988 | 667,692,507 | 166.9231 sec | 5.9908 |
 | Z88DK/SCCZ80_CLASSIC/MATH32| 32 | 24 | 9978 | __361,935,794__ | __90.4839 sec__ | __11.0517__ |
-| Z88DK/80CC_CLASSIC/MATH32| 32 | 24 | 12530 | 368,538,024 | 92.1345 sec | 10.8537 |
+| Z88DK/80CC_CLASSIC/MATH32| 32 | 24 | 14145 | 384,480,584 | 96.1201 sec | 10.4036 |
 | Z88DK/SCCZ80/MATH32| 32 | 24 | 9151 | 366,266,299 | 91.5666 sec | 10.9210 |
 | Z88DK/SDCC_CLASSIC/MATH32| 32 | 24 | 10732 | 369,574,087 | 92.3935 sec | 10.8233 |
 | Z88DK/SDCC/MATH32| 32 | 24 | 9939 | 370,428,446 | 92.6071 sec | 10.7983 |
