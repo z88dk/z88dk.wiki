@@ -25,7 +25,7 @@ IAR's last z80 compiler running under windows. Although it's not currently liste
 
 ## SDCC
 
-sdcc 4.2.0 r13131 (Linux)
+sdcc 4.6.0 #16608 (Linux)
 sdcc is a current open source C cross compiler targeting several small CPUs including the z80. Its primary feature is that it supports a large subset of modern C standards (C89, C99, C11, C23).<br>In these tests the new register based calling convention `__sdcccall(1)` is enabled.
 
 ## Z88DK/SCCZ80_CLASSIC
@@ -59,7 +59,7 @@ The work is to create binary trees - composed only of tree nodes all the way dow
 | Hitech-C CPM v3.09 |	5821	| 298,416,076  	| 74.60 sec       |
 | Hitech-C Z80 v7.80 |	4247	| 240,336,355	| 60.09 sec       |
 | IAR Z80 V4.06A     |	4525	| 7,358,336,547	| 30 min 40 sec   |
-| SDCC	             |  7158	| 188,126,191	| 47.03 sec       |
+| SDCC	             |  7196	| 193,466,493	| 48.37 sec       |
 | Z88DK/SCCZ80_CLASSIC/8085| 3609 | __127,055,600__ | __31.76 sec__ |
 | Z88DK/SCCZ80_CLASSIC|	3800    | __145,563,150__	| __36.39 sec__       |
 | Z88DK/SCCZ80_NEW  |	2711	| 6,582,763,903	| 27 min 25 sec   |
@@ -83,9 +83,9 @@ The benchmark package is available for download.
 |Hitech-C CPM v3.09 | 8988	| 356,235,065	| 89.06 sec	| 224.57	| 0.1278 |
 |Hitech-C Z80 v7.80 | 7002	| 280,100,135	| 70.02 sec	| 285.61	| 0.1625 |
 |IAR Z80 V4.06A     | 7371	| 306,860,580	| 76.72 sec	| 260.70	| 0.1484 |
-|SDCC              | __6825__ | __225,522,684__ | __56.38 sec__ | __354.73__ | 0.2019 |							
+|SDCC              | __6774__ | 274,542,684 | 68.64 sec | 291.39 | 0.1658 |							
 |Z88DK/SDCC_CLASSIC | 7852	| 246,162,688	| 61.54 sec	| 324.99	| 0.1850 |
-|Z88DK/SDCC_NEW     | 6982	| 242,442,688	| 60.61 sec	| 329.97	| 0.1878 |
+|Z88DK/SDCC_NEW     | 6982	| __242,442,688__	| __60.61 sec__	| __329.97__	| 0.1878 |
 
 Notes:
 
@@ -101,7 +101,7 @@ The fannkuch benchmark is defined by programs in Performing Lisp Analysis of the
 | Hitech-C CPM v3.09 |	2771	| 56,614,856  	| 14.15 sec       |
 | Hitech-C Z80 v7.80 |	__868__	| __51,982,515__	| __12.99 sec__   |
 | IAR Z80 V4.06A     |	1347	| 56,708,022	| 14.18 sec       |
-| SDCC	             |  962	| 57,325,388	| 14.33 sec       |
+| SDCC	             |  946	| 55,733,097	| 13.93 sec       |
 | Z88DK/SCCZ80_CLASSIC/8085| 1719 | __67,749,895__ | __16.94 sec__ |
 | Z88DK/SCCZ80_CLASSIC|	1763	| 75,381,296	| 18.84 sec       |
 | Z88DK/80CC_CLASSIC/8085| 1984 | 77,390,398 | 19.35 sec |
@@ -124,7 +124,7 @@ The program should:
 | Hitech-C CPM v3.09 | 5638 | 189,901,647   | 47.47 sec       |
 | Hitech-C Z80 v7.80 | 4121 | DISQ          |                 |
 | IAR Z80 V4.06A     | 6041 | 223,805,149   | 55.95 sec       |
-| SDCC               | 5835 | 373,202,979   | 93.30 sec       |
+| SDCC               | 6027 | 414,019,207   | 103.50 sec      |
 | Z88DK/SCCZ80_CLASSIC| 3291 | 243,021,012  | 60.76 sec       |
 | Z88DK/SCCZ80_NEW  | __2998__ | 204,281,085 | 51.07 sec       |
 | Z88DK/SDCC_CLASSIC| 4022 | 241,418,675   | 60.35 sec       |
@@ -158,7 +158,7 @@ Useful symplectic integrators are freely available, for example the HNBody Sympl
 | Hitech-C CPM v3.09 |	5633	| 1,594,771,948 | 6 min 38 sec    |
 | Hitech-C Z80 v7.80 |	3736	| 1,600,543,903 | 6 min 40 sec    |
 | IAR Z80 V4.06A     |	4084	| 2,331,516,019	| 9 min 43 sec    |
-| SDCC	             |  7141	| 3,163,137,393	| 13 min 11 sec   |
+| SDCC	             |  7283	| 4,361,393,645	| 18 min 10 sec   |
 | Z88DK/SCCZ80_CLASSIC|	4493	| 3,658,052,111	| 15 min 14 sec   |
 | Z88DK/SCCZ80_NEW  |	__3363__	| 2,376,486,525	| 9 min 53 sec    |
 | Z88DK/SDCC_CLASSIC|   4962	| 2,243,368,504	| 9 min 21 sec    |
@@ -196,7 +196,7 @@ The first set of numbers are without the use of __ldiv()__ and the second with u
 | Hitech-C CPM v3.09   | 8342 | 5,532,347,800 | 23 min 03 sec  |      |               |               |
 | Hitech-C Z80 v7.80   | 6593 | 5,528,979,464 | 23 min 02 sec  | 6728 | 5,892,567,264 | 24 min 33 sec |
 | IAR Z80 V4.06A       | 6789 | 8,762,223,085 | 36 min 31 sec  | 7006 | 8,799,503,282 | 36 min 40 sec |
-| SDCC                 | 6591 | 6,649,404,381 | 27 min 42 sec  |      |               |               |
+| SDCC                 | 6598 | 7,218,092,827 | 30 min 05 sec  |      |               |               |
 | Z88DK/SCCZ80_CLASSIC/8085 | 7295 | __7,380,146,447__ | __30 min 45 sec__ |  |           |               |
 | Z88DK/SCCZ80_CLASSIC | 7154 | 4,028,061,102 | 16 min 47 sec  |      |               |               |
 | Z88DK/80CC_CLASSIC/8085 | 7745 | 7,569,463,213 | 31 min 32 sec |   |           |               |
@@ -225,7 +225,7 @@ This is a popular benchmark for small machine compilers because just about every
 | Hitech-C CPM v3.09 | 10297| 7,916,099     | 1.9790 sec      |
 | Hitech-C Z80 v7.80 | 8472 | 3,885,436     | 0.9713 sec      |
 | IAR Z80 V4.06A     | 8772 | 3,714,152     | 0.9285 sec      |
-| SDCC               | __8278__ | 4,219,481 | 1.0548 sec      |
+| SDCC               | __8279__ | 4,218,689 | 1.0547 sec      |
 | Z88DK/SCCZ80_CLASSIC/8085| 9151 | __4,674,469__ | __1.1686 sec__ |
 | Z88DK/SCCZ80_CLASSIC| 9185 | 4,769,143    | 1.1923 sec      |
 | Z88DK/80CC_CLASSIC/8085| 9221 | 5,607,379 | 1.4018 sec |
@@ -249,7 +249,7 @@ Floating point performance depends strongly on the number of mantissa bits in th
 | Hitech-C CPM v3.09  | 32 | 24 | 9076  | 646,520,995   | 161.6302 sec | 6.1870 |
 | Hitech-C Z80 v7.80  | 32 | 24 | 6919  | 614,748,605   | 153.6871 sec | 6.5067 |
 | IAR Z80 V4.06A      | 32 | 24 | 6524  | 732,360,277   | 183.0901 sec | 5.4618 |
-| SDCC                | 32 | 24 | 10935 | 1,491,668,242 | 372.9170 sec | 2.6816 |
+| SDCC                | 32 | 24 | 10364 | 1,850,296,726 | 462.5742 sec | 2.1618 |
 | Z88DK/SCCZ80_CLASSIC| 48 | 40 | 6359  | 1,283,271,893 | 320.8179 sec | 3.1170 |
 | Z88DK/SCCZ80_NEW    | 48 | 40 | __5362__ | 972,899,568 | 243.2248 sec | 4.1114 |
 | Z88DK/SDCC_CLASSIC  | 32(48) | 24(40) | 7083 | 916,750,272 | 229.1876 sec | 4.3632 |
