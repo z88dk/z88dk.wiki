@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool---zcc.original.md -->
-
 # Tool — zcc
 
 `zcc` is the front end for compile, assemble, link, and optional appmake.
@@ -10,6 +8,7 @@
 zcc +cpm -vn hi.c -o hi
 zcc +cpm -vn hi.c -o hi -create-app
 zcc +cpm -clib=sdcc_iy -vn hi.c -o hi
+zcc +cpm -compiler=multi -vn hi.c -o hi
 zcc +zx -h
 ```
 
@@ -20,13 +19,12 @@ Always pass a **target** (`+name` or `-target=name`). Full learning path: [Getti
 | Area | Behaviour |
 |------|-----------|
 | Inputs | `.c`, preprocessed C, `.asm` / `.s`, `.o`, `@list.lst` |
-| Compilers | `-compiler=sccz80|sdcc|80cc|ez80clang` (see live help) |
+| Compilers | `-compiler=sccz80\|sdcc\|80cc\|multi\|ez80clang` (see live help) |
 | Libraries | `-clib=` recipes from `lib/config/<target>.cfg` |
 | Output | linker binary; `-create-app` runs appmake |
 | Verbose | `-v` shows every tool command; `-vn` quiet |
 
 `-clib` and `-subtype` lists in help are **target-specific**. The dump below was taken with `zcc +zx -h` on this tree. Run the same command for your target.
-
 
 ## Methodology notes
 
@@ -35,15 +33,79 @@ Always pass a **target** (`+name` or `-target=name`). Full learning path: [Getti
 | Map for ticks / hotspots | Add **`-m`** (or `-gen-map-file`); pass the `.map` to ticks with `-x` |
 | See every tool step | **`-v`** (not `-vn`) |
 | Bound performance work | Classic `+test` + `-DTIMER` labels; see [ticks](Tool---ticks) |
+| Mix sccz80 and 80cc per function | **`-compiler=multi`**. Default metric is static ticks |
 | Float libraries | `--math32` (full IEEE main) / `--math16` (half **adjunct**; pair with a main lib for stdio); CPU-specific `.lib` via `ZCC_LIBCPU` |
 | Quiet day-to-day | `-vn` |
 
 Same compile line on both sides of an A/B library patch. Delete stale `.bin`/`.map` after installing a new library.
 
+## Multi compiler (`-compiler=multi`)
+
+`-compiler=multi` compiles each C translation unit with sccz80 and 80cc. The helper `z88dk-zcc-multi` then selects one body per function. It writes one assembly file. `z88dk-z80asm` then follows the existing assemble and link path.
+
+The last `-compiler=` on the command line wins.
+
+The variant set follows 80cc CPU capability. There is no private CPU list.
+
+1. `sccz80` — default stack locals. Multi does not pass `-frameix`.
+2. `80cc-sp` — 80cc with `-fomit-frame-pointer`. Always.
+3. `80cc-fp` — 80cc with `-fframe-pointer`. Only when 80cc treats the CPU as having IX.
+
+No-IX CPUs (8080, 8085, gbz80) get two variants. Z80-family CPUs get three.
+
+Each variant has its own preprocess. Files that use `#ifdef __80CC` keep that path.
+
+| Switch | Default | Meaning |
+|--------|---------|---------|
+| `-compiler=multi` | off | Enable multi mode |
+| `-compiler-metric=ticks` | ticks | Pick the lower static T-state sum |
+| `-compiler-metric=size` | | Pick the smaller assembled body |
+| `-compiler-multi-report=path` | unset | Write a TSV of winners and scores |
+
+Unknown metric values are an error.
+
+Multi applies to `.c` inputs (and `.i` after preprocess). `.asm`, `.s`, `.o`, and `.m4` pass through unchanged.
+
+An sdcc clib recipe with `-compiler=multi` is an error. Multi is the classic small-C ABI only. The message is `-compiler=multi does not support the sdcc ABI`. zsdcc is not invoked.
+
+Do not pass `-fframe-pointer`, `-fomit-frame-pointer`, or the same flags via `-Cc`. Multi selects those flags per variant.
+
+Any variant compile or copt error fails the file. There is no silent fallback to one compiler.
+
+Named file-scope data comes from sccz80 only. If `#ifdef __80CC` changes a global layout, the file is invalid for multi.
+
+With `-v`, zcc prints one winner line per function and a `zcc-multi-summary:` block. `-vn` is quiet.
+
+`-compiler-multi-report` on a `@lst` job overwrites the TSV once per `.c` file. The file that remains is the last translation unit. Use `-v` summaries for a multi-file job. Pass a distinct report path per file if you need one TSV per unit.
+
+The ticks metric is a static T-state sum from the assembly source. It is not TIMER. It does not run the program in `z88dk-ticks`. Size is listing opcode bytes after the function label. `jp (hl)`, `halt`, or an unknown opcode makes that body unusable for ticks. If any present variant is unusable, the pick is size among all bodies.
+
+80cc-fp must not call a selected sccz80 or 80cc-sp body in the same file. 80cc-fp keeps a live IX frame. sccz80 and 80cc-sp may clobber IX. The selector picks the cheaper legal fix.
+
+Full rules: [zcc-compiler-multi.md](https://github.com/z88dk/z88dk/blob/master/src/zcc-multi/zcc-compiler-multi.md) in the tree.
+
+Example:
+
+```text
+zcc +test -compiler=multi -compiler-metric=ticks -v \
+  -DSTATIC -DTIMER -D__Z88DK -O2 --opt-code-speed \
+  fannkuch.c -o fannkuch.bin -lndos -m
+```
+
+Shape of `-v` lines:
+
+```text
+zcc-multi: _foo selected=80cc-fp sccz80=42/130 80cc-sp=40/125 80cc-fp=38/120
+zcc-multi-summary: selected sccz80=0 80cc-sp=0 80cc-fp=1
+zcc-multi-summary: ticks selected=120 sccz80=130 saved_vs_sccz80=10
+```
+
+Numbers are `bytes/static-ticks`. Missing variant columns show `-`.
+
 ## Reference (from `zcc +zx -h`)
 
 ```text
-zcc - Frontend for the z88dk Cross-C Compiler - v25141-6b30e0885e-20260716
+zcc - Frontend for the z88dk Cross-C Compiler - v25461-415806f08c-20260813
 
 Usage: zcc +[target] {options} {files}
    -v -verbose                  Output all commands that are run (-vn suppresses)
@@ -116,7 +178,9 @@ Preprocessor options:
       -isystem                  Add a system include path for the preprocessor
 
 Compiler (all) options:
-      -compiler                 Set the compiler type from the command line (sccz80,sdcc,ez80clang,80cc)
+      -compiler-metric          Metric for -compiler=multi: ticks (default) or size
+      -compiler-multi-report    Write a TSV winner report for -compiler=multi
+      -compiler                 Set the compiler type from the command line (sccz80,sdcc,ez80clang,80cc,multi)
       --c-code-in-asm           Add C code to .asm files
       --no-nop-comment          Disable nop-comment inlined asm in sdcc output
       --opt-code-speed          Optimize for code speed
@@ -143,7 +207,7 @@ Compiler (ez80-clang) options:
       -Cg                       Add an option to ez80-clang
 
 Compiler (xcc) options:
-      -Cx                       Add an option to ez80-clang
+      -Cx                       Add an option to xcc
 
 Assembler options:
       -Ca                       Add an option to the assembler
@@ -220,6 +284,8 @@ Options:
 2. **Math aliases** such as `--math32` and `--math16` expand to library and define flags. Confirm the matching `.lib` exists under `lib/clibs/`.
 3. **Pragmas** write into `zcc_opt.def` for the CRT and libraries. See classic [Classic--Pragmas](Classic--Pragmas) and CRT docs.
 4. Pass-through: `-Cc` sccz80, `-Cs` sdcc, `-Ca` assembler, `-Cl` linker, `-Cz` appmake, `-Cm` m4.
+5. **`-compiler=multi`** is classic small-C only. An sdcc clib recipe is an error. Do not pass frame-pointer flags. The ticks metric does not run the program.
+6. Parallel bare `zcc` in one working directory can corrupt shared `zcc_opt.def`. Run sequential jobs, or use separate directories.
 
 ## Related
 
@@ -227,4 +293,6 @@ Options:
 - [Compilers](Compilers)
 - [Tool — appmake](Tool---appmake)
 - [Tool — z80asm](Tool---z80asm)
+- [Tool — ticks](Tool---ticks)
 - [Configuration](Configuration)
+- [zcc multi-compiler specification](https://github.com/z88dk/z88dk/blob/master/src/zcc-multi/zcc-compiler-multi.md)
