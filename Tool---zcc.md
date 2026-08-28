@@ -58,9 +58,9 @@ Each variant has its own preprocess. Files that use `#ifdef __80CC` keep that pa
 | Switch | Default | Meaning |
 |--------|---------|---------|
 | `-compiler=multi` | off | Enable multi mode |
-| `-compiler-metric=ticks` | ticks | Pick the lower static T-state sum |
-| `-compiler-metric=size` | | Pick the smaller assembled body |
-| `-compiler-multi-report=path` | unset | Write a TSV of winners and scores |
+| `--multi-compiler-metric=ticks` | ticks | Pick the lower static T-state sum |
+| `--multi-compiler-metric=size` | | Pick the smaller assembled body |
+| `--multi-compiler-report=path` | unset | Write a TSV of winners and scores |
 
 Unknown metric values are an error.
 
@@ -76,7 +76,7 @@ Named file-scope data comes from sccz80 only. If `#ifdef __80CC` changes a globa
 
 With `-v`, zcc prints one winner line per function and a `zcc-multi-summary:` block. `-vn` is quiet.
 
-`-compiler-multi-report` on a `@lst` job overwrites the TSV once per `.c` file. The file that remains is the last translation unit. Use `-v` summaries for a multi-file job. Pass a distinct report path per file if you need one TSV per unit.
+`--multi-compiler-report` on a `@lst` job overwrites the TSV once per `.c` file. The file that remains is the last translation unit. Use `-v` summaries for a multi-file job. Pass a distinct report path per file if you need one TSV per unit.
 
 The ticks metric is a static T-state sum from the assembly source. It is not TIMER. It does not run the program in `z88dk-ticks`. Size is listing opcode bytes after the function label. `jp (hl)`, `halt`, or an unknown opcode makes that body unusable for ticks. If any present variant is unusable, the pick is size among all bodies.
 
@@ -87,7 +87,7 @@ Full rules: [zcc-compiler-multi.md](https://github.com/z88dk/z88dk/blob/master/s
 Example:
 
 ```text
-zcc +test -compiler=multi -compiler-metric=ticks -v \
+zcc +test -compiler=multi --multi-compiler-metric=ticks -v \
   -DSTATIC -DTIMER -D__Z88DK -O2 --opt-code-speed \
   fannkuch.c -o fannkuch.bin -lndos -m
 ```
@@ -178,9 +178,9 @@ Preprocessor options:
       -isystem                  Add a system include path for the preprocessor
 
 Compiler (all) options:
-      -compiler-metric          Metric for -compiler=multi: ticks (default) or size
-      -compiler-multi-report    Write a TSV winner report for -compiler=multi
       -compiler                 Set the compiler type from the command line (sccz80,sdcc,ez80clang,80cc,multi)
+      --multi-compiler-metric   Metric for -compiler=multi: ticks (default) or size
+      --multi-compiler-report   Write a TSV winner report for -compiler=multi
       --c-code-in-asm           Add C code to .asm files
       --no-nop-comment          Disable nop-comment inlined asm in sdcc output
       --opt-code-speed          Optimize for code speed
