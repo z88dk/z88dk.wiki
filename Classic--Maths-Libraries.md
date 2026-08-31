@@ -89,17 +89,21 @@ The AM9511 maths coprocessor is supported. By default the data port is on 0x42 a
 
 Link with **`--math-am9511`**. The classic alias expands to `-lam9511@{ZCC_LIBCPU}`, so with `-clib=8085` / `-m8085` the linker selects **`am9511_8085`**. There is no separate `--math-am9511_8085` flag. The 8085 build is a stack-based companion to the Z80 core (no alternate register set); host-side helpers such as compare follow the same IEEE layout as math32.
 
-### 32 bit maths using IEEE-754 format - 8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
+### 32 bit maths using IEEE-754 format - 8080/8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
 
-**math32** is a **full** main maths library (not an adjunct). It provides IEEE-754 single-precision 32-bit floats — the same layout zsdcc uses natively. Compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding deviations). The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On 8085, use sccz80 or 80cc with `-clib=8085` (zsdcc is Z80-only). There is **no** `math32_8080` product.
+**math32** is a **full** main maths library (not an adjunct). It provides IEEE-754 single-precision 32-bit floats — the same layout zsdcc uses natively. Compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding deviations). The library can be used with both sccz80 and zsdcc on Z80-family CPUs. On 8080 and 8085, use sccz80 with `-clib=8080` or `-clib=8085` (zsdcc is Z80-only). 80cc is measured on 8085 math32. It is not a published 8080 math32 row.
 
-`math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through unrolled mantissa multiply routines which provide good performance. The 8085 build (`math32_8085.lib`) is a separate stack-based core set: no alternate register set, no index registers; it uses 8085 extended opcodes and synthetic post-increment addressing on HL/DE. Mantissa helpers include dedicated multiply and square kernels (`mulu_32h_24x24` / `sqr_32h_24x24`); IEEE compare is optimised for sign/magnitude and high-word-first paths (compare-heavy code such as fasta benefits most).
+`math32` supports the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply instructions, providing accelerated performance for these platforms. The r2ka (Rabbit) signed `32_16x16` hardware multiply and 16-bit register shift instructions are supported, providing very good accelerated performance. The z80 CPU is supported through unrolled mantissa multiply routines which provide good performance.
 
-The intrinsic functions are written in assembler. The higher level functions (trigonometric, exp, pow) are implemented by C functions extracted from the Cephes Maths Library and the Hi-Tech C Floating point library (precompiled with sccz80 for the 8085 library).
+The 8085 build (`math32_8085.lib`) is a separate stack-based core set: no alternate register set, no index registers. It uses 8085 extended opcodes and synthetic post-increment addressing on HL/DE. Mantissa helpers include dedicated multiply and square kernels (`mulu_32h_24x24` / `sqr_32h_24x24`). IEEE compare is optimised for sign/magnitude and high-word-first paths (compare-heavy code such as fasta benefits most).
 
-Link with **`--math32`**. The alias expands to `-lmath32@{ZCC_LIBCPU}`, so with `-clib=8085` / `-m8085` the linker selects **`math32_8085`**. There is no separate `--math32_8085` flag.
+The 8080 build (`math32_8080.lib`) is the same IEEE core on the original 8080 ISA. Locals live on the stack. There is no EXX, no IX/IY, and no 8085 extras (`rl de`, `ld de,sp+*`, `ld hl,(de)`). Frame access uses `ld hl,sp+n` and byte walks. The square helper is the same five-term 8×8 kernel as 8085 (`mulu_de` shift-add). Product/pack paths use IEEE round-to-nearest-even. Add/sub use Digi jam-sticky. `div` is restoring 24-bit. `inv` is Newton–Raphson. The classic suite `test_math32_8080.bin` is 20 run, 20 passed, 0 failed (`-DMATH_SPECIALS`). Hex dumps match the z80 and 8085 math32 ports (sqrt, inv, pow, hypot, ldexp, frexp, sin, cos, log, exp). The default 8080 float library remains **MBF32**. Pass `--math32` to select IEEE math32.
 
-More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math32) (see especially `readme.md` and `asm/8085/`).
+The intrinsic functions are written in assembler. The higher level functions (trigonometric, exp, pow) are implemented by C functions extracted from the Cephes Maths Library and the Hi-Tech C Floating point library (precompiled with sccz80 for the 8080 and 8085 libraries).
+
+Link with **`--math32`**. The alias expands to `-lmath32@{ZCC_LIBCPU}`, so `-clib=8080` selects **`math32_8080`** and `-clib=8085` selects **`math32_8085`**. There is no separate `--math32_8080` or `--math32_8085` flag.
+
+More details on the library can be found within the [repository](https://github.com/z88dk/z88dk/tree/master/libsrc/math/float/math32) (see especially `readme.md`, `asm/8080/`, and `asm/8085/`).
 
 ### 16 bit maths using IEEE-754 format - 8085/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
 
@@ -148,11 +152,11 @@ Aliases are provided to make usage of maths libraries straight forward. Includin
 * __`--math-am9511`__ is alias for<br>`-Cc-fp-mode=ieee -lam9511@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_AM9511 -Ca-D__MATH_AM9511 -D__MATH_AM9511`
 * __`--math-cpc`__ is alias for<br>`-Cc-fp-exponent-bias=128 -Cc-fp-mantissa-size=5 -lcpcz80_math -D__MATH_CPC`
 
-Where `@{ZCC_LIBCPU}` is replaced with the appropriate library for the selected CPU type. With `-clib=8085`, `--math-mbf32` therefore links `mbf32_8085`, `--math-am9511` links `am9511_8085`, and `--math32` links `math32_8085` (there are no separate `_8085` alias names).
+Where `@{ZCC_LIBCPU}` is replaced with the appropriate library for the selected CPU type. With `-clib=8085`, `--math-mbf32` therefore links `mbf32_8085`, `--math-am9511` links `am9511_8085`, and `--math32` links `math32_8085`. With `-clib=8080`, `--math-mbf32` links `mbf32_8080` and `--math32` links `math32_8080`. There are no separate `_8080` or `_8085` alias names. The default 8080 float library remains MBF32.
 
 ### classic + newlib
 
-The `--math16` and `--math32` aliases select the correct library for the active CPU via `@{ZCC_LIBCPU}` (z80, z180, z80n / Spectrum Next, and related targets; **both also include 8085 products**). They select the correct hardware multiply opcodes (or software mantissa kernels) for best performance. **`--math32` is a full main library; `--math16` is an adjunct** and usually needs a main library as well for stdio.
+The `--math16` and `--math32` aliases select the correct library for the active CPU via `@{ZCC_LIBCPU}` (z80, z180, z80n / Spectrum Next, and related targets). **`--math32` includes 8080 and 8085 products.** **`--math16` includes an 8085 product.** There is no `math16_8080`. They select the correct hardware multiply opcodes (or software mantissa kernels) for best performance. **`--math32` is a full main library; `--math16` is an adjunct** and usually needs a main library as well for stdio.
 
 The `math16` library uses 16-bit (integer) memory moves extensively, and therefore optimising code by in-lining memory get and put subroutines has a positive impact on performance, without increasing program size substantially.
 
@@ -173,7 +177,7 @@ zcc +test -vn -DSTATIC -DTIMER -D__Z88DK -O2 n-body.c -o n-body.bin --math32 -m 
 z88dk-ticks n-body.bin -x n-body.map -start TIMER_START -end TIMER_STOP -counter 999999999999
 ```
 
-For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. Use `--math-mbf32` instead of `--math32` when measuring MBF32. For 80cc, add `-compiler=80cc` (and `-clib=8085` where labelled). On Z80 add `-fframe-pointer`.
+For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. For 8080, add `-clib=8080` and `-m8080`. Use `--math-mbf32` instead of `--math32` when measuring MBF32. For 80cc, add `-compiler=80cc` (and `-clib=8085` where labelled). On Z80 add `-fframe-pointer`. The tables below have no 8080 math32 TIMER row yet. The classic suite gate is `test_math32_8080.bin`.
 
 In the tables below, rows marked **(Aug 2026)** or **(Jul 2026)** were remeasured with that TIMER method. Other library rows are historical figures retained from earlier wiki revisions (some originally taken under a printf-inclusive compile) and are kept for cross-library context.
 
