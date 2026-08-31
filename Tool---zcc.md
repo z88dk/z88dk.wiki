@@ -51,7 +51,7 @@ The variant set follows 80cc CPU capability. There is no private CPU list.
 2. `80cc-sp` — 80cc with `-fomit-frame-pointer`. Always.
 3. `80cc-fp` — 80cc with `-fframe-pointer`. Only when 80cc treats the CPU as having IX.
 
-No-IX CPUs (8080, 8085, gbz80) get two variants. Z80-family CPUs get three.
+No-IX CPUs (8080, 8085, vm1, gbz80) get two variants. Z80-family CPUs get three.
 
 Each variant has its own preprocess. Files that use `#ifdef __80CC` keep that path.
 
@@ -128,6 +128,7 @@ CPU Targetting:
       -mgbz80                   Generate output for the gbz80
       -mez80_z80                Generate output for the ez80 (z80 mode)
       -mkc160                   Generate output for the KC160 (z80 mode)
+      -mvm1                     Generate output for the KR580VM1
 
 Target options:
       -target                   Set the target (alternative to + syntax)
