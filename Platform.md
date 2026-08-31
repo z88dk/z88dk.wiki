@@ -149,6 +149,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [NEC PC-8801](Platform---NEC-PC8801) | 40x25, 80x25 | 40x25, 80x25 | 160x100, 600x200 | No | 1 bit + PSG | Sound supported only on MKII or later models, higher pitch is expected with higher CPU clocks |
 [Nichibutsu My Vision](Platform---Nichibutsu-My-Vision) | No |  32x24 | 256x192 | No | PSG |
 [Nintendo Gameboy](Platform---Gameboy)| 20x18 | 20x18 | 40x36 | No | No | Uses GBDK library | 
+[Northstar Advantage](Platform---Northstar) | 80x24 | No | 640x240 | CP/M | No | Extension library to the CP/M base |
 [Osborne 1](Platform---Osborne)| 52x24 |  No | 104x48| CP/M | No | Extension library to the CP/M base (* an official HW mod permitted higher resolutions)| 
 [v6z80p (OSCA)](Platform---OSCA) | 40x24| 40x24| 320x200 | Yes | No | 2 different file access libraries | 
 [Otrona Attachè](Platform---Otrona) | 80x25 (ADM3) | No |  320x240 | CP/M | No | Extension library to the CP/M base | 
