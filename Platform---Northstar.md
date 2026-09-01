@@ -54,8 +54,6 @@ Here is a known set of "diskdefs" configurations:
 	# Northstar Micro-Disk System MDS-A1 -  87.5K
 	# SSSD 48 tpi 5.25" - 256 x 10
 	#
-
-
 	diskdef ns-sssd
 	  seclen 256
 	  tracks 35
