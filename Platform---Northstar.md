@@ -41,15 +41,17 @@ A .nsi disc image (including a .COM file) will be created as a result.
 
 ### Emulator hints
 
-[XBEAVER emulator](https://www.cccplusplus.co.uk/xbeaver/)
-[ADE advantage emulator](https://jackstrangio.au/advantage_emulator.html)
-
+* [XBEAVER emulator](https://www.cccplusplus.co.uk/xbeaver/)
+* [ADE advantage emulator](https://jackstrangio.au/advantage_emulator.html)
+* [NorthMac emulator for macOS](https://github.com/davetroy/NorthMac/)
 
 ## CPMTOOLS
 
 Floppy disk images can be also manipulated with [CPMTOOLS](http://www.moria.de/~michael/cpmtools/).
 
 Here is a known set of "diskdefs" configurations:
+
+SSSD (single sided, single density), SSDD (single sided, double density) and DSDD (double sided, double density)
 
 	# Northstar Micro-Disk System MDS-A1 -  87.5K
 	# SSSD 48 tpi 5.25" - 256 x 10
