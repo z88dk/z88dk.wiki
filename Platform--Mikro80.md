@@ -43,6 +43,8 @@ When loaded, the start + end addresses will be displayed on screen. To start the
 
     G 0000
 
+_Note: Low-Res graphics is currently partly broken (dstar.c is working, chessboard.c isn't), use nightly 2026-07-01 for fully working graphics._
+
 ## Keyboard handling
 
 By default, the port uses the firmware keyboard routines. This can be quite slow at recognising keypresses so you may end up with a better experience if you enable the inkey terminal handling by supplying the option `--hardware-keyboard`
