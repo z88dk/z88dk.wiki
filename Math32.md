@@ -49,6 +49,8 @@ You can link `-lmath32` (or the CPU-specific name) and set the same defines by h
 
 Z80-family cores use hardware multiply where the CPU has it (z180/ez80 `mlt`, z80n `mul de`, Rabbit mul). Plain z80 uses a software mantissa path.
 
+Classic TIMER for z180 uses `+test -clib=z180` and `z88dk-ticks -mz180`. For z80n use `-clib=z80n` and `-mz80n`. z180 ticks are not eZ80 ticks. Extra-CPU tables live in the package [readme](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#benchmarks).
+
 The 8080, 8085, vm1, and gbz80 cores are stack-only. They do not use `exx` or index registers. Higher C functions on those CPUs are built with **sccz80 only**.
 
 On vm1, do not `pop af` of unknown contents. Matched `push af` / `pop af` is safe. Unknown `pop af` can swap the data RAM bank.

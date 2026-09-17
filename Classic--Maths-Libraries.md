@@ -187,7 +187,7 @@ zcc +test -vn -DSTATIC -DTIMER -D__Z88DK -O2 n-body.c -o n-body.bin --math32 -m 
 z88dk-ticks n-body.bin -x n-body.map -start TIMER_START -end TIMER_STOP -counter 999999999999
 ```
 
-For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. For 8080, add `-clib=8080` and `-m8080`. Use `--math-mbf32` instead of `--math32` when measuring MBF32. For 80cc, add `-compiler=80cc` (and `-clib=8085` where labelled). On Z80 add `-fframe-pointer`. The tables below have no 8080 math32 TIMER row yet. The classic suite gate is `test_math32_8080.bin`.
+For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. For 8080, add `-clib=8080` and `-m8080`. For z180, add `-clib=z180` and `-mz180`. For z80n, add `-clib=z80n` and `-mz80n`. z180 ticks come from the z180 model. They are not eZ80 ticks. Use `--math-mbf32` instead of `--math32` when measuring MBF32. For 80cc, add `-compiler=80cc` (and `-clib=8085` where labelled). On Z80 add `-fframe-pointer`. The tables below have no 8080 math32 TIMER row yet. The classic suite gate is `test_math32_8080.bin`.
 
 Published TIMER rows in the tables below are **z80** and **8085**. math32 also builds for 8080, gbz80, and vm1. math16 also builds for 8080 and gbz80. Those products have no published TIMER rows here.
 
@@ -213,8 +213,8 @@ math32_8085 (Sep 17, 2026)   | 80cc     | -0.1690699    | -0.1690818    | __1_47
 math32 (Sep 17, 2026)        | sccz80   | -0.1690752    | -0.1690861    | __808_246_253__ [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/n-body/readme.txt)
 math32 (Sep 17, 2026)        | zsdcc    | -0.1690752    | -0.1690861    | 860_188_405 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/n-body/readme.txt)
 math32 (Sep 17, 2026)        | 80cc     | -0.1690699    | -0.1690817    | 881_844_523 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/n-body/readme.txt)
-math32_z180 (ez80) (Sep 17, 2026) | sccz80 | -0.1690752  | -0.1690861    | 132_576_945 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
-math32_z80n (Sep 17, 2026)   | sccz80   | -0.1690752    | -0.1690861    | 489_494_160 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z180 (Sep 17, 2026) | sccz80 | -0.1690752  | -0.1690861    | 458_755_103 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
+math32_z80n (Sep 17, 2026)   | sccz80   | -0.1690752    | -0.1690861    | 490_004_160 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#n-body)
 
 ### [spectral-norm](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/spectral-norm)
 
@@ -234,8 +234,8 @@ math32_8085 (Sep 17, 2026)   | 80cc     | 1.274219      | __7_704_100_775__ [*](
 math32 (Sep 17, 2026)        | sccz80   | 1.274219      | __4_238_626_883__ [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/spectral-norm/readme.txt)
 math32 (Sep 17, 2026)        | zsdcc    | 1.274219      | 4_451_652_656 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/spectral-norm/readme.txt)
 math32 (Sep 17, 2026)        | 80cc     | 1.274219      | 4_571_625_723 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/spectral-norm/readme.txt)
-math32_z180 (ez80)       | sccz80   | 1.274219      | 06_120_760_761
-math32_z80n              | sccz80   | 1.274219      | 06_396_544_633
+math32_z180 (Sep 17, 2026) | sccz80 | 1.274219      | 3_167_956_802
+math32_z80n (Sep 17, 2026)  | sccz80 | 1.274219      | 3_650_397_701
 
 ### [mandelbrot](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/mandelbrot)
 
@@ -251,7 +251,7 @@ math32_8085 (Sep 17, 2026)   | 80cc     | 1_967_526_067 [*](https://github.com/z
 math32 (Sep 17, 2026)        | sccz80   | __1_052_817_722__ [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/mandelbrot/readme.txt)
 math32 (Sep 17, 2026)        | zsdcc    | 1_328_855_671 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/mandelbrot/readme.txt)
 math32 (Sep 17, 2026)        | 80cc     | 1_335_270_909 [*](https://github.com/z88dk/z88dk/blob/master/support/benchmarks/mandelbrot/readme.txt)
-math32_z180 (ez80) (Sep 17, 2026) | sccz80 | 209_670_888 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
+math32_z180 (Sep 17, 2026) | sccz80 | 706_328_057 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
 math32_z80n (Sep 17, 2026)   | sccz80   | 766_710_792 [*](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md#mandelbrot)
 
 ### [fasta](https://github.com/z88dk/z88dk/tree/master/support/benchmarks/fasta)
