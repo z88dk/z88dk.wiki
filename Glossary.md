@@ -15,6 +15,8 @@ Short definitions for words used on the new-user path. Full detail lives on the 
 | **sccz80** | Native z88dk C compiler. Default for most classic recipes and for newlib `-clib=new`. See [Compilers](Compilers). |
 | **zsdcc** | Patched SDCC in the z88dk tree. Selected with `-clib=sdcc_iy` or `sdcc_ix` (or `-compiler=sdcc` on classic). Z80-class optimising path. |
 | **80cc** | Alternate small-C front end (`-compiler=80cc`). Used for A/B checks and some benches. |
+| **multi** | `-compiler=multi`. Compiles each C file with sccz80 and 80cc, then keeps one body per function. See [Tool — zcc](Tool---zcc). |
+| **vm1** | KR580VM1 CPU (`-mvm1`, `-clib=vm1`). 8080-compatible with extra ops and a second data bank. Do not `pop af` of unknown contents. See [KR580VM1](kr580vm1). |
 | **zcc** | Front-end tool: compile, assemble, link, optional appmake. See [Tool — zcc](Tool---zcc). |
 | **appmake** | Host tool that turns a raw binary into tape, disk, ROM, or hex forms. Often run via `-create-app`. See [Tool — appmake](Tool---appmake). |
 | **pragma** | Compile-time option for the CRT or library (`-pragma-define:…`, `-pragma-redirect:…`). Classic list: [Classic--Pragmas](Classic--Pragmas). |

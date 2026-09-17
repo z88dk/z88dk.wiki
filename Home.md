@@ -4,7 +4,7 @@
 
 # z88dk
 
-z88dk is a development kit for the **8080**, **8085**, **gbz80**, **z80**, **z180**, **z80n**, **kc160**, and **Rabbit** processors.
+z88dk is a development kit for the **8080**, **8085**, **KR580VM1 (vm1)**, **gbz80**, **z80**, **z180**, **z80n**, **kc160**, and **Rabbit** processors.
 
 It includes C compilers, an assembler / linker / librarian, compression tools, and **appmake** to turn raw binaries into tapes, disks, ROMs, and hex files.
 
@@ -44,6 +44,7 @@ You can write pure C, pure assembly, or any mix. C and asm call each other and s
 | Classic libraries | [Classic-Overview](Classic-Overview) |
 | Newlib / FatFs | [Newlib overview](Newlib-Overview), [Disk and files](Disk-and-Files), [File I/O and FatFs](Newlib_File_IO_and_FatFs) |
 | Maths | [Classic Maths Libraries](Classic--Maths-Libraries), [math32](Math32), [math16](Math16) |
+| KR580VM1 | [KR580VM1](kr580vm1) |
 | Benchmarks | [Benchmarks](Benchmarks) |
 | Platform list | [Platform](Platform) |
 | Link / build failures | [Troubleshooting](Troubleshooting) |

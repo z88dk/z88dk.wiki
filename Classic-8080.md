@@ -1,10 +1,10 @@
-<!-- draft:verified | body mostly imported; maths 8085 updated 2026-07-31 -->
+<!-- draft:verified | maths 8080/8085/vm1/gbz80 updated -->
 
-# Classic 8080 / 8085
+# Classic 8080 / 8085 / vm1
 
-After a few decades of not supporting 8080 code generation, z88dk can once again generate code that will run on 8080 and 8085 based computers.
+z88dk generates code for 8080 and 8085 machines. The KR580VM1 (vm1) is an 8080-compatible CPU with extra ops. Classic recipes also cover gbz80.
 
-The z88dk classic library also supports compiler intrinsic (`l_`) functions optimised for 8080, 8085, gbz80, or z80 CPUs. Specifically, the 8085 instruction extensions to the 8080 instruction set are supported and are used where appropriate, and gbz80 specific instructions are also issued where appropriate.
+The classic library has compiler intrinsic (`l_`) functions for 8080, 8085, vm1, gbz80, and z80. The 8085 extras are used where they exist. vm1 extras (LHLX, SHLX, DSUB, DCMP) are used in vm1 library cores. gbz80-specific instructions are issued where they exist.
 
 ## Supported targets
 
@@ -29,6 +29,8 @@ zcc +cpm -clib=8080 adv_a.c
 ```
 
 A .bin file will be generated that should run on 8080 based CP/M machines.
+
+The `+test` and `+z80` targets also have **`-clib=vm1`**. That selects `-mvm1` and the vm1 CRT. See [KR580VM1](kr580vm1).
 
 ### 8085 CPU Targets
 
@@ -58,7 +60,9 @@ The 8080/5 CPU implements a subset of the z80 instruction set that the compilers
 The following features from `<stdio.h>` are not available in the 8080/5 library:
 
 * `funopen()` and stdio pluggable device support
-* Floating point support for the `scanf` family
+* Floating point support for the `scanf` family (`%f`). That path uses `atof` and needs the Z80 alternate register set
+
+Classic **printf** `%f` / `%e` / `%g` works on 8080, 8085, vm1, and gbz80 when you link **math32** (`--math32`). Integer `scanf` works. There is no `%f` scanf on these cores.
 
 ### `<stdlib.h>`
 
@@ -79,22 +83,25 @@ Classic float support for 8080/8085 is **library-specific**. Prefer the zcc **al
 | **mbf32** | `--math-mbf32` | Microsoft BASIC 32-bit FP; products include **`mbf32_8080`** and **`mbf32_8085`** |
 | **dai32** | `--math-dai32` | From the [DAI](Platform---Dai) ROM; classic product naming via `daimath32@{ZCC_LIBCPU}` |
 
-#### 8085 only — math32 (full IEEE) and math16 (adjunct)
+#### math32 (full IEEE) and math16 (adjunct)
 
-| Library | Role | Alias | Product in this tree | 8080? |
-|---------|------|-------|----------------------|-------|
-| **math32** | **Full** IEEE-754 single main library | **`--math32`** | **`math32_8085.lib`** | **No** — no `math32_8080` |
-| **math16** | **Adjunct** half-float (needs a full lib for stdio) | **`--math16`** | **`math16_8085.lib`** | **No** — no `math16_8080` |
+| Library | Role | Alias | Products | Notes |
+|---------|------|-------|----------|-------|
+| **math32** | **Full** IEEE-754 single main library | **`--math32`** | `math32_8080`, `math32_8085`, `math32_vm1`, `math32_gbz80` | Default float on these CLIBs is still **MBF32** |
+| **math16** | **Adjunct** half-float (needs a full lib for stdio) | **`--math16`** | `math16_8080`, `math16_8085`, `math16_gbz80` | **No** `math16_vm1` |
 
-- Link on 8085 with **sccz80** or **80cc** and **`-clib=8085`** (or another 8085 classic recipe). **zsdcc is Z80-class only**.
-- Aliases expand to `-lmath32@{ZCC_LIBCPU}` / `-lmath16@{ZCC_LIBCPU}` (plus defines). There is **no** separate `--math32_8085` flag; the CPU comes from the CLIB / `-m8085`.
-- **math32** is a full main float package (IEEE single; small exceptions on non-normals and minor rounding). On 8085 it is a stack-based core (no alternate register set / index registers; 8085 extended ops). Details: [math32](Math32), [Classic Maths Libraries](Classic--Maths-Libraries), tree `libsrc/math/float/math32/` (see `asm/8085/`).
-- **math16** is only an adjunct. For printf / format conversion link a full library as well, e.g. **`--math32 --math16`**. Details: [math16](Math16).
+- Link with **sccz80** or **80cc** and the matching `-clib` (`8080`, `8085`, `vm1`, `gbz80`). **zsdcc is Z80-class only**.
+- Aliases expand to `-lmath32@{ZCC_LIBCPU}` / `-lmath16@{ZCC_LIBCPU}` (plus defines). The CPU comes from the CLIB. There is no separate `--math32_8085` flag.
+- **math32** is a full main float package (IEEE single, with small exceptions on non-normals and minor rounding). Stack-only cores use no alternate register set and no index registers. Details: [math32](Math32), [Classic Maths Libraries](Classic--Maths-Libraries).
+- **math16** is only an adjunct. For printf / format conversion also link a full library, for example **`--math32 --math16`**. Details: [math16](Math16).
+- On vm1, do not `pop af` of unknown contents. See [KR580VM1](kr580vm1).
 
-Smoke-tested on this tree (changelog v2.5 / 2026-07):
+Smoke tests:
 
 ```text
 zcc +cpm -clib=8085 --math32 -vn hi.c -o m32_85
+zcc +cpm -clib=8080 --math32 -vn hi.c -o m32_80
+zcc +test -clib=vm1 --math32 -vn hi.c -o m32_vm1
 zcc +cpm -clib=8085 --math16 -vn hi.c -o m16_85
 ```
 
@@ -131,16 +138,17 @@ The following extension libraries are not available in the 8080/5 library:
 
 ### Compiler support
 
-**sccz80** generates 8080 and 8085 code for classic recipes (`-clib=8080`, `-clib=8085`, and 8085 target subtypes).
+**sccz80** generates 8080, 8085, and vm1 code for classic recipes (`-clib=8080`, `-clib=8085`, `-clib=vm1`, and 8085 target subtypes).
 
-**80cc** can also be used on classic 8085 float benches (`-compiler=80cc -clib=8085`) where validated — see [Benchmarks](Benchmarks).
+**80cc** can also be used on these CPUs (`-compiler=80cc`). Validated float benches: [Benchmarks](Benchmarks).
 
-**zsdcc** does **not** target 8080/8085 as a CPU for these classic float libraries.
+**zsdcc** does **not** target 8080, 8085, vm1, or gbz80 as a CPU for these classic float libraries.
 
 ## Related
 
 - [Classic Maths Libraries](Classic--Maths-Libraries)
 - [math32](Math32) · [math16](Math16)
+- [KR580VM1](kr580vm1)
 - [Platform — CPM](Platform---CPM) (`-clib=8085`)
 - [Platform — RC2014](Platform---RC2014) (`-subtype=acia85` / `basic85`)
 - [Compilers](Compilers)

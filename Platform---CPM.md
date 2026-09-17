@@ -262,7 +262,7 @@ Some hardware specific functions have been adapted to run on both native platorm
 * `-subtype=northstar` (Northstar Horizon & Northstar Advantage), double density format
 * `-subtype=northstards` (Northstar Horizon & Northstar Advantage), double side and double density format
 * `-subtype=northstarsd` (Northstar Horizon & Northstar Advantage), single density format
-* **-lnorthstar** ([NorthStar Advantage](Platform---Northstar)) 640x240 graphics
+* **-lnorthstar** ([NorthStar Advantage](Platform---Northstar)) 640x240 graphics. The NorthStar product also links the classic games library (`joystick()`).
 * `-subtype=osborne1` (Osborne 1 & Osborne Executive)
 * `-subtype=osborne1sd` (Osborne 1), single density format
 * `-subtype=smc777` ([Sony SMC-70/SMC-777](Platform---SMC-777))

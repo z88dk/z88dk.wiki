@@ -20,20 +20,20 @@
 * [ ] PSG sound
 * [ ] One bit sound
 * [ ] Inkey driver
-* [ ] Hardware joystick
+* [x] Hardware joystick
 * [x] File I/O
 * [ ] Interrupts
 * [ ] RS232
 
 The Northstar Advantage is CP/M compatible, so the [same base library](Platform---CPM) can be used.
 
-Library extras include the high resolution graphics support (640x240).
+Library extras include the high resolution graphics support (640x240) and the classic games library (`joystick()`).
 
 ### Command Line
 
-    zcc  +cpm -subtype=northstar -lnorthstar-create-app program.c
-    zcc  +cpm -subtype=northstarsd -lnorthstar-create-app program.c
-    zcc  +cpm -subtype=northstards -lnorthstar-create-app program.c
+    zcc +cpm -subtype=northstar -lnorthstar -create-app program.c
+    zcc +cpm -subtype=northstarsd -lnorthstar -create-app program.c
+    zcc +cpm -subtype=northstards -lnorthstar -create-app program.c
 
 A .nsi disc image (including a .COM file) will be created as a result.
 

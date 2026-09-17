@@ -4,7 +4,7 @@ Hardware summary
 
 * MHB 8080A  @ ~2Mhz
 * ~54k contiguous RAM?
-* Character mapped display
+* Character mapped display, 64 columns × 32 rows
 
 ## Classic library support (`+mikro80`)
 

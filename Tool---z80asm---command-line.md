@@ -113,6 +113,7 @@ Assemble for the given architecture. Live help also accepts forms with optional 
 |-mgbz80   |GameBoy Z80
 |-m8080    |8080 with Zilog or Intel mnemonics
 |-m8085    |8085 with Zilog or Intel mnemonics
+|-mvm1     |KR580VM1 (8080-compatible extras). `-mvm1_strict` forbids synthetics
 |-mr800    |R800
 |-mz180    |Z180
 |-mez80    |eZ80 in 24-bit mode (ADL=1)

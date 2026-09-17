@@ -35,7 +35,7 @@ Contains general library settings.
 | CLIB_OPT_SORT_QSORT     | Various quicksort algorithm options. |
 | CLIB_OPT_ERROR          | Determines how detailed error strings are; reducing detail can help save a few bytes. |
 
-<sup>1</sup> All printf float converters "%aefg" are disabled by default.  stdlib's dtoa() family of functions can also be used to convert floats to text.
+<sup>1</sup> All printf float converters "%aefg" are disabled by default. Newlib stdlib `dtoa()` / `dtoe()` / `dtog()` convert floats to text on Z80-family cores (EXX + IX). Classic stack-only print (8080 / 8085 / vm1 / gbz80 with math32) uses `ftoa` / `ftoe` / `ftog`, not that newlib API.
 
 <sup>2</sup> scanf does not support "%aefg" at this time.  stdlib's strtod() and atof() can be used to convert text to floats.
 

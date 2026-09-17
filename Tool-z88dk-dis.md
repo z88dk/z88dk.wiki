@@ -12,13 +12,14 @@ Bare invocation prints usage. Do not assume a uniform `-h`.
 z88dk-dis -mz80 program.bin
 z88dk-dis -x program.map -o 0x8000 -s 0x8000 program.bin
 z88dk-dis -m8085 program.bin
+z88dk-dis -mvm1 program.bin
 ```
 
 Put **`-x` map/symbol** before `-o` / `-s` / `-e` when symbols should apply to those addresses.
 
 ## CPU flags
 
-Use the **`-m…`** form (same family as ticks/zcc): `-m8080`, `-m8085`, `-mgbz80`, `-mz80`, `-mz80n`, `-mz180`, Rabbit, kc160, ez80 modes, …
+Use the **`-m…`** form (same family as ticks/zcc): `-m8080`, `-m8085`, `-mvm1`, `-mgbz80`, `-mz80`, `-mz80n`, `-mz180`, Rabbit, kc160, ez80 modes, …
 
 ## Methodology
 

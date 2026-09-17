@@ -698,6 +698,8 @@ Baby Blue Z80 coprocessor card for the IBM PC
 This one had an optional i8088 add-in board and nice CP/M graphics extensions.
 GDOS is mentioned: is it the same of the GSX ?  Doesn't seem so.
 
+Classic `+cpm` NorthStar subtypes link the games library, so `joystick()` is available with the NorthStar graphics product.
+
 [NorthStar Graphics CP/M](https://archive.org/stream/bitsavers_northstaravantageGraphicsCPMPreface1982partial_4535300/North_Star_Advantage_Graphics_CPM_Preface_1982_partial#page/n0/mode/2up)
 
 [NorthStar Addendum to Graphics CPM Preface](https://archive.org/details/bitsavers_northstaradumtoGraphicsCPMPreface_1780469)

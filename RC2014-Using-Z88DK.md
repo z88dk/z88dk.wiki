@@ -1,4 +1,4 @@
-[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, gbz80, z80, z180 (ez80), z80n and Rabbit processors.
+[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, KR580VM1 (vm1), gbz80, z80, z180 (ez80), z80n and Rabbit processors.
 
 The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for general install and tool use. This page is **RC2014-specific**. Also see:
 

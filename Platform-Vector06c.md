@@ -2,7 +2,7 @@
 
 # Вектор-06Ц - Vector-06C Hardware summary
 
-* MHB 8080A  @ ~3Mhz
+* MHB 8080A  @ ~3Mhz. Some boards accept a KR580VM1 upgrade. The `+vector06c` target is still 8080. See [KR580VM1](kr580vm1).
 * 64k contiguous RAM
 * 32k VRAM giving 256x256 resolution screen with 16 colours.
 

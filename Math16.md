@@ -4,11 +4,13 @@
 
 **math16** is the z88dk **adjunct** half-precision floating-point library (IEEE-754 binary16 style). It is built for speed (for example graphics). It is **not** a full main maths library.
 
-For **stdio** support (printf / format conversion and related facilities) you need a **full** main float library as well — typically **[math32](Math32)** (`--math32 --math16`) or another main classic option such as `-lm` with `--math16`. math16 alone does not supply those conversion paths.
+For **stdio** (printf / format conversion) you need a **full** main float library as well. Typical pair: **[math32](Math32)** (`--math32 --math16`). Another classic option is `-lm --math16`. math16 alone does not supply those conversion paths.
+
+There is **no** `math16_vm1` product.
 
 ## Quick start
 
-Compute with half floats (plus a main lib when you need printing):
+Compute with half floats. Add a main library when you need printing:
 
 ```text
 zcc +cpm --math16 -vn prog.c -o prog
@@ -22,11 +24,12 @@ The `--math16` alias expands to `-lmath16@{ZCC_LIBCPU}` and related defines (see
 | | |
 |--|--|
 | Role | **Adjunct** half / `_Float16`-style compute library |
-| Needs for stdio | A **full** main maths library (e.g. **math32**, genmath via `-lm`) for conversion / printf |
+| Needs for stdio | A **full** main maths library (for example **math32**, or genmath via `-lm`) |
 | Link | `math16.lib` and CPU variants under `lib/clibs/` |
-| 8085 | `math16_8085.lib` present in this tree (**no** `math16_8080`) |
-| sccz80 | `l_f16_*` style helpers; `_Float16` / `half_t` as documented |
-| sdcc | explicit `___h*` helpers where used; no assume native `_Float16` codegen |
+| Stack-only products | `math16_8085.lib`, `math16_8080.lib`, `math16_gbz80.lib` |
+| vm1 | **No** math16 product |
+| sccz80 | `l_f16_*` helpers. `_Float16` / `half_t` as documented |
+| sdcc | Explicit `___h*` helpers where used. No native `_Float16` codegen |
 | Not | A standalone replacement for math32 or genmath |
 
 ## Headers
@@ -37,30 +40,37 @@ Classic `include/math.h` notes that math16 is an adjunct and includes `math/math
 
 ```text
 math16.lib
+math16_8080.lib
 math16_8085.lib
+math16_gbz80.lib
 math16_z80n.lib
 math16_z180.lib
 math16_ez80_z80.lib
 math16_r2ka.lib
 math16_r4k.lib
+math16_r6k.lib
 math16_kc160.lib
 math16_ixiy.lib
 ```
+
+`--math16` selects the product for the active CPU through `@{ZCC_LIBCPU}`. There is no separate `--math16_8080` flag.
+
+8080, 8085, and gbz80 cores are stack-only (no `exx` / IX / IY). Packed half multiply uses an 11×11 product. Higher C functions on those CPUs use sccz80 only (zsdcc is Z80-only).
 
 ## Notes
 
 1. Prefer the zcc **`--math16`** alias so CPU-specific library naming stays consistent with `ZCC_LIBCPU`.
 2. For performance work, measure with [ticks](Tool---ticks) and the recipes under `support/benchmarks` where present.
-3. Internal widened formats (for example f24-style work in some ports) are implementation detail. Public edge type is half / math16 API as declared in the headers.
-4. Do **not** call math16 a full IEEE main library; that role is **math32** (or other main packages).
+3. Internal widened formats (for example f24 work in some ports) are implementation detail. The public type is half / math16 as declared in the headers.
+4. Do **not** call math16 a full IEEE main library. That role is **math32** (or another main package).
 
-## Smoke test (8085, this tree)
+## Smoke tests
 
 ```text
 zcc +cpm -clib=8085 --math16 -vn hi.c -o m16_85
+zcc +cpm -clib=8080 --math16 -vn hi.c -o m16_80
+zcc +test -clib=gbz80 --math16 -vn hi.c -o m16_gb
 ```
-
-Links `math16_8085` successfully (changelog **v2.5**).
 
 ## Related
 

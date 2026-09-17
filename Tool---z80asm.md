@@ -21,7 +21,7 @@ Via zcc, assembler flags pass through **`-Ca`**.
 
 | Area | Support (this tree) |
 |------|---------------------|
-| CPUs | 8080/8085 (+ `_strict`), gbz80, z80/z80n, z180, ez80 / ez80_z80, Rabbit r2ka–r6k, r800, kc160 / kc160_z80 (see live `-m` list; `*` builds fat libraries) |
+| CPUs | 8080/8085 (+ `_strict`), vm1 (+ `_strict`), gbz80, z80/z80n, z180, ez80 / ez80_z80, Rabbit r2ka–r6k, r800, kc160 / kc160_z80 (see live `-m` list; `*` builds fat libraries) |
 | Roles | assemble (`.asm`→`.o`), link (`-b`), library create (`-x`) / use (`-l`), incremental (`-d`) |
 | Sections | multi-section binaries; `-split-bin`; section size symbols (historical changelog) |
 | Floats in asm | `-float=` / `SETFLOAT` / `FLOAT` — genmath, math48, ieee16/32/64, z80, zx81, zx, z88, mbfs, mbf40, mbf64, am9511 |

@@ -41,7 +41,7 @@ The following unsupported machines are very similar in hardware and software to 
     * [ ] Bold attribute
     * [ ] Underline attribute
 * [ ] Lores graphics
-* [x] Hires graphics
+* [x] Hires graphics (plot / unplot / xor). Pixel scroll helpers: `scrollup_1px`, `scrollup_4px`, `scrollup_6px`
 * [ ] PSG sound
 * [ ] One bit sound
 * [ ] Inkey driver
@@ -83,6 +83,8 @@ You'll return the menu, and you can then select the program with the cursors and
     zcc +m100 -subtype=optrom program.c -create-app
 
 This generates `a.rom` binary ROM image to be used as M100 optional ROM.
+
+Graphics (`plot` / `unplot` / `xorplot` and the pixel scroll helpers) work in option ROM as well as in RAM programs.
 
 **Note** Generating an option ROM is only currently supported for the M100 and KC85.
 

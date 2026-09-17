@@ -10,12 +10,15 @@ Alternate small-C style compiler. Select with **`-compiler=80cc`** on the zcc li
 |--|--|
 | Role | A/B codegen vs sccz80; some float benchmarks |
 | Not | Full day-to-day replacement for sccz80/zsdcc |
-| CPUs | See help (`-m8080`, `-m8085`, `-mz80`, …) |
+| CPUs | `-m8080`, `-m8085`, `-mvm1`, `-mgbz80`, `-mz80`, and the rest of live `-h` |
+| Internals | `src/80cc/DESIGN_INDEX.md` and `src/80cc/OPTIONS.md` (opt names, ADRs). Do not treat that tree as user wiki |
 
 ## Help (live)
 
+Run `z88dk-80cc -h` on your install. CPU list on this tree includes `-mvm1`.
+
 ```text
-80cc - z80 family Crosscompiler   Version: 25141-6b30e0885e-20260716
+80cc - z80 family Crosscompiler   Version: 25461-415806f08c-20260813
 (C) 1980-2026 Cain, Van Zandt, Hendrix, Yorston, z88dk
 Usage: z88dk-80cc [flags] [file]
    -v -verbose                  Be verbose
@@ -35,6 +38,7 @@ CPU Targetting:
       -mr6k                     Generate output for the Rabbit 4000
       -mgbz80                   Generate output for the Gameboy CPU
       -mkc160                   Generate output for the KC160
+      -mvm1                     Generate output for the KR580VM1
 
 Code generation options
       -unsigned                 Make all types unsigned

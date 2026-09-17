@@ -27,6 +27,8 @@ PC-G850, PC-G850S, PC-G850V, PC-G850VS (select "g850b" and "g850")
 Sound mod is supported.
 -->
 
+Pixel scroll on this target: `scrollup_6px()` from `<graphics.h>`.
+
 ### Command Line
 
 Other than PC-G850: 4 rows text, (When not using graphics or When directly manipulating the BIOS (IOCS) or I/O ports):

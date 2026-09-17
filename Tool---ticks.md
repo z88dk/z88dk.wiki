@@ -28,7 +28,7 @@ Run **`z88dk-ticks`** with no arguments to print usage.
 
 | Area | Live options (this tree) |
 |------|---------------------------|
-| CPUs | `-m8080`, `-m8085`, `-mgbz80`, `-mz80`, `-mz80_strict`, `-mz180`, `-mz80n`, `-mez80_z80`, `-mr800`, `-mkc160`, `-mkc160_z80`, Rabbit `-mr2ka` … `-mr6k` |
+| CPUs | `-m8080`, `-m8085`, `-mvm1`, `-mgbz80`, `-mz80`, `-mz80_strict`, `-mz180`, `-mz80n`, `-mez80_z80`, `-mr800`, `-mkc160`, `-mkc160_z80`, Rabbit `-mr2ka` … `-mr6k` |
 | Control | `-pc`, `-start`, `-end`, `-counter`, `-w`, `-trace`, `-d` / `-debug` debugger |
 | Memory | `-l` load address, `-b` model, `-rom`, `-output` dump |
 | Symbols | `-x` map/symbol file (use **before** `-start`/`-end` when symbols name those addresses) |
@@ -43,6 +43,8 @@ Wrong CPU model → wrong illegal-opcode behaviour and wrong timings. Always mat
 | `-gbz80` | **`-mgbz80`** |
 | `-mz80-zxn` | **`-mz80n`** |
 | `-mr2k` | **`-mr2ka`** |
+
+On z80n, `push nnnn` stacks the immediate little-endian, the same as `ld hl,nnnn` then `push hl`. Match ticks to that hardware order.
 
 ---
 

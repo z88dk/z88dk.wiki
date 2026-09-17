@@ -19,6 +19,8 @@ Config: **`lib/config/z180.cfg`**. Generic **embedded Z180** — **not** YAZ180/
 
 Bare `zcc +z180 …` is **newlib**. Classic: **`-clib=default`**.
 
+Newlib `-lm` on this target links **math48_z180**. Do not expect the plain z80 math48 members to satisfy a `-mz180` link.
+
 ## Classic vs newlib
 
 | | Classic | Newlib |

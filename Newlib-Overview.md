@@ -59,6 +59,10 @@ On CP/M-style subtypes you may have:
 
 These stacks are independent. Policy and install recipes: [Newlib File I/O and FatFs](Newlib_File_IO_and_FatFs).
 
+## Maths
+
+Newlib default float is **math48**. On **z180**, `-lm` links the CPU:z180 product (`math48_z180`). z80asm only pulls members whose CPU matches `-m`. IEEE **math32** is `--math32` where the newlib float clib exists (Z80 family). There is no newlib 8080 / 8085 / vm1 / gbz80 float clib. Use classic for those CPUs.
+
 ## Examples
 
 - Tree: `libsrc/_DEVELOPMENT/EXAMPLES`
