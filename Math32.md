@@ -66,6 +66,18 @@ The stack-only engine matches the Z80 C11 print contract used by `test/suites/ma
 
 Shared `libsrc/math/float/cimpl/ftoe.c` stays for mbf32, am9511, mbf64, daimath32, and cpcmath.
 
+## Accuracy (n-body)
+
+Classic `+test` PRINTF, N=1000, sccz80 `--math32`.
+
+| CPU | Printed energy | First error | Second error |
+|-----|----------------|-------------|--------------|
+| z80 and 8085 | `-0.1690752` / `-0.1690861` | `5 * 10^(-8)` | `2 * 10^(-6)` |
+
+The two cores print the same energies.
+The second energy is closer to the reference `-0.169087605`.
+The August 8085 print was `-0.1690808`.
+
 ## Headers
 
 When `__MATH_MATH32` is defined, classic `include/math.h` pulls in `math/math_math32.h`.

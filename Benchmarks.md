@@ -75,7 +75,7 @@ Notes:
 * NEW library [Issue #113](https://github.com/z88dk/z88dk/issues/113) Library optimization for fast realloc causes slow free block search when a thousand blocks are allocated in this benchmark.
 * IAR is likely implementing a heap similar to z88dk's new c library where an emphasis is placed on the speed of realloc().
 * Z88DK/SCCZ80_CLASSIC/8085 uses classic mbf32 (Jul 2026).
-* Z88DK/80CC_CLASSIC and /8085 use classic mbf32 (Aug 19, 2026 TIMER). PRINTF output matches the N=8 reference. Z80 80cc uses `-fframe-pointer`.
+* Z88DK/80CC_CLASSIC and /8085 use classic mbf32 (Sep 17, 2026 TIMER). PRINTF output matches the N=8 reference. Z80 80cc uses `-fframe-pointer`.
 
 # Dhrystone 2.1
 
@@ -136,13 +136,13 @@ The program should:
 | Z88DK/SDCC_NEW    | 3148 | 241,744,905   | 60.44 sec       |
 | Z88DK/SCCZ80_CLASSIC/8085/MBF32| 4811 | 194,305,817 | 48.58 sec |
 | Z88DK/SCCZ80_CLASSIC/MBF32| 4796 | 165,734,164 | 41.43 sec |
-| Z88DK/SCCZ80_CLASSIC/8085/MATH32| 5267 | __185,981,358__ | __46.50 sec__ |
-| Z88DK/80CC_CLASSIC/8085/MATH32| 6169 | 260,580,754 | 1 min 5 sec |
-| Z88DK/SCCZ80_CLASSIC/MATH32| 4367 | __123,137,988__ | __30.78 sec__ |
-| Z88DK/80CC_CLASSIC/MATH32| 5524 | 159,261,134 | 39.82 sec |
-| Z88DK/SCCZ80_NEW/MATH32| 3510 | 122,938,566 | 30.73 sec |
-| Z88DK/SDCC_CLASSIC/MATH32| 5041 | 159,709,488 | 39.93 sec |
-| Z88DK/SDCC_NEW/MATH32| 4213 | 148,090,607 | 37.02 sec |
+| Z88DK/SCCZ80_CLASSIC/8085/MATH32| 5274 | __185,509,368__ | __46.38 sec__ |
+| Z88DK/80CC_CLASSIC/8085/MATH32| 6116 | 256,113,963 | 1 min 4 sec |
+| Z88DK/SCCZ80_CLASSIC/MATH32| 4382 | 123,869,965 | 30.97 sec |
+| Z88DK/80CC_CLASSIC/MATH32| 5513 | 158,140,442 | 39.54 sec |
+| Z88DK/SCCZ80_NEW/MATH32| 3578 | __123,869,632__ | __30.97 sec__ |
+| Z88DK/SDCC_CLASSIC/MATH32| 5118 | 160,100,504 | 40.03 sec |
+| Z88DK/SDCC_NEW/MATH32| 4281 | 159,294,018 | 39.82 sec |
 
 Notes:
 
@@ -150,7 +150,7 @@ Notes:
 * SDCC's performance is hurt by a floating point package implemented in C.
 * Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48` unless labelled otherwise.
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
-* Z88DK/…/MATH32 uses the `math32` 32-bit IEEE-754 floating point package; Z88DK/…/MBF32 uses Microsoft 32-bit BASIC math. Classic math32 / mbf32 / 80cc rows are TIMER-bounded remeasures (math32 Aug 19, 2026; mbf32 Jul 2026).
+* Z88DK/…/MATH32 uses the `math32` 32-bit IEEE-754 floating point package; Z88DK/…/MBF32 uses Microsoft 32-bit BASIC math. Classic math32 / mbf32 / 80cc rows are TIMER-bounded remeasures (math32 Sep 17, 2026; mbf32 Jul 2026).
 
 # n-Body
 
@@ -170,21 +170,21 @@ Useful symplectic integrators are freely available, for example the HNBody Sympl
 | Z88DK/SDCC_NEW    |   4186	| 2,245,295,168	| 9 min 21 sec    |
 | Z88DK/SCCZ80_CLASSIC/8085/MBF32| 4729 | 1,849,800,062 | 7 min 42 sec |
 | Z88DK/SCCZ80_CLASSIC/MBF32| 4956 | 1,835,079,611 | 7 min 39 sec |
-| Z88DK/SCCZ80_CLASSIC/8085/MATH32| 6887 | 1,526,138,871 | 6 min 22 sec |
-| Z88DK/80CC_CLASSIC/8085/MATH32| 8832 | __1,492,016,293__ | __6 min 13 sec__ |
-| Z88DK/SCCZ80_CLASSIC/MATH32| 5876 | __797,460,656__ | __3 min 19 sec__ |
-| Z88DK/80CC_CLASSIC/MATH32| 9381 | 871,168,465 | 3 min 38 sec |
-| Z88DK/SCCZ80_NEW/MATH32| 5017 | 804,375,285 | 3 min 21 sec |
-| Z88DK/SDCC_CLASSIC/MATH32| 6800 | 849,403,541 | 3 min 32 sec |
-| Z88DK/SDCC_NEW/MATH32| 6036 | 859,857,345 | 3 min 35 sec |
+| Z88DK/SCCZ80_CLASSIC/8085/MATH32| 6836 | 1,488,228,803 | 6 min 12 sec |
+| Z88DK/80CC_CLASSIC/8085/MATH32| 8593 | __1,476,931,107__ | __6 min 9 sec__ |
+| Z88DK/SCCZ80_CLASSIC/MATH32| 5897 | 808,246,253 | 3 min 22 sec |
+| Z88DK/80CC_CLASSIC/MATH32| 9385 | 881,844,523 | 3 min 40 sec |
+| Z88DK/SCCZ80_NEW/MATH32| 5052 | __807,783,742__ | __3 min 22 sec__ |
+| Z88DK/SDCC_CLASSIC/MATH32| 6821 | 860,188,405 | 3 min 35 sec |
+| Z88DK/SDCC_NEW/MATH32| 6071 | 863,265,069 | 3 min 36 sec |
 
 Notes:
 
 * SDCC's performance is hurt by a floating point package implemented in C.
 * Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
-* Classic MATH32 / MBF32 / 8085 rows are TIMER-bounded remeasures (math32 Aug 19, 2026; mbf32 Jul 2026).
-* Z88DK/SCCZ80_NEW/MATH32 uses math32 (Aug 19, 2026 TIMER).
+* Classic MATH32 / MBF32 / 8085 rows are TIMER-bounded remeasures (math32 Sep 17, 2026; mbf32 Jul 2026).
+* Z88DK/SCCZ80_NEW/MATH32 uses math32 (Sep 17, 2026 TIMER).
 
 # Pi
 
@@ -263,20 +263,20 @@ Floating point performance depends strongly on the number of mantissa bits in th
 | Z88DK/80CC_CLASSIC/8085/MBF32| 32 | 24 | 8372 | 553,345,612 | 138.3364 sec | 7.2288 |
 | Z88DK/SCCZ80_CLASSIC/MBF32| 32 | 24 | 6206 | 544,395,320 | 136.0988 sec | 7.3476 |
 | Z88DK/80CC_CLASSIC/MBF32| 32 | 24 | 10384 | 565,813,830 | 141.4535 sec | 7.0695 |
-| Z88DK/SCCZ80_CLASSIC/8085/MATH32| 32 | 24 | 11581 | 663,627,145 | 165.9068 sec | 6.0275 |
-| Z88DK/80CC_CLASSIC/8085/MATH32| 32 | 24 | 13944 | 656,225,936 | 164.0565 sec | 6.0955 |
-| Z88DK/SCCZ80_CLASSIC/MATH32| 32 | 24 | 9978 | __361,935,794__ | __90.4839 sec__ | __11.0517__ |
-| Z88DK/80CC_CLASSIC/MATH32| 32 | 24 | 14111 | 383,323,980 | 95.8310 sec | 10.4350 |
-| Z88DK/SCCZ80/MATH32| 32 | 24 | 9151 | 366,266,299 | 91.5666 sec | 10.9210 |
-| Z88DK/SDCC_CLASSIC/MATH32| 32 | 24 | 10732 | 369,574,087 | 92.3935 sec | 10.8233 |
-| Z88DK/SDCC/MATH32| 32 | 24 | 9939 | 370,428,446 | 92.6071 sec | 10.7983 |
+| Z88DK/SCCZ80_CLASSIC/8085/MATH32| 32 | 24 | 11764 | __642,569,364__ | __160.6423 sec__ | __6.2250__ |
+| Z88DK/80CC_CLASSIC/8085/MATH32| 32 | 24 | 13751 | 643,286,803 | 160.8217 sec | 6.2181 |
+| Z88DK/SCCZ80_CLASSIC/MATH32| 32 | 24 | 10266 | 356,479,503 | 89.1199 sec | 11.2208 |
+| Z88DK/80CC_CLASSIC/MATH32| 32 | 24 | 14251 | 375,270,916 | 93.8177 sec | 10.6590 |
+| Z88DK/SCCZ80/MATH32| 32 | 24 | 9435 | __356,445,903__ | __89.1115 sec__ | __11.2219__ |
+| Z88DK/SDCC_CLASSIC/MATH32| 32 | 24 | 11014 | 364,117,796 | 91.0294 sec | 10.9855 |
+| Z88DK/SDCC/MATH32| 32 | 24 | 10217 | 360,608,050 | 90.1520 sec | 11.0924 |
 
 Notes:
 
 * Hitech-C CPM v3.09 produces some results with some error in the third decimal position.
 * SDCC's performance is hurt by a floating point package implemented in C.
 * Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
-* Z88DK/SCCZ80_CLASSIC/MATH32 and /8085/MATH32 are classic `+test` TIMER results (Aug 19, 2026).
-* Z88DK/SCCZ80/MATH32 is newlib math32 (Aug 19, 2026 TIMER).
+* Z88DK/SCCZ80_CLASSIC/MATH32 and /8085/MATH32 are classic `+test` TIMER results (Sep 17, 2026).
+* Z88DK/SCCZ80/MATH32 is newlib math32 (Sep 17, 2026 TIMER).
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
 * Z88DK/…/MBF32 uses the Microsoft 32-bit BASIC math package (Jul 2026 TIMER remeasures).
