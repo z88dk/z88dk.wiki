@@ -105,6 +105,8 @@ The 8080, 8085, vm1, and gbz80 builds are separate stack-only cores. They do not
 
 Classic `%f` / `%e` / `%g` on those CPUs use a stack-only `ftoa` / `ftoe` / `ftog` engine. Z80-family classic and newlib print still use the EXX+IX dtoa path. math32 no longer ships a C `ftoe` text layer. Shared `cimpl/ftoe` stays for other classic float packages.
 
+Classic zsdcc does not scan printf formats. `--math32` does not enable `%f` / `%e` / `%g` on its own. Add `#pragma printf = "%f %e %g"` or `-pragma-define:CLIB_OPT_PRINTF=0x951BF7BF`. Without that, printf writes the letter `f`, `e`, or `g`. See [math32](Math32#classic-zsdcc).
+
 The intrinsic functions are written in assembler. Higher functions (trigonometric, exp, pow) are C, from Cephes and Hi-Tech, compiled with sccz80 for the stack-only products.
 
 Link with **`--math32`**. The alias expands to `-lmath32@{ZCC_LIBCPU}`. There is no separate `--math32_8080` flag.

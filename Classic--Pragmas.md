@@ -142,6 +142,8 @@ On most targets the classic library will either call the firmware routines, or u
 
 Both newlib and classic link in only the required converters for printf and scanf. If you compile using sccz80, then it will endeavour to configure the converters automatically for single line compilations, however if you use incremental builds or zsdcc then you will need to configure the list of converters that are required.
 
+Classic `--math32` sets 32-bit IEEE floats. It does not enable `%f`, `%e`, or `%g`. For classic zsdcc, add those converters here or with `-pragma-define:CLIB_OPT_PRINTF=0x951BF7BF`. See [math32](Math32#classic-zsdcc).
+
     #pragma printf = "<list printf converters here including l or ll for long and longlong>"
     #pragma scanf  = "<list scanf converters here including l or ll for long and longlong>"
 

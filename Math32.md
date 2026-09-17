@@ -64,6 +64,23 @@ Classic `%f` / `%e` / `%g` call `ftoa` / `ftoe` / `ftog`. math32 does not ship a
 
 The stack-only engine matches the Z80 C11 print contract used by `test/suites/math` (`test_math32_printf`) and `test/suites/stdio` (`test_sprintf_{8080,8085,vm1,gbz80,r2ka,r4k,r6k}.bin` with `--math32`). Integer `sscanf` is in `test_scanf*.bin`. There is no `%f` scanf on the stack-only cores.
 
+### Classic zsdcc
+
+sccz80 reads each `printf` format string and links `%f`, `%e`, and `%g` when the source uses them.
+
+zsdcc does not read format strings. `--math32` selects IEEE 32-bit floats. It does not enable those converters.
+
+Without the converters, classic printf writes the letter `f`, `e`, or `g`.
+
+Enable the converters in one of these ways:
+
+1. `#pragma printf = "%f %e %g"`
+2. `-pragma-define:CLIB_OPT_PRINTF=0x951BF7BF`
+
+`0x951BF7BF` is the classic default mask plus `%e`, `%f`, and `%g`. See [Classic pragmas](Classic--Pragmas#configuring-printf-and-scanf-converters).
+
+Do not set `NEED_printf` from `CLIB_32BIT_FLOATS` alone. That pulls the float print engine into IEEE programs that do not print.
+
 Shared `libsrc/math/float/cimpl/ftoe.c` stays for mbf32, am9511, mbf64, daimath32, and cpcmath.
 
 ## Accuracy (n-body)
