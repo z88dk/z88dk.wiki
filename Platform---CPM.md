@@ -74,6 +74,7 @@ zcc +cpm -clib=sdcc_iy -subtype=default -create-app -o hi hi.c
 |--------|---------------------|
 | `zcc +cpm -clib=8085` | **OK** (classic 8085 CP/M) |
 | `zcc +cpm -clib=z180` | **OK** |
+| `zcc +cpm -clib=z180 -lm` | **OK** links `math32_z180` (v2.5). `--math48` links `math48_z180` |
 | `zcc +cpm -clib=8085 -lm` | **OK** links `math32_8085` (v2.5). `--math-mbf32` links `mbf32_8085` |
 | `zcc +cpm -clib=8080 -lm` | **OK** links `math32_8080` (v2.5). `--math-mbf32` links `mbf32_8080` |
 | `zcc +cpm -clib=8085 --math16` | **OK** links `math16_8085` (v2.5) |

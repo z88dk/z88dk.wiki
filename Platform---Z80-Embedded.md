@@ -17,12 +17,14 @@ Do not mix them with `+zx`, `+zxn`, or `+cpm`. Newlib CRT for both newlib recipe
 |------|----------------|
 | **OPTIONS defaults** | **`-clib=sdcc_iy`**, **`-subtype=default`**, define `__EMBEDDED_Z80` |
 | **Classic CRT0** | `lib/target/z80/classic/z80_crt0` |
-| **Classic CLIB** | `classic` → `-lz80_clib -lndos`; also `ixiy`, `8080`, `8085`, `r2ka`, `r4k`, `kc160` |
+| **Classic CLIB** | `classic` → `-lz80_clib -lndos`; also `ixiy`, `8080`, `8085`, `vm1`, `r2ka`, `r4k`, `r6k`, `kc160` |
 | **Newlib CLIB** | `new` / `sdcc_ix` / `sdcc_iy` → `-lz80`, CRT **`libsrc/newlib/target/z80/z80_crt.asm.m4`** |
 | **sdcc lib dir** | **`lib/clibs/sdcc_ix`** for both sdcc models |
 | **Subtypes** | `none`; **`default`** → `-Cz+rom` |
 
 Bare `zcc +z80 …` is **newlib**. Classic Z80: **`-clib=classic`**. Classic 8085: **`-clib=8085`**.
+
+From v2.5, `-lm` on the classic CPU clibs links math32 for that CPU: `math32_8080`, `math32_8085`, `math32_vm1`, `math32_r2ka`, `math32_r4k`. `8080`, `8085`, and `vm1` had no `-lm` library before v2.5. `--math-mbf32` selects the matching `mbf32_*` library. Try it when size or speed matters more than the IEEE format. There is no `math16_vm1` product. `-clib=r6k -lm` links `math32_r4k`, because the r6k library suffix is `_r4k`. Rabbit `-lm` was math48 before v2.5; `--math48` still selects that 6-byte library. See [KR580VM1](kr580vm1) and [Rabbit](Platform---Rabbit).
 
 ## Reference card — `+embedded` (`lib/config/embedded.cfg`)
 

@@ -19,6 +19,8 @@ Config: **`lib/config/yaz180.cfg`**. YAZ180 (Z180) board — **separate** from `
 
 Bare `zcc +yaz180 …` is **newlib** + **subtype=app**. Classic: **`-clib=default`**.
 
+From v2.5, `-lm` links `math32_z180` for both that newlib default and classic `-clib=default`. Before v2.5, newlib `-lm` was `m_z180`. `--math48` still selects `m_z180` on newlib and `math48_z180` on classic.
+
 ## Classic vs newlib
 
 | | Classic | Newlib |

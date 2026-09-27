@@ -40,12 +40,7 @@ The TIM-011 subtype provides support for high resolution graphics and generic co
 
 An .img disc image (including a .COM file) will be created as a result.
 
-The -lm standard math library cannot be used with this target, use one of these parameters instead:
-
-`--math32`
-`--math-dai32`
-`--math-bbc`
-`-lmath48_z180`
+This subtype is classic Z180 (`-clib=z180`). From v2.5, `-lm` links `math32_z180`. Before v2.5, `-lm` looked for genmath, which has no Z180 product, so the usual flags were `--math32` or `-lmath48_z180`. `--math48` still links `math48_z180`. `--math-dai32` and `--math-bbc` are unchanged.
 
 ### Graphics support
 

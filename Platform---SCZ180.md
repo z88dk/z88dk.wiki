@@ -20,6 +20,8 @@ Config: **`lib/config/scz180.cfg`**. SCZ180 board family — **separate** from `
 
 Bare `zcc +scz180 …` is **newlib** + **subtype=hbios**. Classic: **`-clib=default`**.
 
+From v2.5, `-lm` links `math32_z180` for both that newlib default and classic `-clib=default`. Before v2.5, newlib `-lm` was `m_z180`. `--math48` still selects `m_z180` on newlib and `math48_z180` on classic.
+
 ## Classic vs newlib
 
 | | Classic | Newlib |

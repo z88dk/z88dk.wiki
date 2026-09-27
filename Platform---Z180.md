@@ -19,7 +19,7 @@ Config: **`lib/config/z180.cfg`**. Generic **embedded Z180** — **not** YAZ180/
 
 Bare `zcc +z180 …` is **newlib**. Classic: **`-clib=default`**.
 
-Newlib `-lm` on this target links **math48_z180**. Do not expect the plain z80 math48 members to satisfy a `-mz180` link.
+From v2.5, `-lm` links `math32_z180` on both the default newlib CLIB and classic `-clib=default`. Before v2.5, newlib `-lm` was the 48-bit library `m_z180`. `--math48` still selects that library on newlib, and `math48_z180` on classic. There is no genmath product for Z180. Do not link the plain Z80 `math32` or `math48` library into a `-mz180` build.
 
 ## Classic vs newlib
 
