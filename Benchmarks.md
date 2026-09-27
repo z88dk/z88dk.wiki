@@ -155,7 +155,7 @@ Notes:
 * Hitech-C Z80 v7.80pl2 produces incorrect results on all optimization levels.
 * SDCC's performance is hurt by a floating point package implemented in C.
 * Unlabelled Z88DK/SCCZ80_CLASSIC rows are pre-v2.5 `-lm` (`genmath`). Unlabelled other Z88DK rows are pre-v2.5 newlib `-lm` (`math48`) unless labelled otherwise. A v2.5 `-lm` row is labelled MATH32.
-* Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
+* Unlabelled Z88DK/SDCC rows are pre-v2.5 newlib `-lm` (math48): a 48-bit library narrowed to the 4-byte value sdcc stores. A MATH32 row is 32-bit in the compiler and in the library.
 * Z88DK/…/MATH32 uses the `math32` 32-bit IEEE-754 floating point package; Z88DK/…/MBF32 uses Microsoft 32-bit BASIC math. Classic math32 / mbf32 / 80cc rows are TIMER-bounded remeasures (math32 Sep 17, 2026; mbf32 Jul 2026).
 
 # n-Body
@@ -188,7 +188,7 @@ Notes:
 
 * SDCC's performance is hurt by a floating point package implemented in C.
 * Unlabelled Z88DK/SCCZ80_CLASSIC rows are pre-v2.5 `-lm` (`genmath`). Unlabelled other Z88DK rows are pre-v2.5 newlib `-lm` (`math48`). A v2.5 `-lm` row is labelled MATH32.
-* Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
+* Unlabelled Z88DK/SDCC rows are pre-v2.5 newlib `-lm` (math48): a 48-bit library narrowed to the 4-byte value sdcc stores. A MATH32 row is 32-bit in the compiler and in the library.
 * Classic MATH32 / MBF32 / 8085 rows are TIMER-bounded remeasures (math32 Sep 17, 2026; mbf32 Jul 2026).
 * Z88DK/SCCZ80_NEW/MATH32 uses math32 (Sep 17, 2026 TIMER).
 
@@ -284,5 +284,5 @@ Notes:
 * Unlabelled Z88DK/SCCZ80_CLASSIC rows are pre-v2.5 `-lm` (`genmath`). Unlabelled other Z88DK rows are pre-v2.5 newlib `-lm` (`math48`). A v2.5 `-lm` row is labelled MATH32.
 * Z88DK/SCCZ80_CLASSIC/MATH32 and /8085/MATH32 are classic `+test` TIMER results (Sep 17, 2026).
 * Z88DK/SCCZ80/MATH32 is newlib math32 (Sep 17, 2026 TIMER).
-* Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
+* Unlabelled Z88DK/SDCC rows are pre-v2.5 newlib `-lm` (math48): a 48-bit library narrowed to the 4-byte value sdcc stores. A MATH32 row is 32-bit in the compiler and in the library.
 * Z88DK/…/MBF32 uses the Microsoft 32-bit BASIC math package (Jul 2026 TIMER remeasures).

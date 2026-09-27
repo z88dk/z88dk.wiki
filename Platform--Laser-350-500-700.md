@@ -78,9 +78,7 @@ In mode 2, the colour resolution is 1x8 (hires) pixels, for mode 0 the colour re
 
 # Maths Library
 
-The Laser500 port supports the single precision (32 bit) Microsoft float library. This utilises ROM routines and provides a fairly compact alternative to the standard 48 bit maths libraries normally used by z88dk.
-
-This mode is only available when using sccz80 as the compiler.
+From v2.5, `-lm` on `+laser500` links math32. `--math-mbf32` selects the Microsoft 32-bit ROM stubs. That library is smaller than math32. It is only available with sccz80.
 
 To compile:
 

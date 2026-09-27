@@ -46,7 +46,7 @@ Other default settings have ram starting at address 0x8000 (rom models only) and
 
 *  **-vn** Keeps zcc quiet.  Using **-v** will cause zcc to detail all steps taken in generating the output.
 
-*  **-lm** Links against the floating point library.  Can be omitted if the program does not use floats.
+*  **-lm** Links math32 (from v2.5). Omit it if the program does not use floats.
 
 *  **-create-app** Generates a complete rom image from the output binaries.  Described in an [upcoming section](#automatic_rom_generation) and recommended for all compiles.
 
@@ -396,7 +396,7 @@ This section will highlight the most commonly used ones.
 
 *  **--list** Generate a .lis file for each source file in the compile.  A .lis file shows the source file after translation to asm and before its input to the linker.
 
-*  **-lm** Link against the floating point library.
+*  **-lm** Link math32 (from v2.5).
 
 *  **-lname** Link against user-supplied "name" library.  Ensure "name.lib" is in the library search path.
 

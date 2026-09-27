@@ -3,7 +3,7 @@
 The entire library is accessible from assembly language. The assembly entry points for functions are prefixed with `asm_` and the register interface for each function is documented in the source code rooted in `{z88dk}/libsrc/_DEVELOPMENT`. Here is a brief example that makes use of stdlib's `dtoa()` function to convert a double to ascii text:
 
 ```asm
-; assumes math48 is the math library linked
+; --math48. From v2.5, -lm is math32 and this BCDEHL layout does not apply
 
 SECTION code_user
 

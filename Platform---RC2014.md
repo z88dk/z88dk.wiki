@@ -59,7 +59,7 @@ zcc +rc2014 -subtype=acia -clib=new -vn hi.c -o hi -create-app
 zcc +rc2014 -subtype=acia85 -create-app -vn hi.c -o hi
 ```
 
-On the 8085 subtypes (`acia85`, `uart85`, `basic85`), `-lm` links `math32_8085`. This CPU had no default float library before v2.5. `--math-mbf32` selects `mbf32_8085`. Try it when size or speed matters more than the IEEE format. The Z80 CLIB is unchanged: `-lm` is math32 there as well.
+On the Z80 CLIB (newlib default, and classic `-clib=default`), `-lm` links `math32`. `--math32` is the same library. `--math48` links `m` on newlib and `math48` on classic. On the 8085 subtypes (`acia85`, `uart85`, `basic85`), `-lm` links `math32_8085`. This CPU had no default float library before v2.5. `--math-mbf32` selects `mbf32_8085`. Try it when size or speed matters more than the IEEE format.
 
 ## External guide
 

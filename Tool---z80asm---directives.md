@@ -423,10 +423,10 @@ Sets the floating point format used by subsequent `FLOAT` statements. The `type`
 
 | type  | z80asm option | zcc option    | description
 |---    |---            |---            |---
-|genmath|-float=genmath |-l             |Classic z80 mode 48-bit format; this is the default
-|math48 |-float=math48	|-lmath48       |Same format as genmath
+|genmath|-float=genmath |--genmath      |48-bit format. This is the z80asm `FLOAT` default. zcc `-lm` is math32 from v2.5
+|math48 |-float=math48	|--math48       |Same 48-bit format as genmath
 |ieee16 |-float=ieee16  |--math16 <br> -fp-mode=ieee |16 bit IEEE-754
-|ieee32 |-float=ieee32  |--math32       |32 bit IEEE-754
+|ieee32 |-float=ieee32  |-lm <br> --math32 |32 bit IEEE-754. zcc `-lm` from v2.5
 |ieee64 |-float=ieee64  |&nbsp;         |64 bit ieee-754
 |z80    |-float=z80     |-fp-mode=z80   |Classic z80 mode with 48 bits
 |zx81   |-float=zx81    |&nbsp;         |ZX-81 40 bit format

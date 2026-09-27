@@ -151,7 +151,7 @@ There are some functions that will not work without further defines or code supp
 
 #### 4. Set the Default Library Configuration
 
-The C library allows the user to customize it for speed and size.  These customizations are specified in the target's **clib_cfg.asm** file located in **z88dk/libsrc/_DEVELOPMENT/target/temp**.  The selections already supplied are typical but if you would like to change them you can.  In particular, printf has the float converters %aefg disabled so that compiles don't involve the float library.  When they are enabled, any use of printf drags in the float library and the compile line must include "-lm".  scanf does not yet support %aefg but stdlib does include atof() and strtod() which can be used for ascii -> float conversion.  I'd suggest using %[ to scan a float string and then convert that using one of these functions.
+The C library allows the user to customize it for speed and size.  These customizations are specified in the target's **clib_cfg.asm** file located in **z88dk/libsrc/_DEVELOPMENT/target/temp**.  The selections already supplied are typical but if you would like to change them you can.  In particular, printf has the float converters %aefg disabled so that compiles don't involve the float library.  When they are enabled, any use of printf drags in the float library and the compile line must include "-lm" (math32 from v2.5).  scanf does not yet support %aefg but stdlib does include atof() and strtod() which can be used for ascii -> float conversion.  I'd suggest using %[ to scan a float string and then convert that using one of these functions.
 
 Keep the **clib_cfg.bak** file consistent as it serves as backup if the user makes his own customizations later.
 

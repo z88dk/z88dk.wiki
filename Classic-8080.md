@@ -62,7 +62,7 @@ The following features from `<stdio.h>` are not available in the 8080/5 library:
 * `funopen()` and stdio pluggable device support
 * Floating point support for the `scanf` family (`%f`). That path uses `atof` and needs the Z80 alternate register set
 
-Classic **printf** `%f` / `%e` / `%g` works on 8080, 8085, vm1, and gbz80 when you link **math32** (`--math32`). Integer `scanf` works. There is no `%f` scanf on these cores.
+Classic **printf** `%f` / `%e` / `%g` works on 8080, 8085, vm1, and gbz80 when you link **math32** (`-lm` or `--math32`). Integer `scanf` works. There is no `%f` scanf on these cores.
 
 ### `<stdlib.h>`
 
