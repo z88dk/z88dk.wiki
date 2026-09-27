@@ -80,7 +80,11 @@ Newlib CRT: `libsrc/newlib/target/zxn/`. See [Newlib overview](Newlib-Overview) 
 
 # Floating point
 
-From v2.5, `-lm` links `math32_z80n` on both the default newlib CLIB and `-clib=classic`. Classic ROM maths is `-clib=classic -lmz`, which links `mzx`. `--genmath` and `--math48` remain the 6-byte options.
+From v2.5, `-lm` links `math32_z80n` on the default newlib CLIB (`sdcc_iy`, and also `new` / `sdcc_ix`) and on `-clib=classic`. `--math32` is the same link. Before v2.5, classic `-lm` was `genmath_z80n` and newlib `-lm` was the 48-bit library `m`.
+
+Classic `--genmath` links `genmath_z80n`. Newlib `--genmath` links `genmath` with no `_z80n` suffix. Classic `--math48` links `math48_z80n`. Newlib `--math48` links `m`. zsdcc still stores a 4-byte IEEE value, so that newlib `--math48` link does not keep a 48-bit mantissa.
+
+`-lmz` links `mzx`, the classic ROM calculator (`Z88MATHLIB` in `zxn.cfg`). Use it with `-clib=classic`. `--math16` is the half-float adjunct; pair it with `-lm` when you need printf. Flag summary: [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn).
 
 # File IO
 

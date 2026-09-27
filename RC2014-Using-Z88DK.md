@@ -345,11 +345,11 @@ asm_z80_outp:
 
 ### Floating Point
 
-For the RC2014, the z88dk new library offers two main floating point libraries. The [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) library is the default (linked using `-lm`), and has been proven correct over many years. It is usually faster than the default classic library floating point library, `genmath`.
+For the RC2014, the z88dk new library offers two main floating point libraries. Before v2.5, the [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) library was the newlib `-lm` default. From v2.5, `-lm` is math32. `--math48` still selects math48 (`m` on newlib Z80, `m_z180` on newlib Z180). math48 has been proven correct over many years. It is usually faster than the pre-v2.5 classic `-lm` library, `genmath`.
 
 The computational accuracy provided by `math48` with a 40-bit mantissa is unused by `z88dk-zsdcc` which only supports IEEE-754 single precision floating point with a 24-bit mantissa. The additional accuracy of `math48` is only useful with `z88dk-sccz80` which supports many 4 byte and 6 byte floating point formats.
 
-The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math32/readme.md) library is written to take advantage of z180 (ez80) and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80 (linked using `--math32`). It works well with the `z88dk-zsdcc` compiler which supports only IEEE-754 32-bit floating point format. `math32` is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard.
+The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md) library is written to take advantage of z180 (ez80) and z80n ([SpectrumNext](https://www.specnext.com/)) hardware multiply instructions and provides optimised software multiply options for the z80. From v2.5, `-lm` and `--math32` are the same link (`math32_z80n` on `+zxn` and on `-mz80n`, classic and newlib). It works well with the `z88dk-zsdcc` compiler which supports only IEEE-754 32-bit floating point format. `math32` is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard.
 
 On the **8085 hybrid** (`basic85`, `acia85`, `uart85`), prefer packages that have been gated on that CPU — for example **mbf32**, **math32** for 8085, and **am9511** — rather than assuming every Z80 newlib float option applies. The in-tree math suite under `test/suites/math` exercises several of these combinations with `z88dk-ticks`.
 

@@ -27,7 +27,7 @@ Do **not** use `+zx` recipes, `zx_clib`, or Spectrum-only subtypes as if they ap
 | **Classic CLIB** | `classic` → `-lzxn_clib.lib -lndos --hardware-keyboard` |
 | **Newlib CLIB** | `new` / `sdcc_ix` / `sdcc_iy` → `-lzxn`, CRT **`libsrc/newlib/target/zxn/zxn_crt.asm.m4`**, includes `include/_DEVELOPMENT/common/` |
 | **sdcc library dir** | both `sdcc_ix` and `sdcc_iy` use **`lib/clibs/sdcc_ix`** (IY is a compiler reserve; same pattern as other targets) |
-| **Math** | `-lm` is math32 (`math32_z80n` on this CPU). Classic `-lmz` links `mzx` (`Z88MATHLIB` in `zxn.cfg`). The default CLIB is newlib, so a bare `+zxn -lm` is newlib math32, not `mzx` |
+| **Math** | v2.5 `-lm` is `math32_z80n` on newlib and classic. `-lmz` is `mzx`. Details below |
 | **Key optional `-l`** | classic disk: often **`-lesxdos`** (ndos is stub-only); do not assume `+zx`’s `-lp3` story without checking Next OS |
 | **Appmake** | subtypes use **`-Cz+zxn`** / `--nex` / `--snx` / `--dot` / `--dotn` — not `+zx` |
 
@@ -44,6 +44,19 @@ From `zxn.cfg` **OPTIONS**:
 | SUBTYPE | **`default`** → appmake **`+zxn`** |
 
 So a bare `zcc +zxn …` build is **newlib**, not classic. For classic Next work pass **`-clib=classic`**.
+
+## Floating point
+
+From v2.5, `-lm` links `math32_z80n` on the default newlib CLIB (`sdcc_iy`, and also `new` / `sdcc_ix`) and on `-clib=classic`. `--math32` is the same library. Before v2.5, classic `-lm` was `genmath_z80n` and newlib `-lm` was the 48-bit library `m`.
+
+| Flag | Classic `-clib=classic` | Newlib (`sdcc_iy` / `sdcc_ix` / `new`) |
+|---|---|---|
+| `-lm` / `--math32` | `math32_z80n` | `math32_z80n` |
+| `--genmath` | `genmath_z80n` | `genmath` (no `_z80n` suffix on newlib) |
+| `--math48` | `math48_z80n` | `m` |
+| `-lmz` | `mzx` | also requests `mzx`; that is the classic ROM calculator |
+
+`mzx` is the ROM library (`Z88MATHLIB` in `zxn.cfg`). Use it with classic sccz80. zsdcc still stores a 4-byte IEEE value, so a newlib `--math48` link does not keep a 48-bit mantissa. `--math16` is the half-float adjunct; pair it with `-lm` when you need printf.
 
 ## CLIB choices
 
