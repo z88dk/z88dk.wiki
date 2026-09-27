@@ -30,9 +30,9 @@ Extra functionalities are available for such platform, notably the [Sprite Pack 
 
 ## Math Libraries
 
-The ROM calculator is supported by use of the `-lm2068` library. 
+From v2.5, `-lm` links math32. The ROM calculator is `-lmz`, which links `m2068` (the same library as `-lm2068`).
 
-It should be noted that the ZX Maths libraries are of a lower precision than both _genmath_ and _math48_ and are also less performant. As a trade off, the amount of memory used is much reduced.
+ROM maths is lower precision than math32 and is slower. It uses much less memory. A 6-byte library is `--genmath` or `--math48`.
 
 ## ANSI Terminal
 

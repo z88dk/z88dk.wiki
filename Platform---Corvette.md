@@ -42,6 +42,8 @@ To put an application on a bootable disk image you need to issue the next comman
 
 where xxxxx is the name of a file that contains two system tracks (10 KB) of your boot disk image.
 
+These recipes use `-clib=8080`. From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects `mbf32_8080`. Try it when size or speed matters more than the IEEE format.
+
 ## Hints for emulators
 
 #### emu80

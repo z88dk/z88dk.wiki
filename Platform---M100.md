@@ -103,6 +103,10 @@ CODE segment doesn't exist in RAM on this target, therefore space for other sect
 Those 320 bytes are located in ALTLCD area and should not cause any unintended consequences to M100 OS
 workings - this area usually keeps the text of TELCOM's previous screen and can be safely overwritten when it's not in use.
 
+## Floating point
+
+The M100 target is 8085. From v2.5, `-lm` links `math32_8085`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8085`). Try it when size or speed matters more than the IEEE format.
+
 # Links
 
 * [Club 100: A Model 100 User Group](http://www.club100.org/)

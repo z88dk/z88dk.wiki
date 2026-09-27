@@ -8,13 +8,13 @@ Starting from z88dk v1.8 the actual port has been greatly improved.
 
 # Quick start
 
-zcc  +zx81 -lm81 -create-app program.c
+zcc +zx81 -lm -create-app program.c
 
 --or--
 
-zcc +zx81 -lm -create-app program.c
+zcc +zx81 -lmz -create-app program.c
 
-The latter option will use the ROM for Floating Point, which will produce small but slower and less accurate code.
+`-lm` links `genmath_zx81`. math32 cannot be used: the ROM interrupt does not save AF'. `-lmz` links the ROM library `m81` (the same library as `-lm81`). `-lm81_tiny` is the smaller ROM library. The ROM libraries are smaller, slower, and less accurate.
 
 # Compiler hints
 
@@ -72,13 +72,11 @@ With 32K or 48K typing:
 
 Target specific maths libraries are available:
 
-*  m: bigger but much faster library, all the functions are provided by z88dk
+*  `genmath_zx81`, selected with `-lm`: the z88dk 6-byte library for this machine. math32 is not usable here.
 
-*  m81: much smaller and slower library, all the computations happen in ROM
+*  `m81`, selected with `-lmz` or `-lm81`: much smaller and slower, computations happen in ROM
 
-*  m81_tiny: even smaller lib, some formatting/precision setting trick is excluded
-
-I.E. include "-lm81" in your command line.
+*  `m81_tiny`, selected with `-lm81_tiny`: even smaller, some formatting and precision settings are left out
 
 Programs cannot easily be run over the first 16K memory limit: the RAMTOP is not positioned automatically over it.  There is also a further problem when running in HRG mode, a special character vector declared in the startup code need to be kept in that limit too.
 

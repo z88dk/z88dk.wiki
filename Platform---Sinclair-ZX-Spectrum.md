@@ -265,9 +265,9 @@ You can switch to using the ROM font by specifying the following options to the 
 
 ## Math Libraries
 
-The ROM calculator is supported by use of the `-lmzx` library (also selected via the target’s native math flags in `zx.cfg`: `Z88MATHLIB mzx`). A more compact version is available with `-lmzx_tiny`; that version lacks conversion to/from `long` and parsing of scientific notation.
+From v2.5, `-lm` links math32. The ROM calculator is `-lmz`, which links `mzx` (the same library as `-lmzx`; `Z88MATHLIB` in `zx.cfg`). A more compact ROM library is `-lmzx_tiny`; that version lacks conversion to/from `long` and parsing of scientific notation.
 
-ZX ROM maths libraries use lower precision than genmath (`-lm`) and math48 (`-lmath48`) and are typically slower; they save memory. For IEEE single (**math32**, full main library) and half-float (**math16**, adjunct — pair with a full lib for stdio) see [Classic Maths Libraries](Classic--Maths-Libraries) (`--math32`, `--math16`, …).
+ROM maths uses lower precision than math32 and is typically slower; it saves memory. A 6-byte library is `--genmath` or `--math48`. Half-float **math16** is an adjunct: pair it with `-lm` when you need printf. See [Classic Maths Libraries](Classic--Maths-Libraries).
 
 ## Generic File I/O
 

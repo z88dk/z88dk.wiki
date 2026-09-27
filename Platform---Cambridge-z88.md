@@ -82,7 +82,7 @@ A 512px wide graphics display can be created with the following code:
 
 ## Maths Library
 
-The z88's floating point routines are supported, to use them, add `-lmz` to the command line when compiling with sccz80.
+From v2.5, `-lm` links math32. The z88 ROM floating-point routines are `-lmz`, which links `z88_math` (sccz80).
 
 ## BBC Basic Target
 

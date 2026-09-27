@@ -40,7 +40,7 @@ A .gb file will be created suitable for insertion into an emulator
 
 The "standard" GBDK library is provided with z88dk. The standard library (printf, strings etc) is supplied by the usual z88dk libraries.
 
-The default gbz80 float library is **MBF32**. IEEE **math32** and adjunct **math16** are available with `--math32` and `--math16` (`math32_gbz80.lib`, `math16_gbz80.lib`). Pair math16 with a main float library when you need printf conversion.
+From v2.5, `-lm` links `math32_gbz80`. gbz80 had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_gbz80`). Try it when size or speed matters more than the IEEE format. `--math16` is the half-float adjunct (`math16_gbz80`); pair it with `-lm` when you need printf conversion.
 
 ## Generic console
 

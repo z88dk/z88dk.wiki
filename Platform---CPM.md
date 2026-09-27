@@ -74,7 +74,8 @@ zcc +cpm -clib=sdcc_iy -subtype=default -create-app -o hi hi.c
 |--------|---------------------|
 | `zcc +cpm -clib=8085` | **OK** (classic 8085 CP/M) |
 | `zcc +cpm -clib=z180` | **OK** |
-| `zcc +cpm -clib=8085 --math32` | **OK** links `math32_8085` (v2.5) |
+| `zcc +cpm -clib=8085 -lm` | **OK** links `math32_8085` (v2.5). `--math-mbf32` links `mbf32_8085` |
+| `zcc +cpm -clib=8080 -lm` | **OK** links `math32_8080` (v2.5). `--math-mbf32` links `mbf32_8080` |
 | `zcc +cpm -clib=8085 --math16` | **OK** links `math16_8085` (v2.5) |
 | `zcc +cpm -clib=sdcc_iy` | **OK** (newlib) |
 | Far heap | Documented for **Amstrad PCW** subtypes (`pcw40` / `pcw80` in cfg) — v2.4 |
@@ -132,6 +133,8 @@ By default, z88dk will generate code suitable for running on a z80 based machine
 Alternatively for an 8085 machine:
 
 	zcc +cpm -clib=8085 -lm -lndos -o adventure.com adv_a.c
+
+On `-clib=8080` and `-clib=8085`, `-lm` links `math32_8080` / `math32_8085`. Those CPUs had no default float library before v2.5. `--math-mbf32` selects `mbf32_8080` / `mbf32_8085`. Try it when size or speed matters more than the IEEE format.
 
 ## Creating a disc
 

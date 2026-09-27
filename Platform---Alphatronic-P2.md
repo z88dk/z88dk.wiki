@@ -46,7 +46,7 @@
 
     zcc +alphatp2 world.c -create-app
 
-For floating point calculation, you can use the [math library](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) `--math-mbf32`.
+From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8080`). Try it when size or speed matters more than the IEEE format. See [Classic Maths Libraries](Classic--Maths-Libraries).
 
 The resulting .dsk file can be loaded into MAME and run as follows:
 

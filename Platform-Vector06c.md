@@ -35,6 +35,8 @@
 
 A rom file is created suitable for loading into the Virtual Vector emulator.
 
+From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8080`). Try it when size or speed matters more than the IEEE format. The CP/M subtype `+cpm -clib=8080 -subtype=vector06c` uses the same libraries.
+
 ## Bootable disc
 
 A bootable disc for programs up to around 20k can be created with:

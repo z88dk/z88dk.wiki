@@ -36,6 +36,8 @@
 
 A .ptp file will be generated suitable for loading into Mame or PMD85 emulator.
 
+From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8080`). Try it when size or speed matters more than the IEEE format.
+
 # Keyboard and input
 
 An inkey keyboard handler is supplied supporting concurrent keypresses. At present the keyboard mappings may not be correct: in particular cursor keys.

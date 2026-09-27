@@ -103,9 +103,9 @@ z88dk incorporates [cpcrslib](https://github.com/z88dk/z88dk/blob/master/include
 
 ## Floating point
 
-In addition to supporting the [classic maths libraries](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries), the CPC target supports a native maths library which is selected my using the command line option `-lmz` when compiling.
+From v2.5, `-lm` links math32. The native CPC maths library is `-lmz`, which links `cpc_math`. See [Classic Maths Libraries](Classic--Maths-Libraries).
 
-The library that is linked in by default supports 3 models of CPC - CPC464, CPC664 and CPC6128. 
+`cpc_math` supports the CPC464, CPC664, and CPC6128. 
 
 Should memory be in short supply and you wish to compile for a specific CPC then you can do the following:
 

@@ -37,6 +37,8 @@
 
 This will create a `.rkr` file suitable for loading into Emu80.
 
+From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8080`). Try it when size or speed matters more than the IEEE format.
+
 ## Mame usage
 
 Mame requires a slightly different file format, so programs need to be compiled

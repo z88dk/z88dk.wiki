@@ -78,6 +78,10 @@ zcc +zxn -subtype=nex -create-app prog.c
 
 Newlib CRT: `libsrc/newlib/target/zxn/`. See [Newlib overview](Newlib-Overview) and [Compilers](Compilers).
 
+# Floating point
+
+From v2.5, `-lm` links `math32_z80n` on both the default newlib CLIB and `-clib=classic`. Classic ROM maths is `-clib=classic -lmz`, which links `mzx`. `--genmath` and `--math48` remain the 6-byte options.
+
 # File IO
 
 With classic, default **`-lndos`** only supplies fcntl stubs. Real file operations via `<stdio.h>` / `<fcntl.h>` need **`-lesxdos`** (or another FS library) on the command line; put that library **before** any explicit `-lndos`. Newlib file I/O follows the CRT and optional third-party packages.

@@ -41,6 +41,8 @@ A Z80 clone existed too, the model name was "Erik"
 
 A rks file is created suitable for loading into the Emu80 emulator.
 
+From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8080`). Try it when size or speed matters more than the IEEE format.
+
 The file can be loaded into Emu80 by issuing the following command:
 
     R

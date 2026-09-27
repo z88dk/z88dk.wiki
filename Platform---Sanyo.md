@@ -131,7 +131,7 @@ zcc is configured to chain appmake for the following disk types:
 
 * mbc1100 :   DSDD 48 tpi 5.25"  (also readable as F: by the MBC200 series)
 
-* mbc2000 :   SSDD 96 tpi 5.25", 8085 CPU
+* mbc2000 :   SSDD 96 tpi 5.25". This subtype compiles with `-clib=8080`, so `-lm` links `math32_8080`. `--math-mbf32` selects `mbf32_8080` when size or speed matters more than the IEEE format.
 
 It is possible to use CPMTOOLS to edit existing disk images for the Sanyo MBC computers family
 

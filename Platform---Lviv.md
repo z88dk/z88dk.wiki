@@ -35,7 +35,11 @@
 
     zcc +lviv program.c -create-app
 
-A .lvt file is created suitable for loading into an emulator. Alternatively for generating a snapshot that can be loaded into Mame:
+A .lvt file is created suitable for loading into an emulator.
+
+From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8080`). Try it when size or speed matters more than the IEEE format.
+
+Alternatively for generating a snapshot that can be loaded into Mame:
 
     zcc +lviv -subtype=snapshot program.c -create-app
 

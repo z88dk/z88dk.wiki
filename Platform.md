@@ -58,8 +58,8 @@ Cross-check before relying on a claim. Smoke-tested where noted.
 | +nc `-subtype=ncboot` | v2.4 NC200 boot disc | smoke OK (.img) |
 | +sms newlib CLIB | v2.5 | CLIB yes; minimal printf link failed — see SMS page |
 | +rc2014 8085 | v2.2+ | smoke OK (acia85) |
-| math32/math16 on 8085 | v2.5 | `+cpm -clib=8085 --math32/--math16` OK |
-| math32 on 8080, gbz80, vm1 | later | `--math32` with `-clib=8080` / `gbz80` / `vm1`. Default float stays MBF32 |
+| math32/math16 on 8085 | v2.5 | `+cpm -clib=8085 -lm` links `math32_8085`. `--math-mbf32` is the Microsoft option |
+| math32 on 8080, gbz80, vm1 | v2.5 | `-lm` links `math32_8080` / `math32_gbz80` / `math32_vm1`. `--math-mbf32` where that product exists |
 | math16 on 8080, gbz80 | later | `--math16` with `-clib=8080` / `gbz80`. No `math16_vm1` |
 | Migrated CRTs | +hbios, +scz180, +yaz180, +rc2014 under `libsrc/target/` (v2.5) | cfg paths |
 | Appmake +hdos | v2.5 | listed in appmake help |

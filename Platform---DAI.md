@@ -38,6 +38,8 @@ _This machine is currently being worked on, hopefully more features will be fort
 
 A .wav file is produced suitable for loading as a tape file into, for example Mame.
 
+From v2.5, `-lm` links `math32_8080`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8080`). Try it when size or speed matters more than the IEEE format. `--math-dai32` remains the DAI ROM format, and `--math-am9511` remains the coprocessor library.
+
 To load type:
 
     UT

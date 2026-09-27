@@ -41,6 +41,8 @@ Target has no built in monitor software or other 'OS' for program download. User
 
 A .ihx file is produced suitable for burning to ROM.
 
+From v2.5, `-lm` links `math32_8085`. This CPU had no default float library before v2.5. `--math-mbf32` selects Microsoft 32-bit (`mbf32_8085`). Try it when size or speed matters more than the IEEE format.
+
 ## Links
 
 * https://hackaday.io/project/176653-micro8085

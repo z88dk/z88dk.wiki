@@ -44,11 +44,11 @@ This same product was probably always made in Hong Kong and sold locally and aro
 
 --or--
 
-     zcc +lambda -lmlambda -create-app program.c
+     zcc +lambda -lmz -create-app program.c
 
 Add -subtype=cac3 if you have a CAC-3 or NF300, or -subtype=mono if your lambda has an old ROM  (no INK, PAPER and BORDER commands) .
 
-The second example relies on the ROM for the Floating Point library, it will produce small but slower and less accurate code.   As for the subtypes, you will need the proper machine specific math library if you need such optimization (-lmcac3 or -lmlambdav1).
+`-lm` links `genmath_zx81`. The Lambda has the same ROM interrupt as the ZX81, and that interrupt does not save AF', so math32 cannot be used. `-lmz` links the ROM library `mlambda_tiny`. `-lmlambda` is the larger named ROM library. ROM maths is smaller, slower, and less accurate. Subtypes that need their own ROM entry points use `-lmlambdav1` or `-lmcac3`.
 
 # Compiler hints
 
