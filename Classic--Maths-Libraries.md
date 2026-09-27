@@ -76,7 +76,7 @@ The CPC maths library provides a 32 bit mantissa and 8 bit exponent. It is the s
 
 __CPC Maths can only be used with the sccz80 compiler.__
 
-### MBF32 - (32 bit maths extracted from Microsoft BASIC) - 8080/8085/gbz80/z80/z180/z80n/ez80_z80/kc160/Rabbit
+### MBF32 - (32 bit maths extracted from Microsoft BASIC) - 8080/8085/gbz80/vm1/z80/z180/z80n/ez80_z80/kc160/Rabbit
 
 Support has been added for the 4 byte (32 bit, 8 bit exponent, 24 bit mantissa) Microsoft single-precision library. 
 
