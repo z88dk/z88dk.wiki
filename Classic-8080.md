@@ -74,6 +74,10 @@ The following features from `<stdlib.h>`are not available in the 8080/5 library:
 
 ### `<math.h>`
 
+From v2.5, `-lm` on 8080 and 8085 links `math32_8080` / `math32_8085`. There was no genmath product for those CPUs, so pre-v2.5 `-lm` did not resolve a float library. The library people passed, and the one older notes call the default, is `--math-mbf32`. That alias is unchanged. 6-byte `--genmath` has no 8080/8085 product. 6-byte `--math48` is a Z80-family library. 8-byte `--mbf64` is available to sccz80 and 80cc where `mbf64` is built (it is not a per-8085 product in the same way as `mbf32_8085`).
+
+`+zx81` and `+lambda` are not 8080 targets. Their `-lm` stays `genmath_zx81`. ROM `-lmz` libraries (`mzx`, `m2068`, `cpc_math`, `z88_math`, `m81`, `mlambda_tiny`) are listed on [Classic Maths Libraries](Classic--Maths-Libraries).
+
 Classic float support for 8080/8085 is **library-specific**. Prefer the zcc **aliases** in [`lib/config/alias.inc`](https://github.com/z88dk/z88dk/blob/master/lib/config/alias.inc) so `@{ZCC_LIBCPU}` picks the right product (with `-clib=8085` / `-m8085` that means the `*_8085` library name when one exists).
 
 #### Shared 8080 and 8085 software floats
@@ -87,7 +91,7 @@ Classic float support for 8080/8085 is **library-specific**. Prefer the zcc **al
 
 | Library | Role | Alias | Products | Notes |
 |---------|------|-------|----------|-------|
-| **math32** | **Full** IEEE-754 single main library | **`--math32`** | `math32_8080`, `math32_8085`, `math32_vm1`, `math32_gbz80` | Default float on these CLIBs is still **MBF32** |
+| **math32** | **Full** IEEE-754 single main library | **`-lm`** / **`--math32`** | `math32_8080`, `math32_8085`, `math32_vm1`, `math32_gbz80` | v2.5 default. `--math-mbf32` selects MBF32 |
 | **math16** | **Adjunct** half-float (needs a full lib for stdio) | **`--math16`** | `math16_8080`, `math16_8085`, `math16_gbz80` | **No** `math16_vm1` |
 
 - Link with **sccz80** or **80cc** and the matching `-clib` (`8080`, `8085`, `vm1`, `gbz80`). **zsdcc is Z80-class only**.

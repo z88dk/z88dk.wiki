@@ -61,7 +61,9 @@ These stacks are independent. Policy and install recipes: [Newlib File I/O and F
 
 ## Maths
 
-Newlib default float is **math48**. On **z180**, `-lm` links the CPU:z180 product (`math48_z180`). z80asm only pulls members whose CPU matches `-m`. IEEE **math32** is `--math32` where the newlib float clib exists (Z80 family). There is no newlib 8080 / 8085 / vm1 / gbz80 float clib. Use classic for those CPUs.
+From v2.5, newlib `-lm` is **math32** (IEEE binary32), the same selection as `--math32`. On Z180 that is `math32_z180`. Before v2.5, newlib `-lm` was math48 (`m`, and `m_z180` on Z180). `--math48` still selects that 6-byte library. z80asm only pulls members whose CPU matches `-m`. There is no newlib 8080 / 8085 / vm1 / gbz80 float clib. Use classic for those CPUs.
+
+`+zx81` and `+lambda` `-lm` stay `genmath_zx81`. ROM maths stays `-lmz`: `+zx` and classic `+zxn` `mzx`, `+ts2068` `m2068`, `+cpc` `cpc_math`, `+z88` `z88_math`, `+zx81` `m81`, `+lambda` `mlambda_tiny`. See [Classic Maths Libraries](Classic--Maths-Libraries).
 
 ## Examples
 

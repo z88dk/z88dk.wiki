@@ -6,6 +6,12 @@ In the tables below, the best **speed** result (lowest cycle count / wall clock,
 
 Published TIMER rows stay **z80** and **8085**. math32 also builds for 8080, gbz80, and vm1. math16 also builds for 8080 and gbz80. Those products have no published TIMER rows on this page.
 
+Tick tables that name math32 are the v2.5 `-lm` result (`-lm` and `--math32` link the same library). Tables that were measured with `-lm` before v2.5 are genmath (classic) or math48 (newlib). Do not overwrite those numbers with a v2.5 `-lm` run.
+
+A new 6-byte run uses `--genmath` or `--math48` with sccz80 or 80cc. zsdcc rows stay 4-byte IEEE even with `--math48`. An 8-byte run uses `--mbf64` with either compiler. Small differences versus a published math32 row are normal after a toolchain rebuild; a change of library (genmath or math48 versus math32) is not a small difference.
+
+`+zx81` and `+lambda` are not in these tables. Their `-lm` stays `genmath_zx81`. ROM maths stays `-lmz`: `+zx` and classic `+zxn` `mzx`, `+ts2068` `m2068`, `+cpc` `cpc_math`, `+z88` `z88_math`, `+zx81` `m81`, `+lambda` `mlambda_tiny`.
+
 # Compilers
 
 To put the current compilers and libraries for z88dk into context, the benchmarks are conducted against common alternatives.
@@ -148,7 +154,7 @@ Notes:
 
 * Hitech-C Z80 v7.80pl2 produces incorrect results on all optimization levels.
 * SDCC's performance is hurt by a floating point package implemented in C.
-* Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48` unless labelled otherwise.
+* Unlabelled Z88DK/SCCZ80_CLASSIC rows are pre-v2.5 `-lm` (`genmath`). Unlabelled other Z88DK rows are pre-v2.5 newlib `-lm` (`math48`) unless labelled otherwise. A v2.5 `-lm` row is labelled MATH32.
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
 * Z88DK/…/MATH32 uses the `math32` 32-bit IEEE-754 floating point package; Z88DK/…/MBF32 uses Microsoft 32-bit BASIC math. Classic math32 / mbf32 / 80cc rows are TIMER-bounded remeasures (math32 Sep 17, 2026; mbf32 Jul 2026).
 
@@ -181,7 +187,7 @@ Useful symplectic integrators are freely available, for example the HNBody Sympl
 Notes:
 
 * SDCC's performance is hurt by a floating point package implemented in C.
-* Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
+* Unlabelled Z88DK/SCCZ80_CLASSIC rows are pre-v2.5 `-lm` (`genmath`). Unlabelled other Z88DK rows are pre-v2.5 newlib `-lm` (`math48`). A v2.5 `-lm` row is labelled MATH32.
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.
 * Classic MATH32 / MBF32 / 8085 rows are TIMER-bounded remeasures (math32 Sep 17, 2026; mbf32 Jul 2026).
 * Z88DK/SCCZ80_NEW/MATH32 uses math32 (Sep 17, 2026 TIMER).
@@ -275,7 +281,7 @@ Notes:
 
 * Hitech-C CPM v3.09 produces some results with some error in the third decimal position.
 * SDCC's performance is hurt by a floating point package implemented in C.
-* Z88DK/SCCZ80_CLASSIC uses the `genmath` float library while the other Z88DK compiles use `math48`.
+* Unlabelled Z88DK/SCCZ80_CLASSIC rows are pre-v2.5 `-lm` (`genmath`). Unlabelled other Z88DK rows are pre-v2.5 newlib `-lm` (`math48`). A v2.5 `-lm` row is labelled MATH32.
 * Z88DK/SCCZ80_CLASSIC/MATH32 and /8085/MATH32 are classic `+test` TIMER results (Sep 17, 2026).
 * Z88DK/SCCZ80/MATH32 is newlib math32 (Sep 17, 2026 TIMER).
 * Z88DK/SDCC uses a 48-bit float internally but this is converted to 32-bit at the compiler-library interface since sdcc only understands a 32-bit float type.

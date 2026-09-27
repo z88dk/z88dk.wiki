@@ -2,11 +2,29 @@
 
 # MATHS LIBRARY (math.h, float.h, m.lib)
 
+From z88dk v2.5, `-lm` links math32. The small ROM libraries in the table below are still selected with `-lmz` (or the named `-l` form such as `-lmzx_tiny`), not with `-lm`. Before v2.5, `-lm` on this page’s generic examples was genmath. A 6-byte build is now `--genmath` or `--math48` (sccz80 or 80cc). An 8-byte build is `--mbf64` (either compiler).
+
+### Excepted targets
+
+- `+zx81`, `+lambda`: `-lm` is `genmath_zx81`. The ROM interrupt does not save AF', and math32 uses `ex af,af'`. `-lmz` is `m81` / `mlambda_tiny`.
+- `showlib3d` (`+zx`, `+msx`, `+vz`, `+px8`) and `sndtest` (`+zx`, `+vz`) stay on `--genmath`.
+
+### ROM maths (`-lmz`)
+
+| Target | `-lmz` library |
+|---|---|
+| `+zx`, and classic `+zxn` | `mzx` |
+| `+ts2068` | `m2068` |
+| `+cpc` | `cpc_math` |
+| `+z88` | `z88_math` |
+| `+zx81` | `m81` |
+| `+lambda` | `mlambda_tiny` |
+
  | Header     | [{z88dk}/include/math.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/math.h), [{z88dk}/include/float.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/float.h)          |
  | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
  | Source     | [{z88dk}/libsrc/math](https://github.com/z88dk/z88dk/tree/master/libsrc/math/)                                 |                                                                                         
  | Include    | #include `<math.h>`      |                                                                                                                                                                                 
- | Linking    | -lm    (or target specific alternative, i.e. -lmzx) |                                                                                                                                                    
+ | Linking    | -lm is math32 from v2.5 (or -lmz / a named ROM library, i.e. -lmzx) |                                                                                                                                                    
  | Compile    |                        |                                                                                                                                                                                 
  | Comments   | none                                                                                                            |                                                                                        
 

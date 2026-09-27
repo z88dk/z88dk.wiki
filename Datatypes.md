@@ -13,7 +13,7 @@ The most common surprise to C programmers used to programming 32- and 64-bit mac
 
 <sup>**2**</sup> sccz80 does not distinguish between float and double and sdcc only supports the float type, however the library aliases float and double for sdcc so that source code is compatible between the two compilers.  In user code, use of types "float_t" and "double_t" as defined in "math.h" and "stdlib.h" will eliminate compiler warnings and allow seemless compatibility of source between both compilers.
 
-<sup>**3**</sup> The default floating point library supplied by z88dk operates on 48-bit floats which are converted at the compiler / library interface.
+<sup>**3**</sup> From v2.5, `-lm` is math32 (IEEE 32-bit), which matches the 4-byte value sdcc stores. Before v2.5, newlib `-lm` was math48: sdcc still stored 4 bytes and dropped the extra mantissa bits at the library interface. `--math48` still does that.
 
 <sup>**4**</sup> Targets may supply a native float library with variable characteristics.  If a native library is selected on the compile line, conversions are inserted at the compiler / native interface to match the bit-width of float types expected by the compiler.
 

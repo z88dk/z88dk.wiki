@@ -235,6 +235,35 @@ Misc options:
       -custom-copt-rules        Custom user copt rules
       -no-cleanup               Don't cleanup temporary files
 
+Float libraries:
+
+```
+-lm            From v2.5: math32 (same as --math32). Before v2.5: classic
+               genmath, newlib math48.
+--math32       IEEE binary32. Same as v2.5 -lm.
+--genmath      6-byte genmath. sccz80 or 80cc. On +zx81 / +lambda the
+               library is genmath_zx81.
+--math48       6-byte math48. sccz80 or 80cc (zsdcc stores 4-byte IEEE).
+               Newlib Z180 links m_z180.
+--mbf64        8-byte Microsoft. sccz80 or 80cc (-fp-mode=mbf64).
+--math-mbf32   Microsoft 32-bit, including the machines whose ROM
+               stubs are built into that library. Not the v2.5 default.
+-lmz           ROM maths (unchanged). See the table below.
+```
+
+Excepted targets: `+zx81` and `+lambda` `-lm` is `genmath_zx81` (the ROM interrupt does not save AF'). `showlib3d` (`+zx`, `+msx`, `+vz`, `+px8`) and `sndtest` (`+zx`, `+vz`) stay on `--genmath`.
+
+ROM maths (`-lmz`):
+
+| Target | Library |
+|---|---|
+| `+zx`, and classic `+zxn` | `mzx` |
+| `+ts2068` | `m2068` |
+| `+cpc` | `cpc_math` |
+| `+z88` | `z88_math` |
+| `+zx81` | `m81` |
+| `+lambda` | `mlambda_tiny` |
+
 Argument Aliases:
 
 --conio-selector     -pragma-redirect:fputc_cons=fputc_cons_selector 

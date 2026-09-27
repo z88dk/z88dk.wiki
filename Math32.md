@@ -4,6 +4,12 @@
 
 **math32** is the z88dk **full** 32-bit floating-point library in IEEE-754 single-precision format (native float layout for zsdcc). It is a **main** maths library. Link it for float arithmetic and the usual `math.h` functions. It is **not** an adjunct library.
 
+From z88dk v2.5, `-lm` and `--math32` are the same link. Both set IEEE mode, `__MATH_MATH32`, `CLIB_32BIT_FLOATS=1`, and `-lmath32@{ZCC_LIBCPU}`. Before v2.5, `-lm` did not select this library (classic genmath, newlib math48).
+
+To keep a wider mantissa: `--genmath` or `--math48` (6-byte, sccz80 or 80cc; zsdcc still stores 4 bytes), or `--mbf64` (8-byte, either compiler).
+
+`+zx81` and `+lambda` cannot use math32: `-lm` stays `genmath_zx81` because the ROM interrupt does not save AF'. ROM maths stays `-lmz`: `+zx` and classic `+zxn` `mzx`, `+ts2068` `m2068`, `+cpc` `cpc_math`, `+z88` `z88_math`, `+zx81` `m81`, `+lambda` `mlambda_tiny`. `showlib3d` (`+zx`, `+msx`, `+vz`, `+px8`) and `sndtest` (`+zx`, `+vz`) stay on `--genmath`.
+
 IEEE-754 compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding deviations). See the package readme for algorithm detail.
 
 Among classic options it sits beside genmath, mbf32, dai32, and machine ROM maths. Choose one main float library per program unless you mix an adjunct such as **math16**.
@@ -27,7 +33,7 @@ You can link `-lmath32` (or the CPU-specific name) and set the same defines by h
 | IEEE | Full single format. Small exceptions on non-normals and minor rounding |
 | Stdio | Main float backend for classic `%f` / `%e` / `%g` and newlib printf on Z80-family |
 | Compilers | sccz80 and zsdcc on Z80-family CPUs. Stack-only cores use sccz80 (or 80cc). zsdcc is Z80-only |
-| Default on 8080 / 8085 / gbz80 / vm1 | **MBF32**. Pass `--math32` to select IEEE math32 |
+| Default (`-lm`) | math32, including `math32_8080`, `math32_8085`, `math32_gbz80`, `math32_vm1`. `--math-mbf32` is the Microsoft option |
 
 ## Products in this tree
 

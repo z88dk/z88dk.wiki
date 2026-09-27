@@ -4,7 +4,9 @@
 
 **math16** is the z88dk **adjunct** half-precision floating-point library (IEEE-754 binary16 style). It is built for speed (for example graphics). It is **not** a full main maths library.
 
-For **stdio** (printf / format conversion) you need a **full** main float library as well. Typical pair: **[math32](Math32)** (`--math32 --math16`). Another classic option is `-lm --math16`. math16 alone does not supply those conversion paths.
+math16 stays an adjunct (`--math16`). It does not replace `-lm`. From v2.5, a program that also needs a main float library for stdio gets math32 from `-lm` (`-lm --math16` or `--math32 --math16`). Before v2.5 that `-lm` was genmath (classic) or math48 (newlib). A 6-byte main library is `--genmath` or `--math48` (sccz80 or 80cc). An 8-byte main library is `--mbf64`. math16 alone does not supply those conversion paths.
+
+`+zx81` and `+lambda` `-lm` is `genmath_zx81`, not math32. ROM maths stays `-lmz` (`mzx`, `m2068`, `cpc_math`, `z88_math`, `m81`, `mlambda_tiny`). See [Classic Maths Libraries](Classic--Maths-Libraries).
 
 There is **no** `math16_vm1` product.
 
@@ -24,7 +26,7 @@ The `--math16` alias expands to `-lmath16@{ZCC_LIBCPU}` and related defines (see
 | | |
 |--|--|
 | Role | **Adjunct** half / `_Float16`-style compute library |
-| Needs for stdio | A **full** main maths library (for example **math32**, or genmath via `-lm`) |
+| Needs for stdio | A **full** main maths library. From v2.5, `-lm` is math32 |
 | Link | `math16.lib` and CPU variants under `lib/clibs/` |
 | Stack-only products | `math16_8085.lib`, `math16_8080.lib`, `math16_gbz80.lib` |
 | vm1 | **No** math16 product |

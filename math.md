@@ -2,6 +2,10 @@
 
 # MATH.H
 
+From v2.5, newlib `-lm` links math32 (IEEE binary32), including Z180 (`math32_z180` rather than `m_z180`). Before v2.5, newlib `-lm` was math48 (`m`, and `m_z180` on Z180). `--math48` still selects that 6-byte library. sccz80 and 80cc keep the 6-byte value; zsdcc stores 4-byte IEEE, so a zsdcc `--math48` link does not keep a 48-bit mantissa. `--mbf64` is the 8-byte Microsoft format for sccz80 or 80cc.
+
+`+zx81` and `+lambda` are the `-lm` exceptions: both link `genmath_zx81`, because the ROM interrupt does not save AF'. ROM maths on `+zx` / classic `+zxn` (`mzx`), `+ts2068` (`m2068`), `+cpc` (`cpc_math`), `+z88` (`z88_math`), `+zx81` (`m81`), and `+lambda` (`mlambda_tiny`) stays `-lmz`. See [Classic Maths Libraries](Classic--Maths-Libraries).
+
  | Include    | #include `<math.h>`                                                                                              |                                   
  | -----------------------------------------------------------------------------------------------------------------------------                                   
  | Header     | [{z88dk}/include/_DEVELOPMENT/sccz80/math.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/_DEVELOPMENT/sccz80/math.h) |             

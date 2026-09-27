@@ -12,7 +12,7 @@ Classic is the **default** library world for most `+` targets.
 | Headers | `include/` | `include/_DEVELOPMENT/common/` |
 | Examples | `examples/` | `libsrc/_DEVELOPMENT/EXAMPLES` |
 | Compilers | sccz80 default; zsdcc via `-compiler=sdcc` or target recipes; objects can mix on classic | one compiler per link |
-| Maths | several libraries — [Classic Maths Libraries](Classic--Maths-Libraries), [math32](Math32), [math16](Math16) | target-dependent |
+| Maths | From v2.5, `-lm` is math32. Before v2.5, classic `-lm` was genmath. ROM maths stays `-lmz`. [Classic Maths Libraries](Classic--Maths-Libraries), [math32](Math32), [math16](Math16) | From v2.5, `-lm` is math32. Before v2.5, newlib `-lm` was math48 |
 
 **Do this next:**
 
@@ -53,9 +53,27 @@ The [generic console](Classic-GenericConsole) console driver provides a uniform 
 
 ## Floating Point Maths
 
-Multiple portable maths libraries are available in the classic library and all processors supported by z88dk can use floating point. See [Classic Maths Libraries](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) for details of their characteristics.
+From v2.5 the default `-lm` library is math32 on classic and newlib. Before v2.5, classic `-lm` was genmath and newlib `-lm` was math48. Other widths stay explicit: `--genmath` and `--math48` (6-byte, sccz80 or 80cc), `--mbf64` (8-byte, either compiler), `--math-mbf32`, `--math16` (half, adjunct). See [Classic Maths Libraries](Classic--Maths-Libraries).
 
-The ZX Spectrum, ZX81, CPC and z88 platforms additionally provide a maths library that utilises the floating point code within their ROMs. These provide a lower degree of precision (a 32 bit mantissa), the trade-off being that they use less of your application memory.
+Multiple portable maths libraries are available in the classic library and all processors supported by z88dk can use floating point.
+
+### Excepted targets
+
+- `+zx81`, `+lambda`: `-lm` is `genmath_zx81`. The ROM interrupt does not save AF', and math32 uses `ex af,af'`.
+- `showlib3d` (`+zx`, `+msx`, `+vz`, `+px8`) and `sndtest` (`+zx`, `+vz`) stay on `--genmath`.
+
+### ROM maths (`-lmz`)
+
+ROM floating point stays on `-lmz`. These libraries use less application memory and a shorter mantissa.
+
+| Target | `-lmz` library |
+|---|---|
+| `+zx`, and classic `+zxn` | `mzx` |
+| `+ts2068` | `m2068` |
+| `+cpc` | `cpc_math` |
+| `+z88` | `z88_math` |
+| `+zx81` | `m81` |
+| `+lambda` | `mlambda_tiny` |
 
 ## Regular Expressions
 

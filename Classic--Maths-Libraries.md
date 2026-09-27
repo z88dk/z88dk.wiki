@@ -14,6 +14,32 @@ No additional compiler options are needed to use fixed point maths.
 
 ## Floating point maths
 
+From z88dk v2.5, `-lm` selects math32 (IEEE binary32) on classic and on newlib. `--math32` is the same selection. The CPU suffix is `@{ZCC_LIBCPU}` (`math32`, `math32_8085`, `math32_z180`, …).
+
+Before v2.5, classic `-lm` was genmath and newlib `-lm` was math48 (newlib Z180: `m_z180`). Recipes and tables below that say `-lm` and were measured before v2.5 still mean that older library. Re-run those 6-byte results with `--genmath` or `--math48` on sccz80 or 80cc. zsdcc keeps a 4-byte IEEE value, so the extra mantissa bits are not stored. An 8-byte Microsoft format is `--mbf64` with either compiler.
+
+`--math-mbf32` is unchanged. It is the way to select Microsoft 32-bit floats, including the ROM stubs on the Laser 500, Multi 8, Aquarius, TRS-80 / Colour Genie, and MC-1000. It is not `-lm`.
+
+### Excepted targets
+
+- `+zx81`, `+lambda`: `-lm` is `genmath_zx81`. The ROM interrupt does not save AF', and math32 uses `ex af,af'`. `-lmz` is `m81` / `mlambda_tiny`.
+- `showlib3d` (`+zx`, `+msx`, `+vz`, `+px8`) and `sndtest` (`+zx`, `+vz`) stay on `--genmath`. Those sources use the genmath model (`%` on an integer coordinate, and classic `bit_play`).
+
+### ROM maths (`-lmz`)
+
+ROM floating point stays on `-lmz`. `-lm` does not select it.
+
+| Target | `-lmz` library |
+|---|---|
+| `+zx`, and classic `+zxn` | `mzx` |
+| `+ts2068` | `m2068` |
+| `+cpc` | `cpc_math` |
+| `+z88` | `z88_math` |
+| `+zx81` | `m81` |
+| `+lambda` | `mlambda_tiny` |
+
+Named `-l` forms such as `-lmzx`, `-lmzx_tiny`, `-lm81`, and `-lm81_tiny` remain available. They are not `-lm`.
+
 The classic library supports applications being compiled with different floating point maths libraries. Selecting a different library will have implications regarding the size, performance and which machine configuration an application can run in.
 
 When compiling with zsdcc a float in C code is always allocated 4 bytes, and is represented in IEEE 754 single-precision format. However with sccz80, the size of a float depends on which maths library is being used. Traditionally, sccz80 has always allocated a 6 byte (48 bit) block for representing floats, but it also supports maths libraries that use a 4 byte (32 bit) or an 8 byte (64 bit) floating point number.
@@ -24,19 +50,17 @@ To obtain the maximum floating point granularity the combination of sccz80 and m
 
 When using sdcc the additional granularity of the 6 byte floating point libraries is not useful, as the compiler internal IEEE 754 single-precision 4 byte floating point format abandons the least significant 16 bits of the floating point mantissa returned by each library function call.
 
-### 48 bit genmath - z80/z80n/ez80_z80 - `-lm`
+### 48 bit genmath - z80/z80n/ez80_z80 - `--genmath`
 
-Genmath is z88dk's traditional maths library. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It utilises a single index register and runs on all of classic's targets (subject to memory). It should be noted that the library makes extensive use of the undocumented `ixh` and `ixl` register instructions and as such cannot be used on the 8080, 8085, gbz80, z180 or clones that do not support them.
+Genmath is z88dk's traditional maths library. Before v2.5 it was classic `-lm`. From v2.5, `-lm` is math32, and this library is `--genmath`. On `+zx81` and `+lambda`, `-lm` and `--genmath` both link `genmath_zx81`. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It utilises a single index register and runs on all of classic's targets (subject to memory). It should be noted that the library makes extensive use of the undocumented `ixh` and `ixl` register instructions and as such cannot be used on the 8080, 8085, gbz80, z180 or clones that do not support them.
 
 __Genmath can only be used with the sccz80 compiler.__
 
 ### 48 bit maths by Anders Hejlsberg - z80/z180/z80n/kc160/ez80_z80/Rabbit - `-lmath48`
 
-math48 is the default newlib floating point library, and it has been imported into classic from the newlib. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It uses the z80 alternate register set and therefore cannot run on all classic targets.
+Before v2.5, math48 was the default newlib floating point library (`-lm`). From v2.5, newlib `-lm` is math32 (`math32_z180` on Z180). `--math48` still selects math48. On newlib Z180 that opt-in links `m_z180`. The library has been imported into classic from the newlib. It uses a 6 byte (48 bit) floating point format, with an 8 bit exponent and a 40 bit mantissa. It uses the z80 alternate register set and therefore cannot run on all classic targets.
 
-math48 can be used with both sccz80 and (with precision loss) zsdcc compilers, and it is marginally faster than genmath.
-
-Newlib z180 `-lm` links `math48_z180`. z80asm only pulls members whose CPU matches `-m`.
+math48 can be used with both sccz80 and (with precision loss) zsdcc compilers, and it is marginally faster than genmath. z80asm only pulls members whose CPU matches `-m`.
 
 ### BBC Maths - (40 bit maths from BBC BASIC for z80) - z80/z180/z80n/ez80_z80/kc160/Rabbit
 
@@ -97,7 +121,7 @@ Link with **`--math-am9511`**. The classic alias expands to `-lam9511@{ZCC_LIBCP
 
 **math32** is a **full** main maths library (not an adjunct). It provides IEEE-754 single-precision 32-bit floats — the same layout zsdcc uses natively. Compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding deviations). Use it with sccz80 and zsdcc on Z80-family CPUs. On 8080, 8085, vm1, and gbz80, use sccz80 (or 80cc) with the matching `-clib`. zsdcc is Z80-only.
 
-The default float library on 8080, 8085, gbz80, and vm1 remains **MBF32**. Pass `--math32` to select IEEE math32.
+From v2.5, `-lm` on 8080, 8085, gbz80, and vm1 links `math32_8080`, `math32_8085`, `math32_gbz80`, and `math32_vm1`. `--math-mbf32` still selects MBF32.
 
 `math32` uses the z180 (ez80_z80) and ZX Spectrum Next z80n unsigned `16_8x8` hardware multiply. The Rabbit signed `32_16x16` multiply is also used. Plain z80 uses unrolled software mantissa multiply.
 
@@ -115,7 +139,7 @@ More detail: [math32](Math32) and the [repository](https://github.com/z88dk/z88d
 
 ### 16 bit maths using IEEE-754 format - 8080/8085/gbz80/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math16`
 
-**math16** is an **adjunct** library (half / binary16-style floats). It is **not** a full main maths library. For **stdio** you must also link a **full** main library — typically **math32** (`--math32 --math16`) or genmath (`-lm --math16`).
+**math16** is an **adjunct** library (half / binary16-style floats). It is **not** a full main maths library. For **stdio** you must also link a **full** main library. From v2.5 that main library is math32 via `-lm` (`-lm --math16` or `--math32 --math16`). A 6-byte main library is `--genmath` or `--math48`.
 
 Use math16 with sccz80 and zsdcc on Z80-family CPUs. On 8080, 8085, and gbz80, use sccz80 (or 80cc) with the matching `-clib`. Products: `math16_8080.lib`, `math16_8085.lib`, `math16_gbz80.lib`. There is **no** `math16_vm1` product.
 
@@ -136,12 +160,18 @@ More details on the library can be found within the [repository](https://github.
 
 ### Machine specific libraries
 
-The following machines have maths libraries that utilise the ROM routines which can result in a compact binary. Link with `-lmz` to use these libraries:
+The following machines have maths libraries that utilise the ROM routines which can result in a compact binary. Link with `-lmz`, not `-lm`:
 
-* Cambridge z88
-* ZX Spectrum
-* ZX 81
-* Amstrad CPC
+| Target | `-lmz` library |
+|---|---|
+| `+zx`, and classic `+zxn` | `mzx` |
+| `+ts2068` | `m2068` |
+| `+cpc` | `cpc_math` |
+| `+z88` | `z88_math` |
+| `+zx81` | `m81` |
+| `+lambda` | `mlambda_tiny` |
+
+`+zx81` and `+lambda` `-lm` stay `genmath_zx81` (see Excepted targets above).
 
 Additionally, various machines that run Microsoft BASIC can use `--math-mbf32` and the ROM routines will be automatically used.
 
@@ -160,13 +190,13 @@ Aliases are provided to make usage of maths libraries straight forward. Includin
 * __`--math-am9511`__ is alias for<br>`-Cc-fp-mode=ieee -lam9511@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_AM9511 -Ca-D__MATH_AM9511 -D__MATH_AM9511`
 * __`--math-cpc`__ is alias for<br>`-Cc-fp-exponent-bias=128 -Cc-fp-mantissa-size=5 -lcpcz80_math -D__MATH_CPC`
 
-Where `@{ZCC_LIBCPU}` is replaced with the library for the selected CPU. With `-clib=8085`, `--math-mbf32` links `mbf32_8085`, `--math-am9511` links `am9511_8085`, and `--math32` links `math32_8085`. With `-clib=8080`, `--math-mbf32` links `mbf32_8080` and `--math32` links `math32_8080`. There are no separate `_8080` or `_8085` alias names. The same rule applies to `-clib=vm1` and `-clib=gbz80` when a product exists. The default 8080 float library remains MBF32.
+Where `@{ZCC_LIBCPU}` is replaced with the library for the selected CPU. With `-clib=8085`, `--math-mbf32` links `mbf32_8085`, `--math-am9511` links `am9511_8085`, and `--math32` links `math32_8085`. With `-clib=8080`, `--math-mbf32` links `mbf32_8080` and `--math32` links `math32_8080`. There are no separate `_8080` or `_8085` alias names. The same rule applies to `-clib=vm1` and `-clib=gbz80` when a product exists. From v2.5, `-lm` on 8080 links `math32_8080`. `--math-mbf32` still selects `mbf32_8080`.
 
 ### classic + newlib
 
 The `--math16` and `--math32` aliases select the library for the active CPU via `@{ZCC_LIBCPU}`. That includes z80, z180, z80n, Rabbit, kc160, 8080, 8085, gbz80, and (math32 only) vm1. math16 also has 8080 and gbz80 products. They select hardware multiply opcodes or software mantissa kernels. **`--math32` is a full main library. `--math16` is an adjunct** and usually needs a main library as well for stdio.
 
-Newlib z180 `-lm` links a CPU:z180 math48 product (`math48_z180`). z80asm only pulls members whose CPU matches `-m`.
+Newlib Z180 `-lm` links `math32_z180`. `--math48` on newlib Z180 links `m_z180`. z80asm only pulls members whose CPU matches `-m`.
 
 The `math16` library uses 16-bit (integer) memory moves extensively, and therefore optimising code by in-lining memory get and put subroutines has a positive impact on performance, without increasing program size substantially.
 
@@ -192,6 +222,8 @@ For 8085, add `-clib=8085` on the compile line and `-m8085` to `z88dk-ticks`. Fo
 Published TIMER rows in the tables below are **z80** and **8085**. math32 also builds for 8080, gbz80, and vm1. math16 also builds for 8080 and gbz80. Those products have no published TIMER rows here.
 
 In the tables below, rows marked **(Sep 17, 2026)**, **(Aug 2026)** or **(Jul 2026)** were remeasured with that TIMER method. Other library rows are historical figures retained from earlier wiki revisions (some originally taken under a printf-inclusive compile) and are kept for cross-library context.
+
+Rows named math32 are the v2.5 `-lm` result (`-lm` and `--math32` link the same library). Rows named genmath are pre-v2.5 classic `-lm`. Rows named math48 are the 6-byte library; pre-v2.5 newlib `-lm` was math48. Do not read a genmath or math48 tick count as a math32 result.
 
 In each table the **lowest tick count** (or **highest KWIPS** for whetstone) is shown in **bold** separately for the **z80** and **8085** categories. **z180** and **z80n** rows are listed for comparison but are not bolded for speed.
 
