@@ -1,4 +1,4 @@
-[__Z88DK__](https://github.com/z88dk/z88dk) is the development toolkit for the RC2014 Z80, and for the RC2014 8085 CPU Module.
+[__Z88DK__](https://github.com/z88dk/z88dk) is a complete development toolkit for the 8080, 8085, KR580VM1 (vm1), gbz80, z80, and Rabbit processors. This page uses it for the RC2014 Z80, and for the RC2014 8085 CPU Module.
 
 The [Z88DK wiki](https://github.com/z88dk/z88dk/wiki) is the source for general install and tool use. This page is **RC2014-specific**. Also see:
 
@@ -188,7 +188,7 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fve
 - `--c-code-in-asm` includes C comments in the assembly listing. This is useful to track specifically what assembly is being generated from your C. Often simple adjustments to your C can substantially improve the generated assembly. **Do not use this for your final build**, as some peephole optimisations will be affected by comments interspersed within the assembly files.
 - `--fverbose-asm` produces verbose assembly listings when `--list` is added. **Do not use this for your final build**, as some peephole optimisations will be affected by comments interspersed within the assembly files.
 - `--max-allocs-per-node100000` defines how aggressively the `z88dk-zsdcc` compiler should attempt to optimise the code. Typical values range from 3000 to 400000. Increasing the value produces better code, but the compilation time can become excessive.
-- `-lm` and `--math32` both link IEEE `math32` on the Z80. On the 8085 subtypes, `-lm` links `math32_8085`. `--math48` selects the 6-byte library on the Z80. The APU Module library is `--am9511`.
+- `-lm` and `--math32` both use the IEEE `math32` library on the Z80. On the 8085 subtypes, `-lm` links `math32_8085`. `--math48` selects the 6-byte library on the Z80. The APU Module library is `--am9511` (or equivalent project flags).
 - `-llib/target/library` links a specific third-party library installed with `z88dk-lib` (see below).
 - `@mytest.lst` is a file containing a simple list of C and assembly programs to be compiled and linked into one outcome. If you have only one C file, use `myfile.c` on the command line instead.
 - `-o test` specifies the root of the output files. Section images such as `test_CODE.bin` / `test_DATA.bin` and an Intel HEX file are typical after `-create-app`; consult the map file if a zero-length `test.bin` appears (the useful image is often `*_CODE.bin`).
@@ -217,7 +217,7 @@ The choice of C library is made on the compile line:
 
 In order to generate ROM-able code, you must be using the new C library.
 
-z88dk's C libraries for this target are written in Z80 assembly language, and in 8085 assembly language for the 8085 subtypes, so they are faster and more compact than C libraries written in C.
+z88dk's C libraries are different from many other development environments in that they are written in Z80 and 8085 assembly language, so they are faster and more compact than C libraries written in C.
 
 ### zsdcc library models: `sdcc_ix` vs `sdcc_iy`
 
@@ -345,15 +345,19 @@ asm_z80_outp:
 
 ### Floating Point
 
-On a Z80 RC2014 (`+rc2014` with `sdcc_iy`, `sdcc_ix`, or `new`, and classic `-clib=default`), `-lm` links `math32`. `--math32` is the same library. Before v2.5, newlib `-lm` was the [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) library `m`, and classic `-lm` was genmath. `--math48` still selects `m` on newlib and `math48` on classic.
+For the RC2014, the z88dk new library offers two main floating point libraries. Before v2.5, the [`math48`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/math48/MATH48_MANUAL.txt) library was the newlib `-lm` default. From v2.5, `-lm` is math32 on the Z80 (`sdcc_iy`, `sdcc_ix`, `new`, and classic `-clib=default`). `--math32` is the same library. `--math48` still selects math48 (`m` on newlib, `math48` on classic). math48 has been proven correct over many years. It is usually faster than the pre-v2.5 classic `-lm` library, `genmath`.
 
-math48 keeps a 40-bit mantissa. `z88dk-zsdcc` stores a 4-byte IEEE value, so that extra mantissa is unused with zsdcc. `z88dk-sccz80` keeps it. [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md) is IEEE-754 single precision and matches zsdcc. It is mostly compliant, with a few exceptions to the standard.
+The computational accuracy provided by `math48` with a 40-bit mantissa is unused by `z88dk-zsdcc` which only supports IEEE-754 single precision floating point with a 24-bit mantissa. The additional accuracy of `math48` is only useful with `z88dk-sccz80` which supports many 4 byte and 6 byte floating point formats.
 
-On the **8085 subtypes** (`basic85`, `acia85`, `uart85`), `-lm` links `math32_8085`. This CPU had no default float library before v2.5. `--math-mbf32` selects `mbf32_8085`. Try it when size or speed matters more than the IEEE format. `--am9511` selects `am9511_8085` when the APU Module is fitted. The in-tree math suite under `test/suites/math` exercises these 8085 libraries with `z88dk-ticks`.
+The [`math32`](https://github.com/z88dk/z88dk/blob/master/libsrc/math/float/math32/readme.md) library provides optimised software multiply options for the Z80. From v2.5, `-lm` and `--math32` are the same link. It works well with the `z88dk-zsdcc` compiler which supports only IEEE-754 32-bit floating point format. `math32` is mostly IEEE-754 32-bit floating point compliant, but doesn't handle some exceptions according to the standard.
+
+On the **8085 hybrid** (`basic85`, `acia85`, `uart85`), `-lm` links `math32_8085`. This CPU had no default float library before v2.5. Use the packages that have been gated on that CPU: **math32** for 8085 (`-lm` / `--math32`), **mbf32** (`--math-mbf32`, library `mbf32_8085`), and **am9511** (`--am9511`, library `am9511_8085` when the APU Module is fitted). Try `--math-mbf32` when size or speed matters more than the IEEE format. Do not assume every Z80 newlib float option applies. The in-tree math suite under `test/suites/math` exercises several of these combinations with `z88dk-ticks`.
 
 The z88dk classic library provides some [performance benchmarking](https://github.com/z88dk/z88dk/wiki/Classic--Maths-Libraries) of the many floating point math libraries available for z80, including 40-bit BBC BASIC, and 32-bit and 64-bit MS BASIC found in the ROM of classic machines.
 
-[`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16) is an adjunct half-precision library (`--math16`). On the 8085 subtypes the product is `math16_8085`. It is approximately 4 times faster than `math32`, and the result has about 3.5 significant decimal digits. Pair it with `-lm` when you need `printf`. On the Z80, a 6-byte main library is `--math48`.
+In addition to the two main floating point libraries, there is an adjunct IEEE-754 half precision floating point library [`math16`](https://github.com/z88dk/z88dk/tree/master/libsrc/_DEVELOPMENT/math/float/math16) (link with `--math16`; 8085 product `math16_8085` on the hybrid subtypes). The `math16` library is approximately 4 times faster than `math32`, but results are limited in accuracy by the format.
+
+The specialised nature of 16-bit floating point implies that `math16` is an adjunct or special purpose maths library. It can be used to accelerate the calculation of floating point, where the results are only needed to 3.5 significant decimal digits. Applications can include video games, or neural networks, for example. Either `math32` (`-lm` or `--math32`) or, on the Z80, `math48` (`--math48`) must be used in conjunction with `math16` (`--math16`) to provide stdio input and output (`printf()`) capabilities.
 
 With the additional [APU Module](https://www.tindie.com/products/feilipu/am9511a-apu-module-pcb/), it is possible to use the [`Am9511A Floating Point library`](https://github.com/z88dk/z88dk/blob/master/libsrc/_DEVELOPMENT/math/float/am9511/readme.md), (linked with `--am9511`), which is IEEE 32-bit compliant. The library masks the difference between the Am9511A floating point hardware and IEEE 32-bit floating point, and the API interfaces are identical to the `math32` library.
 
@@ -538,7 +542,7 @@ The resulting Intel Hex (`mycode.ihx`) can be uploaded to the SCM monitor using 
 
 The `zcc +rc2014 -subtype=basic85` subtype is designed for the RC2014 Classic, Mini, or Micro platforms equipped with a 8085 CPU Module, and the BASIC ROM is installed. The subtype is intended to be loaded to RAM (default code origin `0x9000`, same class of use as **basic**).
 
-It selects the **8085 hybrid** library (`-clib=rc2014-8085`): classic console (`fgetc_cons` / `fputc_cons` style) with the RC2014 8085 CRT, not a full newlib disk fcntl stack. Console I/O is suitable for `printf` / `scanf` under tools such as `z88dk-ticks` (use `-m8085` and load at `0x9000` for BASIC-class images). `-lm` on this subtype links `math32_8085`.
+It selects the **8085 hybrid** library (`-clib=rc2014-8085`): classic console (`fgetc_cons` / `fputc_cons` style) with the RC2014 8085 CRT, not a full newlib disk fcntl stack. Console I/O is suitable for `printf` / `scanf` under tools such as `z88dk-ticks` (use `-m8085` and load at `0x9000` for BASIC-class images). For IEEE-style float work on 8085, `-lm` links `math32_8085`. Prefer libraries that are actually built and tested for that CPU (see Floating Point above).
 
 Example:
 
