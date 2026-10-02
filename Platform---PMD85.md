@@ -61,6 +61,20 @@ The standard z88dk graphics library makes extensive use of z80 features. The PMD
 
 The `textcolor()` operation maps the colour correctly for PMD85 models with the ColorAce modification.
 
+# Emulator hints
+
+In the PMD 85 emulator, open the created .ptp tape file ("File" menu -> "Open File").
+
+First enter...
+
+`MGLD 00`
+
+...and press the green Play button in the Tape window (make sure that the yellow "Flash load" button is activated). Then enter...
+
+`JUMP 0000`
+
+to run the program.
+
 # Links
 
 * PMD85 Emulator and docs: https://pmd85.borik.net/wiki/Emulator
