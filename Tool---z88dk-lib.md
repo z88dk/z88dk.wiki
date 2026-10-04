@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — z88dk-lib
 
 Installer for **third-party** libraries (FatFs, diskio, freertos packages, and similar).

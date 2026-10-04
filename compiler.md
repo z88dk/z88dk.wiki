@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:compiler.original.md -->
-
 # compiler
 
 This page name is historical. Use the full decision page:

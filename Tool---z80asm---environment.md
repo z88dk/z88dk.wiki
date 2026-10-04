@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Environment
 [[Top](Tool---z80asm)]
 

@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Input Files
 [[Top](Tool---z80asm)]
 

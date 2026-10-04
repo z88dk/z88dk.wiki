@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Introduction.original.md -->
-
 # Introduction (newlib)
 
 **This page is only about newlib.** It is not the first page for classic users.

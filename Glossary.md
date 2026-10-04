@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Glossary
 
 Short definitions for words used on the new-user path. Full detail lives on the linked pages.

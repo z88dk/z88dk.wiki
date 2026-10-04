@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Clang-support.original.md -->
-
 # Clang / ez80-clang support
 
 > **Experimental.** This tree’s `zcc` accepts `-compiler=ez80clang` and `-Cg` pass-through. The host must provide the `ez80-clang` binary (`EZ80CLANGEXE`). CPU support is limited (see table below). Do not treat this as equal to sccz80 or zsdcc for day-to-day work.

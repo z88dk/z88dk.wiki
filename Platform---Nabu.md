@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Machine Specifications
 
 ## Changelog

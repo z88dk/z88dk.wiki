@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool---zobjcopy.original.md -->
-
 # Tool — zobjcopy (`z88dk-zobjcopy`)
 
 Edit z80asm object and library files: list, rename sections/symbols, change locality, ORG/ALIGN, filler.

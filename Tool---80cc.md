@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — z88dk-80cc
 
 Alternate small-C style compiler. Select with **`-compiler=80cc`** on the zcc line.

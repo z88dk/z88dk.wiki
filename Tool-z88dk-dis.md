@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool-z88dk-dis.original.md -->
-
 # Tool — dis (`z88dk-dis`)
 
 Multi-CPU disassembler. Load map/symbol files for named labels. Use with assembler listings when you need to see **expanded** synthetics in library sources.

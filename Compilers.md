@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Which C compiler?
 
 z88dk drives C through **`zcc`**. You pick a **compiler** and a **library world** (classic or newlib). The two choices travel together.

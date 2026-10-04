@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool---copt.original.md -->
-
 # Tool — copt (`z88dk-copt`)
 
 Peephole optimizer used on **compiler-generated** assembly (sccz80 and related flows). It reads assembly on **stdin**, applies pattern → replacement rules from named files, and writes improved assembly on **stdout**.

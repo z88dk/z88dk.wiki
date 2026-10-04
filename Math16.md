@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # math16 (half float, adjunct)
 
 **math16** is the z88dk **adjunct** half-precision floating-point library (IEEE-754 binary16 style). It is built for speed (for example graphics). It is **not** a full main maths library.

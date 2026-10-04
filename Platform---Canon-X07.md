@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Classic library support (`+x07`)
 
 * [x] Native console output

@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Directives
 [[Top](Tool---z80asm)]
 

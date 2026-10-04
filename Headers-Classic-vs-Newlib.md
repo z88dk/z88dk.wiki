@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Headers: classic and newlib
 
 z88dk ships **two** header trees. They are not interchangeable. The CLIB recipe on the `zcc` line picks which tree the preprocessor sees.

@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool---z80asm.original.md -->
-
 # Tool — z80asm (`z88dk-z80asm`)
 
 **z80asm** is the z88dk relocatable macro assembler, linker, and librarian. It is not the same project as other tools named “z80asm” on the internet.

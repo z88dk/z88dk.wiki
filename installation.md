@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:installation.original.md -->
-
 # Installation
 
 After install, go to [Getting started](Getting-Started).

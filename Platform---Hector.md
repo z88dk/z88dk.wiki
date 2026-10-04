@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Micronique Hector
 
 ## Smoke tests (this tree)

@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Libraries
 
 z88dk has two library worlds. Start with the overview for your world, then open a topic page.

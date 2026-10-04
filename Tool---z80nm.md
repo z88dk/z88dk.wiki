@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool---z80nm.original.md -->
-
 # Tool — z80nm (`z88dk-z80nm`)
 
 List symbols and contents of a **z80asm** object or library file. Use it to prove a routine is **actually in** the `.lib` or `.o` you think you linked.

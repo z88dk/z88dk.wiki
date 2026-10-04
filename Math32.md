@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # math32 (IEEE single)
 
 **math32** is the z88dk **full** 32-bit floating-point library in IEEE-754 single-precision format (native float layout for zsdcc). It is a **main** maths library. Link it for float arithmetic and the usual `math.h` functions. It is **not** an adjunct library.

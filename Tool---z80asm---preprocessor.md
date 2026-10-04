@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Preprocessor
 [[Top](Tool---z80asm)]
 

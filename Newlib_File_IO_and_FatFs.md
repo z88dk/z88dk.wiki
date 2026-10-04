@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:imported body kept -->
-
 # Newlib File I/O and FatFs
 
 This page expands the short **File I/O** summary on [Home](Home). It covers dual-stack CP/M applications, the external **FatFs** stack, hardware **diskio** backends, and install / link recipes.

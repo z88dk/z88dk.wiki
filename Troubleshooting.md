@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Troubleshooting
 
 Short fixes for common z88dk failures. Tree and live tools win over old forum posts.

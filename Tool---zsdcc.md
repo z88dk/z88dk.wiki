@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — z88dk-zsdcc
 
 Patched **SDCC** used by z88dk. You rarely call this binary by hand. Select it through zcc CLIB recipes.

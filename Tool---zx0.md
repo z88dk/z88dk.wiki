@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — z88dk-zx0
 
 Host-side **ZX0** compressor (optimal LZ77/LZSS-style format for small machines). Companion **decompressors** live in the z80 libraries (classic and newlib since v2.2).

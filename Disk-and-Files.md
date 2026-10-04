@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Disk and files
 
 How file I/O is wired in z88dk. Three different stories — do not mix them casually.

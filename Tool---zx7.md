@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — z88dk-zx7
 
 Host-side **ZX7** compressor. Companion decompressors live in the z80 libraries.

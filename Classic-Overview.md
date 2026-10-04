@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Classic-Overview.original.md -->
-
 # Classic library overview
 
 ## Start here (new users)

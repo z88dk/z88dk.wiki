@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Expressions
 [[Top](Tool---z80asm)]
 

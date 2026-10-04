@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:tools.original.md -->
-
 # Tools
 
 Map of host tools. New users: stay on **zcc** until you need a specialised page. Experienced users: jump to the tool page for full options and **methodology**.

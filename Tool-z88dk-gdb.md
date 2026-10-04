@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool-z88dk-gdb.original.md -->
-
 # Tool — gdb (`z88dk-gdb`)
 
 GDB client for z88dk. Connects to a gdbserver (emulator or hardware) for source-level style debugging with symbol files.

@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ![](images/platform/nc200.jpg)
 
 ## Verified subtypes (this tree)

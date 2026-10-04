@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Hardware summary
 
 * eZ80 @18MHz with 128KB flash 8KB SRAM

@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Home.original.md -->
-
 ![](https://raw.githubusercontent.com/wiki/z88dk/z88dk/images/logo.gif)
 
 # z88dk

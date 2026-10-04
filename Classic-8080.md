@@ -1,5 +1,3 @@
-<!-- draft:verified | maths 8080/8085/vm1/gbz80 updated -->
-
 # Classic 8080 / 8085 / vm1
 
 z88dk generates code for 8080 and 8085 machines. The KR580VM1 (vm1) is an 8080-compatible CPU with extra ops. Classic recipes also cover gbz80.

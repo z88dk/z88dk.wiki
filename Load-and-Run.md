@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Load and run (after appmake)
 
 How a successful **`zcc … -create-app`** turns into something you can load. Packaging is target-specific. Authoritative flags: **`zcc +<target> -h`**, the platform **reference card**, and **`z88dk-appmake +<form>`** (prints options for that form).

@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — appmake (`z88dk-appmake`)
 
 Appmake turns a raw linked binary into a form loadable by emulators or real hardware (tape, disk, ROM, Intel hex, and more).

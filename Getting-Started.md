@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Getting started
 
 This page gets you from an installed z88dk to one working binary. Install first: [installation](installation).

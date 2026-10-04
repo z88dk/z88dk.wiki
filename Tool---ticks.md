@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Tool---ticks.original.md -->
-
 # Tool — ticks (`z88dk-ticks`)
 
 Ticks is a command-line CPU emulator used to **run** small binaries and **count T-states**. Prefer it over wall-clock timing for library and benchmark work. It includes a debugger, hotspot histogram, and optional function profiler.

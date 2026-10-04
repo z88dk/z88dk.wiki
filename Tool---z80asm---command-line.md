@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 ## Command Line
 [[Top](Tool---z80asm)]
 

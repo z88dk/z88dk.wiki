@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Examples hub (verified recipes)
 
 Worked paths that use the **source tree** as truth. Each recipe was smoke-tested on this tree’s tools (`z88dk` build id from `zcc` / `z88dk-appmake`: **25141-6b30e0885e-20260716**, date **2026-07-31**). Re-run on your install if versions differ.

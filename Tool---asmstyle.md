@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — z88dk-asmstyle
 
 Assembly style formatter.

@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Tool — z88dk-sccz80
 
 Native C compiler. Normally invoked through **zcc**, not directly.

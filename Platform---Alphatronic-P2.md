@@ -1,5 +1,3 @@
-<!-- draft:verified -->
-
 # Hardware summary
 
 ## Smoke test (this tree)
