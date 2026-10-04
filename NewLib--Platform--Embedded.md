@@ -328,6 +328,8 @@ When these printf/scanf options are not used, the program links against the prin
 
 There is a simpler method to specify active converters by name.  The previous section described how the selection works and this easier method also uses CLIB_OPT_PRINTF and CLIB_OPT_SCANF under the hood to perform the activation.
 
+Classic zsdcc scans format literals. Newlib does not read that scan. `%f`, `%e`, and `%g` stay off until you set this pragma or `CLIB_OPT_PRINTF`.
+
 These simpler pragmas can only appear in C source or in pragma-include files (they cannot be activated on the compile line).
 
 	#pragma printf = "`<list printf converters here including l or ll for long and longlong>`"

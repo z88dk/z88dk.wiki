@@ -117,6 +117,8 @@ The AM9511 maths coprocessor is supported. By default the data port is on 0x42 a
 
 Link with **`--math-am9511`**. The classic alias expands to `-lam9511@{ZCC_LIBCPU}`, so with `-clib=8085` / `-m8085` the linker selects **`am9511_8085`**. There is no separate `--math-am9511_8085` flag. The 8085 build is a stack-based companion to the Z80 core (no alternate register set); host-side helpers such as compare follow the same IEEE layout as math32.
 
+Classic `%f`, `%e`, and `%g` follow the same scan as [math32](Math32#classic-zsdcc). Classic zsdcc links a converter when the format literal uses it. `--math-am9511` does not enable those converters by itself.
+
 ### 32 bit maths using IEEE-754 format - 8080/8085/vm1/gbz80/z80/z180/z80n/ez80_z80/kc160/Rabbit - `--math32`
 
 **math32** is a **full** main maths library (not an adjunct). It provides IEEE-754 single-precision 32-bit floats — the same layout zsdcc uses natively. Compliance is full for normal use, with only **small exceptions** (non-normalised / subnormal edge cases and minor rounding deviations). Use it with sccz80 and zsdcc on Z80-family CPUs. On 8080, 8085, vm1, and gbz80, use sccz80 (or 80cc) with the matching `-clib`. zsdcc is Z80-only.
@@ -129,7 +131,7 @@ The 8080, 8085, vm1, and gbz80 builds are separate stack-only cores. They do not
 
 Classic `%f` / `%e` / `%g` on those CPUs use a stack-only `ftoa` / `ftoe` / `ftog` engine. Z80-family classic and newlib print still use the EXX+IX dtoa path. math32 no longer ships a C `ftoe` text layer. Shared `cimpl/ftoe` stays for other classic float packages.
 
-Classic zsdcc does not scan printf formats. `--math32` does not enable `%f` / `%e` / `%g` on its own. Add `#pragma printf = "%f %e %g"` or `-pragma-define:CLIB_OPT_PRINTF=0x951BF7BF`. Without that, printf writes the letter `f`, `e`, or `g`. See [math32](Math32#classic-zsdcc).
+Classic zsdcc scans `printf` string literals in the same `zcc` command. A literal `%f`, `%e`, or `%g` links that converter. `--math32` does not enable those converters by itself. A format that is not a string literal is not scanned. Add `#pragma printf = "%f %e %g"` for that call, or `-pragma-define:CLIB_OPT_PRINTF=0x951BF7BF` for a fixed mask. Without the converter, printf writes the letter `f`, `e`, or `g`. See [math32](Math32#classic-zsdcc).
 
 The intrinsic functions are written in assembler. Higher functions (trigonometric, exp, pow) are C, from Cephes and Hi-Tech, compiled with sccz80 for the stack-only products.
 

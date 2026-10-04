@@ -21,6 +21,8 @@ zcc +cpm --math32 --math16 -vn prog.c -o prog
 
 The `--math16` alias expands to `-lmath16@{ZCC_LIBCPU}` and related defines (see `zcc +target -h`).
 
+Printing uses the main library. Classic zsdcc scans `printf` literals in that same `zcc` command. math16 does not supply `%f`, `%e`, or `%g`.
+
 ## Capability summary
 
 | | |

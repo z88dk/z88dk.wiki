@@ -74,18 +74,20 @@ The stack-only engine matches the Z80 C11 print contract used by `test/suites/ma
 
 ### Classic zsdcc
 
-sccz80 reads each `printf` format string and links `%f`, `%e`, and `%g` when the source uses them.
+sccz80, 80cc, and classic zsdcc read each `printf` format literal and link `%f`, `%e`, and `%g` when the source uses them. The zsdcc scan runs in the same `zcc` command (`zpragma -autoformat`).
 
-zsdcc does not read format strings. `--math32` selects IEEE 32-bit floats. It does not enable those converters.
+`--math32` selects IEEE 32-bit floats. It does not enable those converters by itself.
 
-Without the converters, classic printf writes the letter `f`, `e`, or `g`.
+A format that is not a string literal is not scanned. A separate `zcc -c` drops the scan. Without the converter, classic printf writes the letter `f`, `e`, or `g`.
 
-Enable the converters in one of these ways:
+Set the converters yourself in either of these cases:
 
 1. `#pragma printf = "%f %e %g"`
 2. `-pragma-define:CLIB_OPT_PRINTF=0x951BF7BF`
 
-`0x951BF7BF` is the classic default mask plus `%e`, `%f`, and `%g`. See [Classic pragmas](Classic--Pragmas#configuring-printf-and-scanf-converters).
+`0x951BF7BF` is the classic default mask plus `%e`, `%f`, and `%g`. That define replaces the scan. See [Classic pragmas](Classic--Pragmas#configuring-printf-and-scanf-converters).
+
+Newlib does not use this scan. Set the pragma or `CLIB_OPT_PRINTF` on a newlib build.
 
 Do not set `NEED_printf` from `CLIB_32BIT_FLOATS` alone. That pulls the float print engine into IEEE programs that do not print.
 

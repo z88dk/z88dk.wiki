@@ -7,7 +7,7 @@ The classic library supports the use of pragmas to change the behaviour of the p
 
 Pragmas may be generated automatically by the compiler, inferred from header files, or specified by the user.
 
-An example of a compiler-generated pragma with the classic C library is sccz80's scan of `printf` and `scanf` format strings. sccz80 will keep track of what format specifiers are used and determine which handlers should be linked in. This way the compiler can automatically reduce the size of the output binary by selecting the smallest printf implementation allowable.
+An example of a compiler-generated pragma with the classic C library is the scan of `printf` and `scanf` format strings. sccz80, 80cc, and classic zsdcc record the specifiers in string literals and select the handlers to link. This selects the smallest printf that those literals allow.
 
 Pragmas are written to a file (temporary) "zcc_opt.def" as assembler define directives during compilation.  When an executable is generated, the crt is assembled as part of the last step of the compile and after "zcc_opt.def" is complete.  The crt includes the "zcc_opt.def" file and uses the options specified to perform whatever initialization is necessary to implement the options. 
 
@@ -140,9 +140,9 @@ On most targets the classic library will either call the firmware routines, or u
 
 ## Configuring printf and scanf converters
 
-Both newlib and classic link in only the required converters for printf and scanf. If you compile using sccz80, then it will endeavour to configure the converters automatically for single line compilations, however if you use incremental builds or zsdcc then you will need to configure the list of converters that are required.
+Both newlib and classic link in only the required converters for printf and scanf. sccz80, 80cc, and classic zsdcc configure those converters from string literals when the source is compiled in the same `zcc` command as the link. A makefile that compiles each file with `zcc -c` still needs the list below in one file, with `-pragma-include:`. Newlib does not use that scan. Set the converters with the pragma or with `CLIB_OPT_PRINTF`.
 
-Classic `--math32` sets 32-bit IEEE floats. It does not enable `%f`, `%e`, or `%g`. For classic zsdcc, add those converters here or with `-pragma-define:CLIB_OPT_PRINTF=0x951BF7BF`. See [math32](Math32#classic-zsdcc).
+Classic `--math32` sets 32-bit IEEE floats. It does not enable `%f`, `%e`, or `%g` by itself. Classic zsdcc links those converters when a format literal uses them. See [math32](Math32#classic-zsdcc).
 
     #pragma printf = "<list printf converters here including l or ll for long and longlong>"
     #pragma scanf  = "<list scanf converters here including l or ll for long and longlong>"
