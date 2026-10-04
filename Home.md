@@ -2,7 +2,7 @@
 
 # z88dk
 
-z88dk is a development kit for the **8080**, **8085**, **KR580VM1 (vm1)**, **gbz80**, **z80**, **z180**, **z80n**, **kc160**, and **Rabbit** processors.
+z88dk is a development kit for the **8080**, **8085**, **KR580VM1 (vm1)**, **gbz80**, **z80**, **r800**, **z180**, **z80n**, **kc160**, and **Rabbit** processors.
 
 It includes C compilers, an assembler / linker / librarian, compression tools, and **appmake** to turn raw binaries into tapes, disks, ROMs, and hex files.
 
