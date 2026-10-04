@@ -1,41 +1,12 @@
-<!-- draft:verified -->
-
 # ZX Spectrum Platform (`+zx`)
 
 ![](images/platform/spectrum.jpg)
 
-## Not the Spectrum Next
+This page is the classic library for the 48K and 128K Spectrum. A bare `zcc +zx` build is that library.
 
-| | **This page: Spectrum 48/128** | **Spectrum Next** |
-|--|-------------------------------|-------------------|
-| `zcc` target | **`+zx`** only | **`+zxn`** only |
-| Config file | **`lib/config/zx.cfg`** | **`lib/config/zxn.cfg`** |
-| Default CPU | Z80 (classic recipes) | **`-mz80n`** in zxn OPTIONS |
-| Default CLIB | classic **`default`** | newlib **`sdcc_iy`** |
-| Appmake family | **`+zx`** / `-Cz+zx` | **`+zxn`** / `-Cz+zxn` |
+The Spectrum Next uses `+zxn`: [Platform — ZX Spectrum Next](Platform---ZX-Spectrum-Next-zxn). The Timex TS2068 is [its own target](Platform---Timex-TS2068).
 
-Do **not** copy `+zxn` subtypes (`nex`, `snx`, `dotn`, …) onto `+zx`. Do **not** assume Next defaults on this target. Next docs: [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) (flags) · [Sinclair ZX Spectrum Next](Platform---Sinclair-ZX-Spectrum-Next) (classic narrative). Also related: [Timex TS2068](Platform---Timex-TS2068) (`+ts2068` — third config).
-
-Confirm every flag with:
-
-```text
-zcc +zx -h
-```
-
-## Reference card (`lib/config/zx.cfg`)
-
-| Item | From `zx.cfg` |
-|------|----------------|
-| **Target** | `+zx` |
-| **Classic CRT0** | `lib/target/zx/classic/spec_crt0` |
-| **Default OPTIONS** | `-clib=default -subtype=default`; defines `__SPECTRUM` / `__Z80`; `-Ca-I…/lib/target/zx/def` |
-| **Classic CLIB** | `default` → `-lzx_clib -lndos`; `ansi` → same + ansiterminal; `noclib` → no clib / no ndos |
-| **Newlib CLIB** | `new` (sccz80), `sdcc_ix`, `sdcc_iy` → `-lzx`, CRT `libsrc/newlib/target/zx/zx_crt.asm.m4`, headers `include/_DEVELOPMENT/common/` |
-| **Math (classic native)** | `Z88MATHLIB=mzx` / `Z88MATHFLG` with `__MATH_ZX` |
-| **Key optional `-l` (disk)** | `-lesxdos`, `-lp3`, `-lzxmdv`, `-lzxbasdrv`, … (override default **ndos** stubs) |
-| **Appmake via subtype** | see subtypes table below (`-Cz+zx`, `+rom`, `+zxvgs`, …) |
-
-Tree paths for this target only: `libsrc/target/zx/`, `libsrc/newlib/target/zx/`, `include/arch/zx/`.
+Newlib for this machine: [Newlib overview](Newlib-Overview).
 
 ## Hardware
 
@@ -43,20 +14,15 @@ Tree paths for this target only: `libsrc/target/zx/`, `libsrc/newlib/target/zx/`
 * 48/128k RAM
 * AY-3-891x (128k models only)
 
-## Classic and newlib
+## Libraries
 
-| World | How | Notes |
-|-------|-----|--------|
-| **Classic** (default) | `-clib=default` (or omit) | Main Spectrum port; examples below |
-| Classic ANSI | `-clib=ansi` | VT100-style driver |
-| Classic no clib | `-clib=noclib` | No default C library |
-| **Newlib** | `-clib=new`, `sdcc_ix`, or `sdcc_iy` | CRT under `libsrc/newlib/target/zx/`; headers under `include/_DEVELOPMENT/common/` |
+`-clib=ansi` selects the VT100 driver. `-clib=noclib` links no default C library.
 
-Classic **`default`** and **`ansi`** CLIBs link **`-lndos`** automatically (`lib/config/zx.cfg`): dummy fcntl stubs so console-only programs (for example `printf`) link without a disk driver. Real file I/O needs a filesystem library on the command line — **`-lesxdos`**, **`-lp3`**, **`-lzxmdv`**, **`-lzxbasdrv`**, and so on. User `-l…` libraries are searched before the default `-lndos`, so a normal `zcc +zx -lp3 …` build uses the real driver. Do not put **`-lndos` before** a real FS library on the command line if you want disk I/O; prefer **one** backend.
+The `default` and `ansi` libraries link `-lndos`. Those are dummy file calls, so a console program links without a disc driver. Real file I/O needs one library on the command line: `-lesxdos`, `-lp3`, `-lzxmdv`, or `-lzxbasdrv`. Put that library before any `-lndos` you add yourself. `zcc +zx -lp3` already uses the real driver.
 
-### Subtypes (classic / shared appmake)
+### Subtypes
 
-From `zx.cfg` (see also `zcc +zx -h`):
+The live list is `zcc +zx -h`.
 
 | Subtype | Role |
 |---------|------|
@@ -113,10 +79,6 @@ From `zx.cfg` (see also `zcc +zx -h`):
     zcc +zx -create-app adv_a.c
 
 A `.tap` file is produced (suitable for emulators). Classic `default` / `ansi` already supply **`-lndos`**; an explicit `-lndos` is optional. For disk I/O, add a real FS library (see below) instead of relying on the stubs.
-
-Newlib example (zsdcc, preferred iy model when using zsdcc):
-
-    zcc +zx -clib=sdcc_iy -create-app prog.c
 
 ## Audio file generation
 
@@ -265,7 +227,7 @@ You can switch to using the ROM font by specifying the following options to the 
 
 ## Math Libraries
 
-From v2.5, `-lm` links math32. The ROM calculator is `-lmz`, which links `mzx` (the same library as `-lmzx`; `Z88MATHLIB` in `zx.cfg`). A more compact ROM library is `-lmzx_tiny`; that version lacks conversion to/from `long` and parsing of scientific notation.
+From v2.5, `-lm` links math32. The ROM calculator is `-lmz`, which links `mzx` (the same library as `-lmzx`). A more compact ROM library is `-lmzx_tiny`; that version lacks conversion to/from `long` and parsing of scientific notation.
 
 ROM maths uses lower precision than math32 and is typically slower; it saves memory. A 6-byte library is `--genmath` or `--math48`. Half-float **math16** is an adjunct: pair it with `-lm` when you need printf. See [Classic Maths Libraries](Classic--Maths-Libraries).
 

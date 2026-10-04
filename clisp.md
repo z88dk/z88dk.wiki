@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # CLISP.C
 
 {{libnew:examples:clisp.png?312|clisp}}

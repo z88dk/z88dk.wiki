@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Sound `<sound.h>`
 
 Many targets supported by z88dk support a 1 bit speaker, toggling this bit can result in sound effects. The classic library provides portable routines to create sound FX and play music.

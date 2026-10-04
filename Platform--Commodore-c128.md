@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/c128b.jpg)
 
 z88dk is able to generate code for the Commodore 128's Z80 CPU.

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Graphics Metafile Data engine Demonstration
 
 The original data come from an old Olivetti M20 BASIC program called marilyn_128K:

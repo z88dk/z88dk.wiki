@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ## Run the container
 
 Simply execute this line in the directory you want z88dk executables to be run:

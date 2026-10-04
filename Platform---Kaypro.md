@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Kaypro
 
 The Kaypro computers are CP/M compatible, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.

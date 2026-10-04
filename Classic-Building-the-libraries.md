@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # (Re)building the z88dk libraries
 
 > [!WARNING]  

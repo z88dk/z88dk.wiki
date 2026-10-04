@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Gray Library (gray.h)
 
  | Header     | [{z88dk}/include/gray.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/gray.h)      | 

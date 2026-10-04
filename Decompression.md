@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 z88dk provides a variety of decompression routines as part of the library covering a range of decompressors. These routines have been provided with C function wrappers and are callable from code compiled using both sccz80 and zsdcc.
 
 A comparison of several z80 decompression algorithms can be found here; https://www.cpcwiki.eu/forum/programming/new-cruncher-zx0/msg197727/#msg197727, but can be roughly summarised as "use ZX0".

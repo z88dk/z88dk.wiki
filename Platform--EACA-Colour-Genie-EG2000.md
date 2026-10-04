@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # EACA Colour Genie EG2000
 
 The EG2000 was a TRS80 relative, with a different video card.

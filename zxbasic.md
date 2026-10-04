@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # +zx: Calling BASIC
 
 This example shows the capabilities of the functions to interface to the ZX Spectrum BASIC.

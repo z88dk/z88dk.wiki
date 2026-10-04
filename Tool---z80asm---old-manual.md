@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 > **Historical.** Prefer the verified pages: [Tool — z80asm](Tool---z80asm), [command line](Tool---z80asm---command-line), [directives](Tool---z80asm---directives), [preprocessor](Tool---z80asm---preprocessor), [expressions](Tool---z80asm---expressions), [input format](Tool---z80asm---input-format), [environment](Tool---z80asm---environment).  
 > This page is kept so older prose and examples are not lost. If it conflicts with live `z88dk-z80asm -h` or `src/z80asm/`, the tool and source win.
 

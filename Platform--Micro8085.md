@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ## Hardware summary
 
 Home brew hardware with:

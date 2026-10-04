@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Jupiter Ace Hardware summary
 
 * z80 @ 3.25 Mhz

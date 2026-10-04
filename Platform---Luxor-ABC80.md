@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/abc80.jpg)
 
 ## Hardware summary

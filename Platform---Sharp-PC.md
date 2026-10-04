@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Sharp PC-G8xx, PC-E2xx..
 
 The Sharp PC-Gxxx and PC-E2xx (not PC-E5xx, PC-E6xx) are programmable calculators featuring C and assembly low level programming features.

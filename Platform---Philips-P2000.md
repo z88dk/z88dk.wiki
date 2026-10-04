@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/p2000gif.gif)
 
 The Philips P2000 was a computer equipped with a microcassette tape storage system.

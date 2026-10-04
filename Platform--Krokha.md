@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 * К580ВМ80А@ 2Mhz

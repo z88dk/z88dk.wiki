@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/sharplogo.gif)
 
 # Quick start (MZ-80K/700/1500 series)

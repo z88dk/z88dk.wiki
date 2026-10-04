@@ -1,86 +1,22 @@
-<!-- draft:verified -->
-
 ![](images/platform/cpm.jpg)
 
 # Platform — CP/M (`+cpm`)
 
-Config: **`lib/config/cpm.cfg`**. One target, **two library worlds**. Confirm with `zcc +cpm -h`.
+This page is the classic CP/M library. A bare `zcc +cpm` build is that library. The usual result is a `.com` file.
 
-## Classic vs newlib (do not confuse)
+Newlib for this machine: [Newlib overview](Newlib-Overview).
 
-| | **Classic CP/M** | **Newlib CP/M** |
-|--|------------------|-----------------|
-| Select | Default: omit `-clib` or use classic names below | **`-clib=new`**, **`sdcc_ix`**, or **`sdcc_iy`** |
-| **Not** | — | **Not** `-subtype=new` (old wiki text was wrong; subtypes are disc/machine packaging) |
-| Headers | `include/` | `include/_DEVELOPMENT/common/` |
-| CRT | Classic `lib/target/cpm/classic/cpm_crt0` | Newlib m4: `libsrc/target/cpm/cpm_crt.asm.m4` |
-| Link lib | e.g. `-lcpm_clib`, `-lcpm8085_clib`, … | `-lcpm` (newlib product) + sdcc/sccz80 clibs |
-| File I/O | Classic FCB / fcntl in classic library | Newlib FCB host I/O + optional FatFs stack |
-| Examples | `examples/` | `libsrc/_DEVELOPMENT/EXAMPLES` |
+## Subtypes
 
-**Subtypes** are mostly **disc image / machine packaging** (`-Cz+cpmdisk` / `.com`). They apply to both worlds unless a subtype forces a classic `-clib=` (for example some 8080 machines). Always read the subtype line in `cpm.cfg`.
+A subtype selects the disc image or the machine. It does not select the library. The full list is `zcc +cpm -h` and `z88dk-appmake +cpmdisk -h`.
 
----
+| Group | You get |
+|-------|---------|
+| `default` | A `.com` file |
+| `none` | No disc packaging |
+| Machine disc names | A CP/M disc image for that machine (`+cpmdisk`) |
 
-## Reference card — classic (`lib/config/cpm.cfg`)
-
-| Item | From `cpm.cfg` |
-|------|----------------|
-| **Target** | `+cpm` |
-| **OPTIONS defaults** | `-clib=default -subtype=default`; defines `__CPM` |
-| **Classic CRT0** | `lib/target/cpm/classic/cpm_crt0` |
-| **Classic CLIB** | `default` → `-lcpm_clib` (Z80); `ixiy`; `z180`; `8080`; `8085`; `ansi` / `ansi40` |
-| **Optional size** | Often `-lndos` when you do not need file FCBs (not on the default CLIB line) |
-| **Default subtype** | `default` → `-Cz+newext -Cz-e -Cz.com` (`.com` style) |
-| **Machine subtypes** | **Many** (~100+) via `-Cz+cpmdisk -Cz-f -Cz<format> …` — kaypro, cpc, trs80, pcw, adam, … Full list: **`zcc +cpm -h`** and **`z88dk-appmake +cpmdisk -h`** |
-| **Subtype may force CPU/clib** | Examples in cfg: `alphatp2` / `corvette` → `-clib=8080`; `bondwell2` → `-clib=ixiy`; `mikko320` → `-clib=8085` |
-| **Tree** | `libsrc/target/cpm/` (classic + newlib CRT live under this target tree) |
-
-### Classic subtype groups (summary only)
-
-| Group | Role |
-|-------|------|
-| `none` | No appmake packaging |
-| `default` | Produce `.com` (newext) |
-| `*disk` machine names | CP/M disc image for emulators / real hardware (`+cpmdisk`) |
-| Special | e.g. `bbctorch` uses `+bbc`; some force graphics pragmas / extra `-l` |
-
-Do **not** paste the entire subtype list into docs; it grows with releases. The cfg and `zcc +cpm -h` are authoritative.
-
----
-
-## Reference card — newlib (`lib/config/cpm.cfg`)
-
-| Item | From `cpm.cfg` |
-|------|----------------|
-| **Select** | `-clib=new` (sccz80), `-clib=sdcc_ix`, `-clib=sdcc_iy` |
-| **CRT** | `libsrc/target/cpm/cpm_crt.asm.m4` |
-| **Link** | `-lcpm` + `lib/clibs/sccz80` or `lib/clibs/sdcc_ix` (**both** sdcc models use `sdcc_ix` lib dir) |
-| **Includes** | `-isystem …/include/_DEVELOPMENT/common` |
-| **Subtypes** | Same packaging names as classic (`.com` / `+cpmdisk`). Prefer a plain `default` / explicit disc format; do not use a classic-only forced `-clib=8080` subtype unless you intend that CPU |
-| **File I/O** | Unprefixed `open`/`read`/`write` (FCB) on suitable builds; FatFs via [z88dk-lib](Tool---z88dk-lib) — [Newlib File I/O and FatFs](Newlib_File_IO_and_FatFs) |
-
-```text
-zcc +cpm -clib=new -vn hi.c -o hi
-zcc +cpm -clib=sdcc_iy -vn hi.c -o hi
-zcc +cpm -clib=sdcc_iy -subtype=default -create-app -o hi hi.c
-```
-
----
-
-## Verified CPU / maths variants (changelog / smoke)
-
-| Recipe | Result on this tree |
-|--------|---------------------|
-| `zcc +cpm -clib=8085` | **OK** (classic 8085 CP/M) |
-| `zcc +cpm -clib=z180` | **OK** |
-| `zcc +cpm -clib=z180 -lm` | **OK** links `math32_z180` (v2.5). `--math48` links `math48_z180` |
-| `zcc +cpm -clib=8085 -lm` | **OK** links `math32_8085` (v2.5). `--math-mbf32` links `mbf32_8085` |
-| `zcc +cpm -clib=8080 -lm` | **OK** links `math32_8080` (v2.5). `--math-mbf32` links `mbf32_8080` |
-| `zcc +cpm -clib=8085 --math16` | **OK** links `math16_8085` (v2.5) |
-| `zcc +cpm -clib=sdcc_iy` | **OK** (newlib) |
-| Far heap | Documented for **Amstrad PCW** subtypes (`pcw40` / `pcw80` in cfg) — v2.4 |
-| Disc images | Large `-subtype=` list via appmake `+cpmdisk` (v2.1–v2.4 expansions). Run `zcc +cpm -h` for the full list on your install |
+Some machine subtypes set the CPU library for you. `alphatp2` and `corvette` use `-clib=8080`. `mikko320` uses `-clib=8085`. `bondwell2` uses `-clib=ixiy`.
 
 ## Classic library support (`+cpm`)
 
@@ -109,8 +45,6 @@ zcc +cpm -clib=sdcc_iy -subtype=default -create-app -o hi hi.c
 z88dk provides extra libraries for many CP/M machines that support accessing functionality
 such as sound, graphics etc
 
-Newlib on CP/M is selected with **`-clib=new`** (sccz80), **`-clib=sdcc_ix`**, or **`-clib=sdcc_iy`** — **not** with `-subtype=…` (subtypes choose disc/machine packaging). See the [newlib reference card](#reference-card--newlib-libconfigcpmcfg) above.
-
 The CP/M platform is a surprisingly useful port when used in combination with [ZXCC](https://www.seasip.info/Unix/Zxcc/), the two together can easily test whether an algorithm works, or whether there's an issue in the compiled output code.
 
 ZXCC is trivial to extend, and you can easily permit access to serial ports, host system calls, advanced paging techniques etc testing out many areas of your code.
@@ -135,7 +69,9 @@ Alternatively for an 8085 machine:
 
 	zcc +cpm -clib=8085 -lm -lndos -o adventure.com adv_a.c
 
-On `-clib=8080` and `-clib=8085`, `-lm` links `math32_8080` / `math32_8085`. Those CPUs had no default float library before v2.5. `--math-mbf32` selects `mbf32_8080` / `mbf32_8085`. Try it when size or speed matters more than the IEEE format.
+On `-clib=8080` and `-clib=8085`, `-lm` links `math32_8080` / `math32_8085`. Those CPUs had no default float library before v2.5. `--math-mbf32` selects `mbf32_8080` / `mbf32_8085`. Try it when size or speed matters more than the IEEE format. `--math16` with `-clib=8085` links `math16_8085`.
+
+On `-clib=z180`, `-lm` links `math32_z180`. `--math48` links `math48_z180`.
 
 ## Creating a disc
 

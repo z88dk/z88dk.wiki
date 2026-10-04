@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Old School Computer Architecture
 
 ![](images/platform/osca.jpg)

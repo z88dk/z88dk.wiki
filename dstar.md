@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # The portable version of the 'Death Star' game
 
 Click here to view the source code of [dstar.c](https://github.com/z88dk/z88dk/blob/master/examples/dstar.c) or its [header file](https://github.com/z88dk/z88dk/blob/master/examples/dstar.h)

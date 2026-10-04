@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Complete projects
 
 There are several projects being developed with the Z88DK.

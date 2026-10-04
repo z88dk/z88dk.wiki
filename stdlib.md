@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # STANDARD LIBRARY (stdlib.h)
 
  | | |

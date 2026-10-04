@@ -1,14 +1,12 @@
-<!-- draft:verified -->
+# Platform — Sinclair ZX Spectrum Next
 
-**Classic library narrative for the ZX Spectrum Next only (`+zxn`).** This is **not** the 48/128 Spectrum target (`+zx` / `lib/config/zx.cfg`). Much third-party documentation assumes **newlib**. Classic remains strong for multi-machine portability and out-of-the-box consoles, graphics, and trackers.
+This page is the classic library for the ZX Spectrum Next (`+zxn -clib=classic`). Classic remains strong for multi-machine portability and out-of-the-box consoles, graphics, and trackers.
 
-| Need | Page |
-|------|------|
-| **Flags, CLIB, subtypes, CRT paths** for Next | [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) |
-| **48/128 Spectrum** (`+zx`) | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) |
-| Live help | `zcc +zxn -h` |
+Newlib for this machine: [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn).
 
-Config: **`lib/config/zxn.cfg`** only (default **`-mz80n -clib=sdcc_iy`** — newlib). For the classic recipes on this page, pass **`-clib=classic`** explicitly. Do not mix `+zx` libraries or appmake `+zx` subtypes into Next builds.
+The 48K and 128K Spectrum uses `+zx`: [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum).
+
+Pass `-clib=classic` on every compile line. A bare `zcc +zxn` build is newlib.
 
 # Hardware summary
 
@@ -52,9 +50,9 @@ The classic `+zxn` port merges ideas from `+zx` and `+ts2068` with Next-specific
 zcc +zxn -clib=classic -create-app -subtype=nex program.c
 ```
 
-A `.nex` file is created for real hardware or emulators. Classic **`-clib=classic`** links **`-lndos`** by default (`lib/config/zxn.cfg`); an explicit `-lndos` is optional.
+A `.nex` file is created for real hardware or emulators. Classic `-clib=classic` links `-lndos`. An extra `-lndos` on the command line is optional.
 
-Other useful **subtypes** (from `zxn.cfg`): `default` / `zxn` / `tap`, `sna`, `snx`, `bin`, and DOT variants (`dot`, `dot-n`, `dotx`, `dotx-n`, `dotn`, `dotn-n`). Prefer `zcc +zxn -h` for the live list.
+Other subtypes: `default`, `zxn`, `tap`, `sna`, `snx`, `bin`, and the DOT names `dot`, `dot-n`, `dotx`, `dotx-n`, `dotn`, `dotn-n`. The live list is `zcc +zxn -h`.
 
 # Compilation (DOT commands)
 
@@ -68,27 +66,19 @@ Produces a DOT command for the NextOS command line. DOT images are size-limited 
 -pragma-redirect:fputc_cons=fputc_cons_rom_rst
 ```
 
-# Newlib note
-
-Without `-clib=classic`, **`+zxn` defaults to newlib + zsdcc (`sdcc_iy`)**. Example:
-
-```text
-zcc +zxn -subtype=nex -create-app prog.c
-```
-
-Newlib CRT: `libsrc/newlib/target/zxn/`. See [Newlib overview](Newlib-Overview) and [Compilers](Compilers).
-
 # Floating point
 
-From v2.5, `-lm` links `math32_z80n` on the default newlib CLIB (`sdcc_iy`, and also `new` / `sdcc_ix`) and on `-clib=classic`. `--math32` is the same link. Before v2.5, classic `-lm` was `genmath_z80n` and newlib `-lm` was the 48-bit library `m`.
+From v2.5, `-lm` on `-clib=classic` links `math32_z80n`. `--math32` is the same link. Before v2.5, classic `-lm` was `genmath_z80n`.
 
-Classic `--genmath` links `genmath_z80n`. Newlib `--genmath` links `genmath` with no `_z80n` suffix. Classic `--math48` links `math48_z80n`. Newlib `--math48` links `m`. zsdcc still stores a 4-byte IEEE value, so that newlib `--math48` link does not keep a 48-bit mantissa.
+`--genmath` links `genmath_z80n`. `--math48` links `math48_z80n`.
 
-`-lmz` links `mzx`, the classic ROM calculator (`Z88MATHLIB` in `zxn.cfg`). Use it with `-clib=classic`. `--math16` is the half-float adjunct; pair it with `-lm` when you need printf. Flag summary: [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn).
+`-lmz` links `mzx`, the ROM calculator. `--math16` is the half-float adjunct. Pair it with `-lm` when you need printf.
+
+Newlib float flags: [Platform — ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn).
 
 # File IO
 
-With classic, default **`-lndos`** only supplies fcntl stubs. Real file operations via `<stdio.h>` / `<fcntl.h>` need **`-lesxdos`** (or another FS library) on the command line; put that library **before** any explicit `-lndos`. Newlib file I/O follows the CRT and optional third-party packages.
+The default `-lndos` only supplies dummy file calls. Real file operations via `<stdio.h>` / `<fcntl.h>` need `-lesxdos` (or another file library) on the command line. Put that library before any extra `-lndos`.
 
 # Generic console screen modes
 

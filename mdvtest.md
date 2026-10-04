@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Microdrive Seek Test
 
 This program looks for all the microdrives and performs a "seek test".

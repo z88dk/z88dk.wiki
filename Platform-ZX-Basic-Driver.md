@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 The library "zxbasdrv" (ZX BASIC driver) provides simple file access facilities (fopen, fread, etc) for the ZX Spectrum, by including a piece of ZX BASIC code within the compiled program binary. This ZX BASIC code is written to talk to a particular type of disk expansion hardware on behalf of the compiled code. "zxbasdrv" also forms a simple hardware abstraction layer for other purposes such as hardcopy printing to paper.
 
 There are samples for a few different disk expansion systems in the z88dk/support/zx/zxbasdrv directory. If a hardware interface doesn't support streams, then only the block LOAD and SAVE functions need to be implemented.

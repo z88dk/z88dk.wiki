@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ## Creating a Target
 
 There are two C libraries in z88dk that exist independently of each other.  This topic is concerned with creating a new target for the new C library only.

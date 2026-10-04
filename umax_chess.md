@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # CHESS.C
 
 {{libnew:examples:uchess.png?314|uchess}}

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  BBC Micro (Z80 expansions)
 
 ## Classic library support (`+cpm -subtype=bbc`, `+cpm -subtype=bbctorch`)

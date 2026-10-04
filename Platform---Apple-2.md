@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Apple II (Z80 SoftCard)
 
 ## Classic library support (`+cpm -subtype=apple2`)

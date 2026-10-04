@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/trs80.gif)
 
 ## Introduction

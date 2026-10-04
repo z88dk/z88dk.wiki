@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # NASCOM 1 & NASCOM 2
 
 ![](images/platform/nascom3.jpg)

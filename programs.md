@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Linking Basic, Fortran, Pascal Programs with z88dk
 
 The 'rel2z80' tool permits to convert any kind of object code being generated in REL format.

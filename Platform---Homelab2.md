@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 ## Homelab 2

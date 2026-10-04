@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Epson PX8 (Geneva, HC-80, HC-88)
 
 Supported file formats include the normal CP/M ".COM" file (see the CP/M) section or the EPROM image.

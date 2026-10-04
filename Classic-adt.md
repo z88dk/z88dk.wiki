@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # ABSTRACT DATA TYPES LIBRARY (adt.h, adt.lib)
 
  | Header     | [{z88dk}/include/adt.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/adt.h)                |          

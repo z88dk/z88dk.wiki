@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Gemini Galaxy
 
 Gemini is a company derived from Nascom. The Galaxy models were as flexible as the S100 computers but had a proprietary BUS. 

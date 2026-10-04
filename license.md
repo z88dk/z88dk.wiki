@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 Unless otherwise stated in the appropriate file, z88dk is distributed under the following license.
 
 ```

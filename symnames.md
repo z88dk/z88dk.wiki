@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ====== Translation of C Names to ASM Names (Accessing C Variables from z80 Asm) ======
 
 ### Example

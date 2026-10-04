@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # ASMLIB - SDCC library for assembler and UNAPI interop v1.0
 Originally by Konamiman, 2/2010
 

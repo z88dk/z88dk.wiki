@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Introduction 
 
 Adding a new platform target to z88dk can be a fairly simple process depending on the commonality with existing targets. For example, to add a new TMS9918 target can be just a few hours work, with most of that time spent testing keyboard handling.

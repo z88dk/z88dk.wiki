@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/pc6001c.gif)
 
 # Hardware Summary

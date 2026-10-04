@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 {{:examples:snippets:ox3d.gif|}}
 
 	

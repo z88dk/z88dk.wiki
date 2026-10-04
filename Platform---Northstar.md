@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  NorthStar Advantage
 
 ## Classic library support (`+cpm -subtype=northstar -lnorthstar`)

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/s-os-mz1500.jpg)
 
 S-OS is a simple but highly portable monitor with minimal console functionalities and a simple file access interface, enough to support text based interactive fiction games.

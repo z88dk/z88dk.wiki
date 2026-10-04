@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Rabbit Core Module 2000, 3000, 4000
 
 ![](images/platform/rcm2200.jpg)

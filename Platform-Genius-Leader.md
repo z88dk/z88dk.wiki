@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 Genius Leader 2000/4000

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 The classic library supports multiple target machines and each target may have its own idiosyncratic method of controlling print position and other limitations such as reserving areas of the screen for status lines etc
 
 To simplify cross-platform porting, classic provides the following terminal emulation libraries:

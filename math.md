@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # MATH.H
 
 From v2.5, newlib `-lm` links math32 (IEEE binary32), including Z180 (`math32_z180` rather than `m_z180`). Before v2.5, newlib `-lm` was math48 (`m`, and `m_z180` on Z180). `--math48` still selects that 6-byte library. sccz80 and 80cc keep the 6-byte value; zsdcc stores 4-byte IEEE, so a zsdcc `--math48` link does not keep a 48-bit mantissa. `--mbf64` is the 8-byte Microsoft format for sccz80 or 80cc.

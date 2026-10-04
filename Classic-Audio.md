@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 z88dk has code to support the following sound generators:
 
 * AY819x

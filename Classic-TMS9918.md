@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 The TMS9918a/TMS9928a VDP chip is used by the following targets supported by z88dk:
 
 * [Casio PV-2000](Platform---Casio-PV2000)

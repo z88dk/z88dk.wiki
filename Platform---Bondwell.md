@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Bondwell 12/14
 
 ## Classic library support (`+cpm -subtype=bondwell`)

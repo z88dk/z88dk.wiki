@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # CODE SNIPPETS
 
 ## Platform Independent

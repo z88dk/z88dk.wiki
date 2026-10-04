@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 {{:examples:snippets:zxspectrum:textrotate.gif|}}
 
 To build it for a Spectrum:

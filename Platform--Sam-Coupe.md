@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # SAM Coupé
 
 ![](images/platform/sam.jpg)

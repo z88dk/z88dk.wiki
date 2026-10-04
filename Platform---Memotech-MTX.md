@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/mtx.jpg)
 
 # Machine Specifications

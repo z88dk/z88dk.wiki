@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Data Types
 
 The most common surprise to C programmers used to programming 32- and 64-bit machines is the reduced bit width of many types.  The z80 processor is only 8-bit with some 16-bit characteristics so the bit widths of the built in data types are correspondingly reduced for best performance.  Always keep this in mind while writing programs targetting small processors.

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ======= Importing object code from the CP/M REL format =======
 
 **Note: this is a topic for advanced users.  The tools are still at an experimental stage, and the conversion might not be successful**

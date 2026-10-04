@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # SUDOKU.C
 
 {{libnew:examples:sudoku1.png?312|sudoku_solver_1}}

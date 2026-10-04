@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/zx81.jpg)
 
 The Sinclair ZX81 is one of the smallest (in terms of power) platforms supported by the Z88DK.

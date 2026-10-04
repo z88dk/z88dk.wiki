@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Tandy Radio Shack TRS-80 Model 100
 
 ## Hardware summary

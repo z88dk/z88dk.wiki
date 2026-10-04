@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/zx80.gif)
 
 The Sinclair ZX80 is one of the smallest (in terms of power) platforms supported by the Z88DK.

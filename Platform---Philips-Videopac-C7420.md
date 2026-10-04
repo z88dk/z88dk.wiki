@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ======= Philips Videopac C7420 =======
 
 The Philips C7420 was an expansion for the Philips Videopac gaming console.

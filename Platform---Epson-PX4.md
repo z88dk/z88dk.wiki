@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Epson PX4 (HC-40)
 
 ## Classic library support (`+cpm -subtype=px4`, `+cpm -subtype=px4ansi`)

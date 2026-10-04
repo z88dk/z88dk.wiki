@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # MSX GFX library
 
  | Version    | all                                                                                                             |                                                                                                                                                                                                                                                                                                                       

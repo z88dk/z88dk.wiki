@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # STRING FUNCTIONS (string.h)
 
  |            |                                                                                                                  |                        

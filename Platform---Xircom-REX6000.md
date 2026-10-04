@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Xircom REX 6000 / DataSlim  hints & tools
 
 ![](images/platform/xircom.jpg)

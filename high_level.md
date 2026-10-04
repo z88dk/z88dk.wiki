@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # STANDARD I/O HIGH LEVEL API
 
 | Header     | not available yet                                                                                               |

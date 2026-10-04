@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ### Introduction
 
 This port is an improvement of the ZX Spectrum one, which already includes some automatic fix to solve the compatibility problems on the TS2068.

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # PQUERY.C
 
 {{libnew:examples:pquery.png?317|pquery}}

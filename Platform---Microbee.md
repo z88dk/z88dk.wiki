@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # MicroBEE
 
 The MicroBEE is a CP/M compatible platform, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Spectravideo SVI
 
 ## Classic library support (`+svi`)

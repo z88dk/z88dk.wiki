@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # INTRINSIC.H
 
  | Include    | #include `<intrinsic.h>`                                                                                              |                                                     

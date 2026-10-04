@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 /* StartTrek.c   */
 	#include `<string.h>`
 	#include `<stdio.h>`

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Diffusion (yet another maths + graphics example)
 
 {{:examples:snippets:diffusion.gif|}}

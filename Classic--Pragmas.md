@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 > [!NOTE]  
 > The information here relates to the classic library. Equivalent information for newlib is over [here](CRT)
 

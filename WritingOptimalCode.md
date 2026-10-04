@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # sdcc
 
 SDCC is an optimising compiler and will perform cse and other standard optimisation techniques, the degree of optimisation performed is controlled by the `--max-allocs-per-node` option. The recommended value for good results is 200000, thus give the option `--max-allocs-per-node200000` to the zcc command line.

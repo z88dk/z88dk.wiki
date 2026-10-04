@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ## Snake game (Turbo C port)
 
 This simple console program shows the porting capabilities of the C language.

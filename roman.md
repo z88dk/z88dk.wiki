@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 {{:examples:snippets:roman.gif|}}
 
 	

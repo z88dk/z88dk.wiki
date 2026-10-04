@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Introduction
 
 Arkos Tracker is a cross-platform music and sound effects player for targets containing an AY-891x.

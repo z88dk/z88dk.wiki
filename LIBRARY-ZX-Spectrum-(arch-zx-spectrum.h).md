@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 |            |                                                                                                                     | 
  | ---------- | ------------------------------------------------------------------------------------------------------------------- | 
  | Header     | [{z88dk}/arch/zx/spectrum.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/arch/zx/spectrum.h)               | 

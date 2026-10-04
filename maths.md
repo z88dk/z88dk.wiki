@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # MATHS LIBRARY (math.h, float.h, m.lib)
 
 From z88dk v2.5, `-lm` links math32. The small ROM libraries in the table below are still selected with `-lmz` (or the named `-l` form such as `-lmzx_tiny`), not with `-lm`. Before v2.5, `-lm` on this page’s generic examples was genmath. A 6-byte build is now `--genmath` or `--math48` (sccz80 or 80cc). An 8-byte build is `--mbf64` (either compiler).

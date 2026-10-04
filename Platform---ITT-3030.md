@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  ITT-3030
 
 ## Classic library support (`+cpm -subtype=itt3030`)

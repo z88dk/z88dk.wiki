@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # SP1_EX1.C
 
  | {{libnew:examples:sp1_ex1.png?316 | sp1_ex1}} | {{libnew:examples:sp1_ex1_2.png?316 | sp1_ex1_2}} | {{libnew:examples:sp1_ex1_bonus.png?315 | sp1_ex1_bonus}} | 

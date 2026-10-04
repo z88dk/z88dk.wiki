@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Texas Instruments calculators specific functions (ti.h)
 
  | Version    | all                                                                                                             |

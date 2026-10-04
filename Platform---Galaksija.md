@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/galaksija.jpg)
 
 ## Classic library support (`+gal`)

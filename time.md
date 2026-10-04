@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Time, clock and date functions (time.h)
 
  | Header     | [{z88dk}/include/time.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/time.h)    |

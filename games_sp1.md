@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # SP1.H
 
  | Include    | #include `<games/sp1.h>`                                                                                              |                              

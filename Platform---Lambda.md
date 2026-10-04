@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Lambda 8300 / Power 3000
 
 ![](images/platform/lambda.jpg)

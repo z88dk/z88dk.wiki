@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 **Super-80, Super-80d, Super-80e, Super-80m**

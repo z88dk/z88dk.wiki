@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/m5b.jpg)
 
 AKA Gold Star Electronics FC-150 (Famicom-150).

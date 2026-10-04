@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Enterprise 64/128 Platform
 
 ![](images/platform/enterprise.gif)

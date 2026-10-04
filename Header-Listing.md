@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 * [[Header-Files|adt.h]] - a collection of container classes modelled on C++ STL
     * [[Header-Files|adt/b_array.h]] - array of bytes
     * [[Header-Files|adt/b_vector.h]] - vector of bytes

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![lvivpc](https://github.com/user-attachments/assets/4436e940-22f5-490f-9569-3f03189d9ec9)
 
 # Lviv/Lvov PK-01 Hardware summary

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 * ATJ2085 @ 25 Mhz?

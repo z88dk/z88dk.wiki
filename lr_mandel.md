@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Mandelbrot demo in Low Resolution
 
 This program will draw the madelbrot function in low resolution mode, then will color-cycle the picture.

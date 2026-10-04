@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # ALGORITHM (algorithm.h)
 
  | Header     | [{z88dk}/include/algorithm.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/algorithm.h)        | 

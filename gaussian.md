@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ### 2 dices simulation to test the rand() function
 
 {{:examples:snippets:gauss.gif|}}

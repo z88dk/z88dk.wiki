@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 {{:examples:snippets:zxspectrum:opusdump.gif|}}
 
 {{:examples:snippets:zxspectrum:opusdump.zip|}}

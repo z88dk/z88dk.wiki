@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ## Hardware summary
 
 * Heath H8 : i8080 (not yet supported)

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 |            |                              |             
  | ---------- | ---------------------------- |               
  | Header     | {z88dk}/include/zxlowgfx.h   |               

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # SOUND/BIT.H
 
  | Include    | #include `<sound/bit.h>`                                                                                              |                                                     

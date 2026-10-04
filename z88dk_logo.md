@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/logo.gif)
 
  ======= The Z88DK logo =======

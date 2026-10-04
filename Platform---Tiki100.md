@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  TIKI-100
 
 The Tiki-100 is a CP/M compatible platform, so the [same base library](Platform---CPM) can be used, but extra functionalities are available.

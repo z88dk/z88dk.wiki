@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Debug (debug.h)
 
  | Header     | [{z88dk}/include/debug.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/debug.h)   |

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Xerox X820
 
 * Z80 @ 2.5 Mhz / @4Mhz (x820-ii)

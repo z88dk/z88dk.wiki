@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Snap usage
 
 Snaps for z88dk are now available on the Snap store. The version tracks the latest source code (and is built on every change). To install:

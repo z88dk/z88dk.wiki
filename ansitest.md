@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # ANSI TEST example
 
 This program will produce VT/ANSI compatible ESCAPE sequences to test the emulation engine.

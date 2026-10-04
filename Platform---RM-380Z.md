@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Research Machines RM-380Z
 
 * Z80 @4Mhz

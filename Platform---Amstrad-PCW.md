@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Amstrad PCW
 
 ## Classic library support (`+cpm -subtype=pcw40`, `+cpm -subtype=pcw80`)

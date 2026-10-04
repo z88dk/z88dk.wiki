@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 /* Press-up game...
 	       pressup `<options>`
 	  where `<options>` may include

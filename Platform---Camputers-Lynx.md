@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/lynx.gif)
 
 # Hardware Specs

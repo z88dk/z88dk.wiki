@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Calling conventions and Function decorators
 
 z88dk provides several different conventions for calling functions. Understanding these will help linking your program with assembler functions and also aid debugging problems.

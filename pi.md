@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # PI.C
 
 {{libnew:examples:pi.png?318|Pi to 800 decimal places}}

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![kramer_mc](https://github.com/user-attachments/assets/c46c1154-e148-412b-896b-5cbf95663cc4)
 
 # Hardware summary

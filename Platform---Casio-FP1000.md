@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 * Z80 @ 4 Mhz + uPD7801G @ 2MHz

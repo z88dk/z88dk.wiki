@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Peters Plus Sprinter
 
 ## Hardware summary

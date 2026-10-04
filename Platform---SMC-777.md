@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 * Z80 @ 4.028 Mhz

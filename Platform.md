@@ -1,5 +1,3 @@
-<!-- draft:verified | prev:Platform.original.md -->
-
 # Platform index
 
 Compile lines use `zcc +name` where `name` matches `lib/config/<name>.cfg`. Always confirm flags with `zcc +<target> -h`.
@@ -8,37 +6,35 @@ Word list for new users: [Glossary](Glossary). First compile without a real mach
 
 ## I have this machine (start here)
 
-| You have… | Open this page | Typical `zcc` | Config (separate) |
-|-----------|----------------|---------------|-------------------|
-| CP/M system or generic first binary | [Platform — CPM](Platform---CPM) | `+cpm` | `cpm.cfg` |
-| ZX Spectrum **48/128** | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) | **`+zx`** | **`zx.cfg`** |
-| ZX Spectrum **Next** | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) · classic narrative [Next](Platform---Sinclair-ZX-Spectrum-Next) | **`+zxn`** | **`zxn.cfg`** (not `zx.cfg`) |
-| RC2014 / modular Z80 | [Platform — RC2014](Platform---RC2014) · external [Using Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) | `+rc2014` | `rc2014.cfg` |
-| RomWBW / HBIOS | [Platform — HBIOS](Platform---HBIOS) | `+hbios` | `hbios.cfg` |
-| Amstrad CPC | [Platform — Amstrad CPC](Platform---Amstrad-CPC) | `+cpc` | `cpc.cfg` |
-| MSX | [Platform — MSX](Platform---MSX) | `+msx` | `msx.cfg` |
-| Bare Z80 / embedded | [Platform — Z80 embedded](Platform---Z80-Embedded) | `+z80` / `+embedded` | `z80.cfg` / `embedded.cfg` |
+| You have… | Open this page | Typical `zcc` |
+|-----------|----------------|---------------|
+| CP/M system or generic first binary | [Platform — CPM](Platform---CPM) (classic) | `+cpm` |
+| ZX Spectrum 48/128 | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) (classic) | `+zx` |
+| ZX Spectrum Next | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) (newlib). Classic: [Next](Platform---Sinclair-ZX-Spectrum-Next) | `+zxn` |
+| RC2014 / modular Z80 | [Platform — RC2014](Platform---RC2014). Guide: [Using Z88DK](https://github.com/RC2014Z80/RC2014/wiki/Using-Z88DK) | `+rc2014` |
+| RomWBW / HBIOS | [Platform — HBIOS](Platform---HBIOS) | `+hbios` |
+| Amstrad CPC | [Platform — Amstrad CPC](Platform---Amstrad-CPC) | `+cpc` |
+| MSX | [Platform — MSX](Platform---MSX) | `+msx` |
+| Bare Z80 / embedded | [Platform — Z80 embedded](Platform---Z80-Embedded) | `+z80` or `+embedded` |
 
-**`+zx` and `+zxn` are different targets** (different cfg, defaults, appmake families, and library trees). Do not share recipes between them without reading both pages.
+The 48/128 Spectrum and the Spectrum Next are different targets. Read the page for the machine you have.
 
-Full classic matrix and changelog notes are **below**. Newlib-only targets are in the next section.
+The classic matrix is below. Newlib targets are in the next section.
 
 ## Newlib platforms (this tree)
 
-These targets define `__Z88DK_NEWLIB` recipes. Prefer the dedicated pages when present:
+Open the newlib page for the machine. Classic `+cpm`, `+zx`, and `+sms` stay on their classic pages. Their newlib lines are on [Newlib overview](Newlib-Overview).
 
 | Target | Page |
 |--------|------|
-| `+cpm` | [Platform — CPM](Platform---CPM) — classic default; newlib via **`-clib=new`/`sdcc_*`**; many disc **subtypes** |
-| `+rc2014` | [Platform — RC2014](Platform---RC2014) — **`rc2014.cfg`**, default newlib `sdcc_iy` |
-| `+yaz180` | [Platform — YAZ180](Platform---YAZ180) — **`yaz180.cfg`** (not `+z180`) |
-| `+scz180` | [Platform — SCZ180](Platform---SCZ180) — **`scz180.cfg`** |
-| `+hbios` | [Platform — HBIOS](Platform---HBIOS) — **`hbios.cfg`**, RomWBW |
-| `+z180` | [Platform — Z180](Platform---Z180) — bare embedded Z180 |
-| `+z80` / `+embedded` | [Platform — Z80 embedded](Platform---Z80-Embedded) — **two** cfgs |
-| `+zx` | [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum) — **`zx.cfg`**, classic default |
-| `+zxn` | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) — **`zxn.cfg`**, newlib default (not `+zx`) |
-| `+sms` | [Platform — SMS](Platform---SMS) — classic default; newlib optional |
+| `+cpm`, `+zx`, `+sms` | [Newlib overview](Newlib-Overview) |
+| `+rc2014` | [Platform — RC2014](Platform---RC2014) |
+| `+yaz180` | [Platform — YAZ180](Platform---YAZ180) |
+| `+scz180` | [Platform — SCZ180](Platform---SCZ180) |
+| `+hbios` | [Platform — HBIOS](Platform---HBIOS) |
+| `+z180` | [Platform — Z180](Platform---Z180) |
+| `+z80` / `+embedded` | [Platform — Z80 embedded](Platform---Z80-Embedded) |
+| `+zxn` | [ZX Spectrum Next (zxn)](Platform---ZX-Spectrum-Next-zxn) |
 
 Always confirm flags with:
 
@@ -56,7 +52,7 @@ Cross-check before relying on a claim. Smoke-tested where noted.
 | New targets | +agon (v2.3), +hector (v2.4), +nabu (v2.3), +zxn classic (v2.1) | agon/hector smoke OK |
 | +alphatp2 | v2.5 working | smoke OK (.dsk) |
 | +nc `-subtype=ncboot` | v2.4 NC200 boot disc | smoke OK (.img) |
-| +sms newlib CLIB | v2.5 | CLIB yes; minimal printf link failed — see SMS page |
+| +sms newlib | v2.5 | A short `printf` can fail to link (`_stdout`). See [Newlib overview](Newlib-Overview) |
 | +rc2014 8085 | v2.2+ | smoke OK (acia85) |
 | math32/math16 on 8085 | v2.5 | `+cpm -clib=8085 -lm` links `math32_8085`. `--math-mbf32` is the Microsoft option |
 | math32 on 8080, gbz80, vm1 | v2.5 | `-lm` links `math32_8080` / `math32_gbz80` / `math32_vm1`. `--math-mbf32` where that product exists |

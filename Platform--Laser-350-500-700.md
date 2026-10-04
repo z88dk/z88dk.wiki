@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 VTech Laser 350/500/700.
 
 # Hardware summary

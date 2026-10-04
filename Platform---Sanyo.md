@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Sanyo MBC-200, 225, 1200, 1250
 
 ## Classic library support (`+cpm -subtype=mbc200`)

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # CLISP.C SOURCE CODE
 
 	:::c

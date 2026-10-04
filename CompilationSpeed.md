@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 For a given program, compilation speed depends on several factors:
 
 * Compiler used and flags

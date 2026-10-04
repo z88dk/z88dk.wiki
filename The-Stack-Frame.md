@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 All the compiled procedural languages need a way to pass parameters to the functions.
 
 The z88dk parameter passing mechanism normally relies on the stack: local variables declared in a C program are allocated on the stack as a function is entered and are popped off the stack as functions are exited. z88dk supports [multiple calling conventions](CallingConventions) so care should be taken when writing assembler that interfaces with C.

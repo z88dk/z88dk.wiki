@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Специалист - Specialist
 ![MK_1987_02](https://github.com/user-attachments/assets/988f5d9c-0e0f-4b9d-b3c1-3f67854efffe)
 # Hardware summary

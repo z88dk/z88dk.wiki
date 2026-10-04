@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hello World example
 
 Note the character code **12** used to clear the screen.

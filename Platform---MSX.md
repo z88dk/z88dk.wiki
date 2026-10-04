@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/msx.jpg)
 
 ## Hardware summary

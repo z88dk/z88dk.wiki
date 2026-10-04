@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Z88 Platform
 
 ![](images/platform/z88.jpg)

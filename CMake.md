@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # CMake Support
 
 It is possible to build z88dk projects with CMake. Use the following extra arguments to your CMake project when generating:

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 {{:examples:snippets:spirograph.gif|}}
 
 		/*

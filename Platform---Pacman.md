@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Pac-Man Hardware
 
 ![](images/platform/dstar-pacman.png)

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 * SHARP LH0080A @ 4.090909 MHz

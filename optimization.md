@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Optimization hints
 
 (see also https://github.com/z88dk/z88dk/wiki/WritingOptimalCode)

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware Summary
 
 The PHC-25 target has been tested and validated on emulators for the Sanyo PHC-25 and the near clone Seiko MAP-1010. CEFUCOM-21 support has not been proven due to the lack of an emulator.

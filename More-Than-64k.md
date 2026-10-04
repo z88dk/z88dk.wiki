@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Breaking the 64k barrier
 
 The Z80 processor is an old processor, and it's based on an even older one - the Intel 8080. These two processors are 8 bit accumulator based and can access an address space of 65536 bytes (or 64k).

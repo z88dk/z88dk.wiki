@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Introduction
 
 z88dk has an extensive set of libraries that has evolved over many years; it comes to around 100,000 lines of assembly code.  This and the out-of-the-box targetting of a wide variety of z80 machines is what distinguishes z88dk from other z80 development environments.

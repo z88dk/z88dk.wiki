@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # LIB3D DEMO IN LOW RESOLUTION
 
 This program shows two rotating cubes in low resolution.   

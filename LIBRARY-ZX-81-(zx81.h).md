@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 |            |                                                                                                 |
 | ---------- | ----------------------------------------------------------------------------------------------- |
 | Header     | [{z88dk}/include/zx81.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/zx81.h)   |

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware Summary
 
 It's complicated, see https://en.wikipedia.org/wiki/PC-8800_series for details

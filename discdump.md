@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 /*
 		Disciple Disk backup tool
 		By Stefano Bodrato, (c) 2014

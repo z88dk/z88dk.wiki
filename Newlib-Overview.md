@@ -1,10 +1,8 @@
-<!-- draft:verified -->
-
 # Newlib overview
 
 Newlib is z88dk’s second C library world. It aims at a large subset of modern C library behaviour on 8-bit targets. Classic remains the default for most machines.
 
-For a longer historical intro, see [Introduction](Introduction). This page is the short, cfg-backed map.
+For a longer historical intro, see [Introduction](Introduction). This page is the short map of newlib targets.
 
 ## When to use newlib
 
@@ -16,23 +14,53 @@ For a longer historical intro, see [Introduction](Introduction). This page is th
 
 ## Targets with newlib CLIB (this tree)
 
-These `lib/config/<name>.cfg` files define `__Z88DK_NEWLIB` recipes. **Each target has its own cfg** — do not share subtypes or default CLIBs across rows. Platform pages now carry a **reference card** (CRT, CLIB, subtypes, tree paths).
+Each row is one `zcc` target. The classic machine page, when one exists, stays on the classic library. This table is the newlib select line.
 
-| Target | Config | Default OPTIONS (approx.) | Select newlib | Platform page |
-|--------|--------|---------------------------|---------------|---------------|
-| `cpm` | `cpm.cfg` | classic `default` | **`-clib=new` / `sdcc_*`** (not subtype) | [CP/M](Platform---CPM) |
-| `zx` | `zx.cfg` | classic `default` | `-clib=new` / `sdcc_*` | [ZX Spectrum](Platform---Sinclair-ZX-Spectrum) |
-| `zxn` | `zxn.cfg` | **newlib `sdcc_iy`**, `-mz80n` | bare `+zxn` or `-clib=new` / `sdcc_*` | [ZXN flags](Platform---ZX-Spectrum-Next-zxn) |
-| `sms` | `sms.cfg` | classic `default` | `-clib=new` / `sdcc_*` | [SMS](Platform---SMS) |
-| `rc2014` | `rc2014.cfg` | **newlib `sdcc_iy`**, subtype `basic` | bare `+rc2014` or `-clib=new` / `sdcc_*` | [RC2014](Platform---RC2014) |
-| `yaz180` | `yaz180.cfg` | **newlib `sdcc_iy`**, subtype `app` | bare or `-clib=new` / `sdcc_*` | [YAZ180](Platform---YAZ180) |
-| `scz180` | `scz180.cfg` | **newlib `sdcc_iy`**, subtype `hbios` | bare or `-clib=new` / `sdcc_*` | [SCZ180](Platform---SCZ180) |
-| `hbios` | `hbios.cfg` | **newlib `sdcc_iy`** | bare or `-clib=new` / `sdcc_*` | [HBIOS](Platform---HBIOS) |
-| `z80` | `z80.cfg` | **newlib `sdcc_iy`** | bare or `-clib=new` / `sdcc_*` | [Z80 embedded](Platform---Z80-Embedded) |
-| `z180` | `z180.cfg` | **newlib `sdcc_iy`** | bare or `-clib=new` / `sdcc_*` | [Z180](Platform---Z180) |
-| `embedded` | `embedded.cfg` | classic `default` | `-clib=new` / `sdcc_*` | [Z80 embedded](Platform---Z80-Embedded) |
+| Target | Usual newlib build | Page |
+|--------|--------------------|------|
+| `+cpm` | `-clib=new`, `-clib=sdcc_ix`, or `-clib=sdcc_iy` | This page. Classic: [CP/M](Platform---CPM) |
+| `+zx` | `-clib=new`, `-clib=sdcc_ix`, or `-clib=sdcc_iy` | This page. Classic: [ZX Spectrum](Platform---Sinclair-ZX-Spectrum) |
+| `+zxn` | bare `+zxn` (`-clib=sdcc_iy`, `-mz80n`) | [Spectrum Next](Platform---ZX-Spectrum-Next-zxn) |
+| `+sms` | `-clib=new` or `-clib=sdcc_iy` | This page. Classic: [SMS](Platform---SMS) |
+| `+rc2014` | bare `+rc2014` (`-clib=sdcc_iy`, subtype `basic`) | [RC2014](Platform---RC2014) |
+| `+yaz180` | bare `+yaz180` (`-clib=sdcc_iy`) | [YAZ180](Platform---YAZ180) |
+| `+scz180` | bare `+scz180` (`-clib=sdcc_iy`) | [SCZ180](Platform---SCZ180) |
+| `+hbios` | bare `+hbios` (`-clib=sdcc_iy`) | [HBIOS](Platform---HBIOS) |
+| `+z80` | bare `+z80` (`-clib=sdcc_iy`) | [Z80 embedded](Platform---Z80-Embedded) |
+| `+z180` | bare `+z180` (`-clib=sdcc_iy`) | [Z180](Platform---Z180) |
+| `+embedded` | `-clib=new` or `-clib=sdcc_iy` | [Z80 embedded](Platform---Z80-Embedded) |
 
-**`+zx` vs `+zxn`**, **`+cpm` vs board `cpm` subtypes**, and **`+z80` vs `+embedded`** are different configs — open the platform reference card for that target only.
+`+zx` and `+zxn` are different machines. `+cpm` and an RC2014 `-subtype=cpm` build are different machines. `+z80` and `+embedded` are different targets.
+
+### CP/M
+
+Classic CP/M is [Platform — CP/M](Platform---CPM).
+
+```text
+zcc +cpm -clib=new -vn hi.c -o hi
+zcc +cpm -clib=sdcc_iy -vn hi.c -o hi
+zcc +cpm -clib=sdcc_iy -subtype=default -create-app -o hi hi.c
+```
+
+A subtype selects the disc image or a `.com` file. It does not select newlib. Newlib CP/M is Z80-class. 8080 and 8085 CP/M stay on the classic page. File I/O: [Newlib File I/O and FatFs](Newlib_File_IO_and_FatFs).
+
+### ZX Spectrum 48/128
+
+Classic Spectrum is [Sinclair ZX Spectrum](Platform---Sinclair-ZX-Spectrum).
+
+```text
+zcc +zx -clib=sdcc_iy -create-app prog.c
+```
+
+### Master System
+
+Classic SMS is [Platform — SMS](Platform---SMS).
+
+```text
+zcc +sms -clib=sdcc_iy -create-app prog.c
+```
+
+A short `printf` program can fail to link because `_stdout` is undefined. Use a newlib example under `libsrc/_DEVELOPMENT/EXAMPLES`, or stay on the classic page for a console program.
 
 ## Compilers
 
@@ -42,12 +70,11 @@ These `lib/config/<name>.cfg` files define `__Z88DK_NEWLIB` recipes. **Each targ
 | `-clib=sdcc_ix` | zsdcc |
 | `-clib=sdcc_iy` | zsdcc with `--reserve-regs-iy` |
 
-See [Compilers](Compilers). Library search path for `sdcc_iy` is often still `lib/clibs/sdcc_ix` — read the cfg.
+See [Compilers](Compilers).
 
-## Headers and CRT
+## Headers
 
 - Headers: `include/_DEVELOPMENT/common/`
-- CRT: path in cfg `crt0=` (often `libsrc/target/<name>/<name>_crt.asm.m4`)
 - Detail: [Headers: classic and newlib](Headers-Classic-vs-Newlib)
 
 ## File I/O

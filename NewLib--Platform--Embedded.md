@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Target: Embedded_Z80
 
 ![embedded](images/libnew/platform_embedded.png)

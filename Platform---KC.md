@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/dstar-kc.jpg)
 
 # Quick start

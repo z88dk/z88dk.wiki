@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware Summary
 
 * z80 @ 3.57950 MHz (VZ200),  3.546894 (VZ300)

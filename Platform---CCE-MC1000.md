@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Machine Specifications
 
 * CPU: Z80 @ 3.579545 Mhz

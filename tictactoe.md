@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Silly Tic-Tac-Toe game 
 
 This is a broken algorithm for the Tic Tac Toe game permitting the player to win.

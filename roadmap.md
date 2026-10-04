@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ## Release Schedule
 
 z88dk will be released on the Sunday of the second week of July and January, thus the next release dates is:

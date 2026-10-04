@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 The Philips Videopac C7420 was an expansion for the Philips Videopac gaming console.
 It consists in a second CPU (Z80), extra memory and a Microsoft BASIC interpreter.
 

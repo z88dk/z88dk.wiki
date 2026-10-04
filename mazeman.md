@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 Short:    Puzzle game for the CP/M operating sistem (VT52 terminal).
 	Author:   Ventzislav Tzvetkov
 	Version:  1.3

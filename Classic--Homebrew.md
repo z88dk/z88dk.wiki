@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Homebrew hardware quickstart
 
 > [!NOTE]  

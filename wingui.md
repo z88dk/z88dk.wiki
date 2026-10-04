@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # GUI (gui.h)
 
  | Header     | [{z88dk}/include/gui.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/gui.h)    |                       

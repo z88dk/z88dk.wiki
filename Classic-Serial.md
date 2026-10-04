@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Classic: RS232 Serial Interfaces API (<rs232.h>)
 
 Classic provides a generalised interface for a single serial port. It's implemented for a number of targets including +z88, +zx, +cpc and +svi

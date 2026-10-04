@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # GREP tool
 
 This 'grep' command implementation is a piece of history.   It was originally developed for the PDP-11 and then ported to several targets (CP/M, VAX, earlier MS DOS compilers, etc..).  Due to the very simple operating systems it had run on, some of its earlier implementations included internal tricks to simulate the file redirection and other similar workarounds which inspired some z88dk feature.

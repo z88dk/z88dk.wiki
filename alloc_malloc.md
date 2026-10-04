@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # MALLOC.H
 
 | | |

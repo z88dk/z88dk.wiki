@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware Summary
 
 * Z80A @ 4MHz

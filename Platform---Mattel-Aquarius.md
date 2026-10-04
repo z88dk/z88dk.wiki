@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Hardware summary
 
 # Aquarius hardware

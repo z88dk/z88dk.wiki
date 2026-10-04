@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # MEMORY ALLOCATION (<alloc/balloc.h>, malloc.h, <alloc/obstack.h>)
 
 This page discusses automatic, static and dynamic memory allocation under z88dk.  Automatic memory allocation occurs when a function is called in order to allocate memory for local variables.  Static memory allocation is performed by the compiler to allocate permanent memory space for global and static variables.  Dynamic memory allocation is performed by the program to gain a pointer to a free memory block at runtime.  Some z88dk libraries perform dynamic memory allocation implicitly -- this is also described here.

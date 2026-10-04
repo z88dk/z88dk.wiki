@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 This port is still at an earlier stage.  Only simple console I/O is supported.
 
 # Quick Start

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/amstrad_cpc.jpg)
 
 ## Classic library support (`+cpc`)

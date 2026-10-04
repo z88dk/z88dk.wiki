@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 #  Visual Technology - Visual 1050
 
 ## Classic library support (`+cpm -subtype=v1050`)

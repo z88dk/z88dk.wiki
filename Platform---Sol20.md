@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Sol20 Hardware summary
 
 * 8080 @ ~2Mhz

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Headless graphics
 
 Not all targets supported by z88dk have a graphics card or attached display. The "obvious" example is the `+test` target which utilises `z88dk-ticks` as the emulator. This target connects stdin/stdout to the shells terminal window.

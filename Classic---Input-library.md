@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # INPUT LIBRARY (input.h)
 
 | | |

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # SG Tools library
 
 For updated notes on the actual port for the Z88dk, see the [Commodore 128 target](Platform--Commodore-c128) page.

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Turbo C BGI emulation macros (bgi.h)
 
 | Header     | [{z88dk}/include/bgi.h](https://raw.githubusercontent.com/z88dk/z88dk/master/include/bgi.h)    |

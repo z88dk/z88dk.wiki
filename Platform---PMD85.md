@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![Pmd_85-1](https://github.com/user-attachments/assets/eb6e7a51-b811-4874-b3c3-9054bb8014ff)
 # Hardware summary
 

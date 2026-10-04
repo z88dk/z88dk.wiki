@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ======= Sharp OZ-700 handheld family  hints & tools =======
 
 {{platform:oz7xx.jpg|}}

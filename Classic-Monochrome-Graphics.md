@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Classic Graphics `<graphics.h>`
 
 The graphics API provides a portable abstraction for drawing graphics primitives onto the displays of target platforms.

@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 <img width="432" height="382" alt="hemc" src="https://github.com/user-attachments/assets/470c9319-e7dd-4c9c-8ca0-fd58f3c04852" />
 
 # Hardware summary

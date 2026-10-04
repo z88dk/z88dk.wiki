@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # STDNORETURN.H
 
  | Include    | #include `<stdnoreturn.h>`                                                                                              |                                                       

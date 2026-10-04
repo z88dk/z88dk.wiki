@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 ![](images/platform/c128b.jpg)
 
 ## Classic library support (`+c128`)

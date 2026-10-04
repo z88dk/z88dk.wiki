@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Adding content to the Classic library
 
 Please read some [previous guidelines](Adding-new-software) on adding new software to Classic.

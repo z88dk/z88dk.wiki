@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # Machine Specifications
 
 * CPU: Z80 @ 4Mhz

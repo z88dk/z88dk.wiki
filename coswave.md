@@ -1,5 +1,3 @@
-<!-- draft:imported -->
-
 # 3D function drawing
 
 This program will display the cos(x²+y²) function using the z-buffer algorithm.
