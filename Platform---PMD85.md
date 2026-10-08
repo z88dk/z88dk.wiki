@@ -14,7 +14,7 @@
     * [x] Redefinable font 
     * [x] UDG support
     * [ ] Paper colour
-    * [x] Ink colour (Colour Ace only)
+    * [x] Ink colour (Color and Color Ace models only)
     * [x] Inverse attribute
     * [x] Bold attribute
     * [x] Underline attribute
@@ -51,13 +51,25 @@ The character cell on the PMD85 is natively 6 pixels wide and 8 pixels high. The
 - font_8x8_sam_system
 - font_8x8_pmd85_system
 
+Being only six pixels wide, these fonts are not appropriate for bold text output. However, the MSX font can at least display bold number digits without them being cropped at their right edge.
+
 ## Graphics support
 
-The standard z88dk graphics library makes extensive use of z80 features. The PMD85 is built using an 8080 compatible processor so much of the library isn't available at present. However the low-level plot/xorplot/unplot/pointxy operations are available.
+The standard z88dk graphics library makes extensive use of z80 features. The PMD85 is built using an 8080 compatible processor, so not all of the library is available at present. However the low-level plot/xorplot/unplot/pointxy operations, some graphics primitives and monochrome sprites are available.
 
 ## Colour support
 
-The `textcolor()` operation maps the colour correctly for PMD85 models with the ColorAce modification.
+The `textcolor()` operation maps the named colour correctly for PMD85 models with Color or ColorAce modification. On the "Color" model with its limited palette, the unavailable colours are dithered using the four available ones.
+
+There are four different PMD85 screen output variants:
+- "White only"
+- "Standard with lower bright or blinking"
+- "Color" (Green / Red / Blue / Magenta)
+- "ColorAce"
+
+You can select the model in the PMD 85 Emulator in Settings -> Change Model -> Screen -> Color View.
+
+Be aware that textcolor() calls that set the colour on a Color or ColorAce model will have unwanted effects on the "Standard with lower bright or blinking" model. 
 
 # Emulator hints
 
