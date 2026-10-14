@@ -11,6 +11,8 @@ Alternate small-C style compiler. Select with **`-compiler=80cc`** on the zcc li
 | CPUs | `-m8080`, `-m8085`, `-mvm1`, `-mgbz80`, `-mz80`, and the rest of live `-h` |
 | Internals | `src/80cc/DESIGN_INDEX.md` and `src/80cc/OPTIONS.md` (opt names, ADRs). Do not treat that tree as user wiki |
 
+`zcc --opt-code-size` passes `--opt-code-size` to 80cc. 80cc then uses a helper call when that call is shorter than the inline code.
+
 ## Help (live)
 
 Run `z88dk-80cc -h` on your install. CPU list on this tree includes `-mvm1`.

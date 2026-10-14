@@ -138,7 +138,7 @@ On most targets the classic library will either call the firmware routines, or u
 
 ## Configuring printf and scanf converters
 
-Both newlib and classic link in only the required converters for printf and scanf. sccz80, 80cc, and classic zsdcc configure those converters from string literals when the source is compiled in the same `zcc` command as the link. A makefile that compiles each file with `zcc -c` still needs the list below in one file, with `-pragma-include:`. Newlib does not use that scan. Set the converters with the pragma or with `CLIB_OPT_PRINTF`.
+Both newlib and classic link in only the required converters for printf and scanf. sccz80, 80cc, and classic zsdcc configure those converters from string literals when the source is compiled in the same `zcc` command as the link. A makefile that compiles each file with `zcc -c` still needs the list below in one file, with `-pragma-include:`. Newlib keeps its library mask when the scan already names those converters. When the scan names a float converter that mask omits, the CRT builds `vfprintf` from the library mask OR the scan. An explicit `CLIB_OPT_PRINTF` replaces both. Scanf uses the same rule.
 
 Classic `--math32` sets 32-bit IEEE floats. It does not enable `%f`, `%e`, or `%g` by itself. Classic zsdcc links those converters when a format literal uses them. See [math32](Math32#classic-zsdcc).
 

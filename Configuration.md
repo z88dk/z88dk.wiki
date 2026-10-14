@@ -30,6 +30,7 @@ Contains general library settings.
 | CLIB_OPT_FASTCOPY       | Options to increase the speed of memcpy and memset using unrolled ldir; some other library code will also benefit. |
 | CLIB_OPT_STRTOD         | Enable parsing of nan/inf strings and hex floats in form -0xh.hhhhp-dd |
 | CLIB_OPT_SORT           | Selects the sorting algorithm used by qsort(). The default is shellsort<sup>3</sup>. |
+| CLIB_OPT_MALLOC         | Selects the newlib malloc search. 0 walks the address chain. 1 searches spare tails. The built libraries use 0. Edit `config_clib.m4` and build that library again. This does not set the heap size. |
 | CLIB_OPT_SORT_QSORT     | Various quicksort algorithm options. |
 | CLIB_OPT_ERROR          | Determines how detailed error strings are; reducing detail can help save a few bytes. |
 

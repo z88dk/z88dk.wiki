@@ -235,6 +235,8 @@ Here is a complete listing along with the default settings used for each compile
 
 **NOTE:** For a **minimum size compile**, modify the defaults by setting "CLIB_MALLOC_HEAP_SIZE = 0" (malloc will not work as no heap will be created) and "CLIB_STDIO_HEAP_SIZE = 0" (memory streams can not be opened).
 
+**CLIB_OPT_MALLOC** selects the malloc search. 0 walks the address chain. 1 searches spare tails. The built libraries use 0. Edit `config_clib.m4` and build that library again. Heap size stays **CLIB_MALLOC_HEAP_SIZE**. Stack size stays **CRT_STACK_SIZE**.
+
 \\ 
 
 **THESE PARAMETERS CAN BE OVERRIDDEN IN ANY OF THREE WAYS**, shown below in order of highest precedence to lowest. \\ The example used is changing the program's code org to 0x100.
@@ -326,7 +328,7 @@ When these printf/scanf options are not used, the program links against the prin
 
 There is a simpler method to specify active converters by name.  The previous section described how the selection works and this easier method also uses CLIB_OPT_PRINTF and CLIB_OPT_SCANF under the hood to perform the activation.
 
-Classic zsdcc scans format literals. Newlib does not read that scan. `%f`, `%e`, and `%g` stay off until you set this pragma or `CLIB_OPT_PRINTF`.
+Classic zsdcc scans format literals. Newlib reads that scan. When the scan names a float converter the library mask omits, the CRT builds `vfprintf` from the mask OR the scan. An explicit `CLIB_OPT_PRINTF` replaces both. Scanf uses the same rule.
 
 These simpler pragmas can only appear in C source or in pragma-include files (they cannot be activated on the compile line).
 

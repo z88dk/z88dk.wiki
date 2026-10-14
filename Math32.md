@@ -85,7 +85,7 @@ Set the converters yourself in either of these cases:
 
 `0x951BF7BF` is the classic default mask plus `%e`, `%f`, and `%g`. That define replaces the scan. See [Classic pragmas](Classic--Pragmas#configuring-printf-and-scanf-converters).
 
-Newlib does not use this scan. Set the pragma or `CLIB_OPT_PRINTF` on a newlib build.
+Newlib reads this scan. When it names a float converter the library mask omits, the CRT builds `vfprintf` from the mask OR the scan. An explicit `CLIB_OPT_PRINTF` replaces both.
 
 Do not set `NEED_printf` from `CLIB_32BIT_FLOATS` alone. That pulls the float print engine into IEEE programs that do not print.
 
