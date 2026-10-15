@@ -20,6 +20,8 @@ Before v2.5, classic `-lm` was genmath and newlib `-lm` was math48 (newlib Z180:
 
 `--math-mbf32` is unchanged. It is the way to select Microsoft 32-bit floats, including the ROM stubs on the Laser 500, Multi 8, Aquarius, TRS-80 / Colour Genie, and MC-1000. It is not `-lm`.
 
+`strtod` reads a decimal number, and it also reads a hexadecimal number. The hexadecimal form starts with `0x` and can take a decimal power after `p` or `P`. The parser does not recognise `inf` or `nan`. Z80-family math32, math48, and am9511 use the assembly parser in the crt0. On the 8080, the 8085, the KR580VM1, and the gbz80, math32, mbf32, and daimath32 use the C parser. genmath, mbf64, and cpc maths do not build `strtod`.
+
 ### Excepted targets
 
 - `+zx81`, `+lambda`: `-lm` is `genmath_zx81`. The ROM interrupt does not save AF', and math32 uses `ex af,af'`. `-lmz` is `m81` / `mlambda_tiny`.

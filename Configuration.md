@@ -38,7 +38,7 @@ Contains general library settings.
 
 <sup>2</sup> scanf does not support "%aefg" at this time.  stdlib's strtod() and atof() can be used to convert text to floats.
 
-<sup>3</sup> Shellsort is currently non-reentrant.
+<sup>3</sup> Shellsort keeps its state on the stack and in the alternate register set. A comparator may call shellsort again. It does not use AF' or IY.
 
 ## clib_target_cfg.asm
 
