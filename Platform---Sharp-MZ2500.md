@@ -9,7 +9,11 @@
 
     zcc +mz2500 -create-app program.c
 
-An autoboot .dsk image is created automatically by appmake. At the moment, programs up to 24k are supported.
+An autoboot .dsk image is created automatically by appmake. The main image holds programs up to 24k. A `BANK_n` section loads extra RAM. `CRT_ORG_CODE` may be 0.
+
+`<arch/mz2500.h>` has page, palette, and disc calls.
+
+`in_MouseMZ2500` is untested. A mouse cannot be detected. `in_MouseMZ2500Init` always returns non-zero.
 
 In addition to "native" compiles, this machine can also run CP/M. The z88dk +cpm target supports generating discs in the required format:
 

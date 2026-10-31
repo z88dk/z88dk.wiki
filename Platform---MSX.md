@@ -205,6 +205,10 @@ On the MSX you can switch to the ROM font by specifying the following options to
 
 z88dk relies on the firmware to implement keyboard reading, to disable the click emitted when a key is pressed add the following pragma: `-pragma-define:CLIB_FIRMWARE_KEYBOARD_CLICK=0`.
 
+### Mouse
+
+`in_MouseMSXInit` takes connector 1, connector 2, or 0 for both. It returns the connector that answered, or 0 when no mouse is present. `in_MouseMSX` adds the movement to a stored position. With no mouse, that call returns no buttons and leaves the position.
+
 ## External Links
 
 *  [Como programar para o MSX usando a linguagem C](http://fernando-aires.blogspot.it/2012/05/como-programar-para-o-msx-usando.html)

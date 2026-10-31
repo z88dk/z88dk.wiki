@@ -46,6 +46,10 @@ The resulting .rom file can be loaded into espc1000.exe emulator:
 
 The file will load and autorun.
 
+`-subtype=allram` links the program at address 0. The stack is at the top of memory. The program replaces BASIC.
+
+`tape_save` and `tape_load_to` use the cassette. See `<arch/spc1000.h>` for the arguments.
+
 # Screen modes and graphics
 
 The console subsystem for the SPC-1000 is completely decoupled from the ROM, this allows z88dk to transparently support multiple screen modes.

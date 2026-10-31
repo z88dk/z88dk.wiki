@@ -67,6 +67,8 @@ Loading data into the PCG is horrendously slow, so it's recommended that your ap
 
 The `<arch/x1.h>` header supplies a set of functions that perform non-portable x1 specific behaviour.
 
+`x1_disk_read` and `x1_disk_write` use 256-byte sectors. The first sector on a track is 1. Drive 0 is the boot disc.
+
 # Emulators
 
 * Mame

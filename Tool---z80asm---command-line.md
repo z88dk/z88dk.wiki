@@ -222,6 +222,7 @@ corresponding object code.
 
 Create the address map file `file.map` with the list of defined symbols, the 
 result values after linking, and the source location where they where defined.
+`__<section>_head`, `__<section>_tail`, and `__<section>_size` name the section that starts their bank.
 
 ### -g
 

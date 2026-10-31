@@ -38,6 +38,8 @@ Classic `-lm`, `--genmath`, `--math48`, and the ROM library `-lmz` are on the [c
 
 The live list is `zcc +zxn -h`.
 
+Appmake stores a `nex` program that starts below `$4000` in its own 16K bank. The `.nex` file starts with a stub. The stub writes `nextreg $50` and `nextreg $51`, then jumps to the program.
+
 ## Example
 
 ```text

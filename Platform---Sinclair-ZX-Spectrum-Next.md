@@ -52,6 +52,8 @@ zcc +zxn -clib=classic -create-app -subtype=nex program.c
 
 A `.nex` file is created for real hardware or emulators. Classic `-clib=classic` links `-lndos`. An extra `-lndos` on the command line is optional.
 
+Appmake stores a `nex` program that starts below `$4000` in its own 16K bank. The `.nex` file starts with a stub. The stub writes `nextreg $50` and `nextreg $51`, then jumps to the program.
+
 Other subtypes: `default`, `zxn`, `tap`, `sna`, `snx`, `bin`, and the DOT names `dot`, `dot-n`, `dotx`, `dotx-n`, `dotn`, `dotn-n`. The live list is `zcc +zxn -h`.
 
 # Compilation (DOT commands)

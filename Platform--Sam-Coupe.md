@@ -120,6 +120,8 @@ Graphic support is available in all 4 modes. The current `textcolor()` value is 
 
 The file [<arch/sam.h>](https://github.com/z88dk/z88dk/blob/master/include/arch/sam.h) defines additional functions and features for controlling the hardware of the target.
 
+`in_MouseSAMInit` returns non-zero when a mouse answers. With no mouse, `in_MouseSAM` returns no buttons and leaves the position.
+
 ## Return to BASIC
 
 The pragma `-pragma-define:CRT_ON_EXIT=0x10002` will allow the program to page back in the ROM when it exits and return to SAM Basic.

@@ -115,7 +115,7 @@ When using the almost-native compiler, Dynamic-C, for the Rabbit boards, it auto
 
 #### >64k memory model
 
-The Rabbit processors are capable of addressing 1M of total memory using an efficient bank-switching scheme.  This is not used currently and the programs are limited to max 64k.
+The Rabbit 2000 and 3000 use an 8-bit `XPC` and reach the first 1MB. The Rabbit 4000 and later use a 12-bit `LXPC` and reach 16MB. Far strings are the `*f` functions in `string.h`. `sprintf` accepts a far `%S`. The far heap is `CRT_RABBIT_FARHEAP_SIZE`.
 See the www.rabbitsemiconductor.com site for more documentation on the segment registers.
 
 #### Drivers

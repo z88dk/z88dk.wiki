@@ -74,6 +74,8 @@ The 640x200 graphics mode presents non-square pixels, the function `gfx_set_fatp
 
 Target specific extras are listed in the <pc88.h> header file along with `__sfr` and documentation for the PC88 hardware.
 
+`pc88_disk_read` and `pc88_disk_write` use 256-byte sectors. The first sector on a track is 1. The call returns 0, or 1 on an error.
+
 # Emulator notes
 
 An emulator capable of loading the T88 cassette file format is necessary, the default ORG address is $8A00, it was chosen peeping into the original software written in the eighties.

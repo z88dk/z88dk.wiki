@@ -49,6 +49,8 @@ The default compile target is limited to about 10k. To be able to write a larger
 
 And then load that file as usual.
 
+The library exports `tape_save(void *addr, size_t len)` and `tape_load_to(void *buf, size_t len)`. `<arch/multi8.h>` declares only `tape_load()`.
+
 # Generic console modes
 
 * Mode 0 = 40 column text

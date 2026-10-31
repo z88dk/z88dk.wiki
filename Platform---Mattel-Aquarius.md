@@ -100,6 +100,8 @@ They should be loaded in sequence; type **CLOAD**, play the first file, then typ
 
 With the flag "-Cz--audio" and the related appmake options z88dk now creates a single WAV file with a short pause to permit typing "RUN" in the LOAD process.
 
+`-subtype=allram` takes the whole 64K machine. The program is linked at `$0200` unless a pragma sets another address.
+
 ### Building ROM images
 
 z88dk supports building 8k ROM images for the Aquarius:
@@ -147,6 +149,10 @@ By default when `-create-app` is supplied, a .caq file is produced, providing `-
 
     run a.aqx
 
+`in_MouseAQPlusInit` returns non-zero when the ESP32 has a mouse. With no mouse, `in_MouseAQPlus` returns no buttons and leaves the position.
+
+`CRT_COMPRESS_AQX` packs the AQX file with ZX0. The packed program does not use the BASIC stack.
+
 ### 512k memory support
 
 The extra memory of the Aquarius+ can be accessed in a number of ways:
@@ -155,6 +161,8 @@ The extra memory of the Aquarius+ can be accessed in a number of ways:
 * [Far memory](https://github.com/z88dk/z88dk/wiki/More-Than-64k#far-memory-classic---sccz80)
 
 By default, the far heap will start from RAM page 36, this can be configured with `-pragma-define:CLIB_FARHEAP_FIRST=nn`. The size of the heap can be configured with `-pragam-define:CLIB_FARHEAP_BANKS=nn` where `nn` is the number of 16k banks to use.
+
+`CRT_AQPLUS_BANK3_RAM` maps RAM into bank 3. Keep the stack below `$c000`.
 
 ### Banked program support
 

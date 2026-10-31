@@ -5,8 +5,9 @@ Host-side **ZX0** compressor (optimal LZ77/LZSS-style format for small machines)
 ## Host usage (live binary)
 
 ```text
-z88dk-zx0 [-f] [-b] [-q] input [output.zx0]
+z88dk-zx0 [-f] [-c] [-b] [-q] input [output.zx0]
   -f      Force overwrite of output file
+  -c      Classic file format (v1.*)
   -b      Compress backwards
   -q      Quick non-optimal compression
 ```
@@ -17,7 +18,7 @@ Decompress on the host with **`z88dk-dzx0`**.
 
 ## Target library
 
-Changelog v2.2: ZX0/1/2 decompression functions in classic; ZX0 in newlib. Appmake can use zx0 for compressed ROM data sections.
+The decompressors are v2.2 in classic and in newlib. Forward data uses the v2 format. `-c` writes classic v1. Appmake can use zx0 for compressed ROM data sections.
 
 ## Related
 
