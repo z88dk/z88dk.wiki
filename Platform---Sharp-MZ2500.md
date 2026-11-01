@@ -28,7 +28,7 @@
     * [ ] Vortex tracker (AY)
 * [ ] One bit sound
 * [x] Inkey driver
-* [ ] Hardware joystick
+* [x] Hardware joystick
 * [ ] File I/O (with `-lesxdos`, `-lp3`, `-lzxmdv`, Basic driver, … — not ndos alone)
 * [ ] Far heap
 * [ ] Interrupts
