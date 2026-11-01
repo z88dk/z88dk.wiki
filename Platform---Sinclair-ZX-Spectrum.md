@@ -14,27 +14,6 @@ Newlib for this machine: [Newlib overview](Newlib-Overview).
 * 48/128k RAM
 * AY-3-891x (128k models only)
 
-## Libraries
-
-`-clib=ansi` selects the VT100 driver. `-clib=noclib` links no default C library.
-
-The `default` and `ansi` libraries link `-lndos`. Those are dummy file calls, so a console program links without a disc driver. Real file I/O needs one library on the command line: `-lesxdos`, `-lp3`, `-lzxmdv`, or `-lzxbasdrv`. Put that library before any `-lndos` you add yourself. `zcc +zx -lp3` already uses the real driver.
-
-### Subtypes
-
-The live list is `zcc +zx -h`.
-
-| Subtype | Role |
-|---------|------|
-| `default` | `.tap` via `+zx` |
-| `wav` / `turbo` | Audio cassette images |
-| `rom` / `if2` | 16K ROM / Interface 2 style |
-| `sna` | Snapshot |
-| `bin` | Raw binary packaging |
-| `plus3` | Bootable +3 disc |
-| `dot` / `dotx` | esxDOS DOT commands |
-| `zxvgs` | ZXVGS packaging |
-| `none` | No appmake subtype |
 
 ## Classic library support (`+zx`)
 
@@ -73,6 +52,28 @@ The live list is `zcc +zx -h`.
 * [x] NIRVANA+ - `<arch/zx/nirvana+.h>`
 * [x] NIRVANA- - `<arch/zx/nirvana-.h>`
 * [x] SP1 - `<sprites/sp1.h>`
+
+## Libraries
+
+`-clib=ansi` selects the VT100 driver. `-clib=noclib` links no default C library.
+
+The `default` and `ansi` libraries link `-lndos`. Those are dummy file calls, so a console program links without a disc driver. Real file I/O needs one library on the command line: `-lesxdos`, `-lp3`, `-lzxmdv`, or `-lzxbasdrv`. Put that library before any `-lndos` you add yourself. `zcc +zx -lp3` already uses the real driver.
+
+### Subtypes
+
+The live list is `zcc +zx -h`.
+
+| Subtype | Role |
+|---------|------|
+| `default` | `.tap` via `+zx` |
+| `wav` / `turbo` | Audio cassette images |
+| `rom` / `if2` | 16K ROM / Interface 2 style |
+| `sna` | Snapshot |
+| `bin` | Raw binary packaging |
+| `plus3` | Bootable +3 disc |
+| `dot` / `dotx` | esxDOS DOT commands |
+| `zxvgs` | ZXVGS packaging |
+| `none` | No appmake subtype |
 
 # Compilation
 
