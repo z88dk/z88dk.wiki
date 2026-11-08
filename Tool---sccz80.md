@@ -61,10 +61,6 @@ Code generation options
       --initseg                 =<name> Set the initialisation section name
       -gcline                   Generate C_LINE directives
       --opt-code-speed          Optimise for speed not size
-
-Framepointer configuration (for debugging):
-      -frameix                  Use ix as the frame pointer
-      -frameiy                  Use iy as the frame pointer
       -zcc-opt                  Location for zcc_opt.def
 
 Error/warning handling:

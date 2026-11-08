@@ -47,7 +47,7 @@ The last `-compiler=` on the command line wins.
 
 The variant set follows 80cc CPU capability. There is no private CPU list.
 
-1. `sccz80` — default stack locals. Multi does not pass `-frameix`.
+1. `sccz80` — stack locals.
 2. `80cc-sp` — 80cc with `-fomit-frame-pointer`. Always.
 3. `80cc-fp` — 80cc with `-fframe-pointer`. Only when 80cc treats the CPU as having IX.
 
