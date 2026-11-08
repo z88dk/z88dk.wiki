@@ -38,6 +38,7 @@ CPU Targetting:
       -mr6k                     Generate output for the Rabbit 4000
       -mgbz80                   Generate output for the Gameboy CPU
       -mkc160                   Generate output for the KC160
+      -mr800                    Generate output for the R800
       -mvm1                     Generate output for the KR580VM1
 
 Code generation options
@@ -64,8 +65,9 @@ Code generation options
       --dataseg                 =<name> Set the data section name
       --initseg                 =<name> Set the initialisation section name
       -gcline                   Generate C_LINE directives
-      --opt-disable             =<list> Disable named optimiser passes (comma-separated). AST passes: all, fold, prop, simplify, typecheck, compoundify, strength-reduce, cse, cse-synth, licm, dse, dead-code, thread-jumps, demote-poststep, loop-reverse. IR/lowering gates by name, e.g. lra, bc-pack, de-home, orchestrator, ivsr, lftr, addr-cse, label-elide, lazy-spill, remat, idx2, idx3, gpderef, declean (see opt_disabled call sites). pattern:<name> disables one IR pattern-matcher entry. `all` disables every optimisation. Useful for bisecting miscompiles.
+      --opt-disable             =<list> Disable named optimisations (comma-separated). `all` disables every one; pattern:<name> disables one IR pattern-matcher entry. Every name is listed and described in src/80cc/OPTIONS.md; the same registry is reachable as IR_OFF=<list> in the environment, which is how the corpus scans measure it. Useful for bisecting miscompiles.
       --opt-code-speed          (inert) Accepted for --math16 alias / sccz80-family CLI compatibility; no effect in the IR back end
+      --opt-code-size           Prefer shorter library-helper calls to longer inline sequences (slower)
       --ast-print               (experimental) Build the AST per function, print it to stderr, and skip code generation
       --ast-print-types         (experimental) Decorate the AST print with type/qualifier/attribute info; implies --ast-print
 
