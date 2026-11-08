@@ -95,6 +95,10 @@ The benchmark package is available for download.
 |Hitech-C Z80 v7.80 | 7002	| 280,100,135	| 70.02 sec	| 285.61	| 0.1625 |
 |IAR Z80 V4.06A     | 7371	| 306,860,580	| 76.72 sec	| 260.70	| 0.1484 |
 |SDCC              | __6774__ | 274,542,684 | 68.64 sec | 291.39 | 0.1658 |							
+|Z88DK/SCCZ80_CLASSIC/8085 | 7972	| 385,680,196	| 96.42 sec	| 207.43	| 0.1181 |
+|Z88DK/SCCZ80_CLASSIC | 8366	| 473,021,519	| 118.26 sec	| 169.13	| 0.0963 |
+|Z88DK/80CC_CLASSIC/8085 | 7802	| __287,860,112__	| __71.97 sec__	| __277.91__	| 0.1582 |
+|Z88DK/80CC_CLASSIC | 8159	| 284,380,153	| 71.10 sec	| 281.31	| 0.1601 |
 |Z88DK/SDCC_CLASSIC | 7852	| 246,162,688	| 61.54 sec	| 324.99	| 0.1850 |
 |Z88DK/SDCC_NEW     | 6982	| __242,442,688__	| __60.61 sec__	| __329.97__	| 0.1878 |
 
@@ -102,6 +106,7 @@ Notes:
 
 * Hitech-C Z80 v7.80 must be compiled with global optimizer set to two; higher causes the program to hang.
 * Dhrystone 2.1 is deprecated because optimizing compilers can eliminate redundant statements that were intended to add to execution time. However many z80-era compilers ran this benchmark so it is also available in the z88dk repository.
+* Z88DK/SCCZ80_CLASSIC, Z88DK/80CC_CLASSIC, and the /8085 rows are classic TIMER results (Nov 8, 2026). The Z80 80cc row uses the stack pointer.
 
 # Fannkuch
 
