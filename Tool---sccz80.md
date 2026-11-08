@@ -23,6 +23,7 @@ Usage: z88dk-sccz80 [flags] [file]
 CPU Targetting:
       -m8080                    Generate output for the i8080
       -m8085                    Generate output for the i8085
+      -mvm1                     Generate output for the KR580VM1
       -mez80_z80                Generate output for the ez80 in z80 mode
       -mz80                     Generate output for the z80
       -mz80n                    Generate output for the z80n
@@ -33,10 +34,13 @@ CPU Targetting:
       -mr6k                     Generate output for the Rabbit 4000
       -mgbz80                   Generate output for the Gameboy CPU
       -mkc160                   Generate output for the KC160
+      -mr800                    Generate output for the R800
 
 Code generation options
       -unsigned                 Make all types unsigned
       --disable-builtins        Disable builtin functions
+      --reserve-regs-iy         (ignored) sdcc/80cc register-reservation flag
+      --reserve-regs-ix         (ignored) sdcc/80cc register-reservation flag
       -params-offset            =<num> Base offset for the function parameters (default: 2)
       -doublestr                Store FP constants as strings
       -math-z88                 (deprecated) Make FP constants match z88
@@ -76,6 +80,9 @@ Debugging options
       -ext                      =<ext> Set the file extension for the generated output
       -D                        Define a preprocessor directive
       -U                        Undefine a preprocessor directive
+      -I                        Add an include path (forwarded to the preprocessor)
+      --c1mode                  Input is already preprocessed; skip the internal ucpp invocation
+      --cpp                     =<path> Override the preprocessor binary (default z88dk-ucpp)
 
 Assignments can either be = or as next argument
 
