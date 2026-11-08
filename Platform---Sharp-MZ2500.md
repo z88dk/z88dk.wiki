@@ -54,7 +54,9 @@ The generic console is enabled by default on the mz2500. The following screen mo
 
 * Mode 0: Text, 40x25
 * Mode 1: Text, 80x25
-* Mode 2: Graphics 40x25
+* Mode 2: 320 by 200 graphics, drawn as 40 by 25
+
+Text modes use 8 colours. The graphics mode uses 16 colours.
 
 # Limitations
 

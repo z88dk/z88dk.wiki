@@ -33,6 +33,10 @@
 
 This will create a .d88 image that's suitable for loading into FD1 of the Takeda emulator. Insert the disc, reset the machine and your app will boot.
 
+`-subtype=allram` starts at address 0. The stack is at `0xfff0`. The console has 25 rows. The program halts on exit. This build has an inkey driver.
+
+`fp1100_disk_read` and `fp1100_disk_write` are in `<arch/fp1100.h>`. They read and write 256-byte sectors on the floppy pack. A call returns 0, or 1 to 5 on an error.
+
 # Generic console modes
 
 * Mode 0 = 40x24 text, 320x200 graphics
@@ -47,7 +51,7 @@ This will create a .d88 image that's suitable for loading into FD1 of the Takeda
 
 # Limitations
 
-* Although the machine has 64k RAM, the ROM is copied into RAM so the maximum program size is around 20k   
+* The default build copies the ROM into RAM. The program starts at `$b000` and is about 20k.
 * Anything graphical has to go via the sub cpu. Communication with it is a little slow so displaying anything on screen is sluggish. 
 * The SubCPU can sometimes get confused when rapidly printing to the same screen location. As a workaround, print elsewhere on the screen - see [DStar](https://github.com/z88dk/z88dk/blob/master/examples/console/dstar_gencon.c#L669) for a workaround
 
