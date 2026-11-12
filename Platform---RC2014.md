@@ -1,6 +1,6 @@
 # Platform — RC2014 (`+rc2014`)
 
-This page is newlib for the RC2014. A bare `zcc +rc2014` build uses `-clib=sdcc_iy` and subtype `basic`. The file you get is an Intel hex ROM image.
+This page is newlib for the RC2014. A bare `zcc +rc2014` build uses `-clib=sdcc_iy` and subtype `basic`. That name selects zsdcc with `--reserve-regs-iy` and links the same newlib as `-clib=sdcc_ix`. The file you get is an Intel hex ROM image.
 
 Classic Z80 for this board: add `-clib=default`. Host CP/M is a different target: [Platform — CP/M](Platform---CPM). RomWBW is [HBIOS](Platform---HBIOS).
 

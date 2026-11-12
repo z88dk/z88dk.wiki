@@ -18,7 +18,7 @@ Development in assembly language or C is completely integrated; projects can be 
 > and
 > [`libsrc/target/hbios`](https://github.com/z88dk/z88dk/tree/master/libsrc/target/hbios)
 > (formerly under `libsrc/_DEVELOPMENT/target/…` / `libsrc/newlib/target/…`).
-> Newlib **library products** install under `lib/clibs/{sccz80,sdcc_ix,sdcc_iy}/` (third-party packages under `lib/clibs/…/lib/<target>/`). Note: `sdcc_iy` compile mode often still links the **`sdcc_ix`** library product path on many targets — see `lib/config/rc2014.cfg`.
+> Newlib **library products** install under `lib/clibs/sccz80/` and `lib/clibs/sdcc_ix/`. There is no separate `sdcc_iy` library. `-clib=sdcc_iy` links `lib/clibs/sdcc_ix/` and passes `--reserve-regs-iy`. Third-party packages for that build also come from `lib/clibs/sdcc_ix/lib/<target>/`.
 > Examples and math docs under `libsrc/_DEVELOPMENT/EXAMPLES` and `libsrc/_DEVELOPMENT/math` are unchanged.
 
 ## Installation
@@ -148,7 +148,7 @@ There are three C compilers available for RC2014 work.
 
 1. **`z88dk-sccz80`** — derived from small-C, with continuous development over many years. Most early small-C limitations have been removed: floating point is supported, ANSI C declarations are supported, 8/16/32-bit integers are supported, and so on. Select it with **`-clib=new`** (newlib) or, on classic targets such as `+cpm`, the classic clib default.
 
-2. **`z88dk-zsdcc`** — a patched [sdcc](https://sdcc.sourceforge.net/), an optimizing compiler that implements subsets of C89, C99 and C11. z88dk's patch improves output with Z80-family fixes, optimised intrinsic compiler functions, and a large peephole rule set. Select it with **`-clib=sdcc_ix`** or **`-clib=sdcc_iy`**. For `+rc2014`, **`sdcc_iy` is the default**: it is the same newlib/zsdcc path as `sdcc_ix`, but with **`--reserve-regs-iy`** so the library owns `iy` and the compiler keeps `ix` for its frame pointer (see [Libraries](#libraries)).
+2. **`z88dk-zsdcc`** — a patched [sdcc](https://sdcc.sourceforge.net/), an optimizing compiler that implements subsets of C89, C99 and C11. z88dk's patch improves output with Z80-family fixes, optimised intrinsic compiler functions, and a large peephole rule set. Select it with **`-clib=sdcc_ix`** or **`-clib=sdcc_iy`**. For `+rc2014`, **`sdcc_iy` is the default**. It links the same library as `sdcc_ix` and adds **`--reserve-regs-iy`**. zsdcc does not use `iy` (see [Libraries](#libraries)).
 
 3. **`z88dk-80cc`** — a third frontend integrated into the toolset (`-compiler=80cc`). It is used alongside the same libraries and targets as the other compilers (for example newlib `+rc2014` and classic `+cpm`). It is exercised in the tree's regression suites (including target I/O under `z88dk-ticks`) and is a valid choice when you want that code generator rather than sccz80 or zsdcc.
 
@@ -179,7 +179,7 @@ zcc +rc2014 -subtype=basic -clib=sdcc_iy -SO3 -v -m --list --c-code-in-asm --fve
 - `zcc` is the frontend driver, and is always used. Calls to the individual compilers, assembler, linker, and packager are not typical.
 - `+rc2014` is the target. Unless you prefer the classic CP/M `+cpm` or RomWBW HBIOS `+hbios` targets, you should use this `+rc2014` target for RC2014-specific hardware and drivers.
 - `-subtype=basic` is the subtype, as described below. If it is missing, a default subtype will be selected (`basic` for current `rc2014.cfg`).
-- `-clib=sdcc_iy` is the compiler and library choice (`sdcc_iy` is the default and can be omitted). Use `-clib=new` for `z88dk-sccz80`, or add `-compiler=80cc` to select **80cc**.
+- `-clib=sdcc_iy` selects zsdcc and reserves `iy` (`sdcc_iy` is the default and can be omitted). It links the same library as `-clib=sdcc_ix`. Use `-clib=new` for `z88dk-sccz80`, or add `-compiler=80cc` to select **80cc**.
 - `-SO3` is the optimisation level used with zsdcc. Unless you are debugging the compiler, use a high optimisation setting for production builds.
 - `-v` is verbose. `-vn` is silent compilation.
 - `-m` produces a map file. This is very useful to see where each label and section is located in memory.
@@ -210,8 +210,8 @@ The choice of C library is made on the compile line:
 |---------------|----------|---------|
 | `-clib=new` | `z88dk-sccz80` | new C library |
 | `-clib=new -compiler=80cc` | `z88dk-80cc` | new C library |
-| `-clib=sdcc_ix` | `z88dk-zsdcc` | new C library (IX register model) |
-| `-clib=sdcc_iy` | `z88dk-zsdcc` | new C library (**`--reserve-regs-iy`** model; **default** for `+rc2014`) |
+| `-clib=sdcc_ix` | `z88dk-zsdcc` | new C library in `lib/clibs/sdcc_ix` |
+| `-clib=sdcc_iy` | `z88dk-zsdcc` | same library, plus `--reserve-regs-iy` (**default** for `+rc2014`) |
 | other / classic targets such as `+cpm` defaults | classic tool chain | classic C library |
 | `+rc2014 -clib=default` | classic tool chain | classic `rc2014_clib` (limited; prefer newlib for ROM subtypes) |
 
@@ -219,30 +219,13 @@ In order to generate ROM-able code, you must be using the new C library.
 
 z88dk's C libraries are different from many other development environments in that they are written in Z80 and 8085 assembly language, so they are faster and more compact than C libraries written in C.
 
-### zsdcc library models: `sdcc_ix` vs `sdcc_iy`
+### zsdcc and `-clib=sdcc_iy`
 
-When the compiler is **`z88dk-zsdcc`**, you select a library *register model* with `-clib=sdcc_ix` or `-clib=sdcc_iy`. These are not two unrelated libraries: **`sdcc_iy` is the reserve-registers form of the same newlib / zsdcc setup used for `sdcc_ix`**.
+`-clib=sdcc_ix` and `-clib=sdcc_iy` use `z88dk-zsdcc` and one newlib. That library is built once, under `lib/clibs/sdcc_ix`. z88dk does not build a separate `sdcc_iy` library.
 
-Under the hood (see `lib/config/rc2014.cfg`):
+`-clib=sdcc_iy` is the default for `+rc2014`. It adds `--reserve-regs-iy`, so zsdcc does not allocate `iy`. Both names define `__SDCC_IX` and link `-lrc2014` from `lib/clibs/sdcc_ix`.
 
-- Both use `-compiler=sdcc` and the newlib target product (`-lrc2014` from `lib/clibs/sdcc_ix/…`).
-- **`sdcc_iy` additionally passes `--reserve-regs-iy` to zsdcc.** That tells the compiler that the **`iy` register pair is reserved** — the compiler must not allocate `iy` for its own code generation.
-- With `iy` reserved for the library, the **hand-written newlib** can use **`iy` freely** as its preferred index/frame-style register in asm library routines.
-- **`ix` is then left entirely to zsdcc** for its usual purpose as the **C stack frame pointer** (locals, parameters, and compiler-managed stack addressing).
-
-#### Why `sdcc_iy` performs better
-
-| | `-clib=sdcc_ix` | `-clib=sdcc_iy` (preferred) |
-|--|----------------|-----------------------------|
-| **Compiler (`zsdcc`)** | Uses **`ix`** as frame pointer | Uses **`ix`** as frame pointer |
-| **Library (newlib asm)** | Also relies on **`ix`** in many routines | Uses **`iy`** (`--reserve-regs-iy` keeps the compiler out of `iy`) |
-| **Conflict** | Compiler and library **share `ix`** | **No shared index register** |
-| **Cost** | Library entry/exit (and many callees) must **save and restore `ix`** so the frame pointer is not corrupted | Library need **not** preserve `ix` around normal library use of `iy` |
-| **Result** | Extra `push ix` / `pop ix` (and related) traffic → **larger, slower** | **Smaller, faster** object code and library call overhead |
-
-In short: **`sdcc_iy` is the `--reserve-regs-iy` variant of the sdcc/newlib path.** Reserving `iy` for the library removes the `ix` ownership fight with zsdcc's frame pointer, so the library does not have to constantly save/restore `ix`. That is why **`sdcc_iy` is the default** for `+rc2014` and should be preferred over `sdcc_ix` unless you have a specific reason to share `ix` with the library.
-
-Use `sdcc_ix` only when you must (for example third-party asm that assumes the library uses `ix`, or debugging register allocation). For ordinary RC2014 applications, **`sdcc_iy` is the correct choice**.
+Keep `sdcc_iy` for a normal program. That flag made most of the old speed difference between the two names, so it stays the default. Use `-clib=sdcc_ix` when the program must let zsdcc use `iy`.
 
 ### Standard I/O
 
@@ -369,7 +352,7 @@ External libraries are installed using the `z88dk-lib` tool. The tool installs a
 z88dk-lib +rc2014 ff
 ```
 
-Libraries are installed under **`lib/clibs/{sccz80,sdcc_ix,sdcc_iy}/lib/<target>/`** (headers under `include/_DEVELOPMENT/{proto,common}/lib/<target>/`). Rebuild third-party packages against your current z88dk tree after large target/layout updates; prebuilt packages from older layouts can fail to link or run.
+`z88dk-lib` puts the sccz80 copy in `lib/clibs/sccz80/lib/<target>/` and the zsdcc copy in `lib/clibs/sdcc_ix/lib/<target>/`. `-clib=sdcc_iy` and `-clib=sdcc_ix` both link the `sdcc_ix` copy. The tool may also copy a file into `lib/clibs/sdcc_iy/`. The linker does not search that directory. Headers go under `include/_DEVELOPMENT/proto/lib/<target>/` and `include/_DEVELOPMENT/common/lib/<target>/`. Rebuild a third-party package after a large z88dk update. An old package can fail to link.
 
 Some further examples of `z88dk-lib` usage.
 
