@@ -31,7 +31,9 @@ Note that only the WAV audio version will be altered by the patching process, th
 
 # Sharp MZ-800
 
-As for the MZ-800, when not set to MZ-700 mode, those systems require a to boot BASIC first.
+There is a native target for the MZ-800 in MZ-800 mode (320x200 graphics, SN76489 sound, a boot disc): see [Sharp MZ-800](Platform---Sharp-MZ800).
+
+As for tape programs on the MZ-800, when not set to MZ-700 mode, those systems require a to boot BASIC first.
 No special patches are required, since the key entry points are present in the original monitor, (but the ansi library won't work):
 
     zcc +mz -create-app -startup=2 -zorg=24576 program.c

@@ -174,6 +174,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Sharp MZ (80,700,800,1500)](Platform---Sharp-MZ) | 40x25| 40x25| 80x50 | No | PSG | Many appmake extras | 
 [Sharp OZ](Platform---Sharp-OZ700) | Yes | No  | 239x80| No | No | Experimental| 
 [Sharp MZ2500](Platform---Sharp-MZ2500) | 40(80)x25 | 40x24, 80x24 | No | No | No  | Initial support, max 24kb | 
+[Sharp MZ-800](Platform---Sharp-MZ800) | No | 40x25 | 320x200 (4 colours) | No | PSG | Boot disc (.d88), sector level disc I/O, joystick |
 [Sharp X1](Platform---Sharp-X1)| No | 40(80)x25|  320(640)x200  | No | PSG only | | 
 [S1MP3](Platform---S1MP3)| No | Yes | No | No | No | | 
 [Sinclair ZX80](Platform---Sinclair-ZX80) | 32x24| 32x24 (TXT)| 32x24 - default| 64x48[+graylib](graylib) | as for ZX81| Good compatibility with ZX81, tricks to try keeping the display stable| 
