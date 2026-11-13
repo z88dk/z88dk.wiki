@@ -166,6 +166,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [(Robotron) VEB Mikroelektronik HC-900, KC85/2..KC85/5](Platform---KC) | 40x32| 40x32 | 320x256 | No | No | Model variants: HC-900 KC85/2..KC85/5 | 
 [SAM Coupé](Platform--Sam-Coupe)| 32x24| [24..85x24](Platform---Sinclair-ZX-Spectrum#the-vtansi-console-driver) (Colour) |  256x192 512x192  | No | PSG (SA1099 eTracker)+1 bit| Sprite Pack. Music might play at a higher pitch due to CPU frequency. | 
 [Samsung SPC-1000](Platform-Samsung-SPC-1000)| 32x16 | 32x16 + 32x24 | 64x32 + 256x192 | No | Yes | VDP extension is supported
+[Samsung SPC-1500](Platform-Samsung-SPC-1500)| No | 40x25 | 320x200 (8 colours) | No | PSG | Cassette (.tap) loaded by the IPL, cassette file routines, joystick |
 [Sanyo MBC-200/1200](Platform---Sanyo) | 80x33 | 80x33, 80x40 | 640x400 | CP/M | 1 bit | Extension library to the CP/M base |
 [Sanyo PHC-25](Platform---Sanyo-PHC-25)| 32x16, 32x24| 32x16 | 64x48, 128x192, 256x192 | No | PSG only | | 
 [Sega Master System](Platform---SMS) / (Game Gear) | 32x24 (20x16) | 32x24| 256x192 || PSG (+ 1 bit) | |
