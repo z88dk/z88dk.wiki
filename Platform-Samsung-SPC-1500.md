@@ -7,10 +7,6 @@
 * 8255 PPI: the cassette (in and out), the vertical blank bit, the printer and the 40 or 80 column and double access bits
 * A keyboard matrix read through I/O ports, a built in cassette deck, a joystick port (MSX style) and an optional external 5.25" floppy drive
 
-The video memory is not in the Z80's memory map: the planes are behind I/O ports (`OUT (C),A` and `IN A,(C)` with the whole of `BC` the address) at `$4000` (blue), `$8000` (red) and `$C000` (green).
-
-The `+spc1500` target builds a cassette that is loaded by the IPL's "C: cassette system" and takes over the whole machine.
-
 # Classic library support (`+spc1500`)
 
 * [ ] Native console output
@@ -40,7 +36,6 @@ The `+spc1500` target builds a cassette that is loaded by the IPL's "C: cassette
 * [ ] Interrupts
 * [ ] RS232
 
-The AY players (Arkos2, WYZ, Vortex) are built into the library and use `set_psg()`, but have not been tried.
 
 # Quick start
 
@@ -195,6 +190,4 @@ The model is run, and set by environment variables, like this:
 
 # Links
 
-* [Samsung SPC-1000](Platform-Samsung-SPC-1000) - the earlier machine, with the MC6847 video and a different cassette
-* [Sharp X1](Platform---Sharp-X1) - the video the SPC-1500 is compatible with
 * MAME's driver: `src/mame/samsung/spc1500.cpp`
