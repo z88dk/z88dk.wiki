@@ -1,8 +1,8 @@
 # Hardware summary
 
 * Z80 @ 4 MHz
-* 64k RAM, and a 32k IPL ROM or a 32k Hangul BASIC ROM that can be paged over the lower half of it for reads
-* MC6845 CRT controller and the Sharp X1's style of video: three bit planes (blue, red and green) of 16k, 320x200 (40 column mode) or 640x200 (80 column mode) in 8 colours from a programmable palette, with a text layer of attributes and character codes over it
+* 64k RAM, and a 32k IPL ROM 
+* MC6845 CRT controller 3 rib planes of 16k, 320x200 
 * AY-3-8910 sound chip; port A of the chip is the joystick port and port B drives the cassette deck's motor relay
 * 8255 PPI: the cassette (in and out), the vertical blank bit, the printer and the 40 or 80 column and double access bits
 * A keyboard matrix read through I/O ports, a built in cassette deck, a joystick port (MSX style) and an optional external 5.25" floppy drive
