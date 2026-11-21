@@ -139,7 +139,7 @@ The scan codes of the modifiers for `in_KeyPressed()` are `IN_KEY_SCANCODE_SHIFT
 | n | Device |
 |---|--------|
 | 1 | The hardware joystick port (port A of the AY, register 14) |
-| 2 | QAOP and space |
+| 2 | qaop, m and n |
 | 3 | The keypad (the machine has none, so it reads nothing) |
 | 4 | hjkl, s and d |
 | 5 | The cursor keys and space |
