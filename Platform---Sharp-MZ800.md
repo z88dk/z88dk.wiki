@@ -7,7 +7,7 @@
 * MB8876 floppy controller (MZ-1E05 disc interface or the MZ-800's own), 3.5" 2DD discs
 * 2 joystick ports
 
-The `+mz800` target is for the machine running in MZ-800 mode, booted from a disc. The older [`+mz`](Platform---Sharp-MZ) target still builds tape programs that run in MZ-700 mode.
+The `+mz800` target is for the machine running in MZ-800 mode, booted from a disc. The older [`+mz`](Platform---Sharp-MZ) target still builds tape programs that run in MZ-700 mode. The MZ-700 text screen is not available via +mz800 - use +mz instead.
 
 # Classic library support (`+mz800`)
 
@@ -79,13 +79,12 @@ The generic console is the default and is 40x25 characters on the 320x200 screen
 * Inverse, bold and underline are the VT52 codes of the generic console: `ESC p` / `ESC q` (inverse on/off), `ESC 2` / `ESC 3` (bold) and `ESC 0` / `ESC 1` (underline).
 * `console_ioctl(IOCTL_GENCON_SET_FONT32, ...)` and `IOCTL_GENCON_SET_UDGS` set the font and the UDGs.
 
-The font in ROM is not used (it is the Sharp character generator, whose codes are not ASCII): the default is the same 8x8 font as the other classic targets.
 
 # Graphics
 
 `plot()`, `unplot()`, `xorplot()`, `point()`, `clg()`, `getmaxx()` and `getmaxy()` work on the 320x200 screen, and the rest of the wide graphics library (`draw()`, `drawb()`, `circle()` ...) is built on them.
 
-The colour is the console's: `plot()` draws in the ink pen and `unplot()` in the paper pen set by `textcolor()` and `textbackground()` (or by `mz800_gfx_ink(ink, paper)`), pens 0-3. `xorplot()` flips a pixel between the ink and the paper, and `point()` is 1 for a pixel that is not pen 0.
+The colours are set by `textcolor()` and `textbackground()` (or by `mz800_gfx_ink(ink, paper)`), pens 0-3. `xorplot()` flips a pixel between the ink and the paper, and `point()` is 1 for a pixel that is not pen 0.
 
     #include <graphics.h>
     #include <conio.h>
@@ -112,7 +111,7 @@ The modifiers' scan codes for `in_KeyPressed()` are `IN_KEY_SCANCODE_SHIFT`, `IN
 | n | Device |
 |---|--------|
 | 1, 2 | The hardware joystick ports (read at `$F0` and `$F1`) |
-| 3 | QAOP and space |
+| 3 | qaop, m and n |
 | 4 | The keypad (the MZ-800 has none: reads nothing) |
 | 5 | hjkl, s and d |
 | 6 | The cursor keys and space |
