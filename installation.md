@@ -75,7 +75,9 @@ Git build summary: `git clone --recursive https://github.com/z88dk/z88dk.git` th
 
 ### Note: virus scanners
 
-Some virus scanners report trojans in the z88dk kit. These are **false detections**. They seem to trigger on the MinGW/gcc used to build the binaries. All binaries and kits are cross-compiled from Linux and have not run on a Windows machine used for packaging. See issue [#2474](https://github.com/z88dk/z88dk/issues/2474).
+A virus scanner can report a problem in a Windows binary, a MinGW binary, or the z88dk install package. Cheap scanners and scanners that use artificial intelligence report this often. The report is most probably a false alarm. See issue [#2474](https://github.com/z88dk/z88dk/issues/2474).
+
+z88dk builds the Windows kit on Linux. The kit does not run on a Windows machine before you unpack it. Despite this care, no one is immune to a real fault. When you accept the file, exclude the z88dk folder in the scanner.
 
 ---
 
