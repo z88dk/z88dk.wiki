@@ -141,7 +141,7 @@ Two things to know about the hardware:
 | `mz800_gfx_init()` | 320x200, 4 pens, the default palette, video RAM out of the map |
 | `mz800_gfx_ink(ink, paper)` | The pens `plot`, `unplot`, `xorplot`, `clg` and the console use |
 | `mz800_set_palette(pen, colour)` | Pen 0-3 is colour 0-15 (IGRB: 1 blue, 2 red, 4 green, 8 bright) |
-| `mz800_set_mode(mode)` | The display mode (`$CE`): 0 = 320x200 4 colours, 4/5 = 640x200 2 colours, 6 = 640x200 4 colours, 8 = MZ-700 text |
+| `mz800_set_mode(mode)` | The display mode (`$CE`): 0 = 320x200 4 colours, 4/5 = 640x200 2 colours, 6 = 640x200 4 colours, 8 = MZ-700 text. Note only mode 0 is supported by the `+mz800` port. |
 | `mz800_wait_vblank()` | Wait for the start of the vertical blank |
 | `mz800_disk_rw(write, drive, sector, buf)` | Read or write a 256 byte sector |
 | `mz800_disk_off()` | Stop the drive's motor |
