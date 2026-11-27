@@ -144,6 +144,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Nascom](Platform---Nascom)| 48x16 | 48x16 - default| 96x48 | (CP/M) | No | | 
 [Grundy Newbrain](Platform---Grundy-Newbrain)| Yes | No | No* | (CP/M) | No | * could work on expanded systems in non-standard mode, via [stream functions](Platform---Grundy-Newbrain#newbrain-specific-functions) | 
 [NEC PC-6001](Platform---NEC-PC6001) | 32x16, 32x24| 32x16 | 64x48, 128x192, 256x192 | No | PSG only | | 
+[NEC PC-8001](Platform---NEC-PC8001) | 40x25, 80x25 | 40x25, 80x25 | 80x100, 160x100 | No | No | Semigraphics only; mkII and later models are not supported |
 [NEC PC-8801](Platform---NEC-PC8801) | 40x25, 80x25 | 40x25, 80x25 | 160x100, 600x200 | No | 1 bit + PSG | Sound supported only on MKII or later models, higher pitch is expected with higher CPU clocks |
 [Nichibutsu My Vision](Platform---Nichibutsu-My-Vision) | No |  32x24 | 256x192 | No | PSG |
 [Nintendo Gameboy](Platform---Gameboy)| 20x18 | 20x18 | 40x36 | No | No | Uses GBDK library | 
