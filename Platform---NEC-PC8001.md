@@ -7,7 +7,7 @@
 * N-BASIC ROM
 * Cassette interface
 
-The PC-8001 is the earlier machine of the NEC PC-8000 series. The PC-8801 (see [NEC PC-8801](Platform---NEC-PC8801)) is a later machine, and N-BASIC on it is compatible. This page is about the original PC-8001. The mkII and mkIISR are not supported.
+The PC-8001 is the earlier machine of the NEC PC-8000 series. The PC-8801 (see [NEC PC-8801](Platform---NEC-PC8801)) is a later machine, and N-BASIC on it is compatible. This page is about the original PC-8001. The PC-8001mkII is supported with the `mk2` clib, which adds hires graphics. The mkIISR is not supported.
 
 ## Classic library support (`+pc8001`)
 
@@ -23,7 +23,7 @@ The PC-8001 is the earlier machine of the NEC PC-8000 series. The PC-8801 (see [
     * [ ] Bold attribute
     * [x] Underline attribute
 * [x] Lores graphics
-* [ ] Hires graphics
+* [x] Hires graphics (mkII only, with `-clib=mk2`)
 * [ ] PSG sound
 * [ ] One bit sound
 * [ ] Inkey driver
@@ -57,14 +57,22 @@ For the `16k` subtype, use `GC000` in place of `G8000`.
 
 A WAV file can also be made with `-Cz--audio`. It has not been tested on real hardware.
 
+For a PC-8001mkII with hires graphics, use the `mk2` clib:
+
+    zcc +pc8001 -clib=mk2 -create-app program.c
+
+Load it in the same way, with `MON`, `L` and `G8000`. Use the default subtype with this clib.
+
 # Generic console modes
 
 Change the screen mode with the `console_ioctl()` function. The following modes are supported:
 
 * Mode 0: 80x25 text, 160x100 semigraphics
 * Mode 1: 40x25 text, 80x100 semigraphics
+* Mode 2: 80x25 text, 640x200 mono graphics (`-clib=mk2` only)
+* Mode 3: 40x25 text, 320x200 4 colour graphics (`-clib=mk2` only)
 
-The program starts in mode 0.
+The program starts in mode 0. Without `-clib=mk2`, `console_ioctl()` returns an error for modes 2 and 3.
 
 ## Text modes
 
@@ -78,6 +86,33 @@ The only graphics are semigraphics: each character cell holds a block of 2x4 pix
 
 The `plot()`, `unplot()`, `xorplot()` and `point()` functions work in this mode.
 
+## Hires graphics (mkII)
+
+With `-clib=mk2`, modes 2 and 3 show a graphics screen under the text. The text stays on top and the graphics keep their own pixels. Use `cleargraphics()` (or `clg()`) to clear the graphics. `clrscr()` clears the text.
+
+* Mode 2 is 640x200 with one colour (white).
+* Mode 3 is 320x200 with four colours. Use `textcolor()` to choose the pixel value (0 to 3) that `plot()` draws.
+
+In the hires modes, `getmaxx()` and `getmaxy()` return the size of the graphics screen. The other graphics functions, such as `drawb()` and `circle()`, work as in the semigraphics mode.
+
+The graphics RAM is paged in at `$8000` to `$BFFF`, over the program. For this reason the `mk2` clib links the graphics routines from `$C000`, and the program and its data must end below `$C000`. Do not put your own code or data in the graphics routines' range.
+
+### Text on the graphics screen
+
+By default the text stays on the text layer, over the graphics. If you set a font, the console draws the characters as bitmaps on the graphics screen instead. Set the font in one of two ways:
+
+    zcc +pc8001 -clib=mk2 -pragma-redirect:CRT_FONT=_font_8x8_zx_system -create-app program.c
+
+or in the program, with `console_ioctl(IOCTL_GENCON_SET_FONT32, &addr)`. The list of fonts is on the [generic console](Classic-GenericConsole) page.
+
+* In mode 2, the screen is 80 columns by 25 rows.
+* In mode 3, the screen is 40 columns by 25 rows. Use `textcolor()` and `textbackground()` to set the pixel values (0 to 3) of the characters and their background.
+* `clrscr()` clears the graphics screen as well as the text layer.
+* The inverse, underline and bold attributes work. User defined graphics (characters 128 and above) work when you set them with `IOCTL_GENCON_SET_UDGS`.
+* `cvpeek()` reads a character back, but it does not find characters that were printed bold or underlined.
+
+The hires modes have not been tested on real hardware.
+
 # Advanced library usage
 
 The program does not change the stack pointer that N-BASIC sets. To use a different stack, set `REGISTER_SP`:
@@ -86,7 +121,9 @@ The program does not change the stack pointer that N-BASIC sets. To use a differ
 
 The text screen is at `$F300` and uses 3000 bytes (25 rows of 120 bytes). The stack must not go above `$F300`.
 
-The keyboard driver reads the key matrix directly. It does not read the shift key, so it returns lower case letters only.
+The keyboard driver reads the key matrix directly. It supports the shift and control keys, the cursor keys and F1 to F5. Use `in_Inkey()` to read the keyboard without waiting.
+
+The function keys return 128 to 132 (F1 to F5), and 133 to 137 with shift. Shift with the up key gives down, and shift with the right key gives left.
 
 # Emulator notes
 
