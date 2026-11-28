@@ -2,7 +2,7 @@
 
 * Z80 @ 4 MHz
 * µPD3301 CRT controller and µPD8257 DMA controller
-* Text screen of 80x25 characters, monochrome, with 2x4 semigraphics
+* Text screen of 80x25 characters, with 2x4 semigraphics. It is monochrome, and in 8 colours on the mkII
 * 16k, 32k or 64k RAM
 * N-BASIC ROM
 * Cassette interface
@@ -18,7 +18,7 @@ The PC-8001 is the earlier machine of the NEC PC-8000 series. The PC-8801 (see [
     * [ ] Redefinable font
     * [ ] UDG support
     * [ ] Paper colour
-    * [ ] Ink colour
+    * [x] Ink colour (mkII only, with `-clib=mk2`)
     * [x] Inverse attribute
     * [ ] Bold attribute
     * [x] Underline attribute
@@ -82,13 +82,40 @@ Change the screen mode with the `console_ioctl()` function. The following modes 
 * Mode 2: 80x25 text, 640x200 mono graphics (`-clib=mk2` only)
 * Mode 3: 40x25 text, 320x200 4 colour graphics (`-clib=mk2` only)
 
+Add 32 to mode 3 to choose the other colour set (see [Colours](#colours)).
+
 The program starts in mode 0. Without `-clib=mk2`, `console_ioctl()` returns an error for modes 2 and 3.
 
 ## Text modes
 
-The screen shows monochrome text. The generic console supports the inverse and underline attributes.
+The generic console supports the inverse, underline and blink attributes. The original machine shows monochrome text. The mkII, with `-clib=mk2`, shows the text in colour: use `textcolor()`.
 
-A row of the screen holds up to 20 attribute changes. If you use more than 20 on one row, the extra ones do not take effect.
+A row of the screen holds up to 20 attribute changes. If you use more than 20 on one row, the extra ones do not take effect. In colour a change of colour and a change of attribute each use one of the 20, so a row with a lot of colour changes runs out sooner.
+
+## Colours
+
+`textcolor()` takes the conio colours. They are mapped to the eight colours of the machine (black, blue, red, magenta, green, cyan, yellow and white). The light colours are the same as the dark ones, and brown is red.
+
+| Where | What `textcolor()` sets |
+|-------|-------------------------|
+| Text, mkII | The colour of the text. The paper colour is not supported. |
+| Text, original machine | Nothing: it is monochrome. |
+| `plot()` in the semigraphics modes, mkII | The colour of the plotted cell. A cell has one colour. |
+| Mode 3 | The colour of `plot()` and of bitmapped text. `textbackground()` sets the paper of bitmapped text. |
+| Mode 2 | Nothing: the graphics have one colour. |
+
+Mode 3 has four colours at a time. Pixel value 3 is white. The first three are black, red and green, or, if you add 32 to the mode number, blue, magenta and cyan:
+
+    int mode = 3 + 32;
+    console_ioctl(IOCTL_GENCON_SET_MODE, &mode);
+
+A colour that is not in the colour set in use is shown as white. Black in the second set is the same as blue, which is pixel value 0.
+
+To use the colours of the machine and not the conio ones, set `CLIB_CONIO_NATIVE_COLOUR`:
+
+    zcc +pc8001 -clib=mk2 -pragma-define:CLIB_CONIO_NATIVE_COLOUR=1 ...
+
+The colours are then 0 to 7, as bits 1 (blue), 2 (red) and 4 (green), and in mode 3 they are the pixel values 0 to 3.
 
 ## Graphics modes
 
@@ -101,7 +128,7 @@ The `plot()`, `unplot()`, `xorplot()` and `point()` functions work in this mode.
 With `-clib=mk2`, modes 2 and 3 show a graphics screen under the text. The text stays on top and the graphics keep their own pixels. Use `cleargraphics()` (or `clg()`) to clear the graphics. `clrscr()` clears the text.
 
 * Mode 2 is 640x200 with one colour (white).
-* Mode 3 is 320x200 with four colours. Use `textcolor()` to choose the pixel value (0 to 3) that `plot()` draws.
+* Mode 3 is 320x200 with four colours. Use `textcolor()` to choose the colour that `plot()` draws. See [Colours](#colours).
 
 In the hires modes, `getmaxx()` and `getmaxy()` return the size of the graphics screen. The other graphics functions, such as `drawb()` and `circle()`, work as in the semigraphics mode.
 
@@ -116,7 +143,7 @@ By default the text stays on the text layer, over the graphics. If you set a fon
 or in the program, with `console_ioctl(IOCTL_GENCON_SET_FONT32, &addr)`. The list of fonts is on the [generic console](Classic-GenericConsole) page.
 
 * In mode 2, the screen is 80 columns by 25 rows.
-* In mode 3, the screen is 40 columns by 25 rows. Use `textcolor()` and `textbackground()` to set the pixel values (0 to 3) of the characters and their background.
+* In mode 3, the screen is 40 columns by 25 rows. Use `textcolor()` and `textbackground()` to set the colours of the characters and their background.
 * `clrscr()` clears the graphics screen as well as the text layer.
 * The inverse, underline and bold attributes work. User defined graphics (characters 128 and above) work when you set them with `IOCTL_GENCON_SET_UDGS`.
 * `cvpeek()` reads a character back, but it does not find characters that were printed bold or underlined.
