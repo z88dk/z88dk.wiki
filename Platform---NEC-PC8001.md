@@ -28,6 +28,7 @@ The PC-8001 is the earlier machine of the NEC PC-8000 series. The PC-8801 (see [
 * [ ] One bit sound
 * [x] Inkey driver
 * [ ] Hardware joystick
+* [x] Disk sector read and write (`pc8001_disk_read()` and `pc8001_disk_write()`)
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
@@ -47,6 +48,7 @@ The following subtypes are supported:
     (no parameter) or 32k  ->  program runs from $8000
     16k                    ->  program runs from $C000
     allram                 ->  mkII only, the program runs from $0000 with the ROM switched out
+    disk                   ->  mkII only, as allram, on a bootable disc (a .d88 file)
 
 The subtype is the memory map and the way the program is loaded. The `mk2` clib is the library with the hires graphics. Hires needs the program to run with the ROM switched out, so `-clib=mk2` selects `allram` itself: the subtypes `16k` and `32k` have no effect with it, and `-clib=mk2 -subtype=allram` is the same as `-clib=mk2`. The other way round, `-subtype=allram` on its own makes an allram program without the hires code, and it works with the other clibs, for example `-clib=ansi`.
 
@@ -210,6 +212,30 @@ The tape has two files. The first is a short bootstrap that loads at `$E000`. Th
 The `L` command loads the bootstrap, and `GE000` starts it. The bootstrap writes to the RAM under the ROM, calls the ROM's own tape routine to read the program over the ROM, then switches the RAM in and starts the program. The ROM's tape routine needs the cassette to be playing, so the emulator has to keep the tape running after the bootstrap.
 
 This has been tested in the Takeda emulator, not on real hardware. The bootstrap uses the memory control port `$E2` (bit 4 to write to the RAM under the ROM, bit 0 to read the RAM) as Takeda has it, and the routines of the ROM that are listed in `lib/target/pc8001/def/pc8001.def`. The original PC-8001 has no way to do this that the emulators show.
+
+# Disks
+
+The PC-8001 reads discs through a disk unit with a Z80 of its own (the PC-80S31). The mkII has the host side of it built in. The drives are 5.25" and single sided, with 40 tracks of 16 sectors of 256 bytes.
+
+`pc8001_disk_read()` and `pc8001_disk_write()` of `<arch/pc8001.h>` read and write whole sectors:
+
+    #include <arch/pc8001.h>
+
+    unsigned char buf[512];
+
+    pc8001_disk_read(0, 5, 1, 2, buf);    // drive 0, track 5, sector 1, two sectors
+
+The first sector of a track is 1, and a run of sectors carries on to the next track after sector 16. They return 0, or 1 if the unit reports an error. Interrupts must be off. They talk to the unit directly and need no ROM, so they work in the allram programs as well as the others.
+
+## Booting from a disc (mkII)
+
+The `disk` subtype makes a disc image that the mkII boots by itself:
+
+    zcc +pc8001 -subtype=disk -create-app program.c
+
+This makes **program.d88**. Put it in drive 1 and reset. The program is built as [allram](#running-without-the-rom-mkii) and starts at `$0000`, and the program must end below `$E000`. The first sector of the disc loads at `$C000`, moves itself to `$E000`, and reads the rest of the program over the ROM. The program uses only the first side of the disc, so it takes up to 40 tracks. `-clib=mk2` can be used with it for the hires graphics.
+
+This has been tested in MAME. It has not been tested in Takeda or on real hardware.
 
 # Emulator notes
 
