@@ -13,7 +13,7 @@ The PC-8001 is the earlier machine of the NEC PC-8000 series. The PC-8801 (see [
 
 * [x] Native console output
 * [x] Native console input
-* [ ] ANSI vt100 engine
+* [x] ANSI vt100 engine
 * [x] Generic console
     * [ ] Redefinable font
     * [ ] UDG support
@@ -26,7 +26,7 @@ The PC-8001 is the earlier machine of the NEC PC-8000 series. The PC-8801 (see [
 * [x] Hires graphics (mkII only, with `-clib=mk2`)
 * [ ] PSG sound
 * [ ] One bit sound
-* [ ] Inkey driver
+* [x] Inkey driver
 * [ ] Hardware joystick
 * [ ] File I/O
 * [ ] Interrupts
@@ -113,7 +113,38 @@ or in the program, with `console_ioctl(IOCTL_GENCON_SET_FONT32, &addr)`. The lis
 
 The hires modes have not been tested on real hardware.
 
+# Joystick
+
+The PC-8001 has no joystick port, so `joystick(n)` of `<games.h>` reads keys:
+
+| n | Device |
+|---|--------|
+| 1 | `qaop`, `m` and `n` (right is `p`, left is `o`, down is `a`, up is `q`) |
+| 2 | The keypad: `6`, `4`, `2`, `8`, `5` and `0` |
+| 3 | `hjkl`, `s` and `d` |
+| 4 | The cursor keys and space |
+
+The machine has only the up and right cursor keys. For down and left, hold shift with them. The return value has the bits `MOVE_RIGHT`, `MOVE_LEFT`, `MOVE_DOWN`, `MOVE_UP`, `MOVE_FIRE` and `MOVE_FIRE2` of `<games.h>`.
+
+# Sound
+
+The machine has a buzzer, which is controlled by bit 5 of port `$40`. It is not a speaker that the processor drives at audio rate: the buzzer sounds a tone of fixed pitch for as long as the bit is set. N-BASIC's `BEEP` command and its bell character set the bit and clear it again after about a quarter of a second.
+
+The program can choose when the tone starts and for how long it sounds. It cannot choose the pitch. For this reason the one bit sound functions of `<sound.h>` that make a tone by switching the bit quickly, such as `bit_beep()`, `bit_fx()` and `bit_play()`, do not give a clean sound on this machine. They link and make a noise, but it is not the sound that they make on other machines.
+
+To switch the buzzer on and off, use `pc8001_buzzer()` of `<arch/pc8001.h>`:
+
+    pc8001_buzzer(1);   // the tone starts
+    msleep(500);
+    pc8001_buzzer(0);   // and stops
+
+The function keeps the other bits of port `$40` as N-BASIC has them.
+
+There is no sound chip.
+
 # Advanced library usage
+
+Target specific extras are listed in the `<arch/pc8001.h>` header: the I/O ports as `__sfr` and notes on the hardware, the text and graphics screen layouts, and the scan codes of the modifier keys (`IN_KEY_SCANCODE_SHIFT` and others) for `in_KeyPressed()`.
 
 The program does not change the stack pointer that N-BASIC sets. To use a different stack, set `REGISTER_SP`:
 
