@@ -46,6 +46,16 @@ The following subtypes are supported:
 
     (no parameter) or 32k  ->  program runs from $8000
     16k                    ->  program runs from $C000
+    allram                 ->  mkII only, the program runs from $0000 with the ROM switched out
+
+The subtype is the memory map and the way the program is loaded. The `mk2` clib is the library with the hires graphics. Hires needs the program to run with the ROM switched out, so `-clib=mk2` selects `allram` itself: the subtypes `16k` and `32k` have no effect with it, and `-clib=mk2 -subtype=allram` is the same as `-clib=mk2`. The other way round, `-subtype=allram` on its own makes an allram program without the hires code, and it works with the other clibs, for example `-clib=ansi`.
+
+| Options | The program runs from | Tape | Hires |
+|---------|-----------------------|------|-------|
+| (none), `-subtype=32k` | `$8000` | `MON`, `L`, `G8000` | no |
+| `-subtype=16k` | `$C000` | `MON`, `L`, `GC000` | no |
+| `-subtype=allram` | `$0000` | `MON`, `L`, `GE000` | no |
+| `-clib=mk2` | `$0000` | `MON`, `L`, `GE000` | yes |
 
 To load the program, start N-BASIC and get to the prompt. Load the T88 file in the emulator, then type:
 
@@ -61,7 +71,7 @@ For a PC-8001mkII with hires graphics, use the `mk2` clib:
 
     zcc +pc8001 -clib=mk2 -create-app program.c
 
-Load it in the same way, with `MON`, `L` and `G8000`. Use the default subtype with this clib.
+The mk2 clib builds the program as [allram](#running-without-the-rom-mkii), so the tape has a bootstrap first: load it with `MON`, `L` and `GE000`.
 
 # Generic console modes
 
@@ -95,7 +105,7 @@ With `-clib=mk2`, modes 2 and 3 show a graphics screen under the text. The text 
 
 In the hires modes, `getmaxx()` and `getmaxy()` return the size of the graphics screen. The other graphics functions, such as `drawb()` and `circle()`, work as in the semigraphics mode.
 
-The graphics RAM is paged in at `$8000` to `$BFFF`, over the program. For this reason the `mk2` clib links the graphics routines from `$C000`, and the program and its data must end below `$C000`. Do not put your own code or data in the graphics routines' range.
+The graphics RAM is paged in at `$8000` to `$BFFF`. The routines that run while it is paged in are at the start of the program, below `$8000`, so a program of any size works, and the font and the UDGs can be anywhere. Your own code does not run while the graphics RAM is paged in.
 
 ### Text on the graphics screen
 
@@ -155,6 +165,24 @@ The text screen is at `$F300` and uses 3000 bytes (25 rows of 120 bytes). The st
 The keyboard driver reads the key matrix directly. It supports the shift and control keys, the cursor keys and F1 to F5. Use `in_Inkey()` to read the keyboard without waiting.
 
 The function keys return 128 to 132 (F1 to F5), and 133 to 137 with shift. Shift with the up key gives down, and shift with the right key gives left.
+
+# Running without the ROM (mkII)
+
+The PC-8001mkII can put RAM in place of the ROM at `$0000` to `$7FFF`. With the `allram` subtype the program is built to run from `$0000`, and it has all of the memory except the text screen at `$F300`:
+
+    zcc +pc8001 -subtype=allram -create-app program.c
+
+For hires graphics as well, add `-clib=mk2`. There is no N-BASIC to return to: when `main()` returns, the machine halts.
+
+The tape has two files. The first is a short bootstrap that loads at `$E000`. The second is the program. Load them like this:
+
+    MON
+    L
+    GE000
+
+The `L` command loads the bootstrap, and `GE000` starts it. The bootstrap writes to the RAM under the ROM, calls the ROM's own tape routine to read the program over the ROM, then switches the RAM in and starts the program. The ROM's tape routine needs the cassette to be playing, so the emulator has to keep the tape running after the bootstrap.
+
+This has been tested in the Takeda emulator, not on real hardware. The bootstrap uses the memory control port `$E2` (bit 4 to write to the RAM under the ROM, bit 0 to read the RAM) as Takeda has it, and the routines of the ROM that are listed in `lib/target/pc8001/def/pc8001.def`. The original PC-8001 has no way to do this that the emulators show.
 
 # Emulator notes
 
