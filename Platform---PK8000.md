@@ -11,18 +11,23 @@ The PK-8000 is a Soviet home computer. MAME lists the Vesta and the Sura/Hobby, 
 
 ## Classic library support (`+pk8000`)
 
+* [ ] Native console output
+* [ ] Native console input
+* [ ] ANSI vt100 engine
 * [x] Generic console
-    * [ ] Redefinable font
-    * [ ] UDG support
-    * [x] Ink colour
+    * [x] Redefinable font
+    * [x] UDG support
     * [x] Paper colour
+    * [x] Ink colour
     * [ ] Inverse attribute
     * [ ] Bold attribute
     * [ ] Underline attribute
-* [x] Graphics, 256x192 with colour
+* [ ] Lores graphics
+* [x] Hires graphics (256x192 with colour)
+* [ ] PSG sound
+* [ ] One bit sound
 * [x] Inkey driver (not tested)
 * [ ] Hardware joystick
-* [ ] One bit sound
 * [ ] File I/O
 * [ ] Interrupts
 * [ ] RS232
@@ -98,6 +103,27 @@ The screen holds one pair of colours (ink and paper) for each row of 8 pixels. `
     drawb(10, 10, 100, 50);
 
 Text in mode 2 is drawn as pixels. Each scroll of the screen moves the whole bitmap, so it is slow. The `cvpeek()` function finds a character by comparing the pixels with the font, and it is slow as well.
+
+## Fonts and UDGs
+
+The program starts with the `font_8x8_zx_system` font for the characters 32 to 127. The characters 0 to 31 and 128 to 255 come from the ROM of the machine.
+
+Mode 0 shows only the left 6 pixels of each character, so some letters of the ZX font look cut off. A font that is 6 pixels wide looks better in that mode, for example `font_8x8_msx_system`. To choose another font at build time, set `CRT_FONT`:
+
+    zcc +pk8000 -pragma-redirect:CRT_FONT=_font_8x8_msx_system -create-app -o program program.c
+
+To change the font in the program, use `console_ioctl()`. The argument is a pointer to a variable that holds the address of the data.
+
+    unsigned char font[96 * 8];     // the characters 32 to 127, 8 bytes each
+    unsigned char udgs[128 * 8];    // the characters 128 to 255, 8 bytes each
+
+    int addr = (int)font;
+    console_ioctl(IOCTL_GENCON_SET_FONT32, &addr);
+
+    addr = (int)udgs;
+    console_ioctl(IOCTL_GENCON_SET_UDGS, &addr);
+
+All the modes use the same font. In the text modes, the screen shows a new font at once, also for the text that is already on the screen. In mode 2 the text is drawn as pixels, so the new font affects only the text that you print after it. `cvpeek()` finds a character from the new font and from the UDGs.
 
 # Keyboard
 
