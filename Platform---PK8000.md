@@ -51,7 +51,7 @@ To load the program, start BASIC and wait for the `Ok` prompt. Play the tape, th
 
 BASIC loads the program and runs it. The tape of a small program plays for about 50 seconds.
 
-When `main()` returns, the program returns to BASIC. BASIC clears the screen and sets its own screen mode again.
+When `main()` returns, the program puts the screen back as BASIC has it and returns to BASIC.
 
 ## The tape speed
 
