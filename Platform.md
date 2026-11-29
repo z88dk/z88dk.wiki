@@ -157,6 +157,7 @@ _Not all columns are visible. Horizontal scroll to see them._
 [Philips P2000](Platform---Philips-P2000)| 40x24| Monochrome 40x24 |  78×72 | No | 1 bit| | 
 [Philips C7420](Platform---Philips-C7420)| 39x20| No |  Not Yet | No | No | | 
 [Philips VG-5000](Platform----Philips-VG5000)| 40x24| 40x24| 80×72 | No | 1 bit| | 
+[PK-8000](Platform---PK8000) | - | 40x24, 32x24 | 256x192 | No | No | |
 [PMD85](Platform---PMD85)| - | 48x32 | 288x256 | No | No | |
 [Primo](Platform---Primo)| - | 32x24 | 256x192 | No | 1 bit | |
 [Radio-86](Platform--Radio86) | 64x25 | 64x25 | 64x25 | No | No |
