@@ -162,8 +162,11 @@ The port was tested in MAME with the `vesta` driver and the **.wav** file:
 
 Wait for the `Ok` prompt of BASIC before you type. To type the quote mark in MAME, hold Left Alt and press `2`.
 
+Alternatively, the Emu80 emulator can be used, it can load .cas files instantly using the "Load & Run" function.
+
 The port has not been tested on a real machine.
 
 # Links
 
-[MAME driver for the PK-8000](https://github.com/mamedev/mame/blob/master/src/mame/ussr/pk8000.cpp)
+* [MAME driver for the PK-8000](https://github.com/mamedev/mame/blob/master/src/mame/ussr/pk8000.cpp)
+* [Emu80, an emulator for several 8080-based Soviet computers, including the PK-8000](https://emu80.org/)
