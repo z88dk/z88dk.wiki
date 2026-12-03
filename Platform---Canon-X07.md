@@ -1,3 +1,11 @@
+# Hardware summary
+
+* CPU: NSC800 @ 3.84MHz
+* SubCPU: Toshiba T6834
+* RAM: 8/24kb
+* Graphics: 120x32 px
+* TexT: 20x4 characters
+
 ## Classic library support (`+x07`)
 
 * [x] Native console output
@@ -67,11 +75,4 @@ The cas files load and run in both Mame and Takeda, Mame appears to implement mo
 
 `zcc +x07 -create-app` → **OK** (`.cas` produced). Changelog v2.5: “Support much improved”.
 
-# Hardware summary
-
-* CPU: NSC800 @ 3.84MHz
-* SubCPU: Toshiba T6834
-* RAM: 8/24kb
-* Graphics: 120x32 px
-* TexT: 20x4 characters
 
