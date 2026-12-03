@@ -71,8 +71,6 @@ The cas files load and run in both Mame and Takeda, Mame appears to implement mo
 
 ![](images/platform/x07-emu1.png)
 
-## Smoke test (this tree)
 
-`zcc +x07 -create-app` → **OK** (`.cas` produced). Changelog v2.5: “Support much improved”.
 
 
