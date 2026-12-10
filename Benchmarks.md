@@ -40,7 +40,7 @@ sdcc is a current open source C cross compiler targeting several small CPUs incl
 
 ## Z88DK/SCCZ80_CLASSIC
 
-z88dk's native C compiler sccz80 using the classic C library in z88dk. sccz80 is a derivative of small C with most small C limitations eliminated. Its primary feature is a comprehensive (classic) C library written in assembly language.<br>Rows labelled `/8085` were built with `-clib=8085` and timed with `z88dk-ticks -m8085` (Jul–Aug 2026). The dhrystone and fannkuch classic rows use `--opt-code-speed=inlineints` (Dec 9, 2026).
+z88dk's native C compiler sccz80 using the classic C library in z88dk. sccz80 is a derivative of small C with most small C limitations eliminated. Its primary feature is a comprehensive (classic) C library written in assembly language.<br>Rows labelled `/8085` were built with `-clib=8085` and timed with `z88dk-ticks -m8085` (Jul–Aug 2026). The dhrystone and fannkuch classic rows use `--opt-code-speed=inlineints` (Dec 10, 2026).
 
 ## Z88DK/80CC_CLASSIC
 
@@ -70,8 +70,8 @@ The work is to create binary trees - composed only of tree nodes all the way dow
 | Hitech-C Z80 v7.80 |	4247	| 240,336,355	| 60.09 sec       |
 | IAR Z80 V4.06A     |	4525	| 7,358,336,547	| 30 min 40 sec   |
 | SDCC	             |  7196	| 193,466,493	| 48.37 sec       |
-| Z88DK/SCCZ80_CLASSIC/8085| 3609 | 127,055,600 | 31.76 sec |
-| Z88DK/SCCZ80_CLASSIC|	3800    | 145,563,150	| 36.39 sec       |
+| Z88DK/SCCZ80_CLASSIC/8085| 3609 | 125,966,534 | 31.49 sec |
+| Z88DK/SCCZ80_CLASSIC|	3806    | 139,738,149	| 34.93 sec       |
 | Z88DK/80CC_CLASSIC/8085| 3621 | __125,194,602__ | __31.30 sec__ |
 | Z88DK/80CC_CLASSIC| 3858 | __137,486,796__ | __34.37 sec__ |
 | Z88DK/SCCZ80_NEW  |	2711	| 6,582,763,903	| 27 min 25 sec   |
@@ -98,7 +98,7 @@ The benchmark package is available for download.
 |IAR Z80 V4.06A     | 7371	| 306,860,580	| 76.72 sec	| 260.70	| 0.1484 |
 |SDCC              | __6774__ | 274,542,684 | 68.64 sec | 291.39 | 0.1658 |							
 |Z88DK/SCCZ80_CLASSIC/8085 | 7988	| 329,960,196	| 82.49 sec	| 242.45	| 0.1380 |
-|Z88DK/SCCZ80_CLASSIC | 8571	| 373,061,478	| 93.27 sec	| 214.44	| 0.1220 |
+|Z88DK/SCCZ80_CLASSIC | 8579	| 368,421,478	| 92.11 sec	| 217.14	| 0.1236 |
 |Z88DK/80CC_CLASSIC/8085 | 7802	| __287,860,112__	| __71.97 sec__	| __277.91__	| 0.1582 |
 |Z88DK/80CC_CLASSIC | 8159	| 284,380,153	| 71.10 sec	| 281.31	| 0.1601 |
 |Z88DK/SDCC_CLASSIC | 7852	| 246,162,688	| 61.54 sec	| 324.99	| 0.1850 |
@@ -108,7 +108,7 @@ Notes:
 
 * Hitech-C Z80 v7.80 must be compiled with global optimizer set to two; higher causes the program to hang.
 * Dhrystone 2.1 is deprecated because optimizing compilers can eliminate redundant statements that were intended to add to execution time. However many z80-era compilers ran this benchmark so it is also available in the z88dk repository.
-* Z88DK/SCCZ80_CLASSIC, Z88DK/80CC_CLASSIC, and the /8085 rows are classic TIMER results (Dec 9, 2026 for sccz80, Nov 8, 2026 for 80cc). The Z80 80cc row uses the stack pointer.
+* Z88DK/SCCZ80_CLASSIC, Z88DK/80CC_CLASSIC, and the /8085 rows are classic TIMER results (Dec 10, 2026 for sccz80, Nov 8, 2026 for 80cc). The Z80 80cc row uses the stack pointer.
 
 # Fannkuch
 
@@ -121,7 +121,7 @@ The fannkuch benchmark is defined by programs in Performing Lisp Analysis of the
 | IAR Z80 V4.06A     |	1347	| 56,708,022	| 14.18 sec       |
 | SDCC	             |  946	| 55,733,097	| 13.93 sec       |
 | Z88DK/SCCZ80_CLASSIC/8085| 1726 | 67,328,442 | 16.83 sec |
-| Z88DK/SCCZ80_CLASSIC|	1929	| 73,015,993	| 18.25 sec       |
+| Z88DK/SCCZ80_CLASSIC|	1939	| 71,927,137	| 17.98 sec       |
 | Z88DK/80CC_CLASSIC/8085| 1607 | __53,080,371__ | __13.27 sec__ |
 | Z88DK/80CC_CLASSIC| 1765 | 55,832,025 | 13.96 sec |
 | Z88DK/SCCZ80_NEW  |	957	| 77,386,481	| 19.35 sec       |
