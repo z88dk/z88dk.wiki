@@ -17,6 +17,8 @@ Typical classic sccz80 order (defaults in `src/zcc/zcc.c`):
 | 2 (common default) | `.9` + `.2` + `.1` |
 | 3+ | `.9` + `.2` + `.1` + `.0` |
 
+Then, only when `--opt-code-speed=inlineints`/`all` asks for call-site inlining: `lib/sccz80_inline_common`. Target/CPU extras and user `-custom-copt-rules=` apply in both cases.
+
 Also, when present: `z80rules.8` on the sccz80 **inline ints** path only; target/CPU extras; user `-custom-copt-rules=`.
 
 | File | Role |
@@ -26,8 +28,9 @@ Also, when present: `z80rules.8` on the sccz80 **inline ints** path only; target
 | `z80rules.1` | Large main sccz80 set |
 | `z80rules.0` | Extra patterns at high `-O` |
 | `z80rules.8` | Inline common helpers (not default `-O2`) |
+| `lib/sccz80_inline_common` | sccz80 call-site helper inlines — only with `--opt-code-speed=inlineints`/`all`, never by default |
 
-Other compilers use other sets (`lib/sdcc/…`, `80cc_rules.1`, `clang_rules.1`, …).
+The narrow byte path (byte-width `^`/`|`/`&`/shifts emitted by sccz80 codegen itself) is default behavior, not an inline: the inline file only expands call points. Other compilers use other sets (`lib/sdcc/…`, `80cc_rules.1`, `clang_rules.1`, …).
 
 ## Direct invocation
 

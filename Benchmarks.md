@@ -4,6 +4,8 @@ In all cases a simple compile is done to verify the programs generate correct re
 
 In the tables below, the best **speed** result (lowest cycle count / wall clock, or highest KWIPS for Whetstone) is shown in **bold** separately for the **z80** and **8085** categories when both are present. **z180** and **z80n** rows are listed for comparison but are not bolded for speed. Smallest **SIZE** remains a single overall figure where bolded.
 
+Program-level sources, recipes, and cycle counts live under `support/benchmarks` (each program has a top-level `readme.txt`); `test/suites/BENCH_MATRIX.txt` records bytes and ticks per CPU. sccz80 columns there are the default build and a `sccz80+inline` build measured with `--opt-code-speed=inlineints`.
+
 Published TIMER rows stay **z80** and **8085**. math32 also builds for 8080, gbz80, and vm1. math16 also builds for 8080 and gbz80. Those products have no published TIMER rows on this page.
 
 Tick tables that name math32 are the v2.5 `-lm` result (`-lm` and `--math32` link the same library). Tables that were measured with `-lm` before v2.5 are genmath (classic) or math48 (newlib). Do not overwrite those numbers with a v2.5 `-lm` run.
