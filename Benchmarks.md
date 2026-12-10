@@ -4,7 +4,7 @@ In all cases a simple compile is done to verify the programs generate correct re
 
 In the tables below, the best **speed** result (lowest cycle count / wall clock, or highest KWIPS for Whetstone) is shown in **bold** separately for the **z80** and **8085** categories when both are present. **z180** and **z80n** rows are listed for comparison but are not bolded for speed. Smallest **SIZE** remains a single overall figure where bolded.
 
-Program-level sources, recipes, and cycle counts live under `support/benchmarks` (each program has a top-level `readme.txt`); `test/suites/BENCH_MATRIX.txt` records bytes and ticks per CPU. sccz80 columns there are the default build and a `sccz80+inline` build measured with `--opt-code-speed=inlineints`.
+Program-level sources, recipes, and cycle counts live under `support/benchmarks` (each program has a top-level `readme.txt`); `test/suites/BENCH_MATRIX.txt` records bytes and ticks per CPU. Its `sccz80+inline` column is measured with `--opt-code-speed=inlineints`.
 
 Published TIMER rows stay **z80** and **8085**. math32 also builds for 8080, gbz80, and vm1. math16 also builds for 8080 and gbz80. Those products have no published TIMER rows on this page.
 
@@ -40,7 +40,7 @@ sdcc is a current open source C cross compiler targeting several small CPUs incl
 
 ## Z88DK/SCCZ80_CLASSIC
 
-z88dk's native C compiler sccz80 using the classic C library in z88dk. sccz80 is a derivative of small C with most small C limitations eliminated. Its primary feature is a comprehensive (classic) C library written in assembly language.<br>Rows labelled `/8085` were built with `-clib=8085` and timed with `z88dk-ticks -m8085` (Jul–Aug 2026).
+z88dk's native C compiler sccz80 using the classic C library in z88dk. sccz80 is a derivative of small C with most small C limitations eliminated. Its primary feature is a comprehensive (classic) C library written in assembly language.<br>Rows labelled `/8085` were built with `-clib=8085` and timed with `z88dk-ticks -m8085` (Jul–Aug 2026). The dhrystone and fannkuch classic rows use `--opt-code-speed=inlineints` (Dec 9, 2026).
 
 ## Z88DK/80CC_CLASSIC
 
@@ -97,8 +97,8 @@ The benchmark package is available for download.
 |Hitech-C Z80 v7.80 | 7002	| 280,100,135	| 70.02 sec	| 285.61	| 0.1625 |
 |IAR Z80 V4.06A     | 7371	| 306,860,580	| 76.72 sec	| 260.70	| 0.1484 |
 |SDCC              | __6774__ | 274,542,684 | 68.64 sec | 291.39 | 0.1658 |							
-|Z88DK/SCCZ80_CLASSIC/8085 | 7972	| 385,680,196	| 96.42 sec	| 207.43	| 0.1181 |
-|Z88DK/SCCZ80_CLASSIC | 8366	| 473,021,519	| 118.26 sec	| 169.13	| 0.0963 |
+|Z88DK/SCCZ80_CLASSIC/8085 | 7988	| 329,960,196	| 82.49 sec	| 242.45	| 0.1380 |
+|Z88DK/SCCZ80_CLASSIC | 8571	| 373,061,478	| 93.27 sec	| 214.44	| 0.1220 |
 |Z88DK/80CC_CLASSIC/8085 | 7802	| __287,860,112__	| __71.97 sec__	| __277.91__	| 0.1582 |
 |Z88DK/80CC_CLASSIC | 8159	| 284,380,153	| 71.10 sec	| 281.31	| 0.1601 |
 |Z88DK/SDCC_CLASSIC | 7852	| 246,162,688	| 61.54 sec	| 324.99	| 0.1850 |
@@ -108,7 +108,7 @@ Notes:
 
 * Hitech-C Z80 v7.80 must be compiled with global optimizer set to two; higher causes the program to hang.
 * Dhrystone 2.1 is deprecated because optimizing compilers can eliminate redundant statements that were intended to add to execution time. However many z80-era compilers ran this benchmark so it is also available in the z88dk repository.
-* Z88DK/SCCZ80_CLASSIC, Z88DK/80CC_CLASSIC, and the /8085 rows are classic TIMER results (Nov 8, 2026). The Z80 80cc row uses the stack pointer.
+* Z88DK/SCCZ80_CLASSIC, Z88DK/80CC_CLASSIC, and the /8085 rows are classic TIMER results (Dec 9, 2026 for sccz80, Nov 8, 2026 for 80cc). The Z80 80cc row uses the stack pointer.
 
 # Fannkuch
 
@@ -120,8 +120,8 @@ The fannkuch benchmark is defined by programs in Performing Lisp Analysis of the
 | Hitech-C Z80 v7.80 |	__868__	| __51,982,515__	| __12.99 sec__   |
 | IAR Z80 V4.06A     |	1347	| 56,708,022	| 14.18 sec       |
 | SDCC	             |  946	| 55,733,097	| 13.93 sec       |
-| Z88DK/SCCZ80_CLASSIC/8085| 1719 | 67,749,895 | 16.94 sec |
-| Z88DK/SCCZ80_CLASSIC|	1763	| 75,381,296	| 18.84 sec       |
+| Z88DK/SCCZ80_CLASSIC/8085| 1726 | 67,328,442 | 16.83 sec |
+| Z88DK/SCCZ80_CLASSIC|	1929	| 73,015,993	| 18.25 sec       |
 | Z88DK/80CC_CLASSIC/8085| 1607 | __53,080,371__ | __13.27 sec__ |
 | Z88DK/80CC_CLASSIC| 1765 | 55,832,025 | 13.96 sec |
 | Z88DK/SCCZ80_NEW  |	957	| 77,386,481	| 19.35 sec       |
