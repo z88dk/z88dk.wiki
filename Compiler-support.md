@@ -1,29 +1,28 @@
-# Clang / ez80-clang support
+# Compiler support
 
-> **Experimental.** This tree’s `zcc` accepts `-compiler=ez80clang` and `-Cg` pass-through. The host must provide the `ez80-clang` binary (`EZ80CLANGEXE`). CPU support is limited (see table below). Do not treat this as equal to sccz80 or zsdcc for day-to-day work.
+> **Experimental.** z88dk supports using a number of 3rd party compilers for code generation. A lot of the compatibility is derived from rewriting the output assembly which can be fragile if the output changes.
+
+zcc supports a `-compiler=XXX` option for switching the compiler.
 
 Decision table for all compilers: [Compilers](Compilers).
-
-
-z88dk supports 3 different compilers as code generators. Each compiler has different strengths and features thus it's not trivial to say which compiler is recommended. The characteristics of sccz80 and sdcc have and are discussed elsewhere.
 
 ## CPU support
 
 One factor in choosing which compiler to use, is what CPU is being targeted. Unfortunately not all compilers support all the CPUs supported by z88dk.
 
-| CPU | sccz80 | 80cc | sdcc | ez80-clang |
-|-|-|-|-|-|
-| 8080 | :white_check_mark: | :white_check_mark: | :x:| :x: |
-| 8085 | :white_check_mark: | :white_check_mark: | :x: | :x: |
-| gbz80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
-| z80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| z80n | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark:(1) |
-| z180 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
-| ez80_z80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark:(2) |
-| r2ka | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
-| r3k | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
-| r4k | :white_check_mark:(3) |:white_check_mark: | :white_check_mark:(3) | :x: |
-| kc160 | :white_check_mark:(4) | :white_check_mark: | :white_check_mark:(4) | :x: |
+| CPU | sccz80 | 80cc | sdcc | ez80-clang | xcc | x80cc | llvmz80 |
+|-|-|-|-|-|-|-|-|
+| 8080 | :white_check_mark: | :white_check_mark: | :x:| :x: | :x: | :white_check_mark: | :x: |
+| 8085 | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :white_check_mark: | :x: |
+| gbz80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :x: |
+| z80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
+| z80n | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark:(1) | :white_check_mark:(1) | :white_check_mark:(1) | :white_check_mark:(1) |
+| z180 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |  :x: | :x: | :x: |
+| ez80_z80 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark:(2) |  :x: | :x: | :x: |
+| r2ka | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :x: |
+| r3k | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: | :x: | :x: | :x: |
+| r4k | :white_check_mark:(3) |:white_check_mark: | :white_check_mark:(3) | :x: | :x: | :x: | :x: |
+| kc160 | :white_check_mark:(4) | :white_check_mark: | :white_check_mark:(4) | :white_check_mark:(4) | :white_check_mark:(4) | :white_check_mark:(4) | :white_check_mark:(4) |
 
 (1) Compiles to z80 code only and doesn't take benefit of added instructions
 
@@ -37,9 +36,11 @@ One factor in choosing which compiler to use, is what CPU is being targeted. Unf
 
 With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`.
 
-## Clang
+## EZ80-Clang
 
 ### Downloading and installing ez80-clang
+
+**Note, ez80-clang frequently generates broken libraries**
 
 The z88dk project doesn't make any modifications to clang, so you download CEDev-toolchain from https://github.com/CE-Programming/toolchain/releases and copy CEDev/bin/ez80-clang[.exe] into z88dk/bin.
 
@@ -74,7 +75,7 @@ This calling convention has, somewhat surprisingly, proven to more compatible wi
 
 ### Library support
 
-Not all of classic has been exported to clang yet. However most applications just using the C standard library should work. If you need a function, check the header files, if takes multiple arguments it will be defined using `__ZPROTOx` when it's been exported to clang. Should something you need not be available raise in the forum or here with an Issue.
+Not all of classic has been exported to all 3rd party compilers. However most applications just using the C standard library should work. If you need a function, check the header files, if takes multiple arguments it will be defined using `__ZPROTOx` when it's been exported to clang. Should something you need not be available raise in the forum or here with an Issue.
 
 ## 80cc
 
