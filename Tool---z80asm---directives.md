@@ -308,6 +308,10 @@ Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
         "missing register group member(s)".
         if there are too many bytes "too many arguments".
 
+### var EQU expr
+
+Same as `DEFC`.
+
 ### EXTERN|XREF|LIB name,...
 
 Declares symbols as external to the current module. These symbols are declared
