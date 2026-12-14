@@ -308,7 +308,7 @@ Calls the **z80n** DMA unit. See [DMA unit](https://wiki.specnext.dev/DMA).
         "missing register group member(s)".
         if there are too many bytes "too many arguments".
 
-### var EQU expr
+### var EQU expr | var = expr
 
 Same as `DEFC`.
 
