@@ -50,7 +50,7 @@ This will build "adventure.ihx", an Intel-HEX encoded binary file.   It can be p
 
     zcc +abc80 -zorg=50000 -create-app program.c
 
-The **-zorg** oprion permits to specify the location of the compiled program.
+The **-zorg** option permits to specify the location of the compiled program.
 The BASIC loader will put it into the new position
 
 ## Hints for emulators
