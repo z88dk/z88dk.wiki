@@ -7,7 +7,7 @@ z88dk drives C through **`zcc`**. You pick a **compiler** and a **library world*
 | Need | Prefer | How |
 |------|--------|-----|
 | First classic program, widest CPUs (incl. 8080/8085/vm1/gbz80) | **sccz80** | Default for most classic recipes |
-| Z80-class target, heavier C, optimising compiler | **zsdcc** | `-clib=sdcc_iy` (preferred) or `-clib=sdcc_ix` |
+| Z80-class target, heavier C, optimising compiler | **zsdcc** | Classic: `-compiler=sdcc` Newlib: `-clib=sdcc_iy` or `-clib=sdcc_ix` |
 | A/B codegen vs sccz80, classic-compatible link | **80cc** | `-compiler=80cc` |
 | Pick the smaller or faster body per function (sccz80 vs 80cc) | **multi** | `-compiler=multi` |
 | LLVM / ez80-clang experiments | **ez80clang** | Only if this tree’s `zcc` accepts it; experimental |
@@ -48,11 +48,11 @@ Produces `hi_sdcc_CODE.bin` in this tree (newlib CP/M).
 
 | | |
 |--|--|
-| **Role** | Alternate small-C style front end |
+| **Role** | z88dk's second native compiler (under development). Optimising.  |
 | **Select** | `-compiler=80cc` on the `zcc` line |
-| **Why** | Cross-check codegen against sccz80. Used in some float benchmarks (math32 / mbf32) when the run is valid |
+| **Why** | Broad CPU coverage with classic libraries. Need to squeeze more performance/space for non z80 CPUs. |
 | **CPUs** | Includes `-m8080`, `-m8085`, `-mvm1`, `-mgbz80`, and the Z80 family (see live `-h`) |
-| **Limits** | Not a full day-to-day replacement for sccz80 or zsdcc yet |
+| **Limits** | Under active development, miscomputes possible. |
 | **Direct help** | `z88dk-80cc -h` |
 | **Truth** | `src/80cc/`, `src/80cc/DESIGN_INDEX.md`, `support/benchmarks` |
 
