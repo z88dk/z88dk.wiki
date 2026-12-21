@@ -142,6 +142,7 @@ In case of a relocated program also the desired CP/M base address needs to be ma
 
 Some hardware specific functions have been adapted to run on both native platorm and generic CP/M environment (the 'gfx' prefix is used for library modules including graphics extensions only).
 
+* `-subtype=abc800` (Luxor disk image format)
 * `-subtype=actrix` (Actrix disk image format)
 * `-subtype=alphatro` ([Alphatronic PC](Platform---Alphatronic-PC))
 * `-subtype=alphatp2 -clib=8085` ([Triump Adler P2](Platform---Alphatronic-P2))
