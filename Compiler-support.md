@@ -2,10 +2,6 @@
 
 > **Experimental.** z88dk supports using a number of 3rd party compilers for code generation. A lot of the compatibility is derived from rewriting the output assembly which can be fragile if the output changes.
 
-zcc supports a `-compiler=XXX` option for switching the compiler.
-
-Decision table for all compilers: [Compilers](Compilers).
-
 ## CPU support
 
 One factor in choosing which compiler to use, is what CPU is being targeted. Unfortunately not all compilers support all the CPUs supported by z88dk.
@@ -32,7 +28,9 @@ One factor in choosing which compiler to use, is what CPU is being targeted. Unf
 
 (4) Generates z80 code and assembles for kc160
 
-## Selecting which compiler to use
+Decision table for all compilers: [Compilers](Compilers).
+
+## Specifying which compiler to use
 
 With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`.
 
@@ -46,8 +44,7 @@ zsdcc is z88dk's patched version of the sdcc compiler.
 
 ## 80cc (`-compiler=80cc`)
 
-80cc is a new compiler being built in-house supporting modern C. The overall aim is to compile as quickly as sccz80, with the generated code running as quickly as sdcc, 
-whilst supporting all of z88dk's target CPUs.
+80cc is a new optimising compiler being built in-house supporting modern C. The overall aim is to compile as quickly as sccz80, with the generated code running as quickly as sdcc, whilst supporting all of z88dk's target CPUs.
 
 ### Known missing features
 
