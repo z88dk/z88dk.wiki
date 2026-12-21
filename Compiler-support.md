@@ -32,9 +32,9 @@ Decision table for all compilers: [Compilers](Compilers).
 
 ## Specifying which compiler to use
 
-With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`.
+With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`
 
-## sccz80
+## sccz80
 
 sccz80 is the default compiler for classic compilations. It's a much updated version of the original Small C compilea.
 
