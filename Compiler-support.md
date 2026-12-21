@@ -36,11 +36,54 @@ One factor in choosing which compiler to use, is what CPU is being targeted. Unf
 
 With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`.
 
-## EZ80-Clang
+## sccz80
+
+sccz80 is the default compiler for classic compilations. It's a much updated version of the original Small C compilea.
+
+## sdcc/zsdcc (`-compiler=sdcc`)
+
+zsdcc is z88dk's patched version of the sdcc compiler.
+
+## 80cc (`-compiler=80cc`)
+
+80cc is a new compiler being built in-house supporting modern C. The overall aim is to compile as quickly as sccz80, with the generated code running as quickly as sdcc, 
+whilst supporting all of z88dk's target CPUs.
+
+### Known missing features
+
+* VLAs
+* _BitInt
+* Explicit _Float32, _Float64
+* _Atomic
+* _Complex
+
+### Code generation characteristics
+
+80cc supports both framepointer and sp relative based compilation. Compile time is very quick, generated code is considerably faster than sccz80 and performance is broadly on a par and
+frequently faster than sdcc. As a downside, sometimes the generated code may be larger.
+
+### Supported calling conventions
+
+80cc supports the same calling conventions as sccz80 - it defaults to `__smallc` for compatibility with the classic library.
+
+
+## xcc (`-compiler=xcc`)
+
+xcc is a new (2026) C23 compiler for the z80 only. More details on lanaguage support can be found here: https://github.com/retro-vault/xyz/blob/main/x/src/xcc/README.md
+
+## llvm-z80 (`-compiler=llvmz80`)
+
+At present only the older ravn fork is supported.
+
+## x80cc (`-compiler=x80cc`)
+
+x80cc is a closed source 8080 only compiler with a licence and country of origin that means that legal guidance should be sought before relying on it.
+
+## eZ80-Clang
 
 ### Downloading and installing ez80-clang
 
-**Note, ez80-clang frequently generates broken libraries**
+**Note, ez80-clang frequently generates broken binaries - use for codegen probes only**
 
 The z88dk project doesn't make any modifications to clang, so you download CEDev-toolchain from https://github.com/CE-Programming/toolchain/releases and copy CEDev/bin/ez80-clang[.exe] into z88dk/bin.
 
@@ -76,17 +119,4 @@ This calling convention has, somewhat surprisingly, proven to more compatible wi
 ### Library support
 
 Not all of classic has been exported to all 3rd party compilers. However most applications just using the C standard library should work. If you need a function, check the header files, if takes multiple arguments it will be defined using `__ZPROTOx` when it's been exported to clang. Should something you need not be available raise in the forum or here with an Issue.
-
-## 80cc
-
-80cc is an experimental compiler being built in-house. The overall aim is to compile as quickly as sccz80, generated code to run as quickly as sdcc, and support as many target CPUs as sccz80. 
-
-### Code generation characteristics
-
-80cc supports both framepointer and sp relative based compilation. Compile time is very quick, generated code is considerably faster than sccz80 and performance is broadly on a par with sdcc. As a downside, sometimes the codegen can be larger.
-
-
-### Calling convention
-
-80cc supports the same calling conventions as sccz80 - it defaults to `__smallc` for compatibility with the classic library.
 

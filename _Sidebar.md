@@ -31,7 +31,7 @@
 * [Homebrew hardware quickstart](Classic--Homebrew)
 * [Retargetting](Classic--Retargetting)
 * [Building the libraries](Classic-Building-the-libraries)
-* [Compilers](Compilers)
+* [Compiler Support](Compiler-support)
 * [Pragmas](Classic--Pragmas)
 * [Adding to Classic](Classic--Adding)
 
