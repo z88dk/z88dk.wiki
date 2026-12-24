@@ -38,7 +38,7 @@ For per-target options, run `z88dk-appmake +<target>` with no other options (mes
 
 ## Supported `+target` list (this tree)
 
-Count: **88** entries from live usage.
+Count: **92** entries from live usage.
 
 ```text
 appmake [+target] [options]
@@ -58,6 +58,7 @@ emulators or on the real hardware. Supported targets are:
 +c7420        (bin7420 ) - (C) 2015 Stefano Bodrato
 +cpc          (bin2cpc ) - (C) 2003 Dominic Morris, (C) 1997 Pierre Thevenet
 +cpmdisk      (cpmdisk ) - (C) 2018 dom
++prl          (prl     ) - (C) 2026 z88dk
 +dai          (bin2dai ) - (C) 2020 z88dk
 +enterprise   (bin2ep  ) - (C) 2011 Stefano Bodrato
 +extract      (extract ) - (C) 2015 Alvin Albrecht
@@ -86,6 +87,7 @@ emulators or on the real hardware. Supported targets are:
 +multi8       (bin2m8  ) - (C) 2018 Dominic Morris
 +mz           (bin2m12 ) - (C) 2000,2003 S. Bodrato, J.F.J. Laros, M. Nemecek
 +mz2500       (bin2mz  ) - (C) 2018 S. Bodrato
++mz800        (bin2mz800) - (C) 2026 Dominic Morris
 +nas          (bin2nas ) - (C) 2003 Stefano Bodrato
 +ncboot       (bin2ncboot) - (C) 2025 z88dk
 +nec          (hex2cas ) - (C) 2003,2007 Takahide Matsutsuka
@@ -97,6 +99,7 @@ emulators or on the real hardware. Supported targets are:
 +pasopia7     (bin2pas ) - (C) 2019 z88dk
 +pc88         (bin2t88 ) - (C) 2018 Stefano Bodrato
 +pc88disc     (bin2d88 ) - (C) 2021 z88dk
++pc6001mk2    (bin2d88mk2) - (C) 2026 z88dk
 +phc25        (bin2phc ) - (C) 2025 z88dk
 +pmd85        (bin2ptp ) - (C) 2020 z88dk
 +px           (px2rom  ) - (C) 2015 Stefano Bodrato
@@ -108,6 +111,7 @@ emulators or on the real hardware. Supported targets are:
 +sol20        (bin2ent ) - (C) 2021 z88dk
 +sos          (sentinel) - (C) 2013 Stefano Bodrato
 +spc1000      (bin2spc ) - (C) 2018 Dominic Morris
++spc1500      (bin2spc15) - (C) 2026 Dominic Morris
 +srr          (dgos    ) - (C) 2011, 2017 Stefano Bodrato
 +ti83papp     (bin2app ) - (C) 2023 z88dk, HeronErin, Spasm-ng
 +ti82         (bin2var ) - (C) 2000,2003 David Phillips et al
@@ -151,6 +155,10 @@ Present in live `z88dk-appmake` usage on this tree (also listed in `changelog.tx
 | `+alphatp2` | Alphatronic P2 (v2.4/v2.5) |
 | `+zxn` | Spectrum Next |
 | `+ncboot` | used via `zcc +nc -subtype=ncboot` (NC200 boot disc) |
+| `+prl` | MP/M page relocatable program. `zcc +cpm -subtype=prl -create-app` builds the `.prl` |
+| `+mz800` | Sharp MZ-800 tape image |
+| `+pc6001mk2` | PC-6001 mkII disc image |
+| `+spc1500` | Samsung SPC-1500 tape image |
 
 For per-target options: `z88dk-appmake +<target>` with no other args.
 

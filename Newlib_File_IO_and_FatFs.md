@@ -6,9 +6,11 @@ This page expands the short **File I/O** summary on [Home](Home). It covers dual
 
 Related:
 
-* [Platform — CPM](Platform---CPM) — classic `+cpm` FCB file access  
+* [Platform — CPM](Platform---CPM) — classic `+cpm` FCB file access
 * [z88dk-libraries](https://github.com/feilipu/z88dk-libraries) — third-party packages (`ff`, `diskio_*`, `time`, …)  
 * In-tree notes: `libsrc/_DEVELOPMENT/EXAMPLES/z80/stdio_target/readme.md` (dual-stack recipes); `libsrc/newlib/target/cpm/driver/file/README.md` (FCB bridge)
+
+Newlib `open` returns a small file number. Failure is `-1`. Classic `open` returns the FCB address: [Platform — CP/M](Platform---CPM).
 
 ---
 

@@ -146,6 +146,14 @@ Valid values are (referred to the table above):
 
 Due to possible differences in the backup tools your TI calculator (or emulator) may require a slightly different file;  if in trouble we suggest to try adding "-Cz--oldfmt"  to your zcc command line.
 
+### File access
+
+`+ti83p` can open a calculator variable as a file. A bare name is an AppVar. A type letter and a colon select an existing variable. The letters are A, P, R, C, L, M, E, S, I, G and O.
+
+Only an AppVar is created, and only with `O_CREAT`. The mode argument is ignored. A write on an archived variable fails. `O_TRUNC` on a fixed-size type fails. A write past the end of a fixed variable writes no bytes. A resizable RAM variable grows when the write passes the end.
+
+The example is `examples/ticalc/files.c`.
+
 ### Flash applications
 
 Flash applications, or just apps, are another way to compile your programs for the TI83 plus and TI84 plus. The primary difference between normal RAM programs and flash apps are that rather than being stored as calculator variables, flash apps are cryptographically signed and stored on flash storage. The upside to this is that you can make much larger programs, the downside is that the user only has a relatively small amount of applications that can be installed on their calculator.

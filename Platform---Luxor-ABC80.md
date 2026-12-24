@@ -36,7 +36,7 @@
 
     zcc +abc80 -lm -o adventure -create-app adv_a.c
 
-This command will build two files: "adventure.bas" and "adventure.bac", choose the one suitable for your emulator.
+This command will build two files: "adventure.bas" and "adventure.bac", choose the one suitable for your emulator. A CP/M disc for this machine uses `+cpm -subtype=abc800`. See [Platform — CP/M](Platform---CPM).
 
     zcc +abc80 -lm  -subtype=wav -o adventure -create-app adv_a.c
 

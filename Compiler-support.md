@@ -36,7 +36,7 @@ With the classic library, selecting which compiler to use is a command line swit
 
 ## sccz80
 
-sccz80 is the default compiler for classic compilations. It's a much updated version of the original Small C compilea.
+sccz80 is the default compiler for classic compilations. It's a much updated version of the original Small C compilea. It accepts C90 plus designated initialisers, `?:`, named loops, `_Generic`, `typeof`, hex floats, an empty `{}`, `nullptr` and `_Bool`. Falling off the end of `int main` returns 0. `__STDC_VERSION__` stays `199901L`. The notes are [80cc C23 notes](https://github.com/z88dk/z88dk/blob/master/doc/80cc_c23.md).
 
 ## sdcc/zsdcc (`-compiler=sdcc`)
 
@@ -56,8 +56,8 @@ zsdcc is z88dk's patched version of the sdcc compiler.
 
 ### Code generation characteristics
 
-80cc supports both framepointer and sp relative based compilation. Compile time is very quick, generated code is considerably faster than sccz80 and performance is broadly on a par and
-frequently faster than sdcc. As a downside, sometimes the generated code may be larger.
+80cc supports both framepointer and sp relative based compilation. Where the CPU has IX, the default is a frame pointer. The compiler can render a function against the stack pointer when that result is smaller or faster. Compile time is very quick, generated code is considerably faster than sccz80 and performance is broadly on a par and
+frequently faster than sdcc. As a downside, sometimes the generated code may be larger. The language list is [80cc C23 notes](https://github.com/z88dk/z88dk/blob/master/doc/80cc_c23.md). The default standard is C23.
 
 ### Supported calling conventions
 

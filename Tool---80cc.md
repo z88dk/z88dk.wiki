@@ -35,14 +35,19 @@ CPU Targetting:
       -mr2ka                    Generate output for the Rabbit 2000A
       -mr3k                     Generate output for the Rabbit 3000
       -mr4k                     Generate output for the Rabbit 4000
-      -mr6k                     Generate output for the Rabbit 4000
+      -mr6k                     Generate output for the Rabbit 6000
       -mgbz80                   Generate output for the Gameboy CPU
       -mkc160                   Generate output for the KC160
       -mr800                    Generate output for the R800
       -mvm1                     Generate output for the KR580VM1
 
-Code generation options
+Language options
       -unsigned                 Make all types unsigned
+      --std                     =<standard> The C standard: c89, c99, c11, c17, c23, c2y: The default is c23
+      --no-c23                  Treat bool, static_assert, constexpr, true, false, nullptr and digit separators as plain identifiers/errors (older code)
+      --reject                  =<list> Reject named language features (comma-separated) that are accepted by default. A name is one feature (case-ranges, elvis, hex-float, countof, octal-prefix, delimited-escapes, utf8-identifiers, kr-definition, empty-parameter-list) or a group: gnu (GNU extensions), c23, c2y, removed-in-c23 (features removed in C23 but still accepted with a warning). `all` rejects every one. The error says which name to pass.
+
+Code generation options
       --disable-builtins        Disable builtin functions
       -params-offset            =<num> Base offset for the function parameters (default: 2)
       -math-z88                 (deprecated) Make FP constants match z88
@@ -66,16 +71,17 @@ Code generation options
       --initseg                 =<name> Set the initialisation section name
       -gcline                   Generate C_LINE directives
       --opt-disable             =<list> Disable named optimisations (comma-separated). `all` disables every one; pattern:<name> disables one IR pattern-matcher entry. Every name is listed and described in src/80cc/OPTIONS.md; the same registry is reachable as IR_OFF=<list> in the environment, which is how the corpus scans measure it. Useful for bisecting miscompiles.
-      --opt-code-speed          (inert) Accepted for --math16 alias / sccz80-family CLI compatibility; no effect in the IR back end
+      --opt-code-speed          Bare --opt-code-speed (=all) expands x / 10 inline instead of calling the divide helper; other values are accepted and ignored
       --opt-code-size           Prefer shorter library-helper calls to longer inline sequences (slower)
+      --opt-jr-uncond           Relax unconditional jp to jr on every CPU that has jr (smaller, slower on z80/z80n); implied by --opt-code-size
       --ast-print               (experimental) Build the AST per function, print it to stderr, and skip code generation
       --ast-print-types         (experimental) Decorate the AST print with type/qualifier/attribute info; implies --ast-print
 
 Frame pointer / index-register reservation:
-      -fframe-pointer           Use IX as a frame pointer (address locals via ix+d)
-      -fomit-frame-pointer      Omit the frame pointer; address locals via sp (default)
+      -fframe-pointer           Use IX as a frame pointer (address locals via ix+d); default where IX exists (a function is re-rendered against sp when that is smaller or faster)
+      -fomit-frame-pointer      Omit the frame pointer; address locals via sp
       --reserve-regs-iy         Reserve IY: never use it for residency (leaves at most one index register)
-      --reserve-regs-ix         Reserve IX (sp-mode): do not use it as the spare index register
+      --reserve-regs-ix         Reserve IX: never use it (selects sp-mode; a later -fframe-pointer overrides)
       --reg-index-invariant     Hold a loop-invariant in the spare index register (IX in sp-mode, IY in fp-mode)
       --no-reg-index-invariant  Disable the spare-index-register loop-invariant resident
       --reg-iy-half             (experimental) Hold a second loop-carried word in IY via index-half ops (ld iyl,c / sub iyl); sp-mode, z80/z80n only — undocumented opcodes, IY is callee-saved

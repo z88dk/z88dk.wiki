@@ -2,7 +2,7 @@
 
 ### Designated initialisers
 
-sccz80 only supports the use designated initialisers in the same order as they are defined within the struct.
+sccz80 accepts designated initialisers in any order. Out-of-order designators are stored by offset. Overlapping bit-field designators are an error.
 
 ### File Names
 

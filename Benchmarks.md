@@ -4,7 +4,7 @@ In all cases a simple compile is done to verify the programs generate correct re
 
 In the tables below, the best **speed** result (lowest cycle count / wall clock, or highest KWIPS for Whetstone) is shown in **bold** separately for the **z80** and **8085** categories when both are present. **z180** and **z80n** rows are listed for comparison but are not bolded for speed. Smallest **SIZE** remains a single overall figure where bolded.
 
-Program-level sources, recipes, and cycle counts live under `support/benchmarks` (each program has a top-level `readme.txt`); `test/suites/BENCH_MATRIX.txt` records bytes and ticks per CPU. Its `sccz80+inline` column is measured with `--opt-code-speed=inlineints`.
+Program-level sources and recipes live under `support/benchmarks` (each program has a top-level `readme.txt`). Bytes and ticks per CPU and compiler are recorded in [z88dk-bench](https://github.com/z88dk/z88dk-bench). Charts of that history are on [z88dk-bench](https://z88dk.github.io/z88dk-bench/). The `sccz80+inline` column is measured with `--opt-code-speed=inlineints`.
 
 Published TIMER rows stay **z80** and **8085**. math32 also builds for 8080, gbz80, and vm1. math16 also builds for 8080 and gbz80. Those products have no published TIMER rows on this page.
 

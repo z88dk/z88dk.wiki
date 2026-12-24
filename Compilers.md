@@ -21,7 +21,7 @@ Always state **CPU**, **library world**, and **compiler** together.
 | **Role** | Native z88dk C compiler (Small-C lineage, extended) |
 | **Select** | Default for most classic CLIB recipes and newlib `-clib=new` |
 | **Why** | Broad CPU coverage with classic libraries. Stable day-to-day default. Strong fit to hand-written asm libraries |
-| **Standards** | Near C90/C89-class with later extensions as implemented. Not a full modern C11 compiler |
+| **Standards** | C90, plus designated initialisers, `?:`, named loops, `_Generic`, `typeof`, hex floats, an empty `{}`, `nullptr` and `_Bool`. Falling off the end of `int main` returns 0. `__STDC_VERSION__` stays `199901L`. `__STDC_NO_VLA__`, `__STDC_NO_ATOMICS__`, `__STDC_NO_COMPLEX__` and `__STDC_NO_THREADS__` are 1. It is not a full C11 or C23 compiler. The notes are [80cc C23 notes](https://github.com/z88dk/z88dk/blob/master/doc/80cc_c23.md) |
 | **Direct help** | `z88dk-sccz80 -h` |
 | **Truth** | `src/sccz80/`, `bin/z88dk-sccz80` |
 
@@ -52,6 +52,7 @@ Produces `hi_sdcc_CODE.bin` in this tree (newlib CP/M).
 | **Select** | `-compiler=80cc` on the `zcc` line |
 | **Why** | Broad CPU coverage with classic libraries. Need to squeeze more performance/space for non z80 CPUs. |
 | **CPUs** | Includes `-m8080`, `-m8085`, `-mvm1`, `-mgbz80`, and the Z80 family (see live `-h`) |
+| **Standards** | The default is C23. The list is [80cc C23 notes](https://github.com/z88dk/z88dk/blob/master/doc/80cc_c23.md). `__STDC_NO_VLA__`, `__STDC_NO_ATOMICS__`, `__STDC_NO_COMPLEX__` and `__STDC_NO_THREADS__` are 1. `--opt-disable` names are in [OPTIONS.md](https://github.com/z88dk/z88dk/blob/master/src/80cc/OPTIONS.md) |
 | **Limits** | Under active development, miscomputes possible. |
 | **Direct help** | `z88dk-80cc -h` |
 | **Truth** | `src/80cc/`, `src/80cc/DESIGN_INDEX.md`, `support/benchmarks` |

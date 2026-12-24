@@ -22,6 +22,7 @@ The sccz80 compiler does not perform any optimisation beyond (limited) constant 
 | longcompare | No | Inline 32 bit equality and inequality | - | - |
 | inlineints | No | Inline getters and setters for 16 bit variables | get: +1, set +2 | -27T |
 | ucharmult | No | Inline uint8 * uint8 multiplication | +8 | 155T (average) |
+| switchbyte | No | An int or short switch of 1 to 8 labels in 0..255 uses the char compare chain | - | - |
 
 ### Sample results
 

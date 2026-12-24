@@ -14,6 +14,7 @@ A subtype selects the disc image or the machine. It does not select the library.
 |-------|---------|
 | `default` | A `.com` file |
 | `none` | No disc packaging |
+| `prl` | An MP/M `.prl` file |
 | Machine disc names | A CP/M disc image for that machine (`+cpmdisk`) |
 
 Some machine subtypes set the CPU library for you. `alphatp2` and `corvette` use `-clib=8080`. `mikko320` uses `-clib=8085`. `bondwell2` uses `-clib=ixiy`.
@@ -103,6 +104,8 @@ Where X and Y are replaced with the size of the screen. The maximum supported sc
 
 The classic CP/M target supports file access and distinguishes between text and binary files. A sector cache is implemented within the fcntl functions to speed up byte-orientated read and write operations.
 
+`open` returns the FCB address as an `int`. Failure is `-1`. Test `fd == -1`. A test `fd < 0` treats a high FCB address as an error.
+
 The default configuration provides space for 3 FCBs, to configure more use the pragma: `-pragma-define:CLIB_OPEN_MAX=nn`
 
 'stdin' and 'stdout' redirection is also supported at startup, by passing the "<filein" or ">fileout" command arguments. This will have an impact on FCB usage.
@@ -142,7 +145,7 @@ In case of a relocated program also the desired CP/M base address needs to be ma
 
 Some hardware specific functions have been adapted to run on both native platorm and generic CP/M environment (the 'gfx' prefix is used for library modules including graphics extensions only).
 
-* `-subtype=abc800` (Luxor disk image format)
+* `-subtype=abc800` (Luxor ABC80 and ABC800 disc, TeleDisk `.TD0`)
 * `-subtype=actrix` (Actrix disk image format)
 * `-subtype=alphatro` ([Alphatronic PC](Platform---Alphatronic-PC))
 * `-subtype=alphatp2 -clib=8085` ([Triump Adler P2](Platform---Alphatronic-P2))
