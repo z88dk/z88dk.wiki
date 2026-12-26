@@ -19,7 +19,7 @@ Always pass a **target** (`+name` or `-target=name`). Full learning path: [Getti
 | Area | Behaviour |
 |------|-----------|
 | Inputs | `.c`, preprocessed C, `.asm` / `.s`, `.o`, `@list.lst` |
-| Compilers | `-compiler=sccz80\|sdcc\|80cc\|multi\|ez80clang` (see live help) |
+| Compilers | `-compiler=` is `sccz80` (default), `sdcc`, `80cc`, `multi`, `ez80clang`, `xcc`, `x80cc`, or `llvmz80` |
 | Libraries | `-clib=` recipes from `lib/config/<target>.cfg` |
 | Output | linker binary; `-create-app` runs appmake |
 | Verbose | `-v` shows every tool command; `-vn` quiet |
@@ -38,6 +38,23 @@ Always pass a **target** (`+name` or `-target=name`). Full learning path: [Getti
 | Quiet day-to-day | `-vn` |
 
 Same compile line on both sides of an A/B library patch. Delete stale `.bin`/`.map` after installing a new library.
+
+## Compiler names
+
+`zcc +test -h` prints `(sccz80,sdcc,ez80clang,80cc,multi,script)` on the `-compiler` line. That text omits `xcc`, `x80cc`, and `llvmz80`. The name `script` is rejected. The names below are the ones zcc accepts.
+
+| Name | What it runs |
+|------|----------------|
+| `sccz80` | Default. One pass, and no intermediate representation. Program `z88dk-sccz80`. |
+| `sdcc` | z88dk's patched SDCC. Program `z88dk-zsdcc`. |
+| `80cc` | In-house compiler. The default language is C23. Program `z88dk-80cc`. |
+| `multi` | sccz80 and 80cc, then one body per function. See the next section. |
+| `ez80clang` | Unmodified `ez80-clang`. Only this name accepts C++. |
+| `xcc` | External program `xcc`. zcc treats it as C11 only. |
+| `x80cc` | External program `x80cc`. zcc stops the language at C23. |
+| `llvmz80` | llvm-z80 clang. Program `llvmz80-clang`. |
+
+Feature pages: [sccz80](Compiler---sccz80), [80cc](Compiler---80cc), [zsdcc](Compiler---zsdcc), [multi](Compiler---multi).
 
 ## Multi compiler (`-compiler=multi`)
 
@@ -180,7 +197,7 @@ Preprocessor options:
       -isystem                  Add a system include path for the preprocessor
 
 Compiler (all) options:
-      -compiler                 Set the compiler type from the command line (sccz80,sdcc,ez80clang,80cc,multi)
+      -compiler                 Set the compiler type from the command line (sccz80,sdcc,ez80clang,80cc,multi,script)
       --multi-compiler-metric   Metric for -compiler=multi: ticks (default) or size
       --multi-compiler-report   Write a TSV winner report for -compiler=multi
       --c-code-in-asm           Add C code to .asm files

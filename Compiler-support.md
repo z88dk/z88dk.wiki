@@ -32,11 +32,11 @@ Decision table for all compilers: [Compilers](Compilers).
 
 ## Specifying which compiler to use
 
-With the classic library, selecting which compiler to use is a command line switch `-compiler=sccz80`, `-compiler=sdcc`, `-compiler=ez80clang`, `-compiler=80cc`
+With the classic library, the switch is `-compiler=` and one of `sccz80`, `sdcc`, `80cc`, `multi`, `ez80clang`, `xcc`, `x80cc`, or `llvmz80`. One line on each name is on [Tool — zcc](Tool---zcc). Feature pages: [sccz80](Compiler---sccz80), [80cc](Compiler---80cc), [zsdcc](Compiler---zsdcc), [multi](Compiler---multi).
 
 ## sccz80
 
-sccz80 is the default compiler for classic compilations. It's a much updated version of the original Small C compilea. It accepts C90 plus designated initialisers, `?:`, named loops, `_Generic`, `typeof`, hex floats, an empty `{}`, `nullptr` and `_Bool`. Falling off the end of `int main` returns 0. `__STDC_VERSION__` stays `199901L`. The notes are [80cc C23 notes](https://github.com/z88dk/z88dk/blob/master/doc/80cc_c23.md).
+sccz80 is the default compiler for classic compilations. It's a much updated version of the original Small C compilea. The language surface and the z80-bench rows are on [sccz80](Compiler---sccz80). Falling off the end of `int main` returns 0. `__STDC_VERSION__` stays `199901L`. The notes are [80cc C23 notes](https://github.com/z88dk/z88dk/blob/master/doc/80cc_c23.md).
 
 ## sdcc/zsdcc (`-compiler=sdcc`)
 

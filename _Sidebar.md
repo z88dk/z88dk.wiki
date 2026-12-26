@@ -32,6 +32,11 @@
 * [Retargetting](Classic--Retargetting)
 * [Building the libraries](Classic-Building-the-libraries)
 * [Compiler Support](Compiler-support)
+  * [Which C compiler?](Compilers)
+  * [sccz80](Compiler---sccz80)
+  * [80cc](Compiler---80cc)
+  * [zsdcc](Compiler---zsdcc)
+  * [Multi compiler](Compiler---multi)
 * [Pragmas](Classic--Pragmas)
 * [Adding to Classic](Classic--Adding)
 
