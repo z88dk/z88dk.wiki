@@ -24,9 +24,9 @@ These points were compiled or run on this tree with `zcc +test -compiler=sccz80`
 - `auto` and `register` after the type word are names. `register int x` is still storage. Headers in the tree use `register` as a name.
 - A universal character name in an identifier is rejected. The same escape in a character or string is accepted as UTF-8 bytes.
 - A non-static `inline` function is an external definition in that file. Two such files fail at link. `static inline` stays local.
-- A second partial designator for one member is an error. One chain, such as `.a.x`, is accepted. A later full designator replaces the earlier value.
+- A second partial designator for one member is an error. One chain, such as `.a.x`, is accepted. A repeated full designator replaces the earlier value when neither designator is a chain. In either order, the compiler rejects a partial designator and a full designator for one member.
 - `<tgmath.h>`, `<fenv.h>`, and `<complex.h>` are not in the include tree. `_Complex` is rejected.
-- Classic `stdarg` does not follow ISO rules. In `two(int a, int b, ...)`, the call `two(11, 22, 1, 2, 3, -1)` makes `a` read 3, `b` read -1, and the first `va_arg` read 22.
+- Classic `stdarg` does not follow ISO rules. In `two(int a, int b, ...)`, the call `two(11, 22, 1, 2, 3, -1)` makes `a` read 3 and `b` read -1. The first `va_arg` reads 22.
 
 A call through `(*pp)()` returns the callee result. A `__z88dk_fastcall` function pointer passes a signed char through to the callee.
 
