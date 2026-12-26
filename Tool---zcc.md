@@ -123,7 +123,7 @@ Numbers are `bytes/static-ticks`. Missing variant columns show `-`.
 ## Reference (from `zcc +zx -h`)
 
 ```text
-zcc - Frontend for the z88dk Cross-C Compiler - v25461-415806f08c-20260813
+zcc - Frontend for the z88dk Cross-C Compiler - v28020-3dd68e40c4-20261223
 
 Usage: zcc +[target] {options} {files}
    -v -verbose                  Output all commands that are run (-vn suppresses)
@@ -146,6 +146,7 @@ CPU Targetting:
       -mgbz80                   Generate output for the gbz80
       -mez80_z80                Generate output for the ez80 (z80 mode)
       -mkc160                   Generate output for the KC160 (z80 mode)
+      -mr800                    Generate output for the R800 (z80-linkable object)
       -mvm1                     Generate output for the KR580VM1
 
 Target options:
@@ -197,6 +198,7 @@ Preprocessor options:
       -isystem                  Add a system include path for the preprocessor
 
 Compiler (all) options:
+      -std                      Set the C standard: c99, c11, c17, c23, c2y (and the gnu forms). sccz80 stays at C99
       -compiler                 Set the compiler type from the command line (sccz80,sdcc,ez80clang,80cc,multi,script)
       --multi-compiler-metric   Metric for -compiler=multi: ticks (default) or size
       --multi-compiler-report   Write a TSV winner report for -compiler=multi
@@ -219,6 +221,7 @@ Compiler (sccz80) options:
 Compiler (sdcc) options:
       -Cs                       Add an option to sdcc
       --opt-code-size           Optimize for code size (sdcc only)
+      --opt-jr-uncond           Relax unconditional jp to jr (80cc only; smaller, slower on z80)
       -SO                       Set the peephole optimiser setting for sdcc-peephole
       --fsigned-char            Use signed chars by default
 
@@ -252,35 +255,6 @@ Misc options:
       -custom-copt-rules        Custom user copt rules
       -no-cleanup               Don't cleanup temporary files
 
-Float libraries:
-
-```
--lm            From v2.5: math32 (same as --math32). Before v2.5: classic
-               genmath, newlib math48.
---math32       IEEE binary32. Same as v2.5 -lm.
---genmath      6-byte genmath. sccz80 or 80cc. On +zx81 / +lambda the
-               library is genmath_zx81.
---math48       6-byte math48. sccz80 or 80cc (zsdcc stores 4-byte IEEE).
-               Newlib Z180 links m_z180.
---mbf64        8-byte Microsoft. sccz80 or 80cc (-fp-mode=mbf64).
---math-mbf32   Microsoft 32-bit, including the machines whose ROM
-               stubs are built into that library. Not the v2.5 default.
--lmz           ROM maths (unchanged). See the table below.
-```
-
-Excepted targets: `+zx81` and `+lambda` `-lm` is `genmath_zx81` (the ROM interrupt does not save AF'). `showlib3d` (`+zx`, `+msx`, `+vz`, `+px8`) and `sndtest` (`+zx`, `+vz`) stay on `--genmath`.
-
-ROM maths (`-lmz`):
-
-| Target | Library |
-|---|---|
-| `+zx`, and classic `+zxn` | `mzx` |
-| `+ts2068` | `m2068` |
-| `+cpc` | `cpc_math` |
-| `+z88` | `z88_math` |
-| `+zx81` | `m81` |
-| `+lambda` | `mlambda_tiny` |
-
 Argument Aliases:
 
 --conio-selector     -pragma-redirect:fputc_cons=fputc_cons_selector 
@@ -294,6 +268,11 @@ Argument Aliases:
 --math-am9511        -Cc-fp-mode=ieee    -lam9511@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_AM9511 -Ca-D__MATH_AM9511 -D__MATH_AM9511
 --math-cpc           -Cc-fp-exponent-bias=128 -Cc-fp-mantissa-size=5     -lcpcz80_math -D__MATH_CPC
 --fastmath           -lfastmath@{ZCC_LIBCPU}
+--genmath            -Cc-fp-mode=z80 -lgenmath@{ZCC_LIBCPU}
+--math48             -Cc-fp-mode=z80 -lmath48@{ZCC_LIBCPU} -Cc-D__MATH_MATH48 -Ca-D__MATH_MATH48 -D__MATH_MATH48
+--mbf32              -Cc-fp-mode=mbf32   -lmbf32@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_MBF32 -Ca-D__MATH_MBF32 -D__MATH_MBF32
+--mbf64              -Cc-fp-mode=mbf64   -pragma-define:CLIB_64BIT_FLOATS=1   -lmbf64
+--daimath            -Cc-fp-mode=am9511  -ldaimath32@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_DAI32 -Ca-D__MATH_DAI32 -D__MATH_DAI32
 --math16             -lmath16@{ZCC_LIBCPU} --opt-code-speed=inlineints -Cc-D__MATH_MATH16 -Ca-D__MATH_MATH16 -D__MATH_MATH16
 --math32             -Cc-fp-mode=ieee    -lmath32@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_MATH32 -Ca-D__MATH_MATH32 -D__MATH_MATH32
 --am9511             -Cc-fp-mode=ieee    -lam9511@{ZCC_LIBCPU} -pragma-define:CLIB_32BIT_FLOATS=1 -Cc-D__MATH_AM9511 -Ca-D__MATH_AM9511 -D__MATH_AM9511
@@ -324,7 +303,37 @@ Argument Aliases:
 -subtype=plus3      
 
 Options:
+
 ```
+
+## Float libraries
+
+```text
+-lm            From v2.5: math32 (same as --math32). Before v2.5: classic
+               genmath, newlib math48.
+--math32       IEEE binary32. Same as v2.5 -lm.
+--genmath      6-byte genmath. sccz80 or 80cc. On +zx81 / +lambda the
+               library is genmath_zx81.
+--math48       6-byte math48. sccz80 or 80cc (zsdcc stores 4-byte IEEE).
+               Newlib Z180 links m_z180.
+--mbf64        8-byte Microsoft. sccz80 or 80cc (-fp-mode=mbf64).
+--math-mbf32   Microsoft 32-bit, including the machines whose ROM
+               stubs are built into that library. Not the v2.5 default.
+-lmz           ROM maths (unchanged). See the table below.
+```
+
+Excepted targets: `+zx81` and `+lambda` `-lm` is `genmath_zx81` (the ROM interrupt does not save AF'). `showlib3d` (`+zx`, `+msx`, `+vz`, `+px8`) and `sndtest` (`+zx`, `+vz`) stay on `--genmath`.
+
+ROM maths (`-lmz`):
+
+| Target | Library |
+|---|---|
+| `+zx`, and classic `+zxn` | `mzx` |
+| `+ts2068` | `m2068` |
+| `+cpc` | `cpc_math` |
+| `+z88` | `z88_math` |
+| `+zx81` | `m81` |
+| `+lambda` | `mlambda_tiny` |
 
 ## Notes
 

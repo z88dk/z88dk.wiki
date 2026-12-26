@@ -32,7 +32,7 @@ Always state **CPU**, **library world**, and **compiler** together.
 | **Role** | Patched SDCC for the z88dk toolchain |
 | **Select** | `-clib=sdcc_iy` or `-clib=sdcc_ix` on targets that define those CLIBs |
 | **Why** | Stronger optimising C generation on **Z80-class** targets. Larger C language surface than sccz80 |
-| **Limits** | Not the path for classic products that need **8080 / 8085 / vm1 / gbz80** as the CPU. Use sccz80 (or 80cc) there |
+| **Limits** | Not the path for classic products that need **8080 / 8085 / vm1** as the CPU. Use sccz80 (or 80cc) there. zcc passes `-msm83` to zsdcc for gbz80 |
 | **Library path note** | On many configs, `sdcc_iy` still links libraries from `lib/clibs/sdcc_ix` and defines `__SDCC_IX`. IY reservation is a **compiler** mode, not a separate library directory name. Read the target `lib/config/<name>.cfg` |
 | **Truth** | `src/zsdcc/`, SDCC revision in changelog/README, `lib/` peephole rules |
 | **Features** | [zsdcc feature rows](Compiler---zsdcc) from z80-bench |
@@ -75,7 +75,7 @@ Produces `hi_sdcc_CODE.bin` in this tree (newlib CP/M).
 | **Role** | Experimental path through zcc (`-compiler=ez80clang` appears in `zcc -h`) |
 | **Why** | Research and advanced experiments |
 | **Limits** | Not the teaching default. Do not treat as production-equal to sccz80/zsdcc unless you prove the recipe on your machine |
-| **Truth** | `zcc +<target> -h` Compiler section, [Clang-support](Clang-support), install docs |
+| **Truth** | `zcc +<target> -h` Compiler section, [eZ80-Clang](Compiler-support#ez80-clang), install docs |
 
 ## How zcc selects the compiler
 
@@ -102,4 +102,4 @@ See [Headers: classic and newlib](Headers-Classic-vs-Newlib) and [Classic-Overvi
 - [Tool — sccz80](Tool---sccz80)
 - [Tool — 80cc](Tool---80cc)
 - [Tool — zsdcc](Tool---zsdcc)
-- [Clang-support](Clang-support)
+- [eZ80-Clang](Compiler-support#ez80-clang)

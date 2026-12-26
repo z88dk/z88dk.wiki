@@ -2,7 +2,7 @@
 
 zsdcc is SDCC as z88dk builds it. Select it with `-compiler=sdcc`. The program is `z88dk-zsdcc`.
 
-On a newlib target the usual clib is `-clib=sdcc_iy` or `-clib=sdcc_ix`. zsdcc is the Z80-class compiler. It is not the path for a classic 8080, 8085, vm1, or gbz80 product. Use sccz80 or 80cc there.
+On a newlib target the usual clib is `-clib=sdcc_iy` or `-clib=sdcc_ix`. zsdcc is the Z80-class compiler. It is not the path for a classic 8080, 8085, or vm1 product. Use sccz80 or 80cc there. zcc passes `-msm83` to zsdcc for gbz80.
 
 Choose it from [Which C compiler?](Compilers). The tool page is [Tool — zsdcc](Tool---zsdcc). CPU rows are on [Compiler support](Compiler-support).
 
@@ -28,7 +28,7 @@ Wrong results on that run:
 - C2y anonymous structure or union initialisation.
 - C2y generic replacement (quasi-literals).
 
-C99 is not supported for enhanced arithmetic types, variable-length arrays, variably modified types, an implicit `return 0` in `main`, `inline` functions, and `_Pragma`. Universal character names in identifiers do work. sccz80 rejects those identifiers.
+C99 is not supported for enhanced arithmetic types, variable-length arrays, variably modified types, an implicit `return 0` in `main`, `inline` functions, and `_Pragma`. On the 2026-12-25 bench build, universal character names in identifiers work. A local zsdcc built without libu8ident rejects them. sccz80 rejects those identifiers.
 
 C11 `_Thread_local` is not supported. Alignment is counted as working. The bench note says the implementation has no alignment above 1.
 

@@ -2,7 +2,7 @@
 
 sccz80 is the default C compiler for a classic z88dk build. `zcc` runs it when you do not pass `-compiler=`. The program is `z88dk-sccz80`.
 
-The compiler reads C and emits assembly in one pass. It has no intermediate representation and no register allocator. Locals are stack slots. The architecture is [sccz80 Architecture Guide](https://github.com/z88dk/z88dk/blob/master/src/sccz80/sccz80%20Architecture%20Guide.md). Section 3b of that guide names the gaps that remain.
+The compiler reads C and emits assembly in one pass. It has no intermediate representation and no register allocator. Locals are stack slots. The architecture is [sccz80 Architecture Guide](https://github.com/z88dk/z88dk/blob/master/src/sccz80/sccz80%20Architecture%20Guide.md). Section 3b of that guide names the architectural and ABI gaps that remain. Section 3a rejects variable-length arrays, variably modified types, and compound literals.
 
 Choose it from [Which C compiler?](Compilers). Command help is [Tool — sccz80](Tool---sccz80).
 
